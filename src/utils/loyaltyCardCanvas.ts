@@ -84,7 +84,7 @@ export async function generateAndDownloadLoyaltyCard(params: LoyaltyCardParams):
 
   let loadedLogoImg: HTMLImageElement | null = null;
   try {
-    const logoSrc = getRtLogoDataUrl(params.logoDataUrl);
+    const logoSrc = getRtLogoDataUrl(params.logoDataUrl, 'onDark');
     if (logoSrc) {
       loadedLogoImg = await new Promise<HTMLImageElement | null>((res) => {
         const img = new Image();
@@ -235,14 +235,14 @@ export async function generateAndDownloadLoyaltyCard(params: LoyaltyCardParams):
       if (loadedLogoImg) {
         ctx.save();
         ctx.beginPath();
-        ctx.roundRect(952, 34, 80, 80, 18);
-        ctx.fillStyle = 'rgba(255,255,255,0.96)';
+        ctx.roundRect(952, 34, 80, 80, 16);
+        ctx.fillStyle = params.logoDataUrl ? 'rgba(255,255,255,0.96)' : '#000000';
         ctx.fill();
         ctx.strokeStyle = borderStops[0];
         ctx.lineWidth = 2;
         ctx.stroke();
         ctx.clip();
-        ctx.drawImage(loadedLogoImg, 956, 38, 72, 72);
+        ctx.drawImage(loadedLogoImg, 952, 34, 80, 80);
         ctx.restore();
       } else {
         // Fallback vector hexagonal RT 2027 shield crest

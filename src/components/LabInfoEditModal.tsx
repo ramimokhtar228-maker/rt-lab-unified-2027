@@ -247,7 +247,7 @@ export const LabInfoEditModal: React.FC<LabInfoEditModalProps> = ({
                   <p className="text-[11px] text-slate-400 mt-0.5">
                     {formData.logoDataUrl
                       ? 'شعار مخصص مرفوع من الجهاز — مفعل تلقائياً على جميع المطبوعات'
-                      : 'مُفعّل الشعار الهندسي المعتمد لإصدار RT 2027'}
+                      : 'مُفعّل الشعار الرسمي الجديد (RT Labs — Yacoub) تلقائياً'}
                   </p>
                 </div>
               </div>

@@ -536,12 +536,12 @@ export const LabAndBranchesModule: React.FC = () => {
                       const updated = { ...formData, logoDataUrl: '' };
                       setFormData(updated);
                       updateLabInfo(updated);
-                      notify('تمت استعادة شعار RT 2027 الهندسي الافتراضي.');
+                      notify('تمت استعادة شعار RT Labs — Yacoub الرسمي الافتراضي.');
                     }}
                     className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold cursor-pointer"
                   >
                     <RefreshCw className="w-3.5 h-3.5" />
-                    <span>استعادة شعار 2027 الافتراضي</span>
+                    <span>استعادة شعار RT الرسمي</span>
                   </button>
                 )}
               </div>

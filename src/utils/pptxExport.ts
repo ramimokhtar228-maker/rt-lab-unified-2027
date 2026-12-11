@@ -21,7 +21,7 @@ import {
   resolveActiveSignatureBlocks
 } from './reportTemplate';
 import { reportFileName } from './pdfExport';
-import { buildNewRtLogoSvg, getStoredCustomLogoUrl } from './rtLogoAssets';
+import { buildNewRtLogoSvg, getRtLogoDataUrl } from './rtLogoAssets';
 
 const RED = '881337';
 const RED_DARK = '4C0519';
@@ -335,10 +335,10 @@ export async function exportReportToPPTX(
   pptx.company = labName;
   pptx.title = `Lab Report - ${safeReport.patient.fullName}`;
 
-  // Pre-rasterize New RT 2027 Crest Logo (or uploaded custom logo) PNG once
-  const customLogo = (labInfo?.logoDataUrl || getStoredCustomLogoUrl() || '').trim();
+  // Pre-rasterize Official RT Labs Logo PNG once
+  const resolvedLogoSrc = getRtLogoDataUrl(labInfo?.logoDataUrl, 'color');
   const logoPng =
-    (customLogo ? await ensureRasterDataUrl(customLogo) : null) ||
+    (resolvedLogoSrc ? await ensureRasterDataUrl(resolvedLogoSrc) : null) ||
     (await svgMarkupToPngDataUrl(buildShieldLogoSvg(), 160, 160));
 
   // Pre-rasterize active handwritten signature PNGs once
