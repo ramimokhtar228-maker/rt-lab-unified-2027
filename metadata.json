@@ -1,0 +1,6 @@
+{
+  "name": "RT Lab 2027 — منظومة معامل RT الموحدة",
+  "description": "النسخة الجديدة المحدثة من منظومة معامل RT الطبية والمالية الموحدة لإدارة الفروع، المرضى، التحاليل، الفواتير، وحسابات كل فرع.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
