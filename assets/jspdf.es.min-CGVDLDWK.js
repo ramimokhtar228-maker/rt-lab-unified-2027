@@ -1,5 +1,5 @@
-const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./html2canvas-BoTlk9pR.js","./index-_Sn6MrWu.js","./index-Fyjz5GtH.css","./index.es-CuxEgAaS.js"])))=>i.map(i=>d[i]);
-import { r as __toESM, t as __vitePreload } from "./index-_Sn6MrWu.js";
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./html2canvas-DrKMZmD-.js","./index-fTJFvH7-.js","./index-BV_9S5yy.css","./index.es-B2GQvhVr.js"])))=>i.map(i=>d[i]);
+import { r as __toESM, t as __vitePreload } from "./index-fTJFvH7-.js";
 // node_modules/@babel/runtime/helpers/esm/typeof.js
 function _typeof(o) {
 	"@babel/helpers - typeof";
@@ -19304,14 +19304,14 @@ function(t) {
 	}, t.allowFsRead = void 0, t.loadImageFile = t.loadFile;
 }(E.API), function(e) {
 	function r() {
-		return (i.html2canvas ? Promise.resolve(i.html2canvas) : __vitePreload(() => import("./html2canvas-BoTlk9pR.js").then((m) => /* @__PURE__ */ __toESM(m.default)), __vite__mapDeps([0,1,2]), import.meta.url)).catch(function(t) {
+		return (i.html2canvas ? Promise.resolve(i.html2canvas) : __vitePreload(() => import("./html2canvas-DrKMZmD-.js").then((m) => /* @__PURE__ */ __toESM(m.default)), __vite__mapDeps([0,1,2]), import.meta.url)).catch(function(t) {
 			return Promise.reject(/* @__PURE__ */ new Error("Could not load html2canvas: " + t));
 		}).then(function(t) {
 			return t.default ? t.default : t;
 		});
 	}
 	function n() {
-		return (i.DOMPurify ? Promise.resolve(i.DOMPurify) : __vitePreload(() => import("./purify.es-Ccfed9QJ.js"), [], import.meta.url)).catch(function(t) {
+		return (i.DOMPurify ? Promise.resolve(i.DOMPurify) : __vitePreload(() => import("./purify.es-DtuFCMB8.js"), [], import.meta.url)).catch(function(t) {
 			return Promise.reject(/* @__PURE__ */ new Error("Could not load dompurify: " + t));
 		}).then(function(t) {
 			return t.default ? t.default : t;
@@ -20476,7 +20476,7 @@ function(t) {
 		ignoreAnimation: !0,
 		ignoreDimensions: !0
 	}, d = this;
-	return (i.canvg ? Promise.resolve(i.canvg) : __vitePreload(() => import("./index.es-CuxEgAaS.js"), __vite__mapDeps([3,1,2]), import.meta.url)).catch(function(t) {
+	return (i.canvg ? Promise.resolve(i.canvg) : __vitePreload(() => import("./index.es-B2GQvhVr.js"), __vite__mapDeps([3,1,2]), import.meta.url)).catch(function(t) {
 		return Promise.reject(/* @__PURE__ */ new Error("Could not load canvg: " + t));
 	}).then(function(t) {
 		return t.default ? t.default : t;

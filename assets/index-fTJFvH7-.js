@@ -11515,7 +11515,7 @@ var rt_database_sync_default = {
 		"hotline": "01100874444",
 		"phone": "01013242777",
 		"whatsapp": "01100046841",
-		"mainAddress": "ميدان بهتيم برج صيدليه العزبى الدور الثالث امام الأسانسير شبرا الخيمه",
+		"mainAddress": "ميدان المساحة شارع الملك فيصل",
 		"instapay": "01100874444 @instapay",
 		"vodafoneCash": "01124485444"
 	},
@@ -18398,11 +18398,11 @@ var rt_database_sync_default = {
 	facilities: [
 		{
 			"id": "branch-behteem",
-			"nameAr": "الفرع الرئيسي - بهتيم",
-			"nameEn": "Main Branch - Behteem",
+			"nameAr": "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل",
+			"nameEn": "Main Branch - El-Mesaha Square, King Faisal St.",
 			"branchCode": "MAIN-01",
-			"address": "ميدان بهتيم برج صيدليه العزبى الدور الثالث امام الأسانسير شبرا الخيمه",
-			"city": "شبرا الخيمة - القليوبية",
+			"address": "ميدان المساحة شارع الملك فيصل",
+			"city": "الجيزة - شارع الملك فيصل",
 			"phones": ["01100874444", "01013242777"],
 			"whatsapp": "01100046841",
 			"managerName": "أ.د. رامي مختار",
@@ -18460,6 +18460,72 @@ var rt_database_sync_default = {
 		}
 	]
 };
+// src/utils/rtLogoAssets.ts
+var RT_LOGO_LIGHT_SRC = "./assets/aistudio/image_12298761.png";
+var RT_LOGO_DARK_SRC = "./assets/aistudio/image_7ebc8c58.png";
+/** Canonical, locked Main Branch identity across the entire RT Lab 2027 system */
+var OFFICIAL_MAIN_ADDRESS_AR = "ميدان المساحة شارع الملك فيصل";
+var OFFICIAL_MAIN_BRANCH_NAME_AR = "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل";
+var OFFICIAL_MAIN_BRANCH_NAME_EN = "Main Branch - El-Mesaha Square, King Faisal St.";
+var OFFICIAL_MAIN_CITY_AR = "الجيزة - شارع الملك فيصل";
+var LEGACY_ADDRESS_REGEX = /بهتيم|العزبى|العزبي|برج صيدلي|behteem|el-ezaby|ezaby|shubra el-kheima|شبرا الخيمه|شبرا الخيمة/i;
+function isLegacyMainAddress(addr) {
+	if (!addr || !String(addr).trim()) return true;
+	return LEGACY_ADDRESS_REGEX.test(String(addr));
+}
+function resolveLockedMainAddress(addr) {
+	if (isLegacyMainAddress(addr)) return OFFICIAL_MAIN_ADDRESS_AR;
+	return String(addr).trim();
+}
+function resolveRtLogoAssetUrl(relativePath) {
+	if (typeof window !== "undefined" && window.location) try {
+		const cleaned = relativePath.replace(/^\.\//, "");
+		return new URL(cleaned, window.location.href).href;
+	} catch {
+		return relativePath;
+	}
+	return relativePath;
+}
+function buildNewRtLogoSvg(size = 48, variant = "color") {
+	const src = resolveRtLogoAssetUrl(variant === "onDark" ? RT_LOGO_DARK_SRC : RT_LOGO_LIGHT_SRC);
+	const clipId = `rt_logo_clip_${variant}_${size}`;
+	return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 120 120" fill="none" role="img" aria-label="RT Labs Yacoub Logo">
+  <defs>
+    <clipPath id="${clipId}">
+      ${variant === "onDark" ? "<rect x=\"0\" y=\"0\" width=\"120\" height=\"120\" rx=\"18\"/>" : "<circle cx=\"60\" cy=\"60\" r=\"58\"/>"}
+    </clipPath>
+  </defs>
+  <image href="${src}" x="0" y="0" width="120" height="120" preserveAspectRatio="xMidYMid slice" clip-path="url(#${clipId})"/>
+</svg>`;
+}
+function getStoredCustomLogoUrl() {
+	if (typeof window === "undefined") return "";
+	try {
+		const raw = window.localStorage.getItem("rt_lab_2027_lab_info_v3");
+		if (!raw) return "";
+		const parsed = JSON.parse(raw);
+		return typeof parsed?.logoDataUrl === "string" ? parsed.logoDataUrl.trim() : "";
+	} catch {
+		return "";
+	}
+}
+/**
+* Always resolves to the locked official RT Labs — Yacoub emblem by default.
+* A custom uploaded data URL is only used when explicitly passed or saved.
+*/
+function getRtLogoDataUrl(customLogoUrl, variant = "color") {
+	const custom = (customLogoUrl || getStoredCustomLogoUrl() || "").trim();
+	if (custom && custom.startsWith("data:image/")) return custom;
+	return resolveRtLogoAssetUrl(variant === "onDark" ? RT_LOGO_DARK_SRC : RT_LOGO_LIGHT_SRC);
+}
+function getRtLogoHtml(size = 48, customLogoUrl, variant = "color") {
+	const rawCustom = (customLogoUrl || getStoredCustomLogoUrl() || "").trim();
+	const isCustom = Boolean(rawCustom && rawCustom.startsWith("data:image/"));
+	const src = getRtLogoDataUrl(isCustom ? rawCustom : void 0, variant).replace(/"/g, "&quot;");
+	if (isCustom) return `<img src="${src}" alt="RT Labs Yacoub Official Logo" style="width:${size}px;height:${size}px;object-fit:contain;border-radius:10px;background:#ffffff;padding:2px;border:1px solid #cbd5e1;display:block;" />`;
+	if (variant === "onDark") return `<img src="${src}" alt="RT Labs Yacoub Official Logo" style="width:${size}px;height:${size}px;object-fit:cover;border-radius:10px;background:#000000;border:1px solid rgba(255,255,255,0.22);display:block;" />`;
+	return `<img src="${src}" alt="RT Labs Yacoub Official Logo" style="width:${size}px;height:${size}px;object-fit:cover;border-radius:50%;background:#ffffff;border:1.5px solid #cbd5e1;display:block;" />`;
+}
 // src/hooks/useStampedCollection.ts
 /**
 * حالة مجموعة بيانات مع طابع زمني تلقائي لكل سجل يتغيّر محلياً.
@@ -22994,7 +23060,7 @@ var INITIAL_EMPLOYEES = [
 		department: "الإدارة العليا والمختبر",
 		basicSalary: 0,
 		phone: "01100874444",
-		branch: "الفرع الرئيسي - بهتيم",
+		branch: "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل",
 		nationalId: "27501010100000",
 		shiftHours: 8,
 		hireDate: "2026-01-01",
@@ -23010,7 +23076,7 @@ var INITIAL_EMPLOYEES = [
 		department: "الكيمياء الطبية وأمراض الدم",
 		basicSalary: 12e3,
 		phone: "01013242777",
-		branch: "الفرع الرئيسي - بهتيم",
+		branch: "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل",
 		nationalId: "29405050100000",
 		shiftHours: 8,
 		hireDate: "2026-03-01",
@@ -23026,7 +23092,7 @@ var INITIAL_EMPLOYEES = [
 		department: "الاستقبال وخدمة المرضى",
 		basicSalary: 7500,
 		phone: "01100046841",
-		branch: "الفرع الرئيسي - بهتيم",
+		branch: "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل",
 		nationalId: "29608120100000",
 		shiftHours: 8,
 		hireDate: "2026-04-01",
@@ -23042,7 +23108,7 @@ var INITIAL_EMPLOYEES = [
 		department: "سحب العينات",
 		basicSalary: 8e3,
 		phone: "01124485444",
-		branch: "الفرع الرئيسي - بهتيم",
+		branch: "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل",
 		nationalId: "29301150100000",
 		shiftHours: 8,
 		hireDate: "2026-04-15",
@@ -23063,18 +23129,18 @@ var INITIAL_LAB_INFO$1 = {
 	hotline: "01100874444",
 	phone: "01013242777",
 	whatsapp: "01100046841",
-	mainAddress: "ميدان بهتيم برج صيدليه العزبى الدور الثالث امام الأسانسير شبرا الخيمه",
+	mainAddress: "ميدان المساحة شارع الملك فيصل",
 	instapay: "01100874444 @instapay",
 	vodafoneCash: "01124485444"
 };
 var INITIAL_FACILITIES = [
 	{
 		id: "branch-behteem",
-		nameAr: "الفرع الرئيسي - بهتيم",
-		nameEn: "Main Branch - Behteem",
+		nameAr: "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل",
+		nameEn: "Main Branch - El-Mesaha Square, King Faisal St.",
 		branchCode: "MAIN-01",
-		address: "ميدان بهتيم برج صيدليه العزبى الدور الثالث امام الأسانسير شبرا الخيمه",
-		city: "شبرا الخيمة - القليوبية",
+		address: "ميدان المساحة شارع الملك فيصل",
+		city: "الجيزة - شارع الملك فيصل",
 		phones: ["01100874444", "01013242777"],
 		whatsapp: "01100046841",
 		managerName: "أ.د. رامي مختار",
@@ -23122,7 +23188,7 @@ var INITIAL_STAFF_MEMBERS = [
 		licenseNumber: "EGY-MED-48201",
 		phone: "01001234567",
 		branchId: "branch-behteem",
-		branchName: "الفرع الرئيسي - بهتيم",
+		branchName: "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل",
 		signatureLabel: "أ.د. رامي مختار - استشاري الباثولوجيا الإكلينيكية والكيميائية - كلية طب قصر العيني",
 		isActive: true,
 		nationalId: "28001010101234"
@@ -23137,7 +23203,7 @@ var INITIAL_STAFF_MEMBERS = [
 		licenseNumber: "EGY-MGT-11024",
 		phone: "01099887766",
 		branchId: "branch-behteem",
-		branchName: "الفرع الرئيسي - بهتيم",
+		branchName: "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل",
 		signatureLabel: "أ/ سارة الشربيني - إدارة الجودة والتشغيل",
 		isActive: true,
 		nationalId: "29005051203456"
@@ -23152,7 +23218,7 @@ var INITIAL_STAFF_MEMBERS = [
 		licenseNumber: "EGY-ACC-98421",
 		phone: "01122334455",
 		branchId: "branch-behteem",
-		branchName: "الفرع الرئيسي - بهتيم",
+		branchName: "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل",
 		signatureLabel: "أ/ أحمد الشناوي - رئيس الحسابات والمالية",
 		isActive: true,
 		nationalId: "28812041401234"
@@ -23167,7 +23233,7 @@ var INITIAL_STAFF_MEMBERS = [
 		licenseNumber: "EGY-ACC-77519",
 		phone: "01233445566",
 		branchId: "branch-behteem",
-		branchName: "الفرع الرئيسي - بهتيم",
+		branchName: "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل",
 		signatureLabel: "أ/ مروان عادل - محاسب الخزينة",
 		isActive: true,
 		nationalId: "29408101602345"
@@ -23182,7 +23248,7 @@ var INITIAL_STAFF_MEMBERS = [
 		licenseNumber: "EGY-REC-33201",
 		phone: "01055443322",
 		branchId: "branch-behteem",
-		branchName: "الفرع الرئيسي - بهتيم",
+		branchName: "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل",
 		signatureLabel: "أ/ هدى رضوان - خدمة العملاء والاستقبال",
 		isActive: true,
 		nationalId: "29603021804567"
@@ -23212,7 +23278,7 @@ var INITIAL_STAFF_MEMBERS = [
 		licenseNumber: "EGY-SCI-88402",
 		phone: "01066778899",
 		branchId: "branch-behteem",
-		branchName: "الفرع الرئيسي - بهتيم",
+		branchName: "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل",
 		signatureLabel: "د/ عمر فؤاد - أخصائي الكيمياء الإكلينيكية",
 		isActive: true,
 		nationalId: "29202021203456"
@@ -23227,7 +23293,7 @@ var INITIAL_STAFF_MEMBERS = [
 		licenseNumber: "EGY-SCI-91204",
 		phone: "01288990011",
 		branchId: "branch-behteem",
-		branchName: "الفرع الرئيسي - بهتيم",
+		branchName: "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل",
 		signatureLabel: "د/ آية الباز - أخصائية أمراض الدم والمناعة",
 		isActive: true,
 		nationalId: "29509091901234"
@@ -23257,7 +23323,7 @@ var INITIAL_STAFF_MEMBERS = [
 		licenseNumber: "EGY-NUR-77651",
 		phone: "01011223344",
 		branchId: "branch-behteem",
-		branchName: "الفرع الرئيسي - بهتيم",
+		branchName: "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل",
 		signatureLabel: "أ/ يوسف المنشاوي - تمريض سحب العينات",
 		isActive: true,
 		nationalId: "29906061607890"
@@ -23754,7 +23820,7 @@ var INITIAL_LAB_INFO = SEED_LAB_INFO || {
 	hotline: "01100874444",
 	phone: "01013242777",
 	whatsapp: "01100046841",
-	mainAddress: "ميدان بهتيم برج صيدليه العزبى الدور الثالث امام الأسانسير شبرا الخيمه",
+	mainAddress: "ميدان المساحة شارع الملك فيصل",
 	instapay: "01100874444 @instapay",
 	vodafoneCash: "01124485444"
 };
@@ -27333,7 +27399,7 @@ function buildDemoReport() {
 			clinicalHistory: "متابعة دورية ضمن الباقة الشاملة للاطمئنان على صورة الدم ووظائف الكبد والدهون",
 			clinicalDiagnosis: "فحص شامل دوري — حالة تجريبية",
 			fastingHours: 12,
-			branchName: "الفرع الرئيسي — القصر العيني",
+			branchName: "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل",
 			phlebotomist: "أ/ يوسف طارق المنشاوي",
 			visitSpecialist: "أ/ هدى السيد رضوان",
 			receptionistName: "أ/ هدى السيد رضوان",
@@ -27649,14 +27715,14 @@ function buildDemoInvoice() {
 		visitAddress: "مدينة نصر — شارع عباس العقاد — القاهرة",
 		visitSpecialist: "أ/ هدى السيد رضوان",
 		receptionistName: "أ/ هدى السيد رضوان",
-		branchName: "الفرع الرئيسي — القصر العيني",
+		branchName: "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل",
 		netAmount: 750,
 		paidAmount: 750,
 		remainingAmount: 0,
 		paymentMethod: "instapay",
 		paymentStatus: "paid",
 		cashierName: "أ/ هدى السيد رضوان",
-		branch: "الفرع الرئيسي — القصر العيني",
+		branch: "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل",
 		notes: "فاتورة تجريبية لباقة شاملة — مدفوعة بالكامل.",
 		syncStatus: "local_only",
 		createdAt: nowIso,
@@ -27704,7 +27770,7 @@ function buildDemoAppointment() {
 		ageUnit: "years",
 		gender: "female",
 		visitType: "home_visit",
-		branchName: "الفرع الرئيسي — القصر العيني",
+		branchName: "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل",
 		address: "المعادي — دجلة — عمارة 14 الدور الثالث",
 		requestedTests: "صورة دم كاملة، سكر صائم، سكر تراكمي، صورة دهون كاملة، وظائف غدة درقية",
 		medicalSecretary: "أ/ هدى السيد رضوان",
@@ -30779,7 +30845,7 @@ function runGlobalDataUpgrade() {
 			hotline: INITIAL_LAB_INFO.hotline,
 			emergencyPhone: INITIAL_LAB_INFO.phone,
 			phone: INITIAL_LAB_INFO.phone,
-			branchesSummary: "الفرع الرئيسي - بهتيم شبرا الخيمة",
+			branchesSummary: "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل",
 			mainAddress: INITIAL_LAB_INFO.mainAddress,
 			cairoAddress: INITIAL_LAB_INFO.mainAddress,
 			gizaAddress: "شارع القصر العيني أمام مستشفى قصر العيني الفرنساوي - القاهرة",
@@ -31790,7 +31856,7 @@ function mergeCasesQueueIntoStore(storeData, rawCases) {
 				paymentMethod: c.paymentMethod || "cash",
 				paymentStatus: pStatus,
 				cashierName: "حجز موبايل (الفرع)",
-				branch: "الفرع الرئيسي - بهتيم",
+				branch: "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل",
 				syncStatus: "synced",
 				createdAt: createdDate,
 				updatedAt: createdDate,
@@ -31833,7 +31899,7 @@ function mergeCasesQueueIntoStore(storeData, rawCases) {
 				paymentMethod: c.paymentMethod || "cash",
 				paymentStatus: pStatus,
 				cashierName: "حجز موبايل (الفرع)",
-				branch: "الفرع الرئيسي - بهتيم",
+				branch: "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل",
 				syncStatus: "synced",
 				createdAt: createdDate,
 				updatedAt: createdDate
@@ -32331,6 +32397,8 @@ function decodeBase64Utf8(base64) {
 	for (let i = 0; i < binaryString.length; i++) bytes[i] = binaryString.charCodeAt(i);
 	return new TextDecoder("utf-8").decode(bytes);
 }
+// src/utils/whatsapp.ts
+var BRANCH_MAIN_ADDRESS = "ميدان المساحة شارع الملك فيصل";
 /** Formats Egyptian local numbers to standard international format (201xxxxxxxxx) */
 function formatEgyptianPhoneForWhatsApp(phone) {
 	let cleaned = phone.replace(/[^0-9]/g, "");
@@ -32996,12 +33064,12 @@ function formatTestAbbreviation(t) {
 function formatBookingConfirmationWhatsAppMessage(params) {
 	const labTitle = (params.customLabInfo?.labNameAr || "معامل آر تي للتحاليل الطبية والتشخيصية").replace(/\bRT\b/gi, "آر تي");
 	const supervision = (params.customLabInfo?.supervisionAr || "تحت إشراف الأستاذ الدكتور رامي مختار — استشاري الباثولوجيا الإكلينيكية بطب قصر العيني").replace(/\bCEO\b/gi, "");
-	const branchAddr = params.branchAddress || params.customLabInfo?.mainAddress || "ميدان بهتيم برج صيدليه العزبى الدور الثالث امام الأسانسير شبرا الخيمه";
+	const branchAddr = params.branchAddress || params.customLabInfo?.mainAddress || "ميدان المساحة شارع الملك فيصل";
 	const contactPhone = params.branchPhone || params.customLabInfo?.phone || params.customLabInfo?.hotline || "01100874444";
 	const whatsappLine = params.customLabInfo?.whatsapp || "01100046841";
 	const instapay = (params.customLabInfo?.instapay || "01100874444 @instapay").replace(/@instapay/gi, "").trim();
 	const vodafoneCash = params.customLabInfo?.vodafoneCash || "01124485444";
-	const mapsLink = params.branchGoogleMapsUrl || "https://maps.google.com/?q=30.1287,31.2842";
+	const mapsLink = params.branchGoogleMapsUrl || "https://maps.google.com/?q=El-Mesaha+Square+King+Faisal+Street+Giza+Egypt";
 	let testsBlock = "";
 	const uniqueArabicNames = (list) => {
 		const seen = /* @__PURE__ */ new Set();
@@ -33043,12 +33111,12 @@ function formatBookingConfirmationWhatsAppMessage(params) {
 	const introLine = params.isHomeVisit ? "يسعدنا تأكيد حجز موعد *الزيارة المنزلية لسحب العينات الطبية* بنجاح ✅" : "يسعدنا تأكيد حجز موعدكم *للحضور وإجراء التحاليل الطبية بالفرع* بنجاح ✅";
 	const locBlock = params.isHomeVisit ? [
 		"• *نوع الخدمة:* سحب منزلي خاص بأدوات معقمة 🏠",
-		`• *الفرع المنفذ:* ${params.branchName || "الفرع الرئيسي - بهتيم"}${branchSpecsText}`,
+		`• *الفرع المنفذ:* ${params.branchName || "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل"}${branchSpecsText}`,
 		`• *العنوان:* ${params.address || "مسجل لدى فريق الزيارات"}${params.deliveryNotes ? ` (${params.deliveryNotes})` : ""}`,
 		`• *أخصائي الزيارة:* *${homeVisitSpecialist}*`
 	].join("\n") : [
 		"• *نوع الخدمة:* استقبال بالفرع بدون انتظار 🏥",
-		`• *الفرع:* *${params.branchName || "الفرع الرئيسي - بهتيم"}*${branchSpecsText}`,
+		`• *الفرع:* *${params.branchName || "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل"}*${branchSpecsText}`,
 		`• *العنوان:* ${branchAddr}`,
 		`• *الموقع على الخريطة:* ${mapsLink}`,
 		`• *مسؤول الاستقبال:* *${branchRep}*`
@@ -33112,7 +33180,7 @@ ${precautions.map((tip) => `• ${tip}`).join("\n")}
 function formatAppointmentScheduleWhatsAppMessage(params) {
 	const labTitle = (params.labNameAr || "معامل آر تي للتحاليل الطبية").replace(/\bRT\b/gi, "آر تي");
 	const typeText = params.visitType === "home_visit" ? "زيارة منزلية لسحب العينات" : "حضور للفرع الرئيسي";
-	const locationLine = params.visitType === "home_visit" ? `• *العنوان:* ${params.address || "سيتم التأكيد عند التواصل"}` : `• *المكان:* ${params.branchName || "الفرع الرئيسي - بهتيم"}`;
+	const locationLine = params.visitType === "home_visit" ? `• *العنوان:* ${params.address || "سيتم التأكيد عند التواصل"}` : `• *المكان:* ${params.branchName || "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل"}`;
 	return `🏥 *${labTitle}*
 أهلاً بحضرتك أ/ *${params.patientName.trim()}*
 
@@ -33137,7 +33205,7 @@ function formatWhatsAppMessage(report, customLabInfo) {
 	const referringDr = p.referringDoctorTitle === "Herself" || p.referringDoctorTitle === "Himself" ? "طلب فحص ذاتي (Self-Request)" : `${p.referringDoctorTitle} ${p.referringDoctorName}`.trim();
 	const phoneDisplay = [customLabInfo?.hotline || "01100874444", customLabInfo?.phone || "01013242777"].filter(Boolean).join(" / ");
 	const waDisplay = customLabInfo?.whatsapp || "01100046841";
-	const addressDisplay = customLabInfo?.mainAddress || "ميدان بهتيم برج صيدليه العزبى الدور الثالث امام الأسانسير شبرا الخيمه";
+	const addressDisplay = customLabInfo?.mainAddress || "ميدان المساحة شارع الملك فيصل";
 	const labTitle = customLabInfo?.labNameAr || "معامل RT للتحاليل الطبية والتشخيصية";
 	return `🔬 *${labTitle}*
 *${customLabInfo?.supervisionAr || "أطباء واستشاريو كلية طب قصر العيني"}*
@@ -33182,7 +33250,7 @@ function formatLoyaltyCardWhatsAppMessage(params) {
 	const hotline = labInfo?.hotline || "01100874444";
 	const phone = labInfo?.phone || "01013242777";
 	const whatsapp = labInfo?.whatsapp || "01100046841";
-	const address = labInfo?.mainAddress || "ميدان بهتيم برج صيدليه العزبى الدور الثالث امام الأسانسير شبرا الخيمه";
+	const address = labInfo?.mainAddress || "ميدان المساحة شارع الملك فيصل";
 	const ruleLine = redemptionSummaryText(config);
 	const upgradeLine = progress.nextTier ? `• متبقي *${progress.pointsNeeded.toLocaleString()} نقطة* للترقية التلقائية إلى *${TIER_NAMES_AR[progress.nextTier]}* (خصم *%${tierDiscountRate(progress.nextTier, config)}* دائماً).` : "• تهانينا! وصلتم إلى أعلى فئة عضوية (*نخبة الماس VIP*) بأقصى خصم ومميزات.";
 	return `💳 *${labName}*
@@ -33222,7 +33290,7 @@ function formatInvoiceWhatsAppMessage(params) {
 	const hotline = labInfo?.hotline || "01100874444";
 	const phone = labInfo?.phone || "01013242777";
 	const whatsapp = labInfo?.whatsapp || "01100046841";
-	const address = labInfo?.mainAddress || "ميدان بهتيم برج صيدليه العزبى الدور الثالث امام الأسانسير شبرا الخيمه";
+	const address = labInfo?.mainAddress || "ميدان المساحة شارع الملك فيصل";
 	const instapay = labInfo?.instapay || "01100874444 @instapay";
 	const vodafoneCash = labInfo?.vodafoneCash || "01124485444";
 	let loyaltySection = "";
@@ -33591,7 +33659,7 @@ function buildInvoiceFromOrphanReport(rep) {
 		paymentMethod: pat.paymentMethod || "cash",
 		paymentStatus,
 		cashierName: "استرجاع تلقائي",
-		branch: pat.branchName || "الفرع الرئيسي - بهتيم",
+		branch: pat.branchName || "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل",
 		syncStatus: "synced",
 		createdAt: nowIso,
 		updatedAt: rep.updatedAt || nowIso
@@ -33886,9 +33954,23 @@ var AppProvider = ({ children }) => {
 	const [labInfo, setLabInfo] = import_react$1.useState(() => {
 		try {
 			const saved = localStorage.getItem(LAB_INFO_KEY);
-			return saved ? JSON.parse(saved) : INITIAL_LAB_INFO$1;
+			if (saved) {
+				const parsed = JSON.parse(saved);
+				return {
+					...INITIAL_LAB_INFO$1,
+					...parsed,
+					mainAddress: resolveLockedMainAddress(parsed.mainAddress)
+				};
+			}
+			return {
+				...INITIAL_LAB_INFO$1,
+				mainAddress: OFFICIAL_MAIN_ADDRESS_AR
+			};
 		} catch {
-			return INITIAL_LAB_INFO$1;
+			return {
+				...INITIAL_LAB_INFO$1,
+				mainAddress: OFFICIAL_MAIN_ADDRESS_AR
+			};
 		}
 	});
 	const [facilities, setFacilities] = useStampedCollection(() => {
@@ -33896,7 +33978,13 @@ var AppProvider = ({ children }) => {
 			const saved = localStorage.getItem(FACILITIES_KEY);
 			if (saved) {
 				const parsed = JSON.parse(saved);
-				if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+				if (Array.isArray(parsed) && parsed.length > 0) return parsed.map((f, idx) => f.isMainBranch || f.id === "branch-behteem" || idx === 0 ? {
+					...f,
+					nameAr: isLegacyMainAddress(f.nameAr) || f.nameAr.includes("الفرع الرئيسي") ? OFFICIAL_MAIN_BRANCH_NAME_AR : f.nameAr,
+					nameEn: isLegacyMainAddress(f.nameEn) || (f.nameEn || "").includes("Main Branch") ? OFFICIAL_MAIN_BRANCH_NAME_EN : f.nameEn,
+					address: resolveLockedMainAddress(f.address),
+					city: isLegacyMainAddress(f.city) ? OFFICIAL_MAIN_CITY_AR : f.city
+				} : f);
 			}
 			return INITIAL_FACILITIES;
 		} catch {
@@ -34355,7 +34443,7 @@ var AppProvider = ({ children }) => {
 								paymentMethod: c.paymentMethod || "cash",
 								paymentStatus: c.paymentStatus || "paid",
 								cashierName: "استرجاع محلي",
-								branch: "الفرع الرئيسي - بهتيم",
+								branch: "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل",
 								syncStatus: "pending",
 								createdAt: c.sampleDate || (/* @__PURE__ */ new Date()).toISOString(),
 								updatedAt: c.sampleDate || (/* @__PURE__ */ new Date()).toISOString()
@@ -34685,7 +34773,7 @@ var AppProvider = ({ children }) => {
 									paymentMethod: c.paymentMethod || "cash",
 									paymentStatus: c.paymentStatus || (paid >= net ? "paid" : "pending"),
 									cashierName: "مزامنة سحابية",
-									branch: "الفرع الرئيسي - بهتيم",
+									branch: "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل",
 									syncStatus: "synced",
 									createdAt: c.sampleDate || (/* @__PURE__ */ new Date()).toISOString(),
 									updatedAt: c.sampleDate || (/* @__PURE__ */ new Date()).toISOString()
@@ -35924,7 +36012,7 @@ var AppProvider = ({ children }) => {
 			paymentMethod: patient.paymentMethod || "cash",
 			paymentStatus: pStatus,
 			cashierName: patient.receptionistName || patient.branchRepresentative || currentUser?.nameAr || "المسؤول",
-			branch: patient.branchName || patient.branchAddress || "الفرع الرئيسي - بهتيم",
+			branch: patient.branchName || patient.branchAddress || "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل",
 			syncStatus: "synced",
 			createdAt: (/* @__PURE__ */ new Date()).toISOString(),
 			updatedAt: (/* @__PURE__ */ new Date()).toISOString()
@@ -37741,7 +37829,7 @@ var AppProvider = ({ children }) => {
 						paymentMethod: c.paymentMethod || "cash",
 						paymentStatus: c.paymentStatus || (paid >= net ? "paid" : "pending"),
 						cashierName: "مزامنة سحابية",
-						branch: "الفرع الرئيسي - بهتيم",
+						branch: "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل",
 						syncStatus: "synced",
 						createdAt: c.sampleDate || (/* @__PURE__ */ new Date()).toISOString(),
 						updatedAt: c.sampleDate || (/* @__PURE__ */ new Date()).toISOString()
@@ -40346,6 +40434,19 @@ var Sparkles = createLucideIcon("sparkles", [
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
+var SquareCheckBig = createLucideIcon("square-check-big", [["path", {
+	d: "M21 10.656V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h12.344",
+	key: "2acyp4"
+}], ["path", {
+	d: "m9 11 3 3L22 4",
+	key: "1pflzl"
+}]]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
 var SquarePen = createLucideIcon("square-pen", [["path", {
 	d: "M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7",
 	key: "1m0v6g"
@@ -40377,6 +40478,20 @@ var SquarePlus = createLucideIcon("square-plus", [
 		key: "napkw2"
 	}]
 ]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var Square = createLucideIcon("square", [["rect", {
+	width: "18",
+	height: "18",
+	x: "3",
+	y: "3",
+	rx: "2",
+	key: "afitv7"
+}]]);
 /**
 * @license lucide-react v0.546.0 - ISC
 *
@@ -40759,46 +40874,6 @@ var Zap = createLucideIcon("zap", [["path", {
 	d: "M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z",
 	key: "1xq2db"
 }]]);
-// src/utils/rtLogoAssets.ts
-var RT_LOGO_LIGHT_SRC = "./assets/aistudio/image_12298761.png";
-var RT_LOGO_DARK_SRC = "./assets/aistudio/image_7ebc8c58.png";
-function resolveRtLogoAssetUrl(relativePath) {
-	if (typeof window !== "undefined" && window.location) try {
-		const cleaned = relativePath.replace(/^\.\//, "");
-		return new URL(cleaned, window.location.href).href;
-	} catch {
-		return relativePath;
-	}
-	return relativePath;
-}
-function buildNewRtLogoSvg(size = 48, variant = "color") {
-	return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 64 64" fill="none" role="img" aria-label="RT Labs Yacoub Logo">
-  <circle cx="32" cy="32" r="29" fill="#0b1222" stroke="${variant === "onDark" ? "rgba(255,255,255,0.22)" : "rgba(136,19,55,0.18)"}" stroke-width="2.5"/>
-  <text x="32" y="38" text-anchor="middle" fill="#ffffff" font-family="Arial,sans-serif" font-weight="900" font-size="22">RT</text>
-</svg>`;
-}
-function getStoredCustomLogoUrl() {
-	if (typeof window === "undefined") return "";
-	try {
-		const raw = window.localStorage.getItem("rt_lab_2027_lab_info_v3");
-		if (!raw) return "";
-		const parsed = JSON.parse(raw);
-		return typeof parsed?.logoDataUrl === "string" ? parsed.logoDataUrl.trim() : "";
-	} catch {
-		return "";
-	}
-}
-function getRtLogoDataUrl(customLogoUrl, variant = "color") {
-	const custom = (customLogoUrl || getStoredCustomLogoUrl() || "").trim();
-	if (custom) return custom;
-	return resolveRtLogoAssetUrl(variant === "onDark" ? RT_LOGO_DARK_SRC : RT_LOGO_LIGHT_SRC);
-}
-function getRtLogoHtml(size = 48, customLogoUrl, variant = "color") {
-	const src = getRtLogoDataUrl(customLogoUrl, variant).replace(/"/g, "&quot;");
-	if (Boolean((customLogoUrl || getStoredCustomLogoUrl() || "").trim())) return `<img src="${src}" alt="RT Labs Yacoub" style="width:${size}px;height:${size}px;object-fit:contain;border-radius:10px;background:#ffffff;padding:2px;border:1px solid #cbd5e1;display:block;" />`;
-	if (variant === "onDark") return `<img src="${src}" alt="RT Labs Yacoub" style="width:${size}px;height:${size}px;object-fit:cover;border-radius:10px;background:#000000;border:1px solid rgba(255,255,255,0.22);display:block;" />`;
-	return `<img src="${src}" alt="RT Labs Yacoub" style="width:${size}px;height:${size}px;object-fit:cover;border-radius:50%;background:#ffffff;border:1.5px solid #cbd5e1;display:block;" />`;
-}
 // src/components/RTLogo.tsx
 var RTLogo = ({ className = "", size = "md", showSlogan = true, variant = "full", sloganColor, theme = "dark", logoUrl }) => {
 	let contextLogo = "";
@@ -42567,7 +42642,7 @@ async function generateAndDownloadLoyaltyCard(params) {
 		const phoneVal = params.phone || "01013242777";
 		const whatsappVal = params.whatsapp || "01100046841";
 		const contactDisplay = [hotlineVal, phoneVal].filter(Boolean).join(" / ");
-		const address = params.address || "ميدان بهتيم برج صيدليه العزبى الدور الثالث امام الأسانسير شبرا الخيمه";
+		const address = !params.address || /بهتيم|العزبى|العزبي|شبرا الخيمه|شبرا الخيمة|behteem/i.test(params.address) ? BRANCH_MAIN_ADDRESS : params.address;
 		const theme = params.theme || "auto-tier";
 		const egpPer100 = Number(params.egpPer100Points) || 10;
 		const ptsPerEgp = Number(params.pointsPerEGP) || 1;
@@ -42977,7 +43052,7 @@ function buildInvoiceMarkup(payload) {
 	const hotline = lab.hotline || "01100874444";
 	const phone = lab.phone || "01013242777";
 	const whatsapp = lab.whatsapp || "01100046841";
-	const address = lab.mainAddress || "ميدان بهتيم برج صيدليه العزبى الدور الثالث امام الأسانسير شبرا الخيمه";
+	const address = !lab.mainAddress || /بهتيم|العزبى|العزبي|شبرا الخيمه|شبرا الخيمة|behteem/i.test(lab.mainAddress) ? BRANCH_MAIN_ADDRESS : lab.mainAddress;
 	const instapay = lab.instapay || "01100874444 @instapay";
 	const vodafone = lab.vodafoneCash || "01124485444";
 	const barcodeSvg = generateBarcodeSVG(payload.barcode || payload.labNumber, 210, 44, true);
@@ -43095,7 +43170,7 @@ function buildInvoiceMarkup(payload) {
         <div><span style="color: #64748b;">تاريخ السحب: </span><span style="font-family: monospace;">${escapeHtml(payload.sampleDateFormatted)}</span></div>
         <div><span style="color: #64748b;">موعد الاستلام: </span><strong style="color: #7f1d1d; font-family: monospace;">${escapeHtml(payload.reportingDateFormatted || "خلال 24 ساعة")}</strong></div>
         <div><span style="color: #64748b;">الطبيب المعالج: </span><strong>${escapeHtml(payload.referringDoctor || "طلب فحص ذاتي")}</strong></div>
-        <div><span style="color: #64748b;">الفرع: </span><strong>${escapeHtml(payload.branchName || "الفرع الرئيسي - بهتيم")}</strong></div>
+        <div><span style="color: #64748b;">الفرع: </span><strong>${escapeHtml(payload.branchName || "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل")}</strong></div>
         ${payload.representativeName ? `<div style="grid-column: span 2;"><span style="color: #64748b;">${escapeHtml(payload.representativeLabel || "المسؤول")}: </span><strong>${escapeHtml(payload.representativeName)}</strong></div>` : ""}
       </div>
       <div style="text-align: center; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 6px 8px;">
@@ -43182,7 +43257,7 @@ function buildInvoiceMarkup(payload) {
         <div>
           <div style="font-weight: 700; color: #64748b;">مسؤول الاستقبال والخزينة</div>
           <div style="font-weight: 800; color: #0f172a; padding: 4px 0;">${escapeHtml(payload.cashierName || "الاستقبال والخزينة")}</div>
-          <div style="font-size: 9px; color: #64748b;">${escapeHtml(payload.branchName || "فرع بهتيم الرئيسي")}</div>
+          <div style="font-size: 9px; color: #64748b;">${escapeHtml(payload.branchName || "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل")}</div>
         </div>
         <div>
           <div style="display: inline-block; border: 2px dashed #7f1d1d; border-radius: 50%; width: 52px; height: 52px; line-height: 48px; color: #7f1d1d; font-size: 9.5px; font-weight: 900;">
@@ -43260,7 +43335,7 @@ function buildInvoicePrintDocumentHTML(payload) {
 }
 async function renderInvoiceCanvas(payload) {
 	const { default: html2canvas } = await __vitePreload(async () => {
-		const { default: html2canvas } = await import("./html2canvas-BoTlk9pR.js").then((m) => /* @__PURE__ */ __toESM(m.default, 1));
+		const { default: html2canvas } = await import("./html2canvas-DrKMZmD-.js").then((m) => /* @__PURE__ */ __toESM(m.default, 1));
 		return { default: html2canvas };
 	}, [], import.meta.url);
 	try {
@@ -43313,7 +43388,7 @@ async function exportInvoiceAsPNG(payload, skipDownload = false) {
 async function exportInvoiceAsPDF(payload) {
 	const canvas = await renderInvoiceCanvas(payload);
 	const { default: jsPDF } = await __vitePreload(async () => {
-		const { default: jsPDF } = await import("./jspdf.es.min-T-8ozWCg.js");
+		const { default: jsPDF } = await import("./jspdf.es.min-CGVDLDWK.js");
 		return { default: jsPDF };
 	}, [], import.meta.url);
 	const imgData = canvas.toDataURL("image/jpeg", .96);
@@ -43392,7 +43467,7 @@ function buildReportInvoicePayload(report, lab, options) {
 		hotline: cachedLab.hotline || "01100874444",
 		phone: cachedLab.phone || "01013242777",
 		whatsapp: cachedLab.whatsapp || "01100046841",
-		mainAddress: cachedLab.mainAddress || "ميدان بهتيم برج صيدليه العزبى الدور الثالث امام الأسانسير شبرا الخيمه",
+		mainAddress: !cachedLab.mainAddress || /بهتيم|العزبى|العزبي|شبرا الخيمه|شبرا الخيمة|behteem/i.test(cachedLab.mainAddress) ? BRANCH_MAIN_ADDRESS : cachedLab.mainAddress,
 		instapay: cachedLab.instapay || "01100874444 @instapay",
 		vodafoneCash: cachedLab.vodafoneCash || "01124485444"
 	};
@@ -43486,7 +43561,7 @@ function buildReportInvoicePayload(report, lab, options) {
 		referringDoctor: referringDoctorDisplay,
 		sampleDateFormatted,
 		reportingDateFormatted,
-		branchName: p.branchName || linkedInvoice?.branchName || linkedInvoice?.branch || "الفرع الرئيسي - بهتيم",
+		branchName: p.branchName || linkedInvoice?.branchName || linkedInvoice?.branch || "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل",
 		representativeLabel: isHomeVisitFlag ? "مندوب الزيارة المنزلية" : "مندوب استقبال الفرع",
 		representativeName: repName,
 		items,
@@ -43673,6 +43748,8 @@ function latin(input, fallback = "") {
 	const raw = String(input);
 	if (!raw.trim()) return fallback;
 	const trimmedSingle = raw.trim();
+	if (/ميدان المساح[ةه]|شارع الملك فيصل|الملك فيصل/i.test(trimmedSingle)) return "El-Mesaha Square, King Faisal St., Giza, Egypt";
+	if (/بهتيم|العزب[ىي]|برج صيدلي|شبرا الخيم[ةه]/i.test(trimmedSingle)) return "El-Mesaha Square, King Faisal St., Giza, Egypt";
 	if (KNOWN[trimmedSingle]) return KNOWN[trimmedSingle];
 	if (KNOWN_STAFF_MAP[trimmedSingle]) return KNOWN_STAFF_MAP[trimmedSingle];
 	const lines = raw.split(/\r?\n/).map((line) => {
@@ -43736,14 +43813,19 @@ function fmtDate$1(d) {
 var REPORT_CSS = `
   @page { size: A4 portrait; margin: 0; }
   * { box-sizing: border-box; }
-  .rt-root, .rt-root * { font-family: 'Plus Jakarta Sans', 'Cairo', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+  /* Mayo Clinic Laboratories International Clinical Report Typography System */
+  .rt-root, .rt-root * {
+    font-family: 'IBM Plex Sans', 'IBM Plex Sans Arabic', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+  }
   .rt-root {
-    color: ${BRAND.ink};
-    font-size: 11.5px;
-    line-height: 1.5;
+    color: #0f172a;
+    font-size: 11px;
+    line-height: 1.48;
+    letter-spacing: -0.004em;
     direction: ltr;
     text-align: left;
     -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
     font-variant-numeric: tabular-nums lining-nums;
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
@@ -43924,7 +44006,7 @@ var REPORT_CSS = `
     color: ${BRAND.navy};
   }
   .rt-patient .f-ar, .rt-patient .f-ar * {
-    font-family: 'Cairo', 'Inter', sans-serif !important;
+    font-family: 'IBM Plex Sans Arabic', 'IBM Plex Sans', sans-serif !important;
     letter-spacing: 0 !important;
     text-transform: none !important;
   }
@@ -43970,20 +44052,20 @@ var REPORT_CSS = `
   }
   .rt-table thead th {
     text-align: left;
-    font-size: 10.5px;
-    font-weight: 800;
-    letter-spacing: 0.06em;
+    font-size: 9.2px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
     color: #ffffff;
-    background: linear-gradient(135deg, #0e2747 0%, #1a3c63 100%);
-    padding: 8px 10px;
-    border-bottom: 2.5px solid #2563eb;
+    background: #003b71;
+    padding: 7.5px 10px;
+    border-bottom: 2px solid ${BRAND.red};
   }
   .rt-table thead th:first-child {
-    border-top-left-radius: 4px;
+    border-top-left-radius: 2px;
   }
   .rt-table thead th:last-child {
-    border-top-right-radius: 4px;
+    border-top-right-radius: 2px;
   }
   .rt-table th.c-test { width: 32%; }
   .rt-table th.c-result { width: 18%; }
@@ -44001,10 +44083,10 @@ var REPORT_CSS = `
   .rt-table.has-chart th.c-chart { width: 15%; text-align: center; display: table-cell; }
 
   .rt-table tbody td {
-    padding: 7px 10px;
-    border-bottom: 1px solid #cbd5e1;
+    padding: 6.5px 10px;
+    border-bottom: 1px solid #d5dce4;
     vertical-align: middle;
-    font-size: 12px;
+    font-size: 11px;
     line-height: 1.4;
   }
   .rt-table tbody tr {
@@ -44018,63 +44100,65 @@ var REPORT_CSS = `
     background: #f1f5f9;
   }
   .rt-table td.test {
-    font-weight: 800;
+    font-weight: 600;
     color: #0f172a;
-    font-size: 12.2px;
+    font-size: 11.2px;
+    letter-spacing: -0.005em;
   }
   .rt-table td.test small {
     display: block;
-    font-weight: 600;
-    font-size: 9.2px;
-    color: #475569;
+    font-weight: 500;
+    font-size: 8.6px;
+    color: #52606d;
     margin-top: 1px;
   }
   .rt-table td.result {
-    font-family: 'JetBrains Mono', 'Inter', monospace;
-    font-variant-numeric: tabular-nums;
-    font-size: 13px;
-    font-weight: 900;
+    font-family: 'IBM Plex Mono', 'IBM Plex Sans', monospace;
+    font-variant-numeric: tabular-nums lining-nums;
+    font-size: 11.8px;
+    font-weight: 700;
     color: #0f172a;
+    letter-spacing: -0.01em;
   }
   .rt-table td.result.h {
-    color: #b91c1c;
+    color: #991b1b;
     background: #fef2f2;
-    border-radius: 4px;
+    border-radius: 3px;
     padding: 2px 6px;
     display: inline-block;
   }
   .rt-table td.result.l {
-    color: #1e40af;
+    color: #003b71;
     background: #eff6ff;
-    border-radius: 4px;
+    border-radius: 3px;
     padding: 2px 6px;
     display: inline-block;
   }
   .rt-table td.result.c {
     color: #ffffff;
     background: #991b1b;
-    border-radius: 4px;
+    border-radius: 3px;
     padding: 2px 6px;
     display: inline-block;
-    font-weight: 900;
+    font-weight: 700;
   }
   .rt-table td.unit {
-    color: #334155;
-    font-size: 11px;
-    font-family: 'JetBrains Mono', monospace;
-    font-weight: 600;
+    color: #334e68;
+    font-size: 10px;
+    font-family: 'IBM Plex Sans', 'IBM Plex Mono', sans-serif;
+    font-weight: 500;
   }
   .rt-table td.flag {
     text-align: center;
   }
   .rt-table td.ref {
-    color: #1e293b;
-    font-size: 10.8px;
-    font-weight: 600;
-    font-family: 'JetBrains Mono', 'Inter', monospace;
-    font-variant-numeric: tabular-nums;
+    color: #243b53;
+    font-size: 9.8px;
+    font-weight: 500;
+    font-family: 'IBM Plex Mono', 'IBM Plex Sans', monospace;
+    font-variant-numeric: tabular-nums lining-nums;
     white-space: pre-line;
-    line-height: 1.38;
+    line-height: 1.42;
     word-break: break-word;
   }
   .rt-table td.gauge-col {
@@ -44162,7 +44246,7 @@ var REPORT_CSS = `
     color: #64748b;
     font-weight: 700;
     margin-top: 1px;
-    font-family: 'Inter', sans-serif;
+    font-family: 'IBM Plex Sans', sans-serif;
   }
 
   /* CBC Diagnostic Visual Panel */
@@ -44250,7 +44334,7 @@ var REPORT_CSS = `
   .cbc-index-val {
     font-size: 11px;
     font-weight: 900;
-    font-family: 'JetBrains Mono', monospace;
+    font-family: 'IBM Plex Mono', monospace;
     color: #0f172a;
     margin: 1px 0;
   }
@@ -44319,7 +44403,7 @@ var REPORT_CSS = `
   .rt-diag-val {
     font-size: 11px;
     font-weight: 900;
-    font-family: 'JetBrains Mono', monospace;
+    font-family: 'IBM Plex Mono', monospace;
     color: #0f172a;
     margin: 1px 0;
   }
@@ -44367,42 +44451,50 @@ var REPORT_CSS = `
   .rt-multi-bar-val {
     width: 22%;
     text-align: right;
-    font-family: 'JetBrains Mono', monospace;
+    font-family: 'IBM Plex Mono', monospace;
     font-weight: 800;
     color: #0f172a;
   }
 
-  /* Uncluttered Notes & Clinical Interpretation */
+  /* Mayo Clinic Laboratories style Interpretive Comments & Multiple Findings */
   .rt-note {
-    margin-top: 4mm;
-    padding: 3mm 4mm;
-    border-radius: 6px;
-    background: ${BRAND.redSoft};
-    border-left: 3px solid ${BRAND.red};
+    margin-top: 3mm;
+    padding: 2.6mm 3.8mm;
+    border-radius: 3px;
+    background: #f8fafc;
+    border: 1px solid #d5dce4;
+    border-top: 2px solid #003b71;
     page-break-inside: avoid;
     break-inside: avoid;
   }
   .rt-note h4 {
-    margin: 0 0 1.5mm;
-    font-size: 10px;
-    letter-spacing: 0.08em;
+    margin: 0 0 1.4mm;
+    font-size: 8.8px;
+    letter-spacing: 0.09em;
     text-transform: uppercase;
-    color: ${BRAND.red};
-    font-weight: 800;
+    color: #003b71;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #e2e8f0;
+    padding-bottom: 1mm;
   }
   .rt-note p {
     margin: 0;
-    font-size: 11px;
-    line-height: 1.55;
-    color: ${BRAND.ink};
+    font-size: 10.2px;
+    line-height: 1.56;
+    color: #102a43;
     white-space: pre-wrap;
+    font-family: 'IBM Plex Sans', 'IBM Plex Sans Arabic', sans-serif;
   }
   .rt-note.plain {
-    background: ${BRAND.navySoft};
-    border-left-color: ${BRAND.navyBlue};
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-top: 2px solid #64748b;
   }
   .rt-note.plain h4 {
-    color: ${BRAND.navyBlue};
+    color: #334e68;
   }
 
   .rt-film {
@@ -44428,7 +44520,7 @@ var REPORT_CSS = `
 
   /* Signatures Section: Arabic RTL, handwritten PNGs, dynamic workers */
   .rt-sign, .rt-sign * {
-    font-family: 'Cairo', 'Inter', sans-serif !important;
+    font-family: 'IBM Plex Sans Arabic', 'IBM Plex Sans', sans-serif !important;
     letter-spacing: 0 !important;
   }
   .rt-sign {
@@ -44493,7 +44585,7 @@ var REPORT_CSS = `
   }
   .rt-sign .lic {
     font-size: 8px;
-    font-family: 'JetBrains Mono', 'Cairo', monospace !important;
+    font-family: 'IBM Plex Mono', 'IBM Plex Sans Arabic', monospace !important;
     color: ${BRAND.navyBlue};
     margin-top: 1.5px;
     font-weight: 700;
@@ -44635,10 +44727,10 @@ var REPORT_CSS = `
   .rt-invoice-wrap {
     direction: rtl;
     width: 100%;
-    font-family: 'Cairo', 'Segoe UI', Tahoma, sans-serif;
+    font-family: 'IBM Plex Sans Arabic', 'IBM Plex Sans', 'Cairo', sans-serif;
   }
   .rt-invoice-wrap * {
-    font-family: 'Cairo', 'Segoe UI', Tahoma, sans-serif;
+    font-family: 'IBM Plex Sans Arabic', 'IBM Plex Sans', 'Cairo', sans-serif;
     letter-spacing: 0 !important;
   }
   .rt-invoice-wrap > div {
@@ -45003,7 +45095,7 @@ function renderLipidVisualsHtml(params) {
     </div>
     ${ratio !== null ? `
       <div style="margin-top: 1.5mm; padding-top: 1.5mm; border-top: 1px dashed #cbd5e1; display:flex; justify-content:space-between; align-items:center; font-size:8.5px;">
-        <span>Cardiovascular Risk Ratio (Chol / HDL): <strong style="font-family:'JetBrains Mono'; font-size:10px; color:${ratio >= 4.5 ? "#b91c1c" : "#15803d"};">${ratio}</strong> (Desirable < 4.5)</span>
+        <span>Cardiovascular Risk Ratio (Chol / HDL): <strong style="font-family:'IBM Plex Mono'; font-size:10px; color:${ratio >= 4.5 ? "#b91c1c" : "#15803d"};">${ratio}</strong> (Desirable < 4.5)</span>
         <span style="color:#64748b;">NCEP ATP III / ACC Guidelines</span>
       </div>
     ` : ""}
@@ -45124,7 +45216,7 @@ function renderDiabetesVisualsHtml(params) {
     </div>
     ${eag !== null ? `
       <div style="margin-top: 1.5mm; padding-top: 1.5mm; border-top: 1px dashed #cbd5e1; display:flex; justify-content:space-between; align-items:center; font-size:8.5px;">
-        <span>Estimated Average Glucose (eAG): <strong style="font-family:'JetBrains Mono'; font-size:10px; color:${eag > 154 ? "#b91c1c" : "#15803d"};">${eag} mg/dL</strong></span>
+        <span>Estimated Average Glucose (eAG): <strong style="font-family:'IBM Plex Mono'; font-size:10px; color:${eag > 154 ? "#b91c1c" : "#15803d"};">${eag} mg/dL</strong></span>
         <span style="color:#64748b;">American Diabetes Association (ADA) Consensus</span>
       </div>
     ` : ""}
@@ -45458,7 +45550,7 @@ function pageHtml(report, profile, idx, total, lab, showVisualChart = true) {
 	const p = report.patient;
 	const labName = latin(lab?.labNameEn, "RT Diagnostic Laboratories");
 	const supervision = latin(lab?.supervisionEn, "Kasr Al Ainy Faculty of Medicine Consultants");
-	const address = latin(lab?.mainAddress, "Behteem Square, El-Ezaby Tower, 3rd Floor, Shubra El-Kheima");
+	const address = latin(lab?.mainAddress, "El-Mesaha Square, King Faisal St., Giza, Egypt");
 	const phone = [lab?.phone, lab?.hotline].filter(Boolean).join("  |  ");
 	const doctor = p.referringDoctorTitle === "Herself" || p.referringDoctorTitle === "Himself" ? "Self request" : latin(`${p.referringDoctorTitle || ""} ${p.referringDoctorName || ""}`, "Self request");
 	const diagnosis = latin(p.clinicalDiagnosis || p.clinicalHistory || "");
@@ -45484,7 +45576,10 @@ function pageHtml(report, profile, idx, total, lab, showVisualChart = true) {
       </div>` : "";
 	const interpretationsHtml = allInterpretations.map((interp, i) => `
       <div class="rt-note">
-        <h4>Clinical Interpretation ${allInterpretations.length > 1 ? `#${i + 1}` : ""}</h4>
+        <h4>
+          <span>Clinical Interpretation${allInterpretations.length > 1 ? ` ${i + 1} of ${allInterpretations.length}` : ""}</span>
+          <span style="font-size:7.6px;color:#627d98;font-weight:600;letter-spacing:0.06em;">INTERPRETIVE COMMENT</span>
+        </h4>
         <p>${esc$1(latin(interp))}</p>
       </div>
     `).join("");
@@ -45538,7 +45633,7 @@ function pageHtml(report, profile, idx, total, lab, showVisualChart = true) {
               ${esc$1(ogttEval.clinicalSummaryEn)} • <b>${esc$1(ogttEval.clinicalSummaryAr)}</b>
             </div>
           </div>
-          <div style="text-align: right; font-family: 'JetBrains Mono', monospace; font-size: 8.5px; flex-shrink: 0; color: #334155;">
+          <div style="text-align: right; font-family: 'IBM Plex Mono', monospace; font-size: 8.5px; flex-shrink: 0; color: #334155;">
             <div>Fasting: <b>${ogttEval.fastingVal !== null ? `${ogttEval.fastingVal} mg/dL` : "—"}</b></div>
             <div>2-Hour: <b>${ogttEval.twoHourVal !== null ? `${ogttEval.twoHourVal} mg/dL` : "—"}</b></div>
             <div>Peak: <b>${ogttEval.peakVal !== null ? `${ogttEval.peakVal} mg/dL` : "—"}</b></div>
@@ -45572,7 +45667,7 @@ function pageHtml(report, profile, idx, total, lab, showVisualChart = true) {
               ${esc$1(dfiEval.clinicalSummaryEn)}
             </div>
           </div>
-          <div style="text-align: right; font-family: 'JetBrains Mono', monospace; font-size: 8.5px; flex-shrink: 0; color: #0f172a; border-left: 1px solid ${dfiEval.statusColor}33; padding-left: 3mm;">
+          <div style="text-align: right; font-family: 'IBM Plex Mono', monospace; font-size: 8.5px; flex-shrink: 0; color: #0f172a; border-left: 1px solid ${dfiEval.statusColor}33; padding-left: 3mm;">
             <div>DFI: <b style="color: ${dfiEval.statusColor};">${dfiEval.dfiPercent !== null ? `${dfiEval.dfiPercent.toFixed(1)}%` : "—"}</b></div>
             <div>Intact DNA: <b>${dfiEval.intactPercent !== null ? `${dfiEval.intactPercent.toFixed(1)}%` : "—"}</b></div>
             ${dfiEval.hdsPercent !== null ? `<div>HDS: <b>${dfiEval.hdsPercent.toFixed(1)}%</b></div>` : `<div>Cells: <b>${dfiEval.totalAnalyzed || 500}</b></div>`}
@@ -45634,11 +45729,11 @@ function pageHtml(report, profile, idx, total, lab, showVisualChart = true) {
     <table class="rt-table ${showVisualChart ? "has-chart" : ""}">
       <thead>
         <tr>
-          <th class="c-test">Investigation</th>
+          <th class="c-test">Test Name</th>
           <th class="c-result">Result</th>
           <th class="c-unit">Unit</th>
-          <th class="c-flag">Flags</th>
-          <th class="c-ref">References</th>
+          <th class="c-flag">Flag</th>
+          <th class="c-ref">Reference Interval</th>
           ${showVisualChart ? "<th class=\"c-chart\">Visual Gauge</th>" : ""}
         </tr>
       </thead>
@@ -45666,7 +45761,7 @@ function pageHtml(report, profile, idx, total, lab, showVisualChart = true) {
 
     <div style="margin-top: 2.5mm; padding-top: 1.5mm; border-top: 1px dashed #cbd5e1; font-size: 8px; color: #64748b; display: flex; justify-content: space-between; align-items: center;">
       <span>• The analytical results relate solely to the specimen received and tested. Clinical correlation is recommended.</span>
-      <span style="font-family: 'JetBrains Mono', monospace; font-weight: 700; color: #1e3a8a;">RT LAB VERIFIED REPORT</span>
+      <span style="font-family: 'IBM Plex Mono', monospace; font-weight: 700; color: #1e3a8a;">RT LAB VERIFIED REPORT</span>
     </div>
 
     <footer class="rt-foot">
@@ -45767,10 +45862,18 @@ function invoicePageHtml(report, idx, total, lab, options) {
 function renderProfileSectionBlock(profile, report, showVisualChart) {
 	const isOgtt = isOgttProfile(profile);
 	const isDfi = isDfiProfile(profile);
-	const allInterpretations = (profile.interpretations || (profile.interpretation ? [profile.interpretation] : [])).filter(Boolean);
-	const allComments = (profile.comments || (profile.comment ? [profile.comment] : [])).filter(Boolean);
+	const allInterpretations = [];
+	if (profile.interpretations && Array.isArray(profile.interpretations)) profile.interpretations.forEach((t) => {
+		if (t && t.trim() && !allInterpretations.includes(t.trim())) allInterpretations.push(t.trim());
+	});
+	if (profile.interpretation && profile.interpretation.trim() && !allInterpretations.includes(profile.interpretation.trim())) allInterpretations.unshift(profile.interpretation.trim());
+	const allComments = [];
+	if (profile.comments && Array.isArray(profile.comments)) profile.comments.forEach((t) => {
+		if (t && t.trim() && !allComments.includes(t.trim())) allComments.push(t.trim());
+	});
+	if (profile.comment && profile.comment.trim() && !allComments.includes(profile.comment.trim())) allComments.unshift(profile.comment.trim());
 	const chartHtml = showVisualChart && !isOgtt && !isDfi ? renderProfileDiagnosticChartHtml(profile, report.patient) : "";
-	const notesHtml = allInterpretations.map((interp) => `<div class="rt-note" style="margin-top:2mm;padding:2mm 3mm;"><h4>Clinical Interpretation</h4><p>${esc$1(latin(interp))}</p></div>`).join("") + allComments.map((comm) => `<div class="rt-note plain" style="margin-top:2mm;padding:2mm 3mm;"><h4>Technical Note</h4><p>${esc$1(latin(comm))}</p></div>`).join("");
+	const notesHtml = allInterpretations.map((interp, i) => `<div class="rt-note" style="margin-top:2mm;padding:2mm 3mm;"><h4><span>Clinical Interpretation${allInterpretations.length > 1 ? ` ${i + 1} of ${allInterpretations.length}` : ""}</span><span style="font-size:7px;color:#627d98;font-weight:600;">INTERPRETIVE COMMENT</span></h4><p>${esc$1(latin(interp))}</p></div>`).join("") + allComments.map((comm, i) => `<div class="rt-note plain" style="margin-top:2mm;padding:2mm 3mm;"><h4>Technical Note${allComments.length > 1 ? ` #${i + 1}` : ""}</h4><p>${esc$1(latin(comm))}</p></div>`).join("");
 	return `
     <div style="margin-bottom: 3.5mm; page-break-inside: avoid; break-inside: avoid;">
       <div class="rt-title" style="margin-top: 1.5mm; margin-bottom: 1.5mm;">
@@ -45780,11 +45883,11 @@ function renderProfileSectionBlock(profile, report, showVisualChart) {
       <table class="rt-table ${showVisualChart ? "has-chart" : ""}">
         <thead>
           <tr>
-            <th class="c-test">Investigation</th>
+            <th class="c-test">Test Name</th>
             <th class="c-result">Result</th>
             <th class="c-unit">Unit</th>
-            <th class="c-flag">Flags</th>
-            <th class="c-ref">References</th>
+            <th class="c-flag">Flag</th>
+            <th class="c-ref">Reference Interval</th>
             ${showVisualChart ? "<th class=\"c-chart\">Visual Gauge</th>" : ""}
           </tr>
         </thead>
@@ -45802,7 +45905,7 @@ function estimateProfileLoad(profile, showVisualChart) {
 		const refLines = Math.max(1, formatReferenceDisplay(param).split("\n").length);
 		return sum + Math.max(1, Math.ceil(refLines * .6));
 	}, 0);
-	const noteUnits = (profile.interpretation ? 2 : 0) + (profile.comment ? 1.5 : 0);
+	const noteUnits = Math.max(profile.interpretation?.trim() ? 1 : 0, (profile.interpretations || []).filter((t) => t && t.trim()).length) * 1.8 + (profile.comment ? 1.5 : 0);
 	const chartUnits = showVisualChart ? 2.5 : 0;
 	return paramCount + noteUnits + chartUnits + 2.5;
 }
@@ -45810,7 +45913,7 @@ function buildCombinedPackagePageHtml(report, groupProfiles, idx, total, lab, sh
 	const p = report.patient;
 	const labName = latin(lab?.labNameEn, "RT DIAGNOSTIC LABORATORIES");
 	const supervision = latin(lab?.supervisionEn, "Kasr Al Ainy Faculty of Medicine Consultants");
-	const address = latin(lab?.mainAddress, "Shubra El-Kheima, Egypt");
+	const address = latin(lab?.mainAddress, "El-Mesaha Square, King Faisal St., Giza, Egypt");
 	const phone = lab?.hotline || lab?.phone || "";
 	const doctor = p.referringDoctorTitle === "Herself" || p.referringDoctorTitle === "Himself" ? "Self-Request" : latin(`${p.referringDoctorTitle || ""} ${p.referringDoctorName || ""}`.trim(), "General Request");
 	const diagnosis = latin(p.clinicalDiagnosis, "");
@@ -45869,7 +45972,7 @@ function buildCombinedPackagePageHtml(report, groupProfiles, idx, total, lab, sh
 
       <div style="margin-top: 2mm; padding-top: 1.5mm; border-top: 1px dashed #cbd5e1; font-size: 8px; color: #64748b; display: flex; justify-content: space-between; align-items: center;">
         <span>• The analytical results relate solely to the specimen received and tested. Clinical correlation is recommended.</span>
-        <span style="font-family: 'JetBrains Mono', monospace; font-weight: 700; color: #1e3a8a;">RT LAB VERIFIED REPORT</span>
+        <span style="font-family: 'IBM Plex Mono', monospace; font-weight: 700; color: #1e3a8a;">RT LAB VERIFIED REPORT</span>
       </div>
 
       <footer class="rt-foot">
@@ -45914,7 +46017,7 @@ function buildReportPages(report, lab, showVisualChart = true, options) {
 	if (!shouldIncludeInvoice) return profilePages;
 	return profilePages + invoicePageHtml(report, profiles.length, total, lab, options);
 }
-var REPORT_FONT_LINK = "https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700;800&display=swap";
+var REPORT_FONT_LINK = "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600;700&family=Cairo:wght@500;600;700;800&display=swap";
 /** Clean case name for PDF filename & print document title (supports Arabic and English). */
 function reportCaseFileTitle(report) {
 	const raw = String(report.patient?.fullName || "").trim().replace(/[\\/:*?"<>|\u0000-\u001F]+/g, " ").replace(/\s+/g, " ").trim().replace(/^\.+|\.+$/g, "");
@@ -45933,22 +46036,22 @@ function buildReportDocument(report, lab, autoPrint = false, showVisualChart = t
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="${REPORT_FONT_LINK}" rel="stylesheet">
 <style>
-  body { margin: 0; background: #e2e8f0; font-family: 'Cairo', 'Plus Jakarta Sans', sans-serif; }
+  body { margin: 0; background: #e2e8f0; font-family: 'IBM Plex Sans', 'IBM Plex Sans Arabic', sans-serif; }
   .rt-page { box-shadow: 0 4px 20px rgba(0,0,0,.15); margin: 16px auto; }
   .bar { position: fixed; top: 12px; right: 12px; z-index: 99; display: flex; gap: 8px; }
   .bar button {
-    background: ${BRAND.red};
+    background: #003b71;
     color: #ffffff;
     border: 0;
     padding: 10px 18px;
-    border-radius: 8px;
-    font: 700 13px 'Cairo', 'Plus Jakarta Sans', sans-serif;
+    border-radius: 6px;
+    font: 600 13px 'IBM Plex Sans', 'IBM Plex Sans Arabic', sans-serif;
     cursor: pointer;
-    box-shadow: 0 4px 12px rgba(136,19,55,0.3);
+    box-shadow: 0 4px 12px rgba(0,59,113,0.28);
   }
   ${REPORT_CSS}
   @media print {
-    body { background: #ffffff !important; font-family: 'Cairo', 'Plus Jakarta Sans', sans-serif !important; }
+    body { background: #ffffff !important; font-family: 'IBM Plex Sans', 'IBM Plex Sans Arabic', sans-serif !important; }
     .bar { display: none !important; }
     .rt-page {
       box-shadow: none !important;
@@ -47541,7 +47644,7 @@ var WhatsAppBookingModal = ({ isOpen, onClose, bookingData }) => {
 	const [fastingHours, setFastingHours] = import_react$1.useState(bookingData.fastingHours || 0);
 	const [visitSpecialist, setVisitSpecialist] = import_react$1.useState(bookingData.visitSpecialist || "");
 	const [branchRepresentative, setBranchRepresentative] = import_react$1.useState(bookingData.branchRepresentative || "");
-	const [selectedBranchName, setSelectedBranchName] = import_react$1.useState(bookingData.branchName || facilities?.[0]?.nameAr || "الفرع الرئيسي - بهتيم");
+	const [selectedBranchName, setSelectedBranchName] = import_react$1.useState(bookingData.branchName || facilities?.[0]?.nameAr || "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل");
 	const [isEditingMessage, setIsEditingMessage] = import_react$1.useState(false);
 	const [copied, setCopied] = import_react$1.useState(false);
 	const [errorMsg, setErrorMsg] = import_react$1.useState(null);
@@ -47562,7 +47665,7 @@ var WhatsAppBookingModal = ({ isOpen, onClose, bookingData }) => {
 			branchRepresentative: opts?.branchRep ?? branchRepresentative,
 			branchName: opts?.branchTitle ?? selectedBranchName,
 			branchSpecialties: activeBranch ? getBranchDisplaySpecialties(activeBranch) : bookingData.branchSpecialties,
-			branchAddress: activeBranch?.address || bookingData.branchAddress || labInfo?.mainAddress || "ميدان بهتيم برج صيدليه العزبى الدور الثالث امام الأسانسير شبرا الخيمه",
+			branchAddress: activeBranch?.address || bookingData.branchAddress || labInfo?.mainAddress || "ميدان المساحة شارع الملك فيصل",
 			branchPhone: activeBranch?.phones?.join(" / ") || bookingData.branchPhone || labInfo?.phone || "01100874444",
 			testsDetails: bookingData.testsDetails,
 			testsList: bookingData.testsList || "",
@@ -47588,7 +47691,7 @@ var WhatsAppBookingModal = ({ isOpen, onClose, bookingData }) => {
 		if (!isOpen) return;
 		const defaultHomeRep = bookingData.visitSpecialist || homeVisitTeam[0]?.name || "أ/ يوسف طارق المنشاوي";
 		const defaultBranchRep = bookingData.branchRepresentative || branchReceptionTeam[0]?.name || "أ/ هدى السيد رضوان";
-		const defaultBranch = bookingData.branchName || facilities?.[0]?.nameAr || "الفرع الرئيسي - بهتيم";
+		const defaultBranch = bookingData.branchName || facilities?.[0]?.nameAr || "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل";
 		const matchedBranch = (facilities || []).find((f) => f.nameAr === defaultBranch) || facilities?.[0];
 		setPhone(bookingData.phone || "");
 		setFastingHours(bookingData.fastingHours || 0);
@@ -47612,7 +47715,7 @@ var WhatsAppBookingModal = ({ isOpen, onClose, bookingData }) => {
 			branchRepresentative: defaultBranchRep,
 			branchName: defaultBranch,
 			branchSpecialties: matchedBranch ? getBranchDisplaySpecialties(matchedBranch) : bookingData.branchSpecialties,
-			branchAddress: matchedBranch?.address || bookingData.branchAddress || labInfo?.mainAddress || "ميدان بهتيم برج صيدليه العزبى الدور الثالث امام الأسانسير شبرا الخيمه",
+			branchAddress: matchedBranch?.address || bookingData.branchAddress || labInfo?.mainAddress || "ميدان المساحة شارع الملك فيصل",
 			branchPhone: matchedBranch?.phones?.join(" / ") || bookingData.branchPhone || labInfo?.phone || "01100874444",
 			testsDetails: bookingData.testsDetails,
 			testsList: bookingData.testsList || "",
@@ -48128,7 +48231,7 @@ var AdmissionModule = ({ onSuccess, isModal = false, onOpenInvoice }) => {
 			nameAr: newBranchName.trim(),
 			nameEn: newBranchName.trim(),
 			branchCode: `RT-BR-0${(facilities?.length || 0) + 1}`,
-			address: newBranchAddr.trim() || labInfo?.mainAddress || "بهتيم - شبرا الخيمة",
+			address: newBranchAddr.trim() || labInfo?.mainAddress || "ميدان المساحة شارع الملك فيصل",
 			city: "القاهرة",
 			phones: [labInfo?.hotline || "01100874444"],
 			whatsapp: labInfo?.whatsapp || "01100874444",
@@ -48279,7 +48382,7 @@ var AdmissionModule = ({ onSuccess, isModal = false, onOpenInvoice }) => {
 			deliveryNotes,
 			visitSpecialist: visitSpecialist.trim(),
 			branchRepresentative: branchRepresentative.trim(),
-			branchName: selectedBranch?.nameAr || "الفرع الرئيسي - بهتيم",
+			branchName: selectedBranch?.nameAr || "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل",
 			branchAddress: selectedBranch?.address || labInfo?.mainAddress,
 			branchPhone: selectedBranch?.phones?.join(" / ") || labInfo?.phone,
 			testsDetails: safeTests.map((t) => ({
@@ -48467,7 +48570,7 @@ var AdmissionModule = ({ onSuccess, isModal = false, onOpenInvoice }) => {
 				bookingType,
 				isHomeVisit: bookingType === "home_visit",
 				branchId: selectedBranch?.id,
-				branchName: selectedBranch?.nameAr || "الفرع الرئيسي - بهتيم",
+				branchName: selectedBranch?.nameAr || "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل",
 				visitSpecialist: bookingType === "home_visit" ? visitSpecialist.trim() : void 0,
 				branchRepresentative: branchRepresentative.trim() || void 0,
 				receptionistName: branchRepresentative.trim() || void 0,
@@ -50986,7 +51089,7 @@ var WorklistModule = () => {
 				const pkgPrice = Number(whatsAppReport.packageApplied?.packagePrice || 0);
 				const grossTotal = whatsAppReport.packageApplied && pkgOrig > pkgPrice ? pkgOrig + visitFee : testsSub + visitFee;
 				const netAmt = linkedInv?.netAmount ?? whatsAppReport.patient.totalCost ?? Math.max(0, testsSub + visitFee - discountAmt);
-				const branchName = whatsAppReport.patient.branchName || linkedInv?.branchName || linkedInv?.branch || facilities?.[0]?.nameAr || "الفرع الرئيسي - بهتيم";
+				const branchName = whatsAppReport.patient.branchName || linkedInv?.branchName || linkedInv?.branch || facilities?.[0]?.nameAr || "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل";
 				return /* @__PURE__ */ import_jsx_runtime.jsx(WhatsAppBookingModal, {
 					isOpen: !!whatsAppReport,
 					onClose: () => setWhatsAppReport(null),
@@ -55540,7 +55643,1174 @@ var MEDICAL_INTERPRETATION_LIBRARY = [
 			"Ultrasound and clinical assessment based on gestational age and symptoms.",
 			"Urgent evaluation for pain, bleeding, syncope or hemodynamic instability."
 		]
-	}
+	},
+	...[
+		{
+			id: "normal-cbc-18-1",
+			source: "normal_patterns",
+			sectionNumber: "18.1",
+			sectionEn: "Normal Reference Patterns",
+			sectionAr: "الأنماط الطبيعية المرجعية (Normal Patterns)",
+			conditionEn: "Normal Complete Blood Count (CBC)",
+			conditionAr: "النمط الطبيعي لصورة الدم الكاملة (CBC)",
+			profileCodes: [
+				"CBC",
+				"HB",
+				"HCT"
+			],
+			keywords: [
+				"normal",
+				"cbc",
+				"healthy",
+				"baseline",
+				"reference",
+				"hemoglobin",
+				"wbc",
+				"platelets",
+				"طبيعي"
+			],
+			typicalPattern: "Hb, RBC indices (MCV/MCH/MCHC/RDW), total & differential WBC, and platelet count all within age/sex-adjusted reference intervals.",
+			suggestedComment: "Complete blood count and leukocyte differential parameters are all within expected age- and sex-adjusted reference intervals. No quantitative evidence of anemia, infection, or thrombocytopenia is demonstrated in the current specimen.",
+			interpretiveNote: "Early or latent nutritional deficiency (e.g., depleted iron stores) may precede overt CBC abnormalities.",
+			recommendedInvestigations: ["Routine periodic follow-up as clinically appropriate.", "Serum ferritin or vitamin B12 only if clinical symptoms of fatigue or deficiency are present."],
+			bloodFilmSuggestion: "Normocytic normochromic RBCs, unremarkable WBC morphology, and adequate platelets with normal distribution."
+		},
+		{
+			id: "normal-iron-18-2",
+			source: "normal_patterns",
+			sectionNumber: "18.2",
+			sectionEn: "Normal Reference Patterns",
+			sectionAr: "الأنماط الطبيعية المرجعية (Normal Patterns)",
+			conditionEn: "Normal Iron Profile & Excluded IDA",
+			conditionAr: "النمط الطبيعي لمخزون الحديد (استبعاد أنيميا نقص الحديد)",
+			profileCodes: [
+				"IRON",
+				"IRON_PROFILE",
+				"FERRITIN",
+				"CBC"
+			],
+			keywords: [
+				"normal",
+				"iron",
+				"ferritin",
+				"tibc",
+				"tsat",
+				"طبيعي",
+				"حديد"
+			],
+			typicalPattern: "Normal serum iron, TIBC, transferrin saturation (20–45%), and adequate ferritin stores.",
+			suggestedComment: "Iron indices including serum iron, TIBC, transferrin saturation, and ferritin are within normal reference limits, arguing against iron deficiency or iron overload in the absence of active systemic inflammation.",
+			interpretiveNote: "Interpret ferritin alongside CRP/ESR if acute or chronic inflammatory disease is suspected.",
+			recommendedInvestigations: ["No further iron workup indicated unless anemia or clinical suspicion persists."]
+		},
+		{
+			id: "normal-thyroid-18-3",
+			source: "normal_patterns",
+			sectionNumber: "18.3",
+			sectionEn: "Normal Reference Patterns",
+			sectionAr: "الأنماط الطبيعية المرجعية (Normal Patterns)",
+			conditionEn: "Euthyroid State (Normal Thyroid Pattern)",
+			conditionAr: "النمط الطبيعي لوظائف الغدة الدرقية (Euthyroid)",
+			profileCodes: [
+				"THYROID",
+				"TSH",
+				"FT4",
+				"FT3"
+			],
+			keywords: [
+				"normal",
+				"thyroid",
+				"tsh",
+				"ft4",
+				"ft3",
+				"euthyroid",
+				"درقية",
+				"طبيعي"
+			],
+			typicalPattern: "TSH within assay-specific reference interval (typically 0.4–4.0 mIU/L) with normal Free T4 and Free T3.",
+			suggestedComment: "Thyroid function profile (TSH, Free T4, Free T3) is consistent with a euthyroid state. No biochemical evidence of overt or subclinical thyroid dysfunction is identified.",
+			interpretiveNote: "Biotin supplementation and non-thyroidal illness can occasionally interfere with thyroid immunoassays.",
+			recommendedInvestigations: ["Routine monitoring only if thyroid symptoms, goiter, pregnancy, or autoimmune history develop."]
+		},
+		{
+			id: "normal-glycemic-18-4",
+			source: "normal_patterns",
+			sectionNumber: "18.4",
+			sectionEn: "Normal Reference Patterns",
+			sectionAr: "الأنماط الطبيعية المرجعية (Normal Patterns)",
+			conditionEn: "Normal Glycemic Control (Non-Diabetic)",
+			conditionAr: "النمط الطبيعي للسكر والسكر التراكمي (غير مصاب بالسكري)",
+			profileCodes: [
+				"HBA1C",
+				"FBS",
+				"GLUCOSE",
+				"OGTT",
+				"DIABETES"
+			],
+			keywords: [
+				"normal",
+				"glucose",
+				"hba1c",
+				"fbs",
+				"ogtt",
+				"diabetes",
+				"سكر",
+				"طبيعي"
+			],
+			typicalPattern: "Fasting glucose 70–99 mg/dL, HbA1c < 5.7%, and 2-hour post-75g OGTT glucose < 140 mg/dL.",
+			suggestedComment: "Glycemic parameters fall within normal non-diabetic reference intervals, indicating normal fasting glucose homeostasis and average glycemic exposure over the preceding 2–3 months.",
+			interpretiveNote: "HbA1c may be falsely lowered in hemolytic anemia, recent transfusion, or shortened RBC lifespan.",
+			recommendedInvestigations: ["Continue balanced diet and routine preventive screening per age and risk guidelines (ADA)."]
+		},
+		{
+			id: "normal-lipid-18-5",
+			source: "normal_patterns",
+			sectionNumber: "18.5",
+			sectionEn: "Normal Reference Patterns",
+			sectionAr: "الأنماط الطبيعية المرجعية (Normal Patterns)",
+			conditionEn: "Optimal Lipid Profile (Low CV Risk)",
+			conditionAr: "النمط الطبيعي والمثالي لدهون الدم",
+			profileCodes: [
+				"LIPID",
+				"CHOL",
+				"LDL",
+				"HDL",
+				"TG"
+			],
+			keywords: [
+				"normal",
+				"lipid",
+				"cholesterol",
+				"ldl",
+				"hdl",
+				"triglycerides",
+				"دهون",
+				"طبيعي"
+			],
+			typicalPattern: "Total Cholesterol < 200 mg/dL, LDL < 100 mg/dL (optimal), HDL ≥ 40 (M) / ≥ 50 (F) mg/dL, Triglycerides < 150 mg/dL.",
+			suggestedComment: "Fasting lipid profile is within desirable/optimal ranges, reflecting a favorable atherogenic lipid balance relative to general adult cardiovascular risk benchmarks.",
+			interpretiveNote: "Individual LDL targets are stricter in patients with established ASCVD or diabetes mellitus.",
+			recommendedInvestigations: ["Maintain lifestyle measures; repeat screening periodically based on overall ASCVD risk profile."]
+		},
+		{
+			id: "normal-liver-18-6",
+			source: "normal_patterns",
+			sectionNumber: "18.6",
+			sectionEn: "Normal Reference Patterns",
+			sectionAr: "الأنماط الطبيعية المرجعية (Normal Patterns)",
+			conditionEn: "Normal Liver Function Panel (LFT)",
+			conditionAr: "النمط الطبيعي لوظائف الكبد (LFT)",
+			profileCodes: [
+				"LIVER",
+				"LFT",
+				"ALT",
+				"AST",
+				"BILIRUBIN",
+				"ALP",
+				"GGT",
+				"ALBUMIN"
+			],
+			keywords: [
+				"normal",
+				"liver",
+				"alt",
+				"ast",
+				"bilirubin",
+				"alp",
+				"ggt",
+				"albumin",
+				"كبد",
+				"طبيعي"
+			],
+			typicalPattern: "Normal transaminases (ALT/AST), cholestatic markers (ALP/GGT), total & direct bilirubin, and preserved albumin/total protein.",
+			suggestedComment: "Hepatocellular, cholestatic, and synthetic liver function markers are all within reference limits. No acute or chronic biochemical liver injury pattern is identified in this panel.",
+			recommendedInvestigations: ["No further hepatic testing required in the absence of clinical symptoms or imaging abnormalities."]
+		},
+		{
+			id: "normal-kidney-18-7",
+			source: "normal_patterns",
+			sectionNumber: "18.7",
+			sectionEn: "Normal Reference Patterns",
+			sectionAr: "الأنماط الطبيعية المرجعية (Normal Patterns)",
+			conditionEn: "Normal Renal Function & eGFR",
+			conditionAr: "النمط الطبيعي لوظائف الكلى ومعدل الترشيح (eGFR)",
+			profileCodes: [
+				"KIDNEY",
+				"RFT",
+				"CREAT",
+				"UREA",
+				"EGFR",
+				"URIC"
+			],
+			keywords: [
+				"normal",
+				"kidney",
+				"renal",
+				"creatinine",
+				"urea",
+				"egfr",
+				"كلى",
+				"طبيعي"
+			],
+			typicalPattern: "Normal serum creatinine, urea/BUN, and preserved eGFR (≥ 90 mL/min/1.73m² or age-appropriate baseline).",
+			suggestedComment: "Serum creatinine, urea, and estimated glomerular filtration rate (eGFR) are within normal limits, indicating preserved baseline renal excretory function.",
+			interpretiveNote: "In patients with diabetes or hypertension, albumin-to-creatinine ratio (ACR) is recommended to exclude early microalbuminuria.",
+			recommendedInvestigations: ["Routine urine ACR screening annually if diabetic or hypertensive."]
+		},
+		{
+			id: "normal-cardiac-18-8",
+			source: "normal_patterns",
+			sectionNumber: "18.8",
+			sectionEn: "Normal Reference Patterns",
+			sectionAr: "الأنماط الطبيعية المرجعية (Normal Patterns)",
+			conditionEn: "Normal Cardiac Injury Screen",
+			conditionAr: "النمط الطبيعي لدلالات القلب (استبعاد إصابة العضلة القلبية)",
+			profileCodes: [
+				"CARDIAC",
+				"TROPONIN",
+				"CKMB",
+				"BNP",
+				"PROBNP"
+			],
+			keywords: [
+				"normal",
+				"cardiac",
+				"troponin",
+				"ck-mb",
+				"bnp",
+				"قلب",
+				"طبيعي"
+			],
+			typicalPattern: "High-sensitivity troponin below the 99th percentile URL, normal CK-MB, and normal BNP/NT-proBNP.",
+			suggestedComment: "Cardiac biomarkers are within normal reference limits with no current biochemical evidence of acute myocardial necrosis or hemodynamic ventricular strain.",
+			interpretiveNote: "For acute chest pain presenting within 3 hours of onset, serial troponin testing is mandatory to definitively exclude evolving ACS.",
+			recommendedInvestigations: ["Serial troponin + ECG correlation if acute cardiac symptoms are ongoing."]
+		},
+		{
+			id: "normal-coag-18-9",
+			source: "normal_patterns",
+			sectionNumber: "18.9",
+			sectionEn: "Normal Reference Patterns",
+			sectionAr: "الأنماط الطبيعية المرجعية (Normal Patterns)",
+			conditionEn: "Normal Coagulation Profile",
+			conditionAr: "النمط الطبيعي لوظائف التجلط والسيولة",
+			profileCodes: [
+				"COAG",
+				"PT",
+				"INR",
+				"APTT",
+				"DDIMER"
+			],
+			keywords: [
+				"normal",
+				"coagulation",
+				"pt",
+				"inr",
+				"aptt",
+				"d-dimer",
+				"تجلط",
+				"سيولة",
+				"طبيعي"
+			],
+			typicalPattern: "PT, INR (~0.8–1.2), aPTT, and fibrinogen/D-dimer within normal reference intervals.",
+			suggestedComment: "Baseline extrinsic (PT/INR) and intrinsic (aPTT) coagulation screening parameters are within normal limits, demonstrating intact secondary hemostasis pathways.",
+			recommendedInvestigations: ["No further coagulation testing needed unless there is a personal or family bleeding history."]
+		},
+		{
+			id: "normal-inflammation-18-10",
+			source: "normal_patterns",
+			sectionNumber: "18.10",
+			sectionEn: "Normal Reference Patterns",
+			sectionAr: "الأنماط الطبيعية المرجعية (Normal Patterns)",
+			conditionEn: "Normal Inflammatory & Autoimmune Screen",
+			conditionAr: "النمط الطبيعي لمؤشرات الالتهاب والمناعة الذاتية",
+			profileCodes: [
+				"CRP_QUANT",
+				"ESR",
+				"SEROLOGY",
+				"AUTOIMMUNE",
+				"ANA",
+				"RF"
+			],
+			keywords: [
+				"normal",
+				"crp",
+				"esr",
+				"ana",
+				"rf",
+				"autoimmune",
+				"التهاب",
+				"مناعة",
+				"طبيعي"
+			],
+			typicalPattern: "Low/normal hs-CRP (< 5 mg/L), age-adjusted normal ESR, negative ANA, RF, and Anti-CCP.",
+			suggestedComment: "Systemic inflammatory and autoimmune screening markers are within normal/negative limits, showing no active laboratory signature of systemic inflammation or common autoantibody-mediated disease.",
+			recommendedInvestigations: ["Clinical follow-up; repeat only if new articular, cutaneous, or constitutional symptoms emerge."]
+		},
+		{
+			id: "normal-electrolytes-18-11",
+			source: "normal_patterns",
+			sectionNumber: "18.11",
+			sectionEn: "Normal Reference Patterns",
+			sectionAr: "الأنماط الطبيعية المرجعية (Normal Patterns)",
+			conditionEn: "Normal Electrolytes & Mineral Balance",
+			conditionAr: "النمط الطبيعي للأملاح والمعادن الأساسية",
+			profileCodes: [
+				"ELECTROLYTES",
+				"NA",
+				"K",
+				"CA",
+				"MG",
+				"PO4"
+			],
+			keywords: [
+				"normal",
+				"electrolytes",
+				"sodium",
+				"potassium",
+				"calcium",
+				"magnesium",
+				"أملاح",
+				"معادن",
+				"طبيعي"
+			],
+			typicalPattern: "Na 136–145 mmol/L, K 3.5–5.1 mmol/L, Cl 98–107 mmol/L, Ca 8.6–10.2 mg/dL, Mg 1.7–2.4 mg/dL.",
+			suggestedComment: "Serum electrolytes and major divalent cations are balanced within normal physiological reference intervals, supporting normal neuromuscular and acid-base homeostasis.",
+			recommendedInvestigations: ["Routine monitoring only during diuretic therapy, renal disease, or acute fluid loss."]
+		},
+		{
+			id: "normal-vitamins-18-12",
+			source: "normal_patterns",
+			sectionNumber: "18.12",
+			sectionEn: "Normal Reference Patterns",
+			sectionAr: "الأنماط الطبيعية المرجعية (Normal Patterns)",
+			conditionEn: "Normal Vitamin D, B12 & Folate Status",
+			conditionAr: "النمط الطبيعي لفيتامين د وفيتامين ب12 وحمض الفوليك",
+			profileCodes: [
+				"VITD",
+				"B12",
+				"FOLATE",
+				"VITAMINS"
+			],
+			keywords: [
+				"normal",
+				"vitamin d",
+				"b12",
+				"folate",
+				"فيتامين",
+				"طبيعي"
+			],
+			typicalPattern: "25-OH Vitamin D 30–100 ng/mL, Vitamin B12 > 300 pg/mL, Serum Folate > 4.0 ng/mL.",
+			suggestedComment: "Circulating micronutrient levels (Vitamin D, Vitamin B12, and Folate) are sufficient and within target physiological ranges, with no biochemical evidence of nutritional deficiency.",
+			recommendedInvestigations: ["Maintain balanced nutrition and sensible sunlight exposure."]
+		},
+		{
+			id: "normal-fertility-female-18-13",
+			source: "normal_patterns",
+			sectionNumber: "18.13",
+			sectionEn: "Normal Reference Patterns",
+			sectionAr: "الأنماط الطبيعية المرجعية (Normal Patterns)",
+			conditionEn: "Normal Female Reproductive Hormone Pattern",
+			conditionAr: "النمط الطبيعي لهرمونات الخصوبة لدى السيدات (Cycle Day 2–5)",
+			profileCodes: [
+				"FERTILITY",
+				"FSH",
+				"LH",
+				"E2",
+				"PROLACTIN",
+				"AMH"
+			],
+			keywords: [
+				"normal",
+				"fertility",
+				"female",
+				"fsh",
+				"lh",
+				"prolactin",
+				"amh",
+				"estradiol",
+				"خصوبة",
+				"طبيعي"
+			],
+			typicalPattern: "Cycle-day 2–5: FSH 3.5–12.5 mIU/mL, LH 2.4–12.6 mIU/mL (LH:FSH ≈ 1:1), normal Estradiol, Prolactin, and age-appropriate AMH.",
+			suggestedComment: "Baseline female reproductive hormones are concordant with expected early follicular-phase reference ranges, demonstrating balanced hypothalamic-pituitary-ovarian (HPO) axis function.",
+			interpretiveNote: "Confirm cycle day at blood draw and correlate with mid-luteal progesterone and pelvic ultrasound.",
+			recommendedInvestigations: ["Day-21 / mid-luteal progesterone if confirming ovulation."]
+		},
+		{
+			id: "normal-fertility-male-18-14",
+			source: "normal_patterns",
+			sectionNumber: "18.14",
+			sectionEn: "Normal Reference Patterns",
+			sectionAr: "الأنماط الطبيعية المرجعية (Normal Patterns)",
+			conditionEn: "Normal Male Semen & DFI Profile",
+			conditionAr: "النمط الطبيعي لتحليل السائل المنوي وتكسر المادة الوراثية (WHO)",
+			profileCodes: [
+				"SEMEN",
+				"DFI",
+				"TESTOSTERONE",
+				"FERTILITY"
+			],
+			keywords: [
+				"normal",
+				"semen",
+				"dfi",
+				"sperm",
+				"who",
+				"fertility",
+				"male",
+				"سائل منوي",
+				"طبيعي"
+			],
+			typicalPattern: "WHO 6th Edition criteria met: volume ≥ 1.4 mL, concentration ≥ 16 M/mL, total motility ≥ 42%, progressive ≥ 30%, morphology ≥ 4%, DFI < 15%.",
+			suggestedComment: "Semen parameters and sperm DNA fragmentation index (DFI) meet WHO 6th edition lower reference limits for normozoospermia with intact chromatin integrity.",
+			recommendedInvestigations: ["Correlate clinically with partner fertility evaluation if conception has not occurred after 12 months."]
+		},
+		{
+			id: "normal-tumor-18-15",
+			source: "normal_patterns",
+			sectionNumber: "18.15",
+			sectionEn: "Normal Reference Patterns",
+			sectionAr: "الأنماط الطبيعية المرجعية (Normal Patterns)",
+			conditionEn: "Normal Baseline Tumor Marker Panel",
+			conditionAr: "النمط الطبيعي لدلالات الأورام الأساسية",
+			profileCodes: [
+				"TUMOR",
+				"PSA",
+				"CEA",
+				"CA125",
+				"CA153",
+				"CA199",
+				"AFP"
+			],
+			keywords: [
+				"normal",
+				"tumor",
+				"psa",
+				"cea",
+				"ca125",
+				"afp",
+				"دلالات أورام",
+				"طبيعي"
+			],
+			typicalPattern: "Serum tumor markers below assay upper reference limits (e.g., PSA age-adjusted, CEA < 5 ng/mL, AFP < 7 ng/mL).",
+			suggestedComment: "Tested tumor markers are within normal reference limits. Normal tumor marker concentrations do not independently exclude malignancy and must be interpreted alongside clinical examination and imaging.",
+			recommendedInvestigations: ["Follow age-appropriate guideline screening (imaging/endoscopy) rather than relying solely on tumor markers."]
+		},
+		{
+			id: "normal-urine-stool-18-16",
+			source: "normal_patterns",
+			sectionNumber: "18.16",
+			sectionEn: "Normal Reference Patterns",
+			sectionAr: "الأنماط الطبيعية المرجعية (Normal Patterns)",
+			conditionEn: "Normal Urinalysis & Stool Examination",
+			conditionAr: "النمط الطبيعي لتحليل البول والبراز",
+			profileCodes: ["URINE", "STOOL"],
+			keywords: [
+				"normal",
+				"urine",
+				"stool",
+				"urinalysis",
+				"بول",
+				"براز",
+				"طبيعي"
+			],
+			typicalPattern: "Clear urine, negative protein/glucose/ketones/nitrite/leukocytes, minimal RBC/WBC; negative stool occult blood, parasites, and pus.",
+			suggestedComment: "Routine urinalysis and/or stool microscopy are unremarkable with no biochemical or microscopic evidence of urinary tract infection, proteinuria, hematuria, parasitic infestation, or occult GI bleeding.",
+			recommendedInvestigations: ["No follow-up culture or endoscopy indicated unless persistent symptoms warrant evaluation."]
+		},
+		{
+			id: "thyroid-subclin-hypo-19-1",
+			source: "common_diseases",
+			sectionNumber: "19.1",
+			sectionEn: "Thyroid & Parathyroid Diseases",
+			sectionAr: "أمراض الغدة الدرقية والجار درقية",
+			conditionEn: "Subclinical hypothyroidism",
+			conditionAr: "قصور الغدة الدرقية تحت الإكلينيكي (Subclinical Hypothyroidism)",
+			profileCodes: [
+				"THYROID",
+				"TSH",
+				"FT4",
+				"FT3"
+			],
+			keywords: [
+				"thyroid",
+				"tsh",
+				"ft4",
+				"subclinical",
+				"hypothyroid",
+				"درقية"
+			],
+			typicalPattern: "Mildly elevated TSH (4.5–10 mIU/L) with normal Free T4.",
+			suggestedComment: "Elevated TSH with normal Free T4 is consistent with subclinical hypothyroidism. Transient elevation during recovery from acute illness should be considered before initiating long-term therapy.",
+			recommendedInvestigations: [
+				"Repeat TSH and Free T4 in 6–12 weeks to confirm persistence.",
+				"Anti-TPO antibodies to assess autoimmune thyroiditis risk.",
+				"Fasting lipid profile."
+			]
+		},
+		{
+			id: "thyroid-hashimoto-19-2",
+			source: "common_diseases",
+			sectionNumber: "19.2",
+			sectionEn: "Thyroid & Parathyroid Diseases",
+			sectionAr: "أمراض الغدة الدرقية والجار درقية",
+			conditionEn: "Hashimoto's autoimmune thyroiditis",
+			conditionAr: "التهاب الغدة الدرقية المناعي الذاتي (هاشيموتو)",
+			profileCodes: [
+				"THYROID",
+				"TSH",
+				"FT4",
+				"ANTI_TPO",
+				"AUTOIMMUNE"
+			],
+			keywords: [
+				"hashimoto",
+				"tpo",
+				"thyroiditis",
+				"autoimmune",
+				"tsh",
+				"درقية",
+				"هاشيموتو"
+			],
+			typicalPattern: "Elevated TSH, low/normal Free T4, and strongly positive Anti-TPO and/or Anti-TG antibodies.",
+			suggestedComment: "Serologic and hormonal findings strongly support chronic lymphocytic (Hashimoto's) autoimmune thyroiditis as the underlying etiology of hypothyroidism.",
+			recommendedInvestigations: ["Thyroid ultrasonography to evaluate gland echotexture and nodules.", "Screen for coexisting autoimmune conditions (Vitamin B12, celiac) if symptomatic."]
+		},
+		{
+			id: "thyroid-graves-19-3",
+			source: "common_diseases",
+			sectionNumber: "19.3",
+			sectionEn: "Thyroid & Parathyroid Diseases",
+			sectionAr: "أمراض الغدة الدرقية والجار درقية",
+			conditionEn: "Primary hyperthyroidism / Graves' disease",
+			conditionAr: "فرط نشاط الغدة الدرقية الأولي / مرض جريفز",
+			profileCodes: [
+				"THYROID",
+				"TSH",
+				"FT4",
+				"FT3",
+				"TRAb"
+			],
+			keywords: [
+				"graves",
+				"hyperthyroid",
+				"tsh",
+				"ft3",
+				"ft4",
+				"thyrotoxicosis",
+				"فرط نشاط"
+			],
+			typicalPattern: "Suppressed TSH (< 0.1 mIU/L) with elevated Free T4 and/or Free T3.",
+			suggestedComment: "Suppressed TSH accompanied by elevated free thyroid hormones confirms overt primary thyrotoxicosis. Positive TSH-receptor antibodies (TRAb) differentiate Graves' disease from toxic nodular disease.",
+			isCriticalEscalation: true,
+			recommendedInvestigations: [
+				"TSH-receptor antibodies (TRAb / TSI).",
+				"Thyroid ultrasound with Doppler or nuclear uptake scan.",
+				"Baseline CBC and liver function tests prior to antithyroid therapy."
+			]
+		},
+		{
+			id: "parathyroid-primary-19-4",
+			source: "common_diseases",
+			sectionNumber: "19.4",
+			sectionEn: "Thyroid & Parathyroid Diseases",
+			sectionAr: "أمراض الغدة الدرقية والجار درقية",
+			conditionEn: "Primary hyperparathyroidism",
+			conditionAr: "فرط نشاط الغدة الجار درقية الأولي (Primary Hyperparathyroidism)",
+			profileCodes: [
+				"PTH",
+				"CA",
+				"PO4",
+				"VITD",
+				"ELECTROLYTES"
+			],
+			keywords: [
+				"pth",
+				"parathyroid",
+				"hypercalcemia",
+				"calcium",
+				"phosphorus"
+			],
+			typicalPattern: "Elevated serum calcium with inappropriately elevated or non-suppressed intact PTH and low-normal phosphorus.",
+			suggestedComment: "Concomitant hypercalcemia with elevated/inappropriately normal intact PTH is characteristic of primary hyperparathyroidism. Exclude familial hypocalciuric hypercalcemia and vitamin D deficiency.",
+			recommendedInvestigations: [
+				"24-hour urinary calcium and creatinine clearance ratio.",
+				"25-OH Vitamin D, renal function, and bone mineral density (DEXA).",
+				"Neck ultrasound / Sestamibi parathyroid imaging."
+			]
+		},
+		{
+			id: "parathyroid-secondary-19-5",
+			source: "common_diseases",
+			sectionNumber: "19.5",
+			sectionEn: "Thyroid & Parathyroid Diseases",
+			sectionAr: "أمراض الغدة الدرقية والجار درقية",
+			conditionEn: "Secondary hyperparathyroidism",
+			conditionAr: "فرط نشاط الجار درقية الثانوي (نقص فيتامين د / قصور كلى)",
+			profileCodes: [
+				"PTH",
+				"VITD",
+				"CA",
+				"KIDNEY",
+				"RFT"
+			],
+			keywords: [
+				"pth",
+				"secondary",
+				"vitamin d",
+				"ckd",
+				"renal",
+				"calcium"
+			],
+			typicalPattern: "Elevated PTH with low or low-normal calcium, typically associated with Vitamin D deficiency or CKD.",
+			suggestedComment: "Elevated intact PTH in the setting of low-normal/low calcium suggests secondary hyperparathyroidism, most commonly driven by Vitamin D deficiency or impaired renal calcitriol synthesis.",
+			recommendedInvestigations: ["Serum 25-OH Vitamin D and phosphorus.", "Creatinine and eGFR assessment."]
+		},
+		{
+			id: "cardiac-ami-20-1",
+			source: "common_diseases",
+			sectionNumber: "20.1",
+			sectionEn: "Cardiac & Vascular Biomarkers",
+			sectionAr: "مؤشرات القلب والأوعية الدموية",
+			conditionEn: "Acute myocardial injury / MI (Elevated Troponin)",
+			conditionAr: "إصابة عضلة القلب الحادة / احتشاء عضلة القلب (ارتفاع التروبونين)",
+			profileCodes: [
+				"CARDIAC",
+				"TROPONIN",
+				"CKMB"
+			],
+			keywords: [
+				"troponin",
+				"mi",
+				"infarction",
+				"acs",
+				"ckmb",
+				"cardiac",
+				"جلطة قلب"
+			],
+			typicalPattern: "High-sensitivity troponin > 99th percentile URL with rising and/or falling dynamic pattern on serial sampling.",
+			suggestedComment: "CRITICAL VALUE: Elevated cardiac troponin above the 99th percentile indicates acute myocardial injury. Dynamic rise/fall with ischemic symptoms or ECG changes confirms acute myocardial infarction.",
+			isCriticalEscalation: true,
+			recommendedInvestigations: [
+				"Immediate emergency cardiology evaluation and 12-lead ECG.",
+				"Serial high-sensitivity troponin (0/1h or 0/3h protocol).",
+				"Renal function and echocardiography."
+			]
+		},
+		{
+			id: "cardiac-hf-20-2",
+			source: "common_diseases",
+			sectionNumber: "20.2",
+			sectionEn: "Cardiac & Vascular Biomarkers",
+			sectionAr: "مؤشرات القلب والأوعية الدموية",
+			conditionEn: "Heart failure / ventricular strain (BNP / NT-proBNP)",
+			conditionAr: "قصور عضلة القلب / إجهاد البطينين (BNP / NT-proBNP)",
+			profileCodes: [
+				"CARDIAC",
+				"BNP",
+				"PROBNP"
+			],
+			keywords: [
+				"bnp",
+				"nt-probnp",
+				"heart failure",
+				"dyspnea",
+				"cardiac",
+				"فشل قلبي"
+			],
+			typicalPattern: "Markedly elevated BNP (> 100 pg/mL) or age-adjusted NT-proBNP elevation.",
+			suggestedComment: "Elevated natriuretic peptide levels support increased myocardial wall stress consistent with acute or chronic heart failure. Renal dysfunction and advanced age may also elevate baseline levels.",
+			recommendedInvestigations: ["Transthoracic echocardiography (LVEF & diastolic function).", "Serum electrolytes, renal profile, TSH, and CBC."]
+		},
+		{
+			id: "cardiac-pe-20-3",
+			source: "common_diseases",
+			sectionNumber: "20.3",
+			sectionEn: "Cardiac & Vascular Biomarkers",
+			sectionAr: "مؤشرات القلب والأوعية الدموية",
+			conditionEn: "Venous thromboembolism / Elevated D-dimer",
+			conditionAr: "الجلطات الوريدية والانسداد الرئوي (ارتفاع D-dimer)",
+			profileCodes: [
+				"DDIMER",
+				"COAG",
+				"CARDIAC"
+			],
+			keywords: [
+				"d-dimer",
+				"pe",
+				"dvt",
+				"thrombosis",
+				"embolism",
+				"جلطة"
+			],
+			typicalPattern: "Elevated D-dimer above age-adjusted cutoff (age × 10 ng/mL FEU if > 50 yrs).",
+			suggestedComment: "Elevated D-dimer indicates active fibrin formation and degradation. While non-specific, it warrants risk-stratified evaluation for DVT/PE using Wells score and appropriate diagnostic imaging.",
+			isCriticalEscalation: true,
+			recommendedInvestigations: ["Clinical probability scoring (Wells / Geneva).", "Venous duplex ultrasound or CT pulmonary angiography as indicated."]
+		},
+		{
+			id: "elec-hyponatremia-21-1",
+			source: "common_diseases",
+			sectionNumber: "21.1",
+			sectionEn: "Electrolytes & Bone Metabolism",
+			sectionAr: "الأملاح والمعادن وأيض العظام",
+			conditionEn: "Hyponatremia",
+			conditionAr: "انخفاض الصوديوم بالدم (Hyponatremia)",
+			profileCodes: [
+				"ELECTROLYTES",
+				"NA",
+				"KIDNEY"
+			],
+			keywords: [
+				"sodium",
+				"na",
+				"hyponatremia",
+				"siadh",
+				"صوديوم"
+			],
+			typicalPattern: "Serum Na < 135 mmol/L (critical < 125 mmol/L).",
+			suggestedComment: "Decreased serum sodium detected. Evaluation should stratify serum osmolality, volume status, and urinary sodium to differentiate hypovolemic, euvolemic (e.g., SIADH, hypothyroidism), and hypervolemic causes.",
+			recommendedInvestigations: ["Serum and urine osmolality, urine sodium.", "TSH, morning cortisol, and glucose to rule out pseudohyponatremia."]
+		},
+		{
+			id: "elec-hyperkalemia-21-2",
+			source: "common_diseases",
+			sectionNumber: "21.2",
+			sectionEn: "Electrolytes & Bone Metabolism",
+			sectionAr: "الأملاح والمعادن وأيض العظام",
+			conditionEn: "Hyperkalemia (Exclude Hemolysis / Critical Alert)",
+			conditionAr: "ارتفاع البوتاسيوم بالدم (تنبيه حرج / استبعاد تكسر العينة)",
+			profileCodes: [
+				"ELECTROLYTES",
+				"K",
+				"KIDNEY"
+			],
+			keywords: [
+				"potassium",
+				"k",
+				"hyperkalemia",
+				"critical",
+				"hemolysis",
+				"بوتاسيوم"
+			],
+			typicalPattern: "Serum K > 5.2 mmol/L (critical ≥ 6.0 mmol/L).",
+			suggestedComment: "CRITICAL ALERT: Elevated serum potassium carries significant risk of cardiac arrhythmia. Confirm specimen integrity (exclude hemolysis, prolonged tourniquet, or marked thrombocytosis/leukocytosis) and evaluate urgently.",
+			isCriticalEscalation: true,
+			recommendedInvestigations: ["Immediate 12-lead ECG and repeat non-hemolyzed venous/plasma sample.", "Creatinine/eGFR, venous blood gas (bicarbonate), and medication review (ACEi/ARB/K-sparing)."]
+		},
+		{
+			id: "elec-hypokalemia-21-3",
+			source: "common_diseases",
+			sectionNumber: "21.3",
+			sectionEn: "Electrolytes & Bone Metabolism",
+			sectionAr: "الأملاح والمعادن وأيض العظام",
+			conditionEn: "Hypokalemia",
+			conditionAr: "انخفاض البوتاسيوم بالدم (Hypokalemia)",
+			profileCodes: [
+				"ELECTROLYTES",
+				"K",
+				"KIDNEY"
+			],
+			keywords: [
+				"potassium",
+				"k",
+				"hypokalemia",
+				"بوتاسيوم"
+			],
+			typicalPattern: "Serum K < 3.5 mmol/L (critical < 2.8 mmol/L).",
+			suggestedComment: "Reduced serum potassium observed. Common causes include diuretic use, GI losses, poor intake, or renal potassium wasting. Concurrent hypomagnesemia often impairs potassium repletion.",
+			recommendedInvestigations: ["Serum magnesium and bicarbonate/ABG.", "Spot urine potassium-to-creatinine ratio if unexplained."]
+		},
+		{
+			id: "elec-gout-21-4",
+			source: "common_diseases",
+			sectionNumber: "21.4",
+			sectionEn: "Electrolytes & Bone Metabolism",
+			sectionAr: "الأملاح والمعادن وأيض العظام",
+			conditionEn: "Hyperuricemia / Gout Risk",
+			conditionAr: "ارتفاع حمض البوليك / النقرس (Hyperuricemia / Gout)",
+			profileCodes: [
+				"URIC",
+				"KIDNEY",
+				"RFT"
+			],
+			keywords: [
+				"uric acid",
+				"gout",
+				"hyperuricemia",
+				"نقرس",
+				"يوريك"
+			],
+			typicalPattern: "Uric acid > 7.0 mg/dL (M) or > 6.0 mg/dL (F).",
+			suggestedComment: "Elevated serum uric acid increases risk for monosodium urate crystal deposition (gout) and uric acid nephrolithiasis. Asymptomatic hyperuricemia should be interpreted with metabolic and renal context.",
+			recommendedInvestigations: ["Renal function (creatinine/eGFR) and fasting lipid/glucose screen.", "Synovial fluid crystal analysis if acute monoarthritis is present."]
+		},
+		{
+			id: "elec-hypocalcemia-21-5",
+			source: "common_diseases",
+			sectionNumber: "21.5",
+			sectionEn: "Electrolytes & Bone Metabolism",
+			sectionAr: "الأملاح والمعادن وأيض العظام",
+			conditionEn: "Hypocalcemia / Osteomalacia Pattern",
+			conditionAr: "نقص الكالسيوم / لين العظام (Osteomalacia)",
+			profileCodes: [
+				"CA",
+				"VITD",
+				"PTH",
+				"ELECTROLYTES"
+			],
+			keywords: [
+				"calcium",
+				"hypocalcemia",
+				"osteomalacia",
+				"vitamin d",
+				"كالسيوم"
+			],
+			typicalPattern: "Low total/ionized calcium, low 25-OH Vitamin D, low phosphorus, and elevated ALP/PTH.",
+			suggestedComment: "Low serum calcium warrants correction for serum albumin (or direct ionized calcium measurement) alongside evaluation of Vitamin D, magnesium, and parathyroid hormone status.",
+			recommendedInvestigations: ["Ionized calcium, serum albumin, and magnesium.", "25-OH Vitamin D, intact PTH, and alkaline phosphatase."]
+		},
+		{
+			id: "gi-pancreatitis-22-1",
+			source: "common_diseases",
+			sectionNumber: "22.1",
+			sectionEn: "Gastroenterology & Pancreas",
+			sectionAr: "أمراض الجهاز الهضمي والبنكرياس",
+			conditionEn: "Acute pancreatitis pattern (Lipase / Amylase)",
+			conditionAr: "التهاب البنكرياس الحاد (ارتفاع الليبيز والأميليز)",
+			profileCodes: [
+				"LIPASE",
+				"AMYLASE",
+				"PANCREAS",
+				"LIVER"
+			],
+			keywords: [
+				"lipase",
+				"amylase",
+				"pancreatitis",
+				"بنكرياس"
+			],
+			typicalPattern: "Serum lipase and/or amylase ≥ 3× upper limit of normal with typical epigastric pain.",
+			suggestedComment: "CRITICAL ALERT: Significant elevation of pancreatic lipase/amylase (≥ 3× ULN) is strongly supportive of acute pancreatitis in the appropriate clinical context. Lipase provides superior specificity and duration compared to amylase.",
+			isCriticalEscalation: true,
+			recommendedInvestigations: ["Urgent clinical evaluation and abdominal ultrasound (gallstones).", "Liver function tests, calcium, fasting triglycerides, and CRP."]
+		},
+		{
+			id: "gi-celiac-22-2",
+			source: "common_diseases",
+			sectionNumber: "22.2",
+			sectionEn: "Gastroenterology & Pancreas",
+			sectionAr: "أمراض الجهاز الهضمي والبنكرياس",
+			conditionEn: "Celiac disease serology pattern",
+			conditionAr: "حساسية القمح / الداء البطني (Celiac Disease)",
+			profileCodes: [
+				"CELIAC",
+				"TTG",
+				"IGA",
+				"IRON",
+				"AUTOIMMUNE"
+			],
+			keywords: [
+				"celiac",
+				"ttg",
+				"gluten",
+				"malabsorption",
+				"iga",
+				"سيلياك",
+				"جلوتين"
+			],
+			typicalPattern: "Elevated anti-tTG IgA (with normal total IgA) or anti-DGP IgG if selective IgA deficiency exists.",
+			suggestedComment: "Positive tissue transglutaminase (tTG) antibody supports celiac disease screening positivity. Ensure patient remains on a gluten-containing diet until confirmatory testing is completed.",
+			recommendedInvestigations: [
+				"Total serum IgA (to exclude selective IgA deficiency).",
+				"Anti-endomysial antibody (EMA) or GI referral for duodenal biopsy confirmation.",
+				"Iron profile, Vitamin B12, folate, and Vitamin D to assess malabsorption."
+			]
+		},
+		{
+			id: "gi-hpylori-22-3",
+			source: "common_diseases",
+			sectionNumber: "22.3",
+			sectionEn: "Gastroenterology & Pancreas",
+			sectionAr: "أمراض الجهاز الهضمي والبنكرياس",
+			conditionEn: "Helicobacter pylori active infection",
+			conditionAr: "عدوى جرثومة المعدة النشطة (H. pylori Antigen)",
+			profileCodes: ["STOOL", "HPYLORI"],
+			keywords: [
+				"h. pylori",
+				"pylori",
+				"ulcer",
+				"gastritis",
+				"stool",
+				"جرثومة المعدة"
+			],
+			typicalPattern: "Positive stool H. pylori antigen or urea breath test.",
+			suggestedComment: "Positive H. pylori stool antigen confirms active gastric colonization. Note that recent PPI, bismuth, or antibiotic use may cause false-negative test-of-cure results.",
+			recommendedInvestigations: ["Test of cure (stool antigen or UBT) ≥ 4 weeks after completing eradication therapy and ≥ 2 weeks off PPIs.", "CBC and ferritin if occult GI bleeding or persistent dyspepsia is present."]
+		},
+		{
+			id: "gi-ibd-22-4",
+			source: "common_diseases",
+			sectionNumber: "22.4",
+			sectionEn: "Gastroenterology & Pancreas",
+			sectionAr: "أمراض الجهاز الهضمي والبنكرياس",
+			conditionEn: "Inflammatory bowel disease screen (Fecal Calprotectin)",
+			conditionAr: "التهاب الأمعاء المزمن (ارتفاع الكالبروتكتين بالبراز)",
+			profileCodes: [
+				"STOOL",
+				"CALPROTECTIN",
+				"CRP_QUANT"
+			],
+			keywords: [
+				"calprotectin",
+				"ibd",
+				"crohn",
+				"ulcerative colitis",
+				"stool",
+				"قولون"
+			],
+			typicalPattern: "Fecal calprotectin > 150–200 µg/g with elevated CRP/ESR and possible iron deficiency.",
+			suggestedComment: "Elevated fecal calprotectin reflects neutrophilic intestinal mucosal inflammation and favors organic inflammatory bowel disease (or infectious enterocolitis) over functional IBS.",
+			recommendedInvestigations: ["Stool culture/parasites and C. difficile testing to exclude infectious colitis.", "Gastroenterology referral for colonoscopy with biopsy if persistently elevated."]
+		},
+		{
+			id: "ob-gdm-23-1",
+			source: "common_diseases",
+			sectionNumber: "23.1",
+			sectionEn: "Pregnancy & Prenatal Screening",
+			sectionAr: "أمراض الحمل والأطفال وما قبل الولادة",
+			conditionEn: "Gestational diabetes mellitus (GDM)",
+			conditionAr: "سكري الحمل (Gestational Diabetes Mellitus)",
+			profileCodes: [
+				"OGTT",
+				"GLUCOSE",
+				"HBA1C"
+			],
+			keywords: [
+				"gdm",
+				"pregnancy",
+				"gestational",
+				"ogtt",
+				"glucose",
+				"سكري الحمل"
+			],
+			typicalPattern: "75g OGTT in pregnancy: Fasting ≥ 92 mg/dL, 1h ≥ 180 mg/dL, or 2h ≥ 153 mg/dL (IADPSG/ADA criteria).",
+			suggestedComment: "One or more plasma glucose values meet or exceed diagnostic thresholds for gestational diabetes mellitus (GDM). Early lifestyle/nutritional intervention and obstetric glycemic monitoring reduce maternal-fetal complications.",
+			recommendedInvestigations: ["Obstetric and diabetes clinic referral for home blood glucose monitoring.", "Postpartum 75g OGTT at 6–12 weeks after delivery."]
+		},
+		{
+			id: "ob-preeclampsia-23-2",
+			source: "common_diseases",
+			sectionNumber: "23.2",
+			sectionEn: "Pregnancy & Prenatal Screening",
+			sectionAr: "أمراض الحمل والأطفال وما قبل الولادة",
+			conditionEn: "Preeclampsia / HELLP syndrome screening",
+			conditionAr: "متابعة تسمم الحمل ومتلازمة HELLP",
+			profileCodes: [
+				"URINE",
+				"CBC",
+				"LIVER",
+				"KIDNEY"
+			],
+			keywords: [
+				"preeclampsia",
+				"hellp",
+				"pregnancy",
+				"proteinuria",
+				"platelets",
+				"تسمم حمل"
+			],
+			typicalPattern: "Proteinuria (protein/creatinine ratio ≥ 0.3), thrombocytopenia (< 100×10⁹/L), elevated AST/ALT, hemolysis (elevated LDH).",
+			suggestedComment: "URGENT OBSTETRIC ALERT: Laboratory markers showing proteinuria, hepatic enzyme elevation, hemolysis, or thrombocytopenia in pregnancy ≥ 20 weeks raise concern for preeclampsia with severe features / HELLP syndrome.",
+			isCriticalEscalation: true,
+			recommendedInvestigations: ["Immediate obstetric assessment with blood pressure monitoring.", "Serial CBC, LFT, creatinine, LDH, and urine protein/creatinine ratio."]
+		},
+		{
+			id: "ob-torch-23-3",
+			source: "common_diseases",
+			sectionNumber: "23.3",
+			sectionEn: "Pregnancy & Prenatal Screening",
+			sectionAr: "أمراض الحمل والأطفال وما قبل الولادة",
+			conditionEn: "TORCH IgM / IgG prenatal serology",
+			conditionAr: "تفسير تحاليل التورش للأم والحمل (TORCH Panel)",
+			profileCodes: [
+				"TORCH",
+				"SEROLOGY",
+				"RUBELLA",
+				"CMV",
+				"TOXO"
+			],
+			keywords: [
+				"torch",
+				"toxoplasma",
+				"cmv",
+				"rubella",
+				"igm",
+				"igg",
+				"pregnancy"
+			],
+			typicalPattern: "IgG+/IgM- indicates past exposure/immunity; IgM+ requires IgG avidity testing to distinguish acute from persistent IgM.",
+			suggestedComment: "TORCH serologic interpretation requires paired IgG and IgM evaluation. An isolated positive IgM does NOT confirm acute primary infection without IgG avidity testing or seroconversion.",
+			recommendedInvestigations: ["IgG avidity assay (e.g., Toxoplasma or CMV avidity) if IgM and IgG are both positive.", "Repeat paired serology in 2–3 weeks and maternal-fetal medicine consultation."]
+		},
+		{
+			id: "peds-jaundice-23-4",
+			source: "common_diseases",
+			sectionNumber: "23.4",
+			sectionEn: "Pregnancy & Prenatal Screening",
+			sectionAr: "أمراض الحمل والأطفال وما قبل الولادة",
+			conditionEn: "Neonatal hyperbilirubinemia (Physiologic vs Pathologic)",
+			conditionAr: "الصفراء في حديثي الولادة (فسيولوجية مقابل مرضية)",
+			profileCodes: [
+				"BILIRUBIN",
+				"LIVER",
+				"CBC"
+			],
+			keywords: [
+				"neonatal",
+				"jaundice",
+				"bilirubin",
+				"newborn",
+				"coombs",
+				"صفراء"
+			],
+			typicalPattern: "Indirect hyperbilirubinemia > age-in-hours nomogram threshold, or direct bilirubin > 1.0 mg/dL (cholestatic).",
+			suggestedComment: "Neonatal bilirubin MUST be plotted against the hour-specific Bhutani/AAP phototherapy nomogram. Direct bilirubin > 1.0 mg/dL or jaundice persisting > 2 weeks requires evaluation for neonatal cholestasis.",
+			isCriticalEscalation: true,
+			recommendedInvestigations: ["Blood group/Rh typing (mother & infant) and Direct Antiglobulin Test (Coombs).", "CBC with reticulocytes, blood film, and G6PD screen if severe or rapid rise."]
+		},
+		{
+			id: "allergy-ige-24-1",
+			source: "common_diseases",
+			sectionNumber: "24.1",
+			sectionEn: "Allergy & Clinical Immunology",
+			sectionAr: "أمراض الحساسية والمناعة السريرية",
+			conditionEn: "Atopic allergy / elevated Total IgE & eosinophilia",
+			conditionAr: "الحساسية التأتبية (ارتفاع IgE الكلي والحمضيات)",
+			profileCodes: [
+				"IGE",
+				"ALLERGY",
+				"CBC",
+				"STOOL"
+			],
+			keywords: [
+				"ige",
+				"allergy",
+				"asthma",
+				"atopy",
+				"eosinophils",
+				"حساسية"
+			],
+			typicalPattern: "Elevated total serum IgE with or without peripheral eosinophilia (> 0.5 ×10⁹/L).",
+			suggestedComment: "Elevated total IgE supports an atopic/allergic predisposition (allergic rhinitis, asthma, eczema). In regions where helminthic exposure occurs, parasitic infection should also be considered in the differential.",
+			recommendedInvestigations: ["Allergen-specific IgE panel based on clinical exposure history.", "Stool ova & parasites (especially if absolute eosinophil count is markedly elevated)."]
+		},
+		{
+			id: "auto-sle-24-2",
+			source: "common_diseases",
+			sectionNumber: "24.2",
+			sectionEn: "Allergy & Clinical Immunology",
+			sectionAr: "أمراض الحساسية والمناعة السريرية",
+			conditionEn: "Systemic lupus erythematosus (SLE) pattern",
+			conditionAr: "الذئبة الحمراء الجهازية (SLE)",
+			profileCodes: [
+				"ANA",
+				"DSDNA",
+				"COMPLEMENT",
+				"AUTOIMMUNE",
+				"URINE",
+				"CBC"
+			],
+			keywords: [
+				"sle",
+				"lupus",
+				"ana",
+				"dsdna",
+				"c3",
+				"c4",
+				"ذئبة حمراء"
+			],
+			typicalPattern: "Positive ANA (high titer, homogeneous/speckled), positive Anti-dsDNA, low C3/C4 complement, cytopenias, proteinuria.",
+			suggestedComment: "Positive ANA with anti-dsDNA positivity and hypocomplementemia (low C3/C4) strongly supports Systemic Lupus Erythematosus (SLE) activity. Assess renal involvement carefully.",
+			recommendedInvestigations: ["Urinalysis with microscopy and urine protein-to-creatinine ratio (lupus nephritis screen).", "Anti-Smith, antiphospholipid antibody panel, CBC, and creatinine/eGFR."]
+		},
+		{
+			id: "neuro-b12-25-1",
+			source: "common_diseases",
+			sectionNumber: "25.1",
+			sectionEn: "Neurology & Toxicology Screening",
+			sectionAr: "الأعصاب والسموم والفحوصات المتخصصة",
+			conditionEn: "Vitamin B12 deficiency neuropathy risk",
+			conditionAr: "نقص فيتامين ب12 المصحوب باعتلال الأعصاب الطرفية",
+			profileCodes: [
+				"B12",
+				"CBC",
+				"FOLATE",
+				"VITAMINS"
+			],
+			keywords: [
+				"b12",
+				"neuropathy",
+				"numbness",
+				"megaloblastic",
+				"mma",
+				"أعصاب"
+			],
+			typicalPattern: "Low/borderline Vitamin B12 (< 300 pg/mL), elevated MCV, elevated methylmalonic acid (MMA) & homocysteine.",
+			suggestedComment: "Subnormal Vitamin B12 levels can cause peripheral neuropathy and cognitive symptoms even BEFORE anemia or macrocytosis develops. Borderline levels (200–300 pg/mL) warrant functional confirmation.",
+			recommendedInvestigations: ["Methylmalonic acid (MMA) and homocysteine if B12 is borderline.", "Intrinsic factor and parietal cell antibodies if pernicious anemia is suspected."]
+		},
+		{
+			id: "tox-wilson-25-2",
+			source: "common_diseases",
+			sectionNumber: "25.2",
+			sectionEn: "Neurology & Toxicology Screening",
+			sectionAr: "الأعصاب والسموم والفحوصات المتخصصة",
+			conditionEn: "Wilson disease screening (Ceruloplasmin / Copper)",
+			conditionAr: "فحص مرض ويلسون (السيرولوبلازمين والنحاس)",
+			profileCodes: [
+				"LIVER",
+				"COPPER",
+				"CERULOPLASMIN"
+			],
+			keywords: [
+				"wilson",
+				"ceruloplasmin",
+				"copper",
+				"liver",
+				"ويلسون"
+			],
+			typicalPattern: "Low serum ceruloplasmin (< 20 mg/dL), elevated 24-hour urinary copper (> 40–100 µg/24h), unexplained elevated transaminases in young patients.",
+			suggestedComment: "Low serum ceruloplasmin in a young patient with unexplained liver disease, hemolysis, or neuropsychiatric symptoms warrants evaluation for Wilson disease.",
+			recommendedInvestigations: ["24-hour urinary copper excretion.", "Slit-lamp ophthalmic exam for Kayser-Fleischer rings."]
+		},
+		{
+			id: "tox-lead-25-3",
+			source: "common_diseases",
+			sectionNumber: "25.3",
+			sectionEn: "Neurology & Toxicology Screening",
+			sectionAr: "الأعصاب والسموم والفحوصات المتخصصة",
+			conditionEn: "Lead toxicity / basophilic stippling screen",
+			conditionAr: "اشتباه التعرض للرصاص (Lead Exposure Screening)",
+			profileCodes: [
+				"CBC",
+				"LEAD",
+				"TOXICOLOGY"
+			],
+			keywords: [
+				"lead",
+				"stippling",
+				"toxicity",
+				"microcytic",
+				"رصاص"
+			],
+			typicalPattern: "Microcytic or normocytic anemia with coarse basophilic stippling on blood film, abdominal pain, or neurologic symptoms.",
+			suggestedComment: "Coarse basophilic stippling in RBCs alongside microcytic anemia and constitutional symptoms should prompt venous blood lead testing to exclude lead toxicity.",
+			recommendedInvestigations: ["Whole blood venous lead level (trace-element-free tube).", "Peripheral blood film and iron profile to evaluate concurrent iron deficiency."],
+			bloodFilmSuggestion: "Microcytic/normocytic RBCs demonstrating prominent coarse basophilic stippling."
+		}
+	]
 ];
 function findParamVal(params, matchTerms, excludeTerms = []) {
 	for (const p of params) {
@@ -55799,21 +57069,60 @@ function getLibraryEntriesForProfile(profileCode, titleEn, titleAr) {
 		others
 	};
 }
-function formatLibraryApplication(entry, existingProfile, mode = "replace") {
-	const fullInterpretation = entry.interpretiveNote ? `${entry.suggestedComment}\nNote: ${entry.interpretiveNote}` : entry.suggestedComment;
-	const patternComment = `Typical pattern (${entry.conditionEn}): ${entry.typicalPattern}`;
+/** Returns all unique departments/sections in the expanded RT Lab Medical Library with entry counts. */
+function getMedicalLibrarySections() {
+	const map = /* @__PURE__ */ new Map();
+	for (const entry of MEDICAL_INTERPRETATION_LIBRARY) {
+		const existing = map.get(entry.sectionEn);
+		if (existing) {
+			existing.count += 1;
+			if (entry.source === "normal_patterns") existing.hasNormalPatterns = true;
+		} else map.set(entry.sectionEn, {
+			sectionEn: entry.sectionEn,
+			sectionAr: entry.sectionAr,
+			count: 1,
+			hasNormalPatterns: entry.source === "normal_patterns"
+		});
+	}
+	return Array.from(map.values());
+}
+/**
+* Combines MULTIPLE selected medical library interpretations into structured report arrays
+* so each selected clinical interpretation renders as its own clean Mayo-style comment block.
+*/
+function formatMultipleLibraryApplications(entries, existingProfile, mode = "append") {
+	const newInterpretations = entries.map((entry) => {
+		const header = `${entry.conditionEn}: `;
+		const body = entry.interpretiveNote ? `${entry.suggestedComment}\nNote: ${entry.interpretiveNote}` : entry.suggestedComment;
+		return entries.length > 1 ? `${header}${body}` : body;
+	});
+	const newComments = entries.map((entry) => `Typical pattern (${entry.conditionEn}): ${entry.typicalPattern}`);
+	const newRecs = Array.from(new Set(entries.flatMap((entry) => entry.recommendedInvestigations)));
 	if (mode === "replace") return {
-		interpretation: fullInterpretation,
-		comment: patternComment,
-		recommendedTests: [...entry.recommendedInvestigations]
+		interpretation: newInterpretations[0] || "",
+		interpretations: newInterpretations,
+		comment: newComments[0] || "",
+		comments: newComments,
+		recommendedTests: newRecs
 	};
-	const prevInterp = (existingProfile?.interpretation || "").trim();
-	const prevComment = (existingProfile?.comment || "").trim();
-	const prevRecs = existingProfile?.recommendedTests || [];
-	const mergedRecs = Array.from(/* @__PURE__ */ new Set([...prevRecs, ...entry.recommendedInvestigations]));
+	const prevInterps = (existingProfile?.interpretations && existingProfile.interpretations.length > 0 ? existingProfile.interpretations : existingProfile?.interpretation ? [existingProfile.interpretation] : []).map((t) => (t || "").trim()).filter(Boolean);
+	const prevComms = (existingProfile?.comments && existingProfile.comments.length > 0 ? existingProfile.comments : existingProfile?.comment ? [existingProfile.comment] : []).map((t) => (t || "").trim()).filter(Boolean);
+	const mergedInterps = [...prevInterps];
+	for (const item of newInterpretations) {
+		const trimmed = item.trim();
+		if (trimmed && !mergedInterps.some((existing) => existing.includes(trimmed.slice(0, 48)))) mergedInterps.push(trimmed);
+	}
+	const mergedComms = [...prevComms];
+	for (const item of newComments) {
+		const trimmed = item.trim();
+		if (trimmed && !mergedComms.some((existing) => existing.includes(trimmed.slice(0, 48)))) mergedComms.push(trimmed);
+	}
+	const mergedRecs = Array.from(/* @__PURE__ */ new Set([...existingProfile?.recommendedTests || [], ...newRecs]));
 	return {
-		interpretation: prevInterp && !prevInterp.includes(entry.suggestedComment) ? `${prevInterp}\n\n${fullInterpretation}` : fullInterpretation,
-		comment: prevComment && !prevComment.includes(entry.typicalPattern) ? `${prevComment}\n${patternComment}` : patternComment,
+		interpretation: mergedInterps[0] || "",
+		interpretations: mergedInterps,
+		comment: mergedComms[0] || "",
+		comments: mergedComms,
 		recommendedTests: mergedRecs
 	};
 }
@@ -55821,15 +57130,19 @@ function formatLibraryApplication(entry, existingProfile, mode = "replace") {
 var MedicalLibraryPicker = ({ profile, patient, onApply, variant = "light" }) => {
 	const isCbc = isCBCProfile(profile);
 	const [isOpen, setIsOpen] = import_react$1.useState(isCbc);
-	const [showAllCatalog, setShowAllCatalog] = import_react$1.useState(false);
+	const [activeTab, setActiveTab] = import_react$1.useState("related");
+	const [selectedSection, setSelectedSection] = import_react$1.useState("ALL");
 	const [searchQuery, setSearchQuery] = import_react$1.useState("");
-	const [selectedEntryId, setSelectedEntryId] = import_react$1.useState("");
+	const [previewEntryId, setPreviewEntryId] = import_react$1.useState("");
+	const [selectedIds, setSelectedIds] = import_react$1.useState([]);
 	const [appliedBanner, setAppliedBanner] = import_react$1.useState("");
-	const { primary, others } = import_react$1.useMemo(() => getLibraryEntriesForProfile(profile.profileCode, profile.titleEn, profile.titleAr), [
+	const { primary } = import_react$1.useMemo(() => getLibraryEntriesForProfile(profile.profileCode, profile.titleEn, profile.titleAr), [
 		profile.profileCode,
 		profile.titleEn,
 		profile.titleAr
 	]);
+	const allSections = import_react$1.useMemo(() => getMedicalLibrarySections(), []);
+	const normalEntries = import_react$1.useMemo(() => MEDICAL_INTERPRETATION_LIBRARY.filter((e) => e.source === "normal_patterns"), []);
 	const cbcSuggestions = import_react$1.useMemo(() => isCbc ? evaluateCbcSuggestions(profile.parameters || [], patient) : [], [
 		isCbc,
 		profile.parameters,
@@ -55840,123 +57153,154 @@ var MedicalLibraryPicker = ({ profile, patient, onApply, variant = "light" }) =>
 		profile.parameters,
 		patient?.gender
 	]);
-	const availableEntries = import_react$1.useMemo(() => {
-		const baseList = showAllCatalog || primary.length === 0 ? MEDICAL_INTERPRETATION_LIBRARY : primary;
+	const filteredEntries = import_react$1.useMemo(() => {
+		let base = MEDICAL_INTERPRETATION_LIBRARY;
+		if (activeTab === "related" && primary.length > 0 && !searchQuery.trim() && selectedSection === "ALL") base = primary;
+		else if (activeTab === "normal_patterns") base = normalEntries;
+		if (selectedSection !== "ALL") base = base.filter((e) => e.sectionEn === selectedSection);
 		const q = searchQuery.trim().toLowerCase();
-		if (!q) return baseList;
-		return MEDICAL_INTERPRETATION_LIBRARY.filter((e) => e.conditionEn.toLowerCase().includes(q) || e.conditionAr.toLowerCase().includes(q) || e.sectionEn.toLowerCase().includes(q) || e.sectionAr.toLowerCase().includes(q) || e.suggestedComment.toLowerCase().includes(q) || e.typicalPattern.toLowerCase().includes(q) || e.recommendedInvestigations.some((r) => r.toLowerCase().includes(q)));
+		if (!q) return base;
+		return (activeTab === "normal_patterns" ? normalEntries : MEDICAL_INTERPRETATION_LIBRARY).filter((e) => {
+			if (selectedSection !== "ALL" && e.sectionEn !== selectedSection) return false;
+			return e.conditionEn.toLowerCase().includes(q) || e.conditionAr.toLowerCase().includes(q) || e.sectionEn.toLowerCase().includes(q) || e.sectionAr.toLowerCase().includes(q) || e.suggestedComment.toLowerCase().includes(q) || e.typicalPattern.toLowerCase().includes(q) || e.keywords.some((k) => k.toLowerCase().includes(q)) || e.recommendedInvestigations.some((r) => r.toLowerCase().includes(q));
+		});
 	}, [
-		showAllCatalog,
+		activeTab,
 		primary,
+		normalEntries,
+		selectedSection,
 		searchQuery
 	]);
+	const selectedEntries = import_react$1.useMemo(() => selectedIds.map((id) => MEDICAL_INTERPRETATION_LIBRARY.find((e) => e.id === id)).filter((e) => Boolean(e)), [selectedIds]);
 	const activeEntry = import_react$1.useMemo(() => {
-		if (selectedEntryId) return MEDICAL_INTERPRETATION_LIBRARY.find((e) => e.id === selectedEntryId);
-		if (cbcSuggestions.length > 0) return cbcSuggestions[0].entry;
-		return availableEntries[0] || primary[0] || MEDICAL_INTERPRETATION_LIBRARY[0];
+		if (previewEntryId) {
+			const found = MEDICAL_INTERPRETATION_LIBRARY.find((e) => e.id === previewEntryId);
+			if (found) return found;
+		}
+		if (cbcSuggestions.length > 0 && activeTab === "related") return cbcSuggestions[0].entry;
+		return filteredEntries[0] || primary[0] || MEDICAL_INTERPRETATION_LIBRARY[0];
 	}, [
-		selectedEntryId,
+		previewEntryId,
 		cbcSuggestions,
-		availableEntries,
+		activeTab,
+		filteredEntries,
 		primary
 	]);
-	const handleApplyEntry = (entry, mode) => {
-		const formatted = formatLibraryApplication(entry, profile, mode);
+	const toggleSelect = (id) => {
+		setSelectedIds((prev) => prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]);
+		setPreviewEntryId(id);
+	};
+	const handleApplyMultiple = (entriesToApply, mode) => {
+		if (entriesToApply.length === 0) return;
+		const formatted = formatMultipleLibraryApplications(entriesToApply, profile, mode);
 		const updates = {
 			interpretation: formatted.interpretation,
-			interpretations: [formatted.interpretation],
+			interpretations: formatted.interpretations,
 			comment: formatted.comment,
-			comments: [formatted.comment],
+			comments: formatted.comments,
 			recommendedTests: formatted.recommendedTests
 		};
-		if (entry.bloodFilmSuggestion && isCbc) {
-			const existingFilm = profile.bloodFilmFindings || {
-				rbcMorphology: "",
-				wbcMorphology: "",
-				plateletMorphology: ""
-			};
-			updates.bloodFilmFindings = {
-				...existingFilm,
-				rbcMorphology: entry.id.includes("leukocytosis") ? existingFilm.rbcMorphology : entry.bloodFilmSuggestion,
-				wbcMorphology: entry.id.includes("leukocytosis") ? entry.bloodFilmSuggestion : existingFilm.wbcMorphology
-			};
+		if (isCbc) {
+			const rbcFilmEntry = entriesToApply.find((e) => e.bloodFilmSuggestion && !e.id.includes("leukocytosis"));
+			const wbcFilmEntry = entriesToApply.find((e) => e.bloodFilmSuggestion && e.id.includes("leukocytosis"));
+			if (rbcFilmEntry || wbcFilmEntry) {
+				const existingFilm = profile.bloodFilmFindings || {
+					rbcMorphology: "",
+					wbcMorphology: "",
+					plateletMorphology: ""
+				};
+				updates.bloodFilmFindings = {
+					...existingFilm,
+					rbcMorphology: rbcFilmEntry?.bloodFilmSuggestion || existingFilm.rbcMorphology,
+					wbcMorphology: wbcFilmEntry?.bloodFilmSuggestion || existingFilm.wbcMorphology
+				};
+			}
 		}
 		onApply(updates);
-		setSelectedEntryId(entry.id);
-		setAppliedBanner(`✓ تم اعتماد التشخيص (${entry.conditionAr}) وإضافة ${entry.recommendedInvestigations.length} توصية متابعة`);
-		setTimeout(() => setAppliedBanner(""), 4e3);
+		setAppliedBanner(entriesToApply.length === 1 ? `تم اعتماد (${entriesToApply[0].conditionAr}) وإضافة ${entriesToApply[0].recommendedInvestigations.length} توصية متابعة` : `تم إدراج ${entriesToApply.length} تفسيرات طبية معتمدة و${formatted.recommendedTests.length} توصية متابعة بنجاح`);
+		setTimeout(() => setAppliedBanner(""), 4500);
 	};
 	const isDark = variant === "dark";
+	const sourceBadge = (entry) => {
+		if (entry.source === "normal_patterns") return /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+			className: "inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-600 text-white",
+			children: [/* @__PURE__ */ import_jsx_runtime.jsx(ShieldCheck, { className: "w-3 h-3" }), " نمط طبيعي"]
+		});
+		if (entry.source === "anemia_guide") return /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+			className: "text-[10px] font-bold px-2 py-0.5 rounded bg-rose-700 text-white",
+			children: "دليل الأنيميا"
+		});
+		return /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+			className: "text-[10px] font-bold px-2 py-0.5 rounded bg-sky-800 text-white",
+			children: "أمراض وتخصصات"
+		});
+	};
 	return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-		className: `rounded-xl border transition-all ${isDark ? "bg-slate-900/90 border-indigo-700/60 text-slate-100" : "bg-gradient-to-br from-indigo-50/80 via-white to-rose-50/50 border-indigo-200 text-slate-900"}`,
+		className: `rounded-xl border transition-all ${isDark ? "bg-slate-900/95 border-slate-700 text-slate-100" : "bg-slate-50 border-slate-300 text-slate-900"}`,
 		children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-			className: `px-4 py-3 flex flex-wrap items-center justify-between gap-2 ${isOpen ? isDark ? "border-b border-slate-700/80" : "border-b border-indigo-100" : ""}`,
+			className: `px-4 py-3 flex flex-wrap items-center justify-between gap-2 ${isOpen ? isDark ? "border-b border-slate-700/80" : "border-b border-slate-200 bg-white rounded-t-xl" : ""}`,
 			children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 				className: "flex items-center gap-2.5",
 				children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-					className: "w-8 h-8 rounded-lg bg-gradient-to-br from-indigo-600 to-rose-700 text-white flex items-center justify-center shrink-0 shadow-xs",
+					className: "w-8 h-8 rounded-lg bg-[#003b71] text-white flex items-center justify-center shrink-0",
 					children: /* @__PURE__ */ import_jsx_runtime.jsx(BookOpen, { className: "w-4 h-4" })
 				}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 					className: "flex items-center gap-2 flex-wrap",
-					children: [
-						/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-							className: `text-xs font-extrabold ${isDark ? "text-white" : "text-indigo-950"}`,
-							children: "المكتبة الطبية المعتمدة للتشخيص والتوصيات (RT LAB Medical Library)"
-						}),
-						primary.length > 0 && /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-							className: `text-[10px] font-bold px-2 py-0.5 rounded-full ${isDark ? "bg-indigo-500/20 text-indigo-300" : "bg-indigo-100 text-indigo-800"}`,
-							children: [primary.length, " حالة مرتبطة بهذا البروفايل"]
-						}),
-						cbcSuggestions.length > 0 && /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-							className: "text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-600 dark:text-amber-300 border border-amber-500/30",
-							children: [
-								"⚡ ",
-								cbcSuggestions.length,
-								" تشخيص مقترح تلقائياً للنتائج"
-							]
-						})
-					]
+					children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+						className: `text-xs font-bold ${isDark ? "text-white" : "text-[#003b71]"}`,
+						children: "المكتبة الطبية المرجعية (RT Lab Medical Library)"
+					}), /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+						className: `text-[11px] font-medium ${isDark ? "text-slate-400" : "text-slate-600"}`,
+						children: [
+							MEDICAL_INTERPRETATION_LIBRARY.length,
+							" حالة ونمط · ",
+							allSections.length,
+							" قسماً طبياً · ",
+							normalEntries.length,
+							" نمطاً طبيعياً"
+						]
+					})]
 				}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
-					className: `text-[11px] ${isDark ? "text-slate-400" : "text-slate-600"}`,
-					children: "اختر التشخيص المناسب لإدراج التعليق الطبي المعتمد + التحاليل المقترحة للتشخيص تلقائياً في التقرير"
+					className: `text-[11px] ${isDark ? "text-slate-400" : "text-slate-500"}`,
+					children: "يمكنك تحديد أكثر من تفسير طبي أو نمط طبيعي وإدراجها جميعاً داخل التقرير بصياغة المعامل العالمية"
 				})] })]
 			}), /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 				type: "button",
 				onClick: () => setIsOpen((prev) => !prev),
-				className: `flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold border cursor-pointer transition-colors ${isDark ? "bg-slate-800 hover:bg-slate-700 border-slate-600 text-slate-200" : "bg-white hover:bg-indigo-50 border-indigo-200 text-indigo-900"}`,
+				className: `flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold border cursor-pointer transition-colors whitespace-nowrap shrink-0 ${isDark ? "bg-slate-800 hover:bg-slate-700 border-slate-600 text-slate-200" : "bg-white hover:bg-slate-100 border-slate-300 text-[#003b71]"}`,
 				children: [isOpen ? /* @__PURE__ */ import_jsx_runtime.jsx(ChevronUp, { className: "w-3.5 h-3.5" }) : /* @__PURE__ */ import_jsx_runtime.jsx(ChevronDown, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: isOpen ? "طي المكتبة" : "فتح المكتبة الطبية والاختيار" })]
 			})]
 		}), isOpen && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 			className: "p-4 space-y-3.5",
 			children: [
 				isCbc && anemiaEval && /* @__PURE__ */ import_jsx_runtime.jsx("div", {
-					className: `rounded-lg p-3 border flex flex-wrap items-center justify-between gap-2 text-xs ${isDark ? "bg-slate-800/80 border-slate-700" : "bg-slate-900 text-white border-slate-800"}`,
+					className: "rounded-lg p-3 border bg-slate-900 text-white border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs",
 					children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 						className: "flex flex-wrap items-center gap-3",
 						children: [
 							/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-								className: "flex items-center gap-1.5 font-extrabold text-amber-300",
+								className: "flex items-center gap-1.5 font-bold text-amber-300",
 								children: [/* @__PURE__ */ import_jsx_runtime.jsx(Stethoscope, { className: "w-4 h-4" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "التصنيف السريري الآلي لصورة الدم:" })]
 							}),
 							/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-								className: "px-2 py-0.5 rounded bg-white/10 font-bold",
-								children: ["الشدة: ", anemiaEval.severityAr]
+								className: "text-slate-200",
+								children: ["الشدة: ", /* @__PURE__ */ import_jsx_runtime.jsx("strong", { children: anemiaEval.severityAr })]
 							}),
 							anemiaEval.mcvClass !== "Unknown" && /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-								className: "px-2 py-0.5 rounded bg-sky-500/20 text-sky-200 font-bold",
-								children: ["الحجم: ", anemiaEval.mcvClass]
+								className: "text-sky-200",
+								children: ["الحجم: ", /* @__PURE__ */ import_jsx_runtime.jsx("strong", { children: anemiaEval.mcvClass })]
 							}),
 							anemiaEval.mentzerIndex !== null && /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-								className: `px-2 py-0.5 rounded font-bold ${anemiaEval.mentzerIndex < 13 ? "bg-cyan-500/20 text-cyan-200" : "bg-rose-500/20 text-rose-200"}`,
-								children: ["Mentzer: ", anemiaEval.mentzerIndex]
+								className: anemiaEval.mentzerIndex < 13 ? "text-cyan-200 font-mono" : "text-rose-200 font-mono",
+								children: ["Mentzer: ", /* @__PURE__ */ import_jsx_runtime.jsx("strong", { children: anemiaEval.mentzerIndex })]
 							}),
 							anemiaEval.bandCells !== null && /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-								className: `px-2 py-0.5 rounded font-bold ${anemiaEval.isLeftShift ? "bg-red-500/30 text-red-200 border border-red-400/50" : "bg-emerald-500/20 text-emerald-200"}`,
+								className: anemiaEval.isLeftShift ? "text-red-300 font-bold" : "text-emerald-300",
 								children: [
 									"Band Cells: ",
 									anemiaEval.bandCells,
 									"% ",
-									anemiaEval.isLeftShift ? "⚠ Left Shift" : "✓ طبيعي"
+									anemiaEval.isLeftShift ? "(Left Shift)" : "(طبيعي)"
 								]
 							})
 						]
@@ -55965,18 +57309,18 @@ var MedicalLibraryPicker = ({ profile, patient, onApply, variant = "light" }) =>
 				isCbc && cbcSuggestions.length > 0 && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 					className: "space-y-1.5",
 					children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-						className: `text-[11px] font-extrabold flex items-center gap-1.5 ${isDark ? "text-amber-300" : "text-amber-800"}`,
-						children: [/* @__PURE__ */ import_jsx_runtime.jsx(Sparkles, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "الاحتمالات التشخيصية المقترحة بناءً على نتائج المريض المدخلة (اضغط للاختيار):" })]
+						className: `text-[11px] font-bold flex items-center gap-1.5 ${isDark ? "text-amber-300" : "text-amber-900"}`,
+						children: [/* @__PURE__ */ import_jsx_runtime.jsx(Sparkles, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "مقترحات تلقائية بناءً على نتائج المريض (اضغط للتحديد أو إلغاء التحديد):" })]
 					}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 						className: "flex flex-wrap gap-1.5",
 						children: cbcSuggestions.map((s) => {
-							const isSel = activeEntry?.id === s.entry.id;
+							const isChecked = selectedIds.includes(s.entry.id);
 							return /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 								type: "button",
-								onClick: () => setSelectedEntryId(s.entry.id),
-								className: `text-right px-2.5 py-1.5 rounded-lg border text-[11px] font-bold transition-all cursor-pointer flex items-center gap-1.5 ${isSel ? "bg-rose-700 text-white border-rose-600 shadow-xs" : isDark ? "bg-slate-800 hover:bg-slate-700 text-amber-200 border-amber-500/40" : "bg-amber-50 hover:bg-amber-100 text-amber-950 border-amber-300"}`,
+								onClick: () => toggleSelect(s.entry.id),
+								className: `text-right px-2.5 py-1.5 rounded-md border text-[11px] font-bold transition-colors cursor-pointer flex items-center gap-1.5 ${isChecked ? "bg-[#003b71] text-white border-[#003b71]" : isDark ? "bg-slate-800 hover:bg-slate-700 text-amber-200 border-amber-500/40" : "bg-amber-50 hover:bg-amber-100 text-amber-950 border-amber-300"}`,
 								children: [
-									/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: s.confidence === "High" ? "★" : "•" }),
+									isChecked ? /* @__PURE__ */ import_jsx_runtime.jsx(SquareCheckBig, { className: "w-3.5 h-3.5 shrink-0" }) : /* @__PURE__ */ import_jsx_runtime.jsx(Square, { className: "w-3.5 h-3.5 shrink-0 opacity-70" }),
 									/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: s.entry.conditionAr }),
 									/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
 										className: "opacity-75 text-[10px]",
@@ -55991,174 +57335,276 @@ var MedicalLibraryPicker = ({ profile, patient, onApply, variant = "light" }) =>
 						})
 					})]
 				}),
-				/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-					className: "grid grid-cols-1 md:grid-cols-12 gap-2.5 items-end",
+				selectedEntries.length > 0 && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+					className: `rounded-lg p-3 border space-y-2.5 ${isDark ? "bg-slate-800 border-sky-700" : "bg-white border-[#003b71]/30"}`,
 					children: [
 						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-							className: "md:col-span-7",
-							children: [/* @__PURE__ */ import_jsx_runtime.jsx("label", {
-								className: `block text-[11px] font-bold mb-1 ${isDark ? "text-slate-300" : "text-slate-700"}`,
-								children: "اختيار الحالة الطبية من المكتبة (الأمراض الشائعة والأنيميا):"
-							}), /* @__PURE__ */ import_jsx_runtime.jsxs("select", {
-								value: activeEntry?.id || "",
-								onChange: (e) => setSelectedEntryId(e.target.value),
-								className: `w-full text-xs font-bold rounded-lg p-2.5 border focus:outline-none focus:ring-2 focus:ring-indigo-500 cursor-pointer ${isDark ? "bg-slate-800 border-slate-600 text-white" : "bg-white border-indigo-300 text-slate-900"}`,
-								children: [
-									cbcSuggestions.length > 0 && /* @__PURE__ */ import_jsx_runtime.jsx("optgroup", {
-										label: "★ مقترح تلقائياً حسب نتائج CBC",
-										children: cbcSuggestions.map((s) => /* @__PURE__ */ import_jsx_runtime.jsxs("option", {
-											value: s.entry.id,
-											children: [
-												"★ ",
-												s.entry.conditionAr,
-												" — ",
-												s.entry.conditionEn
-											]
-										}, `sug-${s.entry.id}`))
-									}),
-									primary.length > 0 && /* @__PURE__ */ import_jsx_runtime.jsx("optgroup", {
-										label: `📋 الحالات المرتبطة بالبروفايل (${primary.length})`,
-										children: primary.map((e) => /* @__PURE__ */ import_jsx_runtime.jsxs("option", {
-											value: e.id,
-											children: [
-												"[",
-												e.sectionNumber,
-												"] ",
-												e.conditionAr,
-												" — ",
-												e.conditionEn
-											]
-										}, `pri-${e.id}`))
-									}),
-									(showAllCatalog || primary.length === 0) && others.length > 0 && /* @__PURE__ */ import_jsx_runtime.jsx("optgroup", {
-										label: `📚 باقي أقسام المكتبة الطبية (${others.length})`,
-										children: others.map((e) => /* @__PURE__ */ import_jsx_runtime.jsxs("option", {
-											value: e.id,
-											children: [
-												"[",
-												e.sectionNumber,
-												"] ",
-												e.conditionAr,
-												" — ",
-												e.conditionEn
-											]
-										}, `oth-${e.id}`))
-									})
-								]
-							})]
-						}),
-						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-							className: "md:col-span-3",
-							children: [/* @__PURE__ */ import_jsx_runtime.jsx("label", {
-								className: `block text-[11px] font-bold mb-1 ${isDark ? "text-slate-300" : "text-slate-700"}`,
-								children: "بحث سريع داخل المكتبة:"
-							}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-								className: "relative",
-								children: [/* @__PURE__ */ import_jsx_runtime.jsx(Search, { className: "w-3.5 h-3.5 absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400" }), /* @__PURE__ */ import_jsx_runtime.jsx("input", {
-									type: "text",
-									value: searchQuery,
-									onChange: (e) => {
-										setSearchQuery(e.target.value);
-										if (e.target.value.trim()) setShowAllCatalog(true);
-									},
-									placeholder: "مثال: Ferritin, Thalassemia, TSH...",
-									className: `w-full text-xs pr-8 pl-2.5 py-2.5 rounded-lg border focus:outline-none focus:ring-2 focus:ring-indigo-500 ${isDark ? "bg-slate-800 border-slate-600 text-white placeholder:text-slate-500" : "bg-white border-slate-300 text-slate-900"}`
-								})]
+							className: "flex flex-wrap items-center justify-between gap-2",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+								className: "flex items-center gap-2 text-xs font-bold text-[#003b71] dark:text-sky-300",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsx(ListChecks, { className: "w-4 h-4" }), /* @__PURE__ */ import_jsx_runtime.jsxs("span", { children: [
+									"التفسيرات المحددة للإدراج المتعدد (",
+									selectedEntries.length,
+									"):"
+								] })]
+							}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+								type: "button",
+								onClick: () => setSelectedIds([]),
+								className: "text-[11px] font-bold text-rose-600 hover:text-rose-800 cursor-pointer",
+								children: "مسح التحديد بالكامل"
 							})]
 						}),
 						/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-							className: "md:col-span-2",
-							children: /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+							className: "flex flex-wrap gap-1.5",
+							children: selectedEntries.map((item, idx) => /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+								className: `inline-flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-1 rounded border ${item.source === "normal_patterns" ? "bg-emerald-50 text-emerald-900 border-emerald-300" : "bg-sky-50 text-slate-900 border-sky-200"}`,
+								children: [
+									/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+										className: "font-mono text-[10px] opacity-70",
+										children: [idx + 1, "."]
+									}),
+									/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: item.conditionAr }),
+									/* @__PURE__ */ import_jsx_runtime.jsx("button", {
+										type: "button",
+										onClick: () => setSelectedIds((prev) => prev.filter((id) => id !== item.id)),
+										className: "text-slate-500 hover:text-rose-700 cursor-pointer",
+										"aria-label": `إزالة ${item.conditionAr}`,
+										children: /* @__PURE__ */ import_jsx_runtime.jsx(X, { className: "w-3 h-3" })
+									})
+								]
+							}, item.id))
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "flex flex-wrap items-center gap-2 pt-1.5 border-t border-slate-200/70",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 								type: "button",
-								onClick: () => setShowAllCatalog((prev) => !prev),
-								className: `w-full py-2.5 px-2.5 rounded-lg text-[11px] font-bold border cursor-pointer transition-colors ${showAllCatalog ? "bg-indigo-600 text-white border-indigo-500" : isDark ? "bg-slate-800 hover:bg-slate-700 text-slate-200 border-slate-600" : "bg-white hover:bg-slate-100 text-slate-700 border-slate-300"}`,
-								children: showAllCatalog ? "إظهار المرتبط فقط" : `كل المكتبة (${MEDICAL_INTERPRETATION_LIBRARY.length})`
-							})
+								onClick: () => handleApplyMultiple(selectedEntries, "append"),
+								className: "inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md bg-[#003b71] hover:bg-[#002d57] text-white text-xs font-bold cursor-pointer transition-colors",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsx(Plus, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ import_jsx_runtime.jsxs("span", { children: [
+									"إدراج المحدد (",
+									selectedEntries.length,
+									") بجانب التفسيرات الحالية"
+								] })]
+							}), /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+								type: "button",
+								onClick: () => handleApplyMultiple(selectedEntries, "replace"),
+								className: "inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md bg-rose-800 hover:bg-rose-900 text-white text-xs font-bold cursor-pointer transition-colors",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsx(CircleCheck, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ import_jsx_runtime.jsxs("span", { children: [
+									"استبدال التقرير بالمحدد (",
+									selectedEntries.length,
+									") فقط"
+								] })]
+							})]
 						})
 					]
 				}),
-				searchQuery.trim() && /* @__PURE__ */ import_jsx_runtime.jsx("div", {
-					className: "flex flex-wrap gap-1.5 max-h-24 overflow-y-auto p-2 rounded-lg border border-dashed border-indigo-400/50",
-					children: availableEntries.length > 0 ? availableEntries.map((e) => /* @__PURE__ */ import_jsx_runtime.jsx("button", {
-						type: "button",
-						onClick: () => setSelectedEntryId(e.id),
-						className: `text-[11px] px-2.5 py-1 rounded-md border font-bold cursor-pointer ${activeEntry?.id === e.id ? "bg-indigo-600 text-white border-indigo-500" : isDark ? "bg-slate-800 text-slate-200 border-slate-700 hover:bg-slate-700" : "bg-white text-slate-800 border-slate-300 hover:bg-indigo-50"}`,
-						children: e.conditionAr
-					}, e.id)) : /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-						className: "text-[11px] text-slate-400",
-						children: "لا توجد نتائج مطابقة للبحث."
+				/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+					className: "flex flex-wrap items-center gap-2",
+					children: [
+						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: `inline-flex items-center p-1 rounded-lg border ${isDark ? "bg-slate-800 border-slate-700" : "bg-white border-slate-300"}`,
+							children: [
+								/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+									type: "button",
+									onClick: () => {
+										setActiveTab("related");
+										setSelectedSection("ALL");
+									},
+									className: `px-3 py-1.5 text-[11px] font-bold rounded-md cursor-pointer transition-colors whitespace-nowrap shrink-0 ${activeTab === "related" ? "bg-[#003b71] text-white" : isDark ? "text-slate-300 hover:text-white" : "text-slate-700 hover:bg-slate-100"}`,
+									children: [
+										"المرتبط بالتحليل (",
+										primary.length,
+										")"
+									]
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+									type: "button",
+									onClick: () => {
+										setActiveTab("normal_patterns");
+										setSelectedSection("ALL");
+									},
+									className: `px-3 py-1.5 text-[11px] font-bold rounded-md cursor-pointer transition-colors whitespace-nowrap shrink-0 flex items-center gap-1 ${activeTab === "normal_patterns" ? "bg-emerald-700 text-white" : isDark ? "text-emerald-300 hover:text-white" : "text-emerald-800 hover:bg-emerald-50"}`,
+									children: [/* @__PURE__ */ import_jsx_runtime.jsx(ShieldCheck, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ import_jsx_runtime.jsxs("span", { children: [
+										"الأنماط الطبيعية (",
+										normalEntries.length,
+										")"
+									] })]
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+									type: "button",
+									onClick: () => {
+										setActiveTab("all");
+										setSelectedSection("ALL");
+									},
+									className: `px-3 py-1.5 text-[11px] font-bold rounded-md cursor-pointer transition-colors whitespace-nowrap shrink-0 flex items-center gap-1 ${activeTab === "all" ? "bg-[#003b71] text-white" : isDark ? "text-slate-300 hover:text-white" : "text-slate-700 hover:bg-slate-100"}`,
+									children: [/* @__PURE__ */ import_jsx_runtime.jsx(Layers, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ import_jsx_runtime.jsxs("span", { children: [
+										"كل المكتبة (",
+										MEDICAL_INTERPRETATION_LIBRARY.length,
+										")"
+									] })]
+								})
+							]
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsxs("select", {
+							value: selectedSection,
+							onChange: (e) => {
+								setSelectedSection(e.target.value);
+								if (e.target.value !== "ALL" && activeTab === "related") setActiveTab("all");
+							},
+							className: `text-[11px] font-bold rounded-lg px-2.5 py-2 border cursor-pointer ${isDark ? "bg-slate-800 border-slate-600 text-white" : "bg-white border-slate-300 text-slate-900"}`,
+							"aria-label": "تصفية حسب القسم الطبي",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsxs("option", {
+								value: "ALL",
+								children: [
+									"جميع الأقسام الطبية (",
+									allSections.length,
+									" قسماً)"
+								]
+							}), allSections.map((sec) => /* @__PURE__ */ import_jsx_runtime.jsxs("option", {
+								value: sec.sectionEn,
+								children: [
+									sec.sectionAr,
+									" (",
+									sec.count,
+									")"
+								]
+							}, sec.sectionEn))]
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "relative flex-1 min-w-[200px]",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx(Search, { className: "w-3.5 h-3.5 absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400" }), /* @__PURE__ */ import_jsx_runtime.jsx("input", {
+								type: "text",
+								value: searchQuery,
+								onChange: (e) => setSearchQuery(e.target.value),
+								placeholder: "بحث عن مرض، تحليل، أو نمط طبيعي...",
+								className: `w-full text-xs pr-8 pl-2.5 py-2 rounded-lg border focus:outline-none focus:ring-2 focus:ring-[#003b71]/30 ${isDark ? "bg-slate-800 border-slate-600 text-white placeholder:text-slate-500" : "bg-white border-slate-300 text-slate-900"}`
+							})]
+						})
+					]
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+					className: `grid grid-cols-1 md:grid-cols-2 gap-2 max-h-64 overflow-y-auto p-1 rounded-lg border ${isDark ? "bg-slate-950/50 border-slate-800" : "bg-white border-slate-200"}`,
+					children: filteredEntries.length > 0 ? filteredEntries.map((entry) => {
+						const isChecked = selectedIds.includes(entry.id);
+						const isPreview = activeEntry?.id === entry.id;
+						return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							onClick: () => toggleSelect(entry.id),
+							className: `p-2.5 rounded-lg border text-right cursor-pointer transition-colors flex items-start gap-2.5 ${isChecked ? isDark ? "bg-sky-950/60 border-sky-500 text-white" : "bg-sky-50 border-[#003b71] text-slate-900" : isPreview ? isDark ? "bg-slate-800 border-slate-600" : "bg-slate-50 border-slate-300" : isDark ? "bg-slate-900 border-slate-800 hover:bg-slate-800/80" : "bg-white border-slate-200 hover:bg-slate-50"}`,
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+								className: "pt-0.5 shrink-0",
+								children: isChecked ? /* @__PURE__ */ import_jsx_runtime.jsx(SquareCheckBig, { className: "w-4 h-4 text-[#003b71] dark:text-sky-400" }) : /* @__PURE__ */ import_jsx_runtime.jsx(Square, { className: "w-4 h-4 text-slate-400" })
+							}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+								className: "min-w-0 flex-1 space-y-0.5",
+								children: [
+									/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+										className: "flex items-center justify-between gap-1.5 flex-wrap",
+										children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+											className: "text-[11px] font-bold leading-snug",
+											children: entry.conditionAr
+										}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+											className: "font-mono text-[10px] text-slate-500 shrink-0",
+											children: entry.sectionNumber
+										})]
+									}),
+									/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+										className: "text-[10.5px] text-slate-500 truncate",
+										dir: "ltr",
+										children: [
+											entry.conditionEn,
+											" · ",
+											entry.sectionEn
+										]
+									}),
+									entry.source === "normal_patterns" && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+										className: "text-[10px] font-semibold text-emerald-700 dark:text-emerald-400 line-clamp-1",
+										dir: "ltr",
+										children: ["Normal: ", entry.typicalPattern]
+									})
+								]
+							})]
+						}, entry.id);
+					}) : /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+						className: "col-span-full py-6 text-center text-xs text-slate-500",
+						children: "لا توجد نتائج مطابقة للبحث أو القسم المحدد."
 					})
 				}),
 				activeEntry && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-					className: `rounded-xl p-3.5 border space-y-2.5 ${isDark ? "bg-slate-950/70 border-slate-700" : "bg-white border-indigo-200 shadow-xs"}`,
+					className: `rounded-lg p-3.5 border space-y-2.5 ${isDark ? "bg-slate-950/70 border-slate-700" : "bg-white border-slate-300"}`,
 					children: [
 						/* @__PURE__ */ import_jsx_runtime.jsx("div", {
 							className: "flex flex-wrap items-start justify-between gap-2",
-							children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-								className: "flex items-center gap-2 flex-wrap",
+							children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+								className: "space-y-1",
 								children: [
-									/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-										className: "text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-indigo-600 text-white",
+									/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+										className: "flex items-center gap-2 flex-wrap",
 										children: [
-											activeEntry.source === "anemia_guide" ? "دليل الأنيميا" : "الأمراض الشائعة",
-											" • ",
-											activeEntry.sectionNumber
+											sourceBadge(activeEntry),
+											/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+												className: "text-[10px] font-mono text-slate-500",
+												children: [
+													activeEntry.sectionNumber,
+													" · ",
+													activeEntry.sectionAr
+												]
+											}),
+											activeEntry.isCriticalEscalation && /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+												className: "inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded bg-red-700 text-white",
+												children: [/* @__PURE__ */ import_jsx_runtime.jsx(TriangleAlert, { className: "w-3 h-3" }), " تنبيه طبي عاجل"]
+											})
 										]
 									}),
 									/* @__PURE__ */ import_jsx_runtime.jsxs("h4", {
-										className: `text-xs font-black ${isDark ? "text-white" : "text-slate-900"}`,
+										className: `text-xs font-bold ${isDark ? "text-white" : "text-slate-900"}`,
 										children: [
 											activeEntry.conditionAr,
 											" — ",
 											/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-												className: "text-rose-600 dark:text-rose-400",
+												className: "text-[#003b71] dark:text-sky-400",
 												children: activeEntry.conditionEn
 											})
 										]
 									}),
-									activeEntry.isCriticalEscalation && /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-										className: "inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded bg-red-600 text-white",
-										children: [/* @__PURE__ */ import_jsx_runtime.jsx(TriangleAlert, { className: "w-3 h-3" }), " يستدعي تواصل وتبليغ عاجل"]
+									/* @__PURE__ */ import_jsx_runtime.jsxs("p", {
+										className: `text-[11px] ${isDark ? "text-slate-400" : "text-slate-600"}`,
+										dir: "ltr",
+										children: [
+											/* @__PURE__ */ import_jsx_runtime.jsx("strong", { children: activeEntry.source === "normal_patterns" ? "Expected Normal Pattern:" : "Typical Pattern:" }),
+											" ",
+											activeEntry.typicalPattern
+										]
 									})
 								]
-							}), /* @__PURE__ */ import_jsx_runtime.jsxs("p", {
-								className: `text-[11px] mt-1 ${isDark ? "text-slate-400" : "text-slate-600"}`,
-								dir: "ltr",
-								children: [
-									/* @__PURE__ */ import_jsx_runtime.jsx("strong", { children: "Typical pattern:" }),
-									" ",
-									activeEntry.typicalPattern
-								]
-							})] })
+							})
 						}),
 						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-							className: `p-2.5 rounded-lg border text-[11px] leading-relaxed ${isDark ? "bg-slate-900 border-slate-800 text-slate-200" : "bg-rose-50/70 border-rose-200 text-slate-800"}`,
+							className: `p-2.5 rounded border text-[11px] leading-relaxed ${activeEntry.source === "normal_patterns" ? isDark ? "bg-emerald-950/30 border-emerald-800 text-emerald-100" : "bg-emerald-50 border-emerald-200 text-emerald-950" : isDark ? "bg-slate-900 border-slate-700 text-slate-200" : "bg-slate-50 border-slate-200 text-slate-800"}`,
 							dir: "ltr",
 							children: [
 								/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-									className: "font-extrabold text-rose-700 dark:text-rose-300 mb-0.5",
-									children: "Suggested Laboratory Comment:"
+									className: "font-bold text-[#003b71] dark:text-sky-300 mb-0.5 text-[10.5px] uppercase tracking-wider",
+									children: "Mayo-Style Interpretive Comment"
 								}),
 								/* @__PURE__ */ import_jsx_runtime.jsx("div", { children: activeEntry.suggestedComment }),
 								activeEntry.interpretiveNote && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 									className: "mt-1 text-[10.5px] opacity-85 italic",
 									children: [
-										/* @__PURE__ */ import_jsx_runtime.jsx("strong", { children: "Interpretive note:" }),
+										/* @__PURE__ */ import_jsx_runtime.jsx("strong", { children: "Note:" }),
 										" ",
 										activeEntry.interpretiveNote
 									]
 								})
 							]
 						}),
-						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						activeEntry.recommendedInvestigations.length > 0 && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 							className: "space-y-1",
 							dir: "ltr",
 							children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-								className: `text-[11px] font-extrabold ${isDark ? "text-emerald-300" : "text-emerald-800"}`,
+								className: "text-[10.5px] font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider",
 								children: [
-									"Recommended Follow-Up Tests / Correlations (",
+									"Recommended Follow-Up / Correlations (",
 									activeEntry.recommendedInvestigations.length,
-									"):"
+									")"
 								]
 							}), /* @__PURE__ */ import_jsx_runtime.jsx("ul", {
 								className: `list-disc list-inside text-[11px] space-y-0.5 ${isDark ? "text-slate-300" : "text-slate-700"}`,
@@ -56166,22 +57612,22 @@ var MedicalLibraryPicker = ({ profile, patient, onApply, variant = "light" }) =>
 							})]
 						}),
 						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-							className: "flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-200/20",
+							className: "flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-200/70",
 							children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 								className: "flex flex-wrap gap-2",
 								children: [/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 									type: "button",
-									onClick: () => handleApplyEntry(activeEntry, "replace"),
-									className: "flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-gradient-to-r from-rose-700 to-indigo-700 hover:from-rose-600 hover:to-indigo-600 text-white text-xs font-extrabold shadow-sm cursor-pointer transition-all",
-									children: [/* @__PURE__ */ import_jsx_runtime.jsx(CircleCheck, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "اعتماد الكومنت + التحاليل المقترحة في التقرير" })]
+									onClick: () => handleApplyMultiple([activeEntry], "append"),
+									className: "flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-[#003b71] hover:bg-[#002d57] text-white text-xs font-bold cursor-pointer transition-colors",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsx(Plus, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "إضافة هذا التفسير بجانب الحالية" })]
 								}), /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 									type: "button",
-									onClick: () => handleApplyEntry(activeEntry, "append"),
-									className: `flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-bold border cursor-pointer transition-all ${isDark ? "bg-slate-800 hover:bg-slate-700 border-slate-600 text-slate-200" : "bg-slate-100 hover:bg-slate-200 border-slate-300 text-slate-800"}`,
-									children: [/* @__PURE__ */ import_jsx_runtime.jsx(Plus, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "+ إضافة على التعليقات والتحاليل الحالية" })]
+									onClick: () => handleApplyMultiple([activeEntry], "replace"),
+									className: `flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-bold border cursor-pointer transition-colors ${isDark ? "bg-slate-800 hover:bg-slate-700 border-slate-600 text-slate-200" : "bg-slate-100 hover:bg-slate-200 border-slate-300 text-slate-800"}`,
+									children: [/* @__PURE__ */ import_jsx_runtime.jsx(CircleCheck, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "استبدال التقرير بهذا التفسير" })]
 								})]
 							}), appliedBanner && /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-								className: "text-[11px] font-bold text-emerald-500",
+								className: "text-[11px] font-bold text-emerald-700 dark:text-emerald-400",
 								children: appliedBanner
 							})]
 						})
@@ -66852,8 +68298,8 @@ function encodeSlideMediaRels(layout) {
 	let fs;
 	let https;
 	const loadNodeDeps = isNode ? () => __awaiter(this, void 0, void 0, function* () {
-		({default: fs} = yield __vitePreload(() => import("./__vite-browser-external-BZzx1PM0.js").then((m) => /* @__PURE__ */ __toESM(m.default)), [], import.meta.url));
-		({default: https} = yield __vitePreload(() => import("./__vite-browser-external-BZzx1PM0.js").then((m) => /* @__PURE__ */ __toESM(m.default)), [], import.meta.url));
+		({default: fs} = yield __vitePreload(() => import("./__vite-browser-external-DIBYsPVM.js").then((m) => /* @__PURE__ */ __toESM(m.default)), [], import.meta.url));
+		({default: https} = yield __vitePreload(() => import("./__vite-browser-external-DIBYsPVM.js").then((m) => /* @__PURE__ */ __toESM(m.default)), [], import.meta.url));
 	}) : () => __awaiter(this, void 0, void 0, function* () {});
 	if (isNode) loadNodeDeps();
 	const imageProms = [];
@@ -68596,7 +70042,7 @@ var PptxGenJS = class {
 				outputType
 			});
 			if (isNode) {
-				const { promises: fs } = yield __vitePreload(() => import("./__vite-browser-external-BZzx1PM0.js").then((m) => /* @__PURE__ */ __toESM(m.default)), [], import.meta.url);
+				const { promises: fs } = yield __vitePreload(() => import("./__vite-browser-external-DIBYsPVM.js").then((m) => /* @__PURE__ */ __toESM(m.default)), [], import.meta.url);
 				const { writeFile } = fs;
 				yield writeFile(fileName, data);
 				return fileName;
@@ -68743,11 +70189,11 @@ async function buildReportPDFBlob(report, labInfo, showVisualChart = true, rende
 		}
 	};
 	const { default: html2canvas } = await __vitePreload(async () => {
-		const { default: html2canvas } = await import("./html2canvas-BoTlk9pR.js").then((m) => /* @__PURE__ */ __toESM(m.default, 1));
+		const { default: html2canvas } = await import("./html2canvas-DrKMZmD-.js").then((m) => /* @__PURE__ */ __toESM(m.default, 1));
 		return { default: html2canvas };
 	}, [], import.meta.url);
 	const { default: jsPDF } = await __vitePreload(async () => {
-		const { default: jsPDF } = await import("./jspdf.es.min-T-8ozWCg.js");
+		const { default: jsPDF } = await import("./jspdf.es.min-CGVDLDWK.js");
 		return { default: jsPDF };
 	}, [], import.meta.url);
 	const host = document.createElement("div");
@@ -69235,7 +70681,7 @@ async function exportReportToPPTX(report, labInfo, showVisualChart = true) {
 	pptx.layout = "A4_PORTRAIT";
 	const labName = latin(labInfo?.labNameEn, "RT Diagnostic Laboratories");
 	const supervision = latin(labInfo?.supervisionEn, "Kasr Al Ainy Faculty of Medicine Consultants");
-	const address = latin(labInfo?.mainAddress, "Behteem Square, El-Ezaby Tower, 3rd Floor, Shubra El-Kheima");
+	const address = latin(labInfo?.mainAddress, "El-Mesaha Square, King Faisal St., Giza, Egypt");
 	const phone = [labInfo?.phone, labInfo?.hotline].filter(Boolean).join("  |  ");
 	pptx.author = labName;
 	pptx.company = labName;
@@ -70801,7 +72247,7 @@ var LabInfoEditModal = ({ isOpen, onClose, labInfo, onUpdateLabInfo, staffSignat
 			hotline: "01100874444",
 			phone: "01013242777",
 			whatsapp: "01100046841",
-			mainAddress: "ميدان بهتيم برج صيدليه العزبى الدور الثالث امام الأسانسير شبرا الخيمه",
+			mainAddress: "ميدان المساحة شارع الملك فيصل",
 			instapay: "01100874444 @instapay",
 			vodafoneCash: "01124485444",
 			logoDataUrl: ""
@@ -71213,7 +72659,7 @@ var LabInfoEditModal = ({ isOpen, onClose, labInfo, onUpdateLabInfo, staffSignat
 					children: [/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 						onClick: handleResetToDefault,
 						className: "px-3 py-2 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition flex items-center gap-1.5",
-						children: [/* @__PURE__ */ import_jsx_runtime.jsx(RefreshCw, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "استعادة البيانات الافتراضية (بهتيم / قصر العيني)" })]
+						children: [/* @__PURE__ */ import_jsx_runtime.jsx(RefreshCw, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "استعادة البيانات الافتراضية (ميدان المساحة - شارع الملك فيصل)" })]
 					}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 						className: "flex items-center gap-3",
 						children: [/* @__PURE__ */ import_jsx_runtime.jsx("button", {
@@ -72105,7 +73551,7 @@ var InvoicePrintModal = ({ invoice: propInvoice, onClose }) => {
 		hotline: contextLabInfo?.hotline || branchObj?.phones?.[0] || "01100874444",
 		phone: contextLabInfo?.phone || branchObj?.phones?.[1] || "01013242777",
 		whatsapp: contextLabInfo?.whatsapp || branchObj?.whatsapp || "01100046841",
-		mainAddress: contextLabInfo?.mainAddress || branchObj?.address || "ميدان بهتيم برج صيدليه العزبى الدور الثالث امام الأسانسير شبرا الخيمه",
+		mainAddress: contextLabInfo?.mainAddress || branchObj?.address || "ميدان المساحة شارع الملك فيصل",
 		instapay: contextLabInfo?.instapay || "01100874444 @instapay",
 		vodafoneCash: contextLabInfo?.vodafoneCash || "01124485444"
 	};
@@ -72229,7 +73675,7 @@ var InvoicePrintModal = ({ invoice: propInvoice, onClose }) => {
 		referringDoctor: invoice.referringDoctor || "طلب فحص ذاتي (Self-Request)",
 		sampleDateFormatted,
 		reportingDateFormatted: matchingReport?.patient?.reportingDate ? new Date(matchingReport.patient.reportingDate).toLocaleDateString("en-GB") : "خلال 24 ساعة",
-		branchName: branchObj?.nameAr || invoice.branch || "الفرع الرئيسي - بهتيم",
+		branchName: branchObj?.nameAr || invoice.branch || "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل",
 		representativeLabel: invoice.isHomeVisit || invoice.bookingType === "home_visit" ? "مندوب الزيارة المنزلية" : "مندوب استقبال الفرع",
 		representativeName: repName,
 		items: (invoice.tests || []).map((t) => ({
@@ -76246,7 +77692,7 @@ var LoyaltyModule = () => {
 	const resolvedHotline = labInfo?.hotline || "01100874444";
 	const resolvedPhone = labInfo?.phone || "01013242777";
 	const resolvedWhatsapp = labInfo?.whatsapp || "01100046841";
-	const resolvedAddress = labInfo?.mainAddress || "ميدان بهتيم برج صيدليه العزبى الدور الثالث امام الأسانسير شبرا الخيمه";
+	const resolvedAddress = labInfo?.mainAddress || "ميدان المساحة شارع الملك فيصل";
 	const resolvedPhonesDisplay = [resolvedHotline, resolvedPhone].filter(Boolean).join(" / ");
 	const currentTier = activeProfile ? resolveProfileTier(activeProfile, loyaltyConfig) : "Silver";
 	const tierPalette = getTierPalette(currentTier);
@@ -81227,7 +82673,7 @@ function formatTimeArabic(time24) {
 var AppointmentsModule = () => {
 	const { appointments, addAppointment, updateAppointment, deleteAppointment, confirmAndActivateAppointment, currentUser, labInfo, facilities, setActiveTab, setSelectedReportId } = useApp();
 	const canSchedule = currentUser?.role === "admin_ceo" || currentUser?.role === "receptionist";
-	const defaultBranch = facilities?.[0]?.nameAr || "الفرع الرئيسي — القصر العيني";
+	const defaultBranch = facilities?.[0]?.nameAr || "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل";
 	const [search, setSearch] = import_react$1.useState("");
 	const [filterType, setFilterType] = import_react$1.useState("all");
 	const [filterStatus, setFilterStatus] = import_react$1.useState("all");
@@ -84230,9 +85676,9 @@ var PWAInstallModal = ({ isOpen, onClose }) => {
 					/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 						className: "flex items-center gap-3 p-3 bg-gradient-to-r from-rose-50 to-amber-50 border border-rose-200 rounded-xl",
 						children: [/* @__PURE__ */ import_jsx_runtime.jsx("img", {
-							src: `./icon.svg`,
-							alt: "RT Lab 2027 App Icon",
-							className: "w-12 h-12 rounded-xl border-2 border-amber-400 shadow-md shrink-0 bg-slate-950"
+							src: `./pwa-192x192.png`,
+							alt: "RT Labs Yacoub Official App Icon",
+							className: "w-12 h-12 rounded-xl border-2 border-amber-400 shadow-md shrink-0 bg-slate-950 object-cover"
 						}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 							className: "text-xs font-extrabold text-slate-900 flex items-center gap-1.5",
 							children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "أيقونة منظومة معامل RT 2027 الموحدة" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
@@ -88935,7 +90381,7 @@ var PatientInvoiceModal = ({ isOpen, onClose, report: propReport, onUpdateReport
 		hotline: contextLabInfo?.hotline || "01100874444",
 		phone: contextLabInfo?.phone || "01013242777",
 		whatsapp: contextLabInfo?.whatsapp || "01100046841",
-		mainAddress: contextLabInfo?.mainAddress || "ميدان بهتيم برج صيدليه العزبى الدور الثالث امام الأسانسير شبرا الخيمه",
+		mainAddress: contextLabInfo?.mainAddress || "ميدان المساحة شارع الملك فيصل",
 		instapay: contextLabInfo?.instapay || "01100874444 @instapay",
 		vodafoneCash: contextLabInfo?.vodafoneCash || "01124485444"
 	};
@@ -89173,7 +90619,7 @@ var PatientInvoiceModal = ({ isOpen, onClose, report: propReport, onUpdateReport
 		referringDoctor: p.referringDoctorName || "طلب فحص ذاتي (Self-Request)",
 		sampleDateFormatted,
 		reportingDateFormatted,
-		branchName: p.branchName || linkedInvoice?.branchName || linkedInvoice?.branch || "الفرع الرئيسي - بهتيم",
+		branchName: p.branchName || linkedInvoice?.branchName || linkedInvoice?.branch || "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل",
 		representativeLabel: isHomeVisitFlag ? "مندوب الزيارة المنزلية" : "مندوب استقبال الفرع",
 		representativeName: repName,
 		items,
@@ -89657,7 +91103,7 @@ var PatientInvoiceModal = ({ isOpen, onClose, report: propReport, onUpdateReport
 											/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
 												className: "text-slate-500",
 												children: "الفرع: "
-											}), /* @__PURE__ */ import_jsx_runtime.jsx("strong", { children: p.branchName || linkedInvoice?.branchName || "الفرع الرئيسي - بهتيم" })] }),
+											}), /* @__PURE__ */ import_jsx_runtime.jsx("strong", { children: p.branchName || linkedInvoice?.branchName || "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل" })] }),
 											repName && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 												className: "sm:col-span-2 pt-1 border-t border-slate-200/70",
 												children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
@@ -90137,7 +91583,7 @@ var PatientInvoiceModal = ({ isOpen, onClose, report: propReport, onUpdateReport
 											}),
 											/* @__PURE__ */ import_jsx_runtime.jsx("div", {
 												className: "text-[10px] text-slate-400",
-												children: p.branchName || "فرع بهتيم الرئيسي"
+												children: p.branchName || "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل"
 											})
 										] }),
 										/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
@@ -91560,11 +93006,11 @@ var PatientSheetModal = () => {
 		try {
 			setIsExportingPdf(true);
 			const { default: html2canvas } = await __vitePreload(async () => {
-				const { default: html2canvas } = await import("./html2canvas-BoTlk9pR.js").then((m) => /* @__PURE__ */ __toESM(m.default, 1));
+				const { default: html2canvas } = await import("./html2canvas-DrKMZmD-.js").then((m) => /* @__PURE__ */ __toESM(m.default, 1));
 				return { default: html2canvas };
 			}, [], import.meta.url);
 			const { default: jsPDF } = await __vitePreload(async () => {
-				const { default: jsPDF } = await import("./jspdf.es.min-T-8ozWCg.js");
+				const { default: jsPDF } = await import("./jspdf.es.min-CGVDLDWK.js");
 				return { default: jsPDF };
 			}, [], import.meta.url);
 			const targetEl = previewRef.current.querySelector(".ps-sheet");
