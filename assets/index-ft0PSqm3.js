@@ -18466,7 +18466,7 @@ var RT_LOGO_DARK_SRC = "./assets/aistudio/image_7ebc8c58.png";
 /** Canonical, locked Main Branch identity across the entire RT Lab 2027 system */
 var OFFICIAL_MAIN_ADDRESS_AR = "ميدان المساحة شارع الملك فيصل";
 var OFFICIAL_MAIN_BRANCH_NAME_AR = "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل";
-var OFFICIAL_MAIN_BRANCH_NAME_EN = "Main Branch - El-Mesaha Square, King Faisal St.";
+var OFFICIAL_MAIN_BRANCH_NAME_EN = "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل";
 var OFFICIAL_MAIN_CITY_AR = "الجيزة - شارع الملك فيصل";
 var LEGACY_ADDRESS_REGEX = /بهتيم|العزبى|العزبي|برج صيدلي|behteem|el-ezaby|ezaby|shubra el-kheima|شبرا الخيمه|شبرا الخيمة/i;
 function isLegacyMainAddress(addr) {
@@ -23137,7 +23137,7 @@ var INITIAL_FACILITIES = [
 	{
 		id: "branch-behteem",
 		nameAr: "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل",
-		nameEn: "Main Branch - El-Mesaha Square, King Faisal St.",
+		nameEn: "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل",
 		branchCode: "MAIN-01",
 		address: "ميدان المساحة شارع الملك فيصل",
 		city: "الجيزة - شارع الملك فيصل",
@@ -43335,7 +43335,7 @@ function buildInvoicePrintDocumentHTML(payload) {
 }
 async function renderInvoiceCanvas(payload) {
 	const { default: html2canvas } = await __vitePreload(async () => {
-		const { default: html2canvas } = await import("./html2canvas-DrKMZmD-.js").then((m) => /* @__PURE__ */ __toESM(m.default, 1));
+		const { default: html2canvas } = await import("./html2canvas-Dh1WQk4Q.js").then((m) => /* @__PURE__ */ __toESM(m.default, 1));
 		return { default: html2canvas };
 	}, [], import.meta.url);
 	try {
@@ -43388,7 +43388,7 @@ async function exportInvoiceAsPNG(payload, skipDownload = false) {
 async function exportInvoiceAsPDF(payload) {
 	const canvas = await renderInvoiceCanvas(payload);
 	const { default: jsPDF } = await __vitePreload(async () => {
-		const { default: jsPDF } = await import("./jspdf.es.min-CGVDLDWK.js");
+		const { default: jsPDF } = await import("./jspdf.es.min-2g2_D3Nm.js");
 		return { default: jsPDF };
 	}, [], import.meta.url);
 	const imgData = canvas.toDataURL("image/jpeg", .96);
@@ -43748,8 +43748,8 @@ function latin(input, fallback = "") {
 	const raw = String(input);
 	if (!raw.trim()) return fallback;
 	const trimmedSingle = raw.trim();
-	if (/ميدان المساح[ةه]|شارع الملك فيصل|الملك فيصل/i.test(trimmedSingle)) return "El-Mesaha Square, King Faisal St., Giza, Egypt";
-	if (/بهتيم|العزب[ىي]|برج صيدلي|شبرا الخيم[ةه]/i.test(trimmedSingle)) return "El-Mesaha Square, King Faisal St., Giza, Egypt";
+	if (/ميدان المساح[ةه]|شارع الملك فيصل|الملك فيصل/i.test(trimmedSingle)) return OFFICIAL_MAIN_ADDRESS_AR;
+	if (/بهتيم|العزب[ىي]|برج صيدلي|شبرا الخيم[ةه]/i.test(trimmedSingle)) return OFFICIAL_MAIN_ADDRESS_AR;
 	if (KNOWN[trimmedSingle]) return KNOWN[trimmedSingle];
 	if (KNOWN_STAFF_MAP[trimmedSingle]) return KNOWN_STAFF_MAP[trimmedSingle];
 	const lines = raw.split(/\r?\n/).map((line) => {
@@ -45550,7 +45550,7 @@ function pageHtml(report, profile, idx, total, lab, showVisualChart = true) {
 	const p = report.patient;
 	const labName = latin(lab?.labNameEn, "RT Diagnostic Laboratories");
 	const supervision = latin(lab?.supervisionEn, "Kasr Al Ainy Faculty of Medicine Consultants");
-	const address = latin(lab?.mainAddress, "El-Mesaha Square, King Faisal St., Giza, Egypt");
+	const address = resolveLockedMainAddress(lab?.mainAddress);
 	const phone = [lab?.phone, lab?.hotline].filter(Boolean).join("  |  ");
 	const doctor = p.referringDoctorTitle === "Herself" || p.referringDoctorTitle === "Himself" ? "Self request" : latin(`${p.referringDoctorTitle || ""} ${p.referringDoctorName || ""}`, "Self request");
 	const diagnosis = latin(p.clinicalDiagnosis || p.clinicalHistory || "");
@@ -45695,7 +45695,7 @@ function pageHtml(report, profile, idx, total, lab, showVisualChart = true) {
         </div>
       </div>
       <div class="rt-contact">
-        <div>${esc$1(address)}</div>
+        <div dir="rtl" style="font-family:'IBM Plex Sans Arabic','Cairo',sans-serif;font-weight:700;color:#0f172a;font-size:10px;">${esc$1(address)}</div>
         ${phone ? `<div><strong>Emergency Tel:</strong> ${esc$1(phone)}</div>` : ""}
         <div><strong>Accreditation:</strong> ISO 15189 Aligned</div>
       </div>
@@ -45913,7 +45913,7 @@ function buildCombinedPackagePageHtml(report, groupProfiles, idx, total, lab, sh
 	const p = report.patient;
 	const labName = latin(lab?.labNameEn, "RT DIAGNOSTIC LABORATORIES");
 	const supervision = latin(lab?.supervisionEn, "Kasr Al Ainy Faculty of Medicine Consultants");
-	const address = latin(lab?.mainAddress, "El-Mesaha Square, King Faisal St., Giza, Egypt");
+	const address = resolveLockedMainAddress(lab?.mainAddress);
 	const phone = lab?.hotline || lab?.phone || "";
 	const doctor = p.referringDoctorTitle === "Herself" || p.referringDoctorTitle === "Himself" ? "Self-Request" : latin(`${p.referringDoctorTitle || ""} ${p.referringDoctorName || ""}`.trim(), "General Request");
 	const diagnosis = latin(p.clinicalDiagnosis, "");
@@ -45942,7 +45942,7 @@ function buildCombinedPackagePageHtml(report, groupProfiles, idx, total, lab, sh
           </div>
         </div>
         <div class="rt-contact">
-          <div>${esc$1(address)}</div>
+          <div dir="rtl" style="font-family:'IBM Plex Sans Arabic','Cairo',sans-serif;font-weight:700;color:#0f172a;font-size:10px;">${esc$1(address)}</div>
           ${phone ? `<div><strong>Emergency Tel:</strong> ${esc$1(phone)}</div>` : ""}
           <div><strong>Accreditation:</strong> ISO 15189 Aligned</div>
         </div>
@@ -68298,8 +68298,8 @@ function encodeSlideMediaRels(layout) {
 	let fs;
 	let https;
 	const loadNodeDeps = isNode ? () => __awaiter(this, void 0, void 0, function* () {
-		({default: fs} = yield __vitePreload(() => import("./__vite-browser-external-DIBYsPVM.js").then((m) => /* @__PURE__ */ __toESM(m.default)), [], import.meta.url));
-		({default: https} = yield __vitePreload(() => import("./__vite-browser-external-DIBYsPVM.js").then((m) => /* @__PURE__ */ __toESM(m.default)), [], import.meta.url));
+		({default: fs} = yield __vitePreload(() => import("./__vite-browser-external-s8IBYG_M.js").then((m) => /* @__PURE__ */ __toESM(m.default)), [], import.meta.url));
+		({default: https} = yield __vitePreload(() => import("./__vite-browser-external-s8IBYG_M.js").then((m) => /* @__PURE__ */ __toESM(m.default)), [], import.meta.url));
 	}) : () => __awaiter(this, void 0, void 0, function* () {});
 	if (isNode) loadNodeDeps();
 	const imageProms = [];
@@ -70042,7 +70042,7 @@ var PptxGenJS = class {
 				outputType
 			});
 			if (isNode) {
-				const { promises: fs } = yield __vitePreload(() => import("./__vite-browser-external-DIBYsPVM.js").then((m) => /* @__PURE__ */ __toESM(m.default)), [], import.meta.url);
+				const { promises: fs } = yield __vitePreload(() => import("./__vite-browser-external-s8IBYG_M.js").then((m) => /* @__PURE__ */ __toESM(m.default)), [], import.meta.url);
 				const { writeFile } = fs;
 				yield writeFile(fileName, data);
 				return fileName;
@@ -70189,11 +70189,11 @@ async function buildReportPDFBlob(report, labInfo, showVisualChart = true, rende
 		}
 	};
 	const { default: html2canvas } = await __vitePreload(async () => {
-		const { default: html2canvas } = await import("./html2canvas-DrKMZmD-.js").then((m) => /* @__PURE__ */ __toESM(m.default, 1));
+		const { default: html2canvas } = await import("./html2canvas-Dh1WQk4Q.js").then((m) => /* @__PURE__ */ __toESM(m.default, 1));
 		return { default: html2canvas };
 	}, [], import.meta.url);
 	const { default: jsPDF } = await __vitePreload(async () => {
-		const { default: jsPDF } = await import("./jspdf.es.min-CGVDLDWK.js");
+		const { default: jsPDF } = await import("./jspdf.es.min-2g2_D3Nm.js");
 		return { default: jsPDF };
 	}, [], import.meta.url);
 	const host = document.createElement("div");
@@ -70681,7 +70681,7 @@ async function exportReportToPPTX(report, labInfo, showVisualChart = true) {
 	pptx.layout = "A4_PORTRAIT";
 	const labName = latin(labInfo?.labNameEn, "RT Diagnostic Laboratories");
 	const supervision = latin(labInfo?.supervisionEn, "Kasr Al Ainy Faculty of Medicine Consultants");
-	const address = latin(labInfo?.mainAddress, "El-Mesaha Square, King Faisal St., Giza, Egypt");
+	const address = resolveLockedMainAddress(labInfo?.mainAddress);
 	const phone = [labInfo?.phone, labInfo?.hotline].filter(Boolean).join("  |  ");
 	pptx.author = labName;
 	pptx.company = labName;
@@ -70787,8 +70787,10 @@ async function exportReportToPPTX(report, labInfo, showVisualChart = true) {
 			{
 				text: `${address}\n`,
 				options: {
-					fontSize: 7.3,
-					color: MUTED
+					fontSize: 7.8,
+					color: "0f172a",
+					bold: true,
+					rtlMode: true
 				}
 			},
 			...phone ? [{
@@ -93006,11 +93008,11 @@ var PatientSheetModal = () => {
 		try {
 			setIsExportingPdf(true);
 			const { default: html2canvas } = await __vitePreload(async () => {
-				const { default: html2canvas } = await import("./html2canvas-DrKMZmD-.js").then((m) => /* @__PURE__ */ __toESM(m.default, 1));
+				const { default: html2canvas } = await import("./html2canvas-Dh1WQk4Q.js").then((m) => /* @__PURE__ */ __toESM(m.default, 1));
 				return { default: html2canvas };
 			}, [], import.meta.url);
 			const { default: jsPDF } = await __vitePreload(async () => {
-				const { default: jsPDF } = await import("./jspdf.es.min-CGVDLDWK.js");
+				const { default: jsPDF } = await import("./jspdf.es.min-2g2_D3Nm.js");
 				return { default: jsPDF };
 			}, [], import.meta.url);
 			const targetEl = previewRef.current.querySelector(".ps-sheet");
