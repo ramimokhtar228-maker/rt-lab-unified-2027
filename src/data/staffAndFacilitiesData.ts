@@ -29,7 +29,7 @@ export const INITIAL_FACILITIES: LabFacility[] = SEED_FACILITIES || [
   {
     id: "branch-behteem",
     nameAr: "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل",
-    nameEn: "Main Branch - El-Mesaha Square, King Faisal St.",
+    nameEn: "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل",
     branchCode: "MAIN-01",
     address: "ميدان المساحة شارع الملك فيصل",
     city: "الجيزة - شارع الملك فيصل",

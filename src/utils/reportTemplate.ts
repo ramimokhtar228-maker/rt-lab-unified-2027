@@ -9,7 +9,7 @@ import { isDfiProfile, extractDfiData, generateDfiSvgChart, generateDfiProtocolH
 import { resolveHandwrittenSignatureSrc } from '../assets/signatureImages';
 import { buildInvoiceMarkup } from './invoiceExporter';
 import { buildReportInvoicePayload, type ReportRenderOptions } from './reportInvoiceBuilder';
-import { getRtLogoHtml } from './rtLogoAssets';
+import { getRtLogoHtml, OFFICIAL_MAIN_ADDRESS_AR, resolveLockedMainAddress } from './rtLogoAssets';
 
 export type { ReportRenderOptions };
 
@@ -207,10 +207,10 @@ export function latin(input?: string | null, fallback = ''): string {
   if (!raw.trim()) return fallback;
   const trimmedSingle = raw.trim();
   if (/ميدان المساح[ةه]|شارع الملك فيصل|الملك فيصل/i.test(trimmedSingle)) {
-    return 'El-Mesaha Square, King Faisal St., Giza, Egypt';
+    return OFFICIAL_MAIN_ADDRESS_AR;
   }
   if (/بهتيم|العزب[ىي]|برج صيدلي|شبرا الخيم[ةه]/i.test(trimmedSingle)) {
-    return 'El-Mesaha Square, King Faisal St., Giza, Egypt';
+    return OFFICIAL_MAIN_ADDRESS_AR;
   }
   if (KNOWN[trimmedSingle]) return KNOWN[trimmedSingle];
   if (KNOWN_STAFF_MAP[trimmedSingle]) return KNOWN_STAFF_MAP[trimmedSingle];
@@ -2175,7 +2175,7 @@ function pageHtml(report: LabReport, profile: TestProfile, idx: number, total: n
   const p = report.patient;
   const labName = latin(lab?.labNameEn, 'RT Diagnostic Laboratories');
   const supervision = latin(lab?.supervisionEn, 'Kasr Al Ainy Faculty of Medicine Consultants');
-  const address = latin(lab?.mainAddress, 'El-Mesaha Square, King Faisal St., Giza, Egypt');
+  const address = resolveLockedMainAddress(lab?.mainAddress);
   const phone = [lab?.phone, lab?.hotline].filter(Boolean).join('  |  ');
   const doctor =
     p.referringDoctorTitle === 'Herself' || p.referringDoctorTitle === 'Himself'
@@ -2389,7 +2389,7 @@ function pageHtml(report: LabReport, profile: TestProfile, idx: number, total: n
         </div>
       </div>
       <div class="rt-contact">
-        <div>${esc(address)}</div>
+        <div dir="rtl" style="font-family:'IBM Plex Sans Arabic','Cairo',sans-serif;font-weight:700;color:#0f172a;font-size:10px;">${esc(address)}</div>
         ${phone ? `<div><strong>Emergency Tel:</strong> ${esc(phone)}</div>` : ''}
         <div><strong>Accreditation:</strong> ISO 15189 Aligned</div>
       </div>
@@ -2664,7 +2664,7 @@ function buildCombinedPackagePageHtml(
   const p = report.patient;
   const labName = latin(lab?.labNameEn, 'RT DIAGNOSTIC LABORATORIES');
   const supervision = latin(lab?.supervisionEn, 'Kasr Al Ainy Faculty of Medicine Consultants');
-  const address = latin(lab?.mainAddress, 'El-Mesaha Square, King Faisal St., Giza, Egypt');
+  const address = resolveLockedMainAddress(lab?.mainAddress);
   const phone = lab?.hotline || lab?.phone || '';
   const doctor =
     p.referringDoctorTitle === 'Herself' || p.referringDoctorTitle === 'Himself'
@@ -2705,7 +2705,7 @@ function buildCombinedPackagePageHtml(
           </div>
         </div>
         <div class="rt-contact">
-          <div>${esc(address)}</div>
+          <div dir="rtl" style="font-family:'IBM Plex Sans Arabic','Cairo',sans-serif;font-weight:700;color:#0f172a;font-size:10px;">${esc(address)}</div>
           ${phone ? `<div><strong>Emergency Tel:</strong> ${esc(phone)}</div>` : ''}
           <div><strong>Accreditation:</strong> ISO 15189 Aligned</div>
         </div>

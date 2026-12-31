@@ -21,7 +21,7 @@ import {
   resolveActiveSignatureBlocks
 } from './reportTemplate';
 import { reportFileName } from './pdfExport';
-import { buildNewRtLogoSvg, getRtLogoDataUrl } from './rtLogoAssets';
+import { buildNewRtLogoSvg, getRtLogoDataUrl, resolveLockedMainAddress } from './rtLogoAssets';
 
 const RED = '881337';
 const RED_DARK = '4C0519';
@@ -328,7 +328,7 @@ export async function exportReportToPPTX(
 
   const labName = latin(labInfo?.labNameEn, 'RT Diagnostic Laboratories');
   const supervision = latin(labInfo?.supervisionEn, 'Kasr Al Ainy Faculty of Medicine Consultants');
-  const address = latin(labInfo?.mainAddress, 'El-Mesaha Square, King Faisal St., Giza, Egypt');
+  const address = resolveLockedMainAddress(labInfo?.mainAddress);
   const phone = [labInfo?.phone, labInfo?.hotline].filter(Boolean).join('  |  ');
 
   pptx.author = labName;
@@ -414,7 +414,7 @@ export async function exportReportToPPTX(
     });
 
     const contactLines: any[] = [
-      { text: `${address}\n`, options: { fontSize: 7.3, color: MUTED } },
+      { text: `${address}\n`, options: { fontSize: 7.8, color: '0f172a', bold: true, rtlMode: true } },
       ...(phone ? [
         { text: 'Emergency Tel: ', options: { fontSize: 7.3, bold: true, color: NAVY } },
         { text: `${phone}\n`, options: { fontSize: 7.3, color: MUTED } }

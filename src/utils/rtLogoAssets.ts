@@ -6,9 +6,9 @@ export const RT_LOGO_PWA_SRC = './pwa-192x192.png';
 
 /** Canonical, locked Main Branch identity across the entire RT Lab 2027 system */
 export const OFFICIAL_MAIN_ADDRESS_AR = 'ميدان المساحة شارع الملك فيصل';
-export const OFFICIAL_MAIN_ADDRESS_EN = 'El-Mesaha Square, King Faisal St., Giza, Egypt';
+export const OFFICIAL_MAIN_ADDRESS_EN = 'ميدان المساحة شارع الملك فيصل';
 export const OFFICIAL_MAIN_BRANCH_NAME_AR = 'الفرع الرئيسي - ميدان المساحة شارع الملك فيصل';
-export const OFFICIAL_MAIN_BRANCH_NAME_EN = 'Main Branch - El-Mesaha Square, King Faisal St.';
+export const OFFICIAL_MAIN_BRANCH_NAME_EN = 'الفرع الرئيسي - ميدان المساحة شارع الملك فيصل';
 export const OFFICIAL_MAIN_CITY_AR = 'الجيزة - شارع الملك فيصل';
 export const OFFICIAL_GOOGLE_MAPS_URL = 'https://maps.google.com/?q=El-Mesaha+Square+King+Faisal+Street+Giza+Egypt';
 
