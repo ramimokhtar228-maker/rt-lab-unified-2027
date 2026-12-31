@@ -69,18 +69,20 @@ export const PWAInstallModal: React.FC<PWAInstallModalProps> = ({ isOpen, onClos
         {/* Content */}
         <div className="p-6 space-y-5">
           
-                    {/* Differentiated Icon Notice */}
+          {/* Unified App Icon Preview */}
           <div className="flex items-center gap-3 p-3 bg-gradient-to-r from-rose-50 to-amber-50 border border-rose-200 rounded-xl">
-            <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-[#881337] to-[#0f172a] p-1 border-2 border-amber-400 shadow-md shrink-0 flex items-center justify-center text-white font-black text-xs font-mono">
-              <span className="text-amber-300">RT</span> <span className="text-[9px] text-white">ERP</span>
-            </div>
+            <img
+              src={`${import.meta.env.BASE_URL}icon.svg`}
+              alt="RT Lab 2027 App Icon"
+              className="w-12 h-12 rounded-xl border-2 border-amber-400 shadow-md shrink-0 bg-slate-950"
+            />
             <div>
               <div className="text-xs font-extrabold text-slate-900 flex items-center gap-1.5">
-                <span>أيقونة المنظومة المالية والخزينة (RT Financial)</span>
-                <span className="px-1.5 py-0.2 bg-amber-400 text-rose-950 text-[9px] font-black rounded">حسابات</span>
+                <span>أيقونة منظومة معامل RT 2027 الموحدة</span>
+                <span className="px-1.5 py-0.5 bg-amber-400 text-rose-950 text-[9px] font-black rounded">تطبيق</span>
               </div>
               <p className="text-[11px] text-slate-600 mt-0.5 leading-tight">
-                تم تمييز الأيقونة باللون الأحمر الداكن والدرع الذهبي (🪙) للتفرقة التامة عند التثبيت عن منظومة النتائج الطبية.
+                تظهر هذه الأيقونة على سطح المكتب أو شاشة الهاتف للوصول المباشر والسريع إلى الحجوزات والمواعيد والنتائج والتقارير.
               </p>
             </div>
           </div>

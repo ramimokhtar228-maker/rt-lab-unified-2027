@@ -1087,7 +1087,7 @@ export const InvoicePrintModal: React.FC<InvoicePrintModalProps> = ({ invoice: p
               </div>
 
               {/* Signatures & Official Stamp Grid */}
-              <div className="grid grid-cols-3 gap-4 items-center my-4 pt-3 border-t border-slate-200 text-xs">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 items-center my-4 pt-3 border-t border-slate-200 text-xs">
                 <div className="text-center p-2.5 border border-slate-200 rounded-xl bg-slate-50/60">
                   <div className="text-slate-500 font-bold text-[11px] mb-1">المحاسب / مسؤول الخزينة</div>
                   <div className="font-bold text-slate-800 text-xs">{invoice.cashierName || 'قسم الاستقبال والخزينة'}</div>
@@ -1095,19 +1095,24 @@ export const InvoicePrintModal: React.FC<InvoicePrintModalProps> = ({ invoice: p
                 </div>
 
                 <div className="flex justify-center">
-                  <div className="w-24 h-24 rounded-full border-2 border-dashed border-rose-900/60 p-1 flex items-center justify-center relative rotate-[-5deg] select-none opacity-90">
+                  <div className="w-20 h-20 rounded-full border-2 border-dashed border-rose-900/60 p-1 flex items-center justify-center relative rotate-[-5deg] select-none opacity-90">
                     <div className="w-full h-full rounded-full border border-rose-900 flex flex-col items-center justify-center text-center p-1 text-rose-900 bg-rose-50/40">
-                      <div className="text-[8px] font-black uppercase tracking-wider">RT Laboratories</div>
-                      <div className="text-[9.5px] font-extrabold my-0.5">{invoice.remainingAmount > 0 ? 'PARTIAL' : 'PAID ✓'}</div>
-                      <div className="text-[7px] font-bold">ISO 15189</div>
-                      <div className="text-[7px] text-slate-600 mt-0.5">شبرا الخيمة • بهتيم</div>
+                      <div className="text-[7px] font-black uppercase tracking-wider">RT Labs</div>
+                      <div className="text-[9px] font-extrabold my-0.5">{invoice.remainingAmount > 0 ? 'PARTIAL' : 'PAID ✓'}</div>
+                      <div className="text-[6.5px] font-bold">ISO 15189</div>
                     </div>
                   </div>
                 </div>
 
-                <div className="text-center p-2.5 border border-slate-200 rounded-xl bg-slate-50/60">
-                  <div className="text-slate-500 font-bold text-[11px] mb-1">الإشراف العلمي والإدارة</div>
-                  <div className="font-bold text-slate-800 text-[11px]">{resolvedLabInfo.supervisionAr}</div>
+                <div className="text-center p-2.5 border border-blue-200 rounded-xl bg-blue-50/50">
+                  <div className="text-blue-900 font-bold text-[11px] mb-1">المدير المالي</div>
+                  <div className="h-5 border-b border-dotted border-slate-400 w-4/5 mx-auto mt-2 mb-1" />
+                  <div className="text-[10px] text-slate-500">التوقيع والاعتماد المالي</div>
+                </div>
+
+                <div className="text-center p-2.5 border border-rose-200 rounded-xl bg-rose-50/40">
+                  <div className="text-rose-900 font-bold text-[11px] mb-1">مدير المعامل</div>
+                  <div className="font-bold text-slate-900 text-xs">أ.د. رامي مختار</div>
                   <div className="text-[10px] font-mono text-slate-500 mt-2 border-t border-dashed border-slate-300 pt-1">{resolvedLabInfo.accreditation}</div>
                 </div>
               </div>

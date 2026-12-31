@@ -715,3 +715,33 @@ export interface GitHubSyncConfig {
   status: 'idle' | 'syncing' | 'connected' | 'error';
   errorMessage?: string;
 }
+
+export type AppointmentVisitType = 'home_visit' | 'branch_visit';
+export type AppointmentStatus = 'pending_schedule' | 'awaiting_confirmation' | 'confirmed' | 'cancelled';
+
+export interface AppointmentRequest {
+  id: string;
+  appointmentNumber: string;
+  patientName: string;
+  phone: string;
+  age: number;
+  ageUnit: 'years' | 'months' | 'days';
+  gender: Gender;
+  visitType: AppointmentVisitType;
+  branchName: string;
+  address?: string;
+  requestedTests: string;
+  medicalSecretary?: string;
+  phlebotomist?: string;
+  scheduledDay?: string;
+  scheduledDate?: string;
+  scheduledTime?: string;
+  status: AppointmentStatus;
+  notes?: string;
+  whatsappSentAt?: string;
+  confirmedAt?: string;
+  linkedReportId?: string;
+  createdAt: string;
+  updatedAt: string;
+}
+

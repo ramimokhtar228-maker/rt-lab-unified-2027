@@ -8,11 +8,14 @@ import {
   HardDrive,
   Smartphone,
   Laptop,
-  Sparkles
+  Sparkles,
+  FlaskConical
 } from 'lucide-react';
 import { PWAInstallModal } from './PWAInstallModal';
 import { WhatsAppAlertSettings } from './WhatsAppAlertSettings';
 import { StaffAndFacilitiesManager } from './StaffAndFacilitiesManager';
+import { StaffSignaturesPicker } from './StaffSignaturesPicker';
+import { AuditLogModule } from './AuditLogModule';
 
 export const SettingsBackupModule: React.FC = () => {
   const {
@@ -28,6 +31,7 @@ export const SettingsBackupModule: React.FC = () => {
     updateStaffSignatures,
     labInfo,
     updateLabInfo,
+    loadDemoCase,
     currentUser,
     language
   } = useApp();
@@ -284,6 +288,40 @@ export const SettingsBackupModule: React.FC = () => {
       {/* WhatsApp Report Approval Alerts */}
       <WhatsAppAlertSettings />
 
+      {/* Direct Signature Workers CRUD (Add / Edit / Delete any worker in signature slots) */}
+      <StaffSignaturesPicker
+        signatures={staffSignatures}
+        onChange={updateStaffSignatures}
+      />
+
+      {/* Quick Demo Case Loader */}
+      <div className="bg-white p-5 rounded-2xl border border-rose-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="flex items-start gap-3">
+          <div className="w-10 h-10 rounded-xl bg-rose-50 text-rose-800 border border-rose-200 flex items-center justify-center shrink-0">
+            <FlaskConical className="w-5 h-5" />
+          </div>
+          <div>
+            <h3 className="text-sm font-black text-slate-900">تحميل حالة تجريبية شاملة (باقة كاملة + فاتورة + موعد)</h3>
+            <p className="text-xs text-slate-600 mt-0.5">
+              يُضيف حالة مريض تجريبية بباقة شاملة (صورة دم كاملة + وظائف كبد + دهون كاملة) مع النتائج وPatient Sheet والفاتورة وطلب موعد زيارة منزلية لاختبار كافة مزايا البرنامج فوراً.
+            </p>
+          </div>
+        </div>
+        <button
+          type="button"
+          onClick={() => {
+            const loaded = loadDemoCase();
+            setImportStatus({
+              success: true,
+              message: loaded ? 'تم تحميل الحالة التجريبية والباقة الشاملة بنجاح!' : 'الحالة التجريبية محمّلة بالفعل ويمكنك فتحها من قائمة العمل.'
+            });
+          }}
+          className="px-4 py-2.5 bg-rose-900 hover:bg-rose-800 text-white text-xs font-bold rounded-xl shadow-sm transition-colors shrink-0 cursor-pointer"
+        >
+          تحميل / فتح الحالة التجريبية
+        </button>
+      </div>
+
       {/* Dynamic Lab Info, Staff, Branches & Default Signatures Manager */}
       <StaffAndFacilitiesManager
         staffMembers={staffMembers}
@@ -295,6 +333,9 @@ export const SettingsBackupModule: React.FC = () => {
         labInfo={labInfo}
         onUpdateLabInfo={updateLabInfo}
       />
+
+      {/* Full Audit Log Trail */}
+      <AuditLogModule />
 
       {/* Danger Zone & Reset Controls */}
       <div className="bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-4">

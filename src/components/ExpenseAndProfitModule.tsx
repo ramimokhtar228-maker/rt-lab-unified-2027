@@ -36,6 +36,7 @@ export const ExpenseAndProfitModule: React.FC = () => {
     language
   } = useApp();
 
+  const canViewFinancialProfit = currentUser.role === 'admin_ceo' || currentUser.role === 'accountant';
   const primaryBranch = resolvePrimaryBranch(facilities);
   const [activeSubTab, setActiveSubTab] = useState<'expenses' | 'daily_breakdown' | 'monthly_statement' | 'profit_split'>('expenses');
   const [branchFilter, setBranchFilter] = useState<string>('all');
@@ -274,12 +275,18 @@ export const ExpenseAndProfitModule: React.FC = () => {
           <div>
             <h2 className="text-lg font-black text-slate-900 tracking-tight flex items-center gap-2">
               <PieChart className="w-5 h-5 text-rose-800" />
-              <span>{language === 'ar' ? 'المصروفات وتوزيع نسب الأرباح للمعمل والـ CEO' : 'Expenses & Profit Share Distribution'}</span>
+              <span>
+                {canViewFinancialProfit
+                  ? (language === 'ar' ? 'المصروفات وتوزيع نسب الأرباح للمعمل والـ CEO' : 'Expenses & Profit Share Distribution')
+                  : 'سجل المصروفات اليومية'}
+              </span>
             </h2>
             <p className="text-xs text-slate-500 mt-0.5">
-              {language === 'ar'
-                ? 'متابعة بنود الصرف، حساب صافي الفائض التشغيلي، واحتساب وتوزيع نسب أرباح معمل RT ونسبة رئيس مجلس الإدارة (أ.د. رامي مختار).'
-                : 'Track operational expenditures, net lab profit, and CEO / Lab split allocation.'}
+              {canViewFinancialProfit
+                ? (language === 'ar'
+                  ? 'متابعة بنود الصرف، حساب صافي الفائض التشغيلي، واحتساب وتوزيع نسب أرباح معمل RT ونسبة رئيس مجلس الإدارة (أ.د. رامي مختار).'
+                  : 'Track operational expenditures, net lab profit, and CEO / Lab split allocation.')
+                : 'تسجيل ومتابعة مصروفات المعمل اليومية فقط — تقارير الأرباح والحسابات مخصصة للإدارة.'}
             </p>
           </div>
 
@@ -308,28 +315,32 @@ export const ExpenseAndProfitModule: React.FC = () => {
               >
                 التفسير اليومي للمتطلبات
               </button>
-              <button
-                type="button"
-                onClick={() => setActiveSubTab('monthly_statement')}
-                className={`px-3 py-1.5 rounded-md transition-colors cursor-pointer ${
-                  activeSubTab === 'monthly_statement'
-                    ? 'bg-white text-slate-900 shadow-sm font-bold'
-                    : 'text-slate-600 hover:text-slate-900'
-                }`}
-              >
-                بيان نهاية الشهر المفصل
-              </button>
-              <button
-                type="button"
-                onClick={() => setActiveSubTab('profit_split')}
-                className={`px-3 py-1.5 rounded-md transition-colors cursor-pointer ${
-                  activeSubTab === 'profit_split'
-                    ? 'bg-white text-rose-950 shadow-sm font-bold'
-                    : 'text-slate-600 hover:text-slate-900'
-                }`}
-              >
-                {language === 'ar' ? 'نسب المعمل ونسبة CEO' : 'Profit Split & CEO Share'}
-              </button>
+              {canViewFinancialProfit && (
+                <>
+                  <button
+                    type="button"
+                    onClick={() => setActiveSubTab('monthly_statement')}
+                    className={`px-3 py-1.5 rounded-md transition-colors cursor-pointer ${
+                      activeSubTab === 'monthly_statement'
+                        ? 'bg-white text-slate-900 shadow-sm font-bold'
+                        : 'text-slate-600 hover:text-slate-900'
+                    }`}
+                  >
+                    بيان نهاية الشهر المفصل
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setActiveSubTab('profit_split')}
+                    className={`px-3 py-1.5 rounded-md transition-colors cursor-pointer ${
+                      activeSubTab === 'profit_split'
+                        ? 'bg-white text-rose-950 shadow-sm font-bold'
+                        : 'text-slate-600 hover:text-slate-900'
+                    }`}
+                  >
+                    {language === 'ar' ? 'نسب المعمل ونسبة CEO' : 'Profit Split & CEO Share'}
+                  </button>
+                </>
+              )}
             </div>
 
             {(activeSubTab === 'expenses' || activeSubTab === 'daily_breakdown') && (
@@ -385,8 +396,10 @@ export const ExpenseAndProfitModule: React.FC = () => {
                       <span className="text-[10px] font-mono text-slate-500">{b.branchCode}</span>
                     </div>
                     <div className="flex items-center justify-between text-[11px] pt-1">
-                      <span className="text-rose-700 font-bold">مصروف: {b.totalExpenses.toLocaleString('en-US')}</span>
-                      <span className="text-blue-900 font-black">صافي: {b.netProfit.toLocaleString('en-US')} ج.م</span>
+                      <span className="text-rose-700 font-bold">مصروف: {b.totalExpenses.toLocaleString('en-US')} ج.م</span>
+                      {canViewFinancialProfit && (
+                        <span className="text-blue-900 font-black">صافي: {b.netProfit.toLocaleString('en-US')} ج.م</span>
+                      )}
                     </div>
                   </button>
                 );
@@ -619,7 +632,7 @@ export const ExpenseAndProfitModule: React.FC = () => {
       )}
 
       {/* VIEW: DETAILED END-OF-MONTH EXPENSE STATEMENT */}
-      {activeSubTab === 'monthly_statement' && (
+      {canViewFinancialProfit && activeSubTab === 'monthly_statement' && (
         <div className="space-y-6">
           <div className="bg-white rounded-xl p-5 border border-slate-200 shadow-sm space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3">
@@ -745,7 +758,7 @@ export const ExpenseAndProfitModule: React.FC = () => {
       )}
 
       {/* VIEW 2: PROFIT SHARE & CEO PERCENTAGE CALCULATION */}
-      {activeSubTab === 'profit_split' && (
+      {canViewFinancialProfit && activeSubTab === 'profit_split' && (
         <div className="space-y-6">
           
           {/* Strategic Profit Distribution Dashboard Cards */}

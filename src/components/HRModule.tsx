@@ -34,7 +34,7 @@ export const HRModule: React.FC = () => {
     language
   } = useApp();
 
-  const [activeSubTab, setActiveSubTab] = useState<'attendance' | 'payroll' | 'staff'>('attendance');
+  const [activeSubTab, setActiveSubTab] = useState<'payroll' | 'staff'>('payroll');
   const [selectedDate, setSelectedDate] = useState<string>(new Date().toISOString().split('T')[0]);
   const [selectedMonth, setSelectedMonth] = useState<string>(new Date().toISOString().substring(0, 7));
 
@@ -175,6 +175,18 @@ export const HRModule: React.FC = () => {
     setEditingPayroll(null);
   };
 
+  if (currentUser.role !== 'admin_ceo' && currentUser.role !== 'hr_officer') {
+    return (
+      <div className="bg-white rounded-2xl border border-rose-200 p-10 text-center max-w-lg mx-auto my-8 space-y-3" dir="rtl">
+        <AlertCircle className="w-10 h-10 text-rose-600 mx-auto" />
+        <h3 className="text-base font-black text-slate-900">صفحة مخصصة للإدارة فقط</h3>
+        <p className="text-xs text-slate-600 leading-relaxed">
+          صفحة شؤون العاملين الخاصة والمرتبات محجوبة عن حسابات الاستقبال والكيميائي. يمكنك استخدام تبويب <strong>الحضور والانصراف</strong> لتسجيل مواعيد العمل اليومية.
+        </p>
+      </div>
+    );
+  }
+
   return (
     <div className="space-y-6">
       
@@ -184,12 +196,12 @@ export const HRModule: React.FC = () => {
           <div>
             <h2 className="text-lg font-black text-slate-900 tracking-tight flex items-center gap-2">
               <Users className="w-5 h-5 text-rose-800" />
-              <span>{language === 'ar' ? 'الموارد البشرية وشؤون الموظفين والمرتبات' : 'HR, Attendance & Payroll Management'}</span>
+              <span>{language === 'ar' ? 'شؤون العاملين الخاصة والمرتبات (للإدارة فقط)' : 'HR & Payroll Management (Admin Only)'}</span>
             </h2>
             <p className="text-xs text-slate-500 mt-0.5">
               {language === 'ar'
-                ? 'سجل الحضور والانصراف، احتساب الساعات الإضافية، ومسير الرواتب والمكافآت والخصومات الشهرية.'
-                : 'Track staff attendance, working shifts, and monthly payroll slips.'}
+                ? 'إدارة ملفات العاملين، الرواتب الأساسية، المكافآت، الخصومات، والسلف. تم فصل سجل الحضور والانصراف في تبويب مستقل.'
+                : 'Private staff records, salaries, and monthly payroll slips.'}
             </p>
           </div>
 
@@ -197,17 +209,8 @@ export const HRModule: React.FC = () => {
             <div className="flex bg-slate-100 p-1 rounded-lg text-xs font-semibold">
               <button
                 type="button"
-                onClick={() => setActiveSubTab('attendance')}
-                className={`px-3 py-1.5 rounded-md transition-colors ${
-                  activeSubTab === 'attendance' ? 'bg-white text-slate-900 shadow-sm font-bold' : 'text-slate-600 hover:text-slate-900'
-                }`}
-              >
-                {language === 'ar' ? 'الحضور والانصراف' : 'Attendance'}
-              </button>
-              <button
-                type="button"
                 onClick={() => setActiveSubTab('payroll')}
-                className={`px-3 py-1.5 rounded-md transition-colors ${
+                className={`px-3 py-1.5 rounded-md transition-colors cursor-pointer ${
                   activeSubTab === 'payroll' ? 'bg-white text-rose-950 shadow-sm font-bold' : 'text-slate-600 hover:text-slate-900'
                 }`}
               >
@@ -216,7 +219,7 @@ export const HRModule: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setActiveSubTab('staff')}
-                className={`px-3 py-1.5 rounded-md transition-colors ${
+                className={`px-3 py-1.5 rounded-md transition-colors cursor-pointer ${
                   activeSubTab === 'staff' ? 'bg-white text-slate-900 shadow-sm font-bold' : 'text-slate-600 hover:text-slate-900'
                 }`}
               >
@@ -253,8 +256,8 @@ export const HRModule: React.FC = () => {
         )}
       </div>
 
-      {/* VIEW 1: DAILY ATTENDANCE */}
-      {activeSubTab === 'attendance' && (
+      {/* VIEW 1: DAILY ATTENDANCE (moved to dedicated AttendanceModule) */}
+      {false && (
         <div className="space-y-6">
           
           {/* Attendance Summary Bar */}

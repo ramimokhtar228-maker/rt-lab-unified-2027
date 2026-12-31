@@ -54,11 +54,12 @@ export const ReportViewerPrint: React.FC<ReportViewerPrintProps> = ({
   onOpenSmartReport,
   onExportFinished
 }) => {
-  const { 
-    labInfo, 
-    updateLabInfo, 
-    staffSignatures, 
-    updateStaffSignatures, 
+  const {
+    currentUser,
+    labInfo,
+    updateLabInfo,
+    staffSignatures,
+    updateStaffSignatures,
     updateReport,
     incomeRecords,
     updateIncomeRecord,
@@ -66,6 +67,7 @@ export const ReportViewerPrint: React.FC<ReportViewerPrintProps> = ({
     loyaltyConfig,
     openPatientSheet
   } = useApp();
+  const isAdmin = currentUser?.role === 'admin_ceo';
   const [isClientModalOpen, setIsClientModalOpen] = useState(false);
   const [isLabModalOpen, setIsLabModalOpen] = useState(false);
   const [showVisualChart, setShowVisualChart] = useState<boolean>(true);
@@ -221,7 +223,7 @@ export const ReportViewerPrint: React.FC<ReportViewerPrintProps> = ({
 
           <span className="text-slate-600">|</span>
           <span className="text-xs text-rose-300 font-semibold">
-            معاينة التقرير (A4): <strong className="text-white">{totalPages} صفحة</strong> {includeInvoice ? '(كل بروفايل في صفحة + الفاتورة بآخر صفحة)' : '(كل بروفايل في صفحة مستقلة)'}
+            معاينة التقرير (A4): {report.profiles.length > 1 ? 'النتائج متتالية تحت بعض والتوقيعات بآخر صفحة نتائج' : `${totalPages} صفحة`} {includeInvoice ? '+ الفاتورة بآخر صفحة' : ''}
           </span>
         </div>
 
@@ -260,6 +262,36 @@ export const ReportViewerPrint: React.FC<ReportViewerPrintProps> = ({
             <BarChart2 className={`w-3.5 h-3.5 ${showVisualChart ? 'text-blue-400' : 'text-slate-400'}`} />
             <span>{showVisualChart ? 'الرسم البياني: مفعل ✓' : 'الرسم البياني: معطل'}</span>
           </button>
+
+          {/* Admin-only Pathologist Consultant Signature Toggle */}
+          {isAdmin && (
+            <button
+              type="button"
+              onClick={() => {
+                const currentlyShown = safeReport.staff?.showPathologist !== false;
+                updateReport(report.id, {
+                  staff: {
+                    ...safeReport.staff,
+                    showPathologist: !currentlyShown
+                  },
+                  updatedAt: new Date().toISOString()
+                });
+              }}
+              className={`flex items-center gap-1.5 px-3 py-2 text-xs font-bold rounded-lg border transition-all cursor-pointer ${
+                safeReport.staff?.showPathologist !== false
+                  ? 'bg-rose-700/40 text-rose-100 border-rose-400/70 shadow-sm'
+                  : 'bg-slate-800 text-slate-300 border-slate-700 hover:bg-slate-700'
+              }`}
+              title="إضافة أو حجب خانة استشاري الباثولوجيا الإكلينيكية (أ.د. رامي مختار) في هذا التقرير — صلاحية الإدارة فقط"
+            >
+              <Award className="w-3.5 h-3.5 text-amber-300" />
+              <span>
+                {safeReport.staff?.showPathologist !== false
+                  ? 'توقيع أ.د. رامي مختار: ظاهر ✓'
+                  : 'توقيع أ.د. رامي مختار: محجوب'}
+              </span>
+            </button>
+          )}
 
           {/* Last-Page Official Invoice Toggle */}
           <button
@@ -420,8 +452,10 @@ export const ReportViewerPrint: React.FC<ReportViewerPrintProps> = ({
           onSave={(updatedPatient) => {
             const nextStaff = {
               ...safeReport.staff,
-              ...(updatedPatient.phlebotomist !== undefined ? { phlebotomist: updatedPatient.phlebotomist, showPhlebotomist: Boolean(updatedPatient.phlebotomist.trim()) } : {}),
-              ...(updatedPatient.visitSpecialist !== undefined ? { visitCoordinator: updatedPatient.visitSpecialist, showVisitCoordinator: Boolean(updatedPatient.visitSpecialist.trim()) } : {})
+              showPhlebotomist: false,
+              showVisitCoordinator: false,
+              ...(updatedPatient.phlebotomist !== undefined ? { phlebotomist: updatedPatient.phlebotomist } : {}),
+              ...(updatedPatient.visitSpecialist !== undefined ? { visitCoordinator: updatedPatient.visitSpecialist } : {})
             };
             updateReport(safeReport.id, { patient: updatedPatient, staff: nextStaff });
             const inv = incomeRecords.find(i => i.barcode === updatedPatient.barcode || i.labNumber === updatedPatient.labNumber || i.id === safeReport.invoiceId);

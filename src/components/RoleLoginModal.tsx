@@ -9,6 +9,7 @@ export const RoleLoginModal: React.FC = () => {
     setLoginModalOpen,
     users,
     loginUser,
+    setActiveTab,
     language
   } = useApp();
 
@@ -26,6 +27,7 @@ export const RoleLoginModal: React.FC = () => {
     } else {
       setPin('');
       setErrorMsg(null);
+      setActiveTab('dashboard');
       setLoginModalOpen(false);
     }
   };

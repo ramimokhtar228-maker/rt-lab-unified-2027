@@ -28,8 +28,30 @@ export const INITIAL_USERS: UserProfile[] = [
     role: "admin_ceo",
     pin: "2288",
     avatarColor: "bg-rose-900",
-    titleAr: "رئيس مجلس الإدارة والمدير الطبي التنفيذي (CEO)",
+    titleAr: "الإدارة العليا والمدير الطبي (صلاحيات كاملة)",
     titleEn: "CEO & Medical Laboratory Director"
+  },
+  {
+    id: "user-reception",
+    nameAr: "الاستقبال والسكرتارية الطبية",
+    nameEn: "Reception & Medical Secretary",
+    username: "reception",
+    role: "receptionist",
+    pin: "1111",
+    avatarColor: "bg-teal-800",
+    titleAr: "حجوزات، نتائج، حضور وانصراف، لاب تو لاب، مصروفات",
+    titleEn: "Reception, Bookings, Results, Attendance & Expenses"
+  },
+  {
+    id: "user-chemist",
+    nameAr: "كيميائي المعمل",
+    nameEn: "Lab Chemist",
+    username: "chemist",
+    role: "chemist",
+    pin: "2222",
+    avatarColor: "bg-indigo-800",
+    titleAr: "حجوزات، نتائج، حضور وانصراف، لاب تو لاب، مصروفات",
+    titleEn: "Chemist, Results, Bookings, Attendance & Expenses"
   },
   {
     id: "user-accountant",
@@ -39,8 +61,8 @@ export const INITIAL_USERS: UserProfile[] = [
     role: "accountant",
     pin: "1234",
     avatarColor: "bg-blue-900",
-    titleAr: "المحاسب المالي ومدير الخزينة والاستقبال",
-    titleEn: "Chief Accountant & Reception Cashier"
+    titleAr: "المحاسب المالي ومدير الخزينة",
+    titleEn: "Chief Accountant & Treasury"
   }
 ];
 
@@ -251,11 +273,59 @@ export const INITIAL_EMPLOYEES: Employee[] = [
     jobTitleEn: "CEO & Clinical Pathology Consultant",
     department: "الإدارة العليا والمختبر",
     basicSalary: 0,
-    phone: "01001234567",
-    branch: "الفرع الرئيسي",
+    phone: "01100874444",
+    branch: "الفرع الرئيسي - بهتيم",
     nationalId: "27501010100000",
     shiftHours: 8,
     hireDate: "2026-01-01",
+    isActive: true
+  },
+  {
+    id: "emp-2",
+    code: "EMP-002",
+    fullName: "د/ رحاب علي",
+    role: "chemist",
+    jobTitleAr: "كيميائية المعمل المختصة",
+    jobTitleEn: "Clinical Lab Chemist",
+    department: "الكيمياء الطبية وأمراض الدم",
+    basicSalary: 12000,
+    phone: "01013242777",
+    branch: "الفرع الرئيسي - بهتيم",
+    nationalId: "29405050100000",
+    shiftHours: 8,
+    hireDate: "2026-03-01",
+    isActive: true
+  },
+  {
+    id: "emp-3",
+    code: "EMP-003",
+    fullName: "أ/ هدى السيد رضوان",
+    role: "receptionist",
+    jobTitleAr: "السكرتارية الطبية والاستقبال",
+    jobTitleEn: "Medical Secretary & Receptionist",
+    department: "الاستقبال وخدمة المرضى",
+    basicSalary: 7500,
+    phone: "01100046841",
+    branch: "الفرع الرئيسي - بهتيم",
+    nationalId: "29608120100000",
+    shiftHours: 8,
+    hireDate: "2026-04-01",
+    isActive: true
+  },
+  {
+    id: "emp-4",
+    code: "EMP-004",
+    fullName: "أ/ يوسف طارق المنشاوي",
+    role: "phlebotomist",
+    jobTitleAr: "مسؤول السحب والزيارات المنزلية",
+    jobTitleEn: "Phlebotomist & Home Visits",
+    department: "سحب العينات",
+    basicSalary: 8000,
+    phone: "01124485444",
+    branch: "الفرع الرئيسي - بهتيم",
+    nationalId: "29301150100000",
+    shiftHours: 8,
+    hireDate: "2026-04-15",
     isActive: true
   }
 ];

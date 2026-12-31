@@ -1306,7 +1306,7 @@ export const PatientInvoiceModal: React.FC<PatientInvoiceModalProps> = ({
 
             {/* Official Signatures & Stamp */}
             <div className="border-t border-slate-200 pt-4 mt-4">
-              <div className="grid grid-cols-3 gap-4 text-center">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center items-center">
                 <div>
                   <div className="text-[11px] font-bold text-slate-500">مسؤول الاستقبال والخزينة</div>
                   <div className="text-xs text-slate-900 py-1 font-bold">{linkedInvoice?.cashierName || 'الاستقبال والخزينة'}</div>
@@ -1321,8 +1321,14 @@ export const PatientInvoiceModal: React.FC<PatientInvoiceModalProps> = ({
                 </div>
 
                 <div>
-                  <div className="text-[11px] font-bold text-rose-950">الإشراف العلمي والإدارة</div>
-                  <div className="text-[11px] font-bold text-slate-900 py-1">{labInfo.supervisionAr}</div>
+                  <div className="text-[11px] font-bold text-blue-900">المدير المالي</div>
+                  <div className="h-6 border-b border-dotted border-slate-400 w-4/5 mx-auto my-1" />
+                  <div className="text-[10px] text-slate-500">التوقيع والاعتماد المالي</div>
+                </div>
+
+                <div>
+                  <div className="text-[11px] font-bold text-rose-950">مدير المعامل</div>
+                  <div className="text-[11px] font-bold text-slate-900 py-1">أ.د. رامي مختار</div>
                   <div className="text-[10px] text-slate-500">{labInfo.accreditation}</div>
                 </div>
               </div>

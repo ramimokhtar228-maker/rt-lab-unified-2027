@@ -287,8 +287,8 @@ export const StaffAndFacilitiesManager: React.FC<StaffAndFacilitiesManagerProps>
       pathologist: activePathologistSig,
       phlebotomist: activePhlebotomistSig,
       visitCoordinator: activeVisitCoordSig,
-      showPhlebotomist: activePhlebotomistSig.trim() !== '',
-      showVisitCoordinator: activeVisitCoordSig.trim() !== ''
+      showPhlebotomist: false,
+      showVisitCoordinator: false
     });
     setSaveSigToast(true);
     setTimeout(() => setSaveSigToast(false), 3000);
@@ -567,14 +567,14 @@ export const StaffAndFacilitiesManager: React.FC<StaffAndFacilitiesManagerProps>
               {/* Verifier Selector */}
               <div className="space-y-1.5 p-3 rounded-xl bg-slate-50 border border-slate-200">
                 <div className="flex justify-between items-center">
-                  <label className="font-bold text-slate-800 block">2. طبيب الوحده:</label>
+                  <label className="font-bold text-slate-800 block">2. المدير الطبي للفرع:</label>
                 </div>
                 <select
                   value={selectedVerifierId}
                   onChange={e => handleVerifierSelect(e.target.value)}
                   className="w-full p-2 bg-white border border-slate-300 rounded-lg text-xs font-semibold"
                 >
-                  <option value="">-- اختر طبيب الوحده --</option>
+                  <option value="">-- اختر المدير الطبي للفرع --</option>
                   {staffMembers.map(s => (
                     <option key={s.id} value={s.id}>{s.name} ({s.title})</option>
                   ))}
@@ -584,7 +584,7 @@ export const StaffAndFacilitiesManager: React.FC<StaffAndFacilitiesManagerProps>
                   type="text"
                   value={activeVerifierSig}
                   onChange={(e) => setActiveVerifierSig(e.target.value)}
-                  placeholder="صيغة اسم طبيب الوحده..."
+                  placeholder="صيغة اسم المدير الطبي للفرع..."
                   className="w-full p-2 bg-white border border-slate-300 rounded-lg font-semibold text-slate-900 text-xs"
                 />
               </div>
@@ -650,13 +650,11 @@ export const StaffAndFacilitiesManager: React.FC<StaffAndFacilitiesManagerProps>
                 </span>
               </div>
 
-              <div className="bg-white rounded-lg p-3 text-slate-900 grid grid-cols-2 sm:grid-cols-5 gap-3 text-center border border-slate-200 text-xs shadow-inner" dir="rtl">
+              <div className="bg-white rounded-lg p-3 text-slate-900 grid grid-cols-1 sm:grid-cols-3 gap-3 text-center border border-slate-200 text-xs shadow-inner" dir="rtl">
                 {[
-                  { label: 'كيميائي المعمل', name: activeChemistSig, key: defaultSignatures.chemistSignatureKey, cls: 'text-slate-600' },
-                  { label: 'طبيب الوحده', name: activeVerifierSig, key: defaultSignatures.verifierSignatureKey, cls: 'text-slate-600' },
-                  { label: 'استشارى الباثولوجيا الإكلينيكية', name: activePathologistSig, key: defaultSignatures.pathologistSignatureKey, cls: 'text-rose-900' },
-                  { label: 'القائم بالسحب', name: activePhlebotomistSig, key: defaultSignatures.phlebotomistSignatureKey, cls: 'text-teal-800' },
-                  { label: 'مسؤول الزيارة', name: activeVisitCoordSig, key: defaultSignatures.visitCoordinatorSignatureKey, cls: 'text-amber-800' }
+                  { label: 'الكيميائي المختص', name: activeChemistSig, key: defaultSignatures.chemistSignatureKey, cls: 'text-slate-700' },
+                  { label: 'المدير الطبي للفرع', name: activeVerifierSig, key: defaultSignatures.verifierSignatureKey, cls: 'text-blue-900' },
+                  { label: 'استشاري الباثولوجيا الإكلينيكية (حسب اختيار الإدارة)', name: activePathologistSig, key: defaultSignatures.pathologistSignatureKey, cls: 'text-rose-900' }
                 ].map((slot, idx) => {
                   const sigSrc = resolveHandwrittenSignatureSrc(slot.name, slot.key);
                   return (
@@ -672,6 +670,9 @@ export const StaffAndFacilitiesManager: React.FC<StaffAndFacilitiesManagerProps>
                   );
                 })}
               </div>
+              <p className="text-[10px] text-rose-200/90 text-center">
+                مسؤول السحب والسكرتارية الطبية يُدرجان مع بيانات المريض فقط ولا يظهران ضمن خانات الإمضاءات بالتقرير.
+              </p>
             </div>
           </div>
 
@@ -917,7 +918,7 @@ export const StaffAndFacilitiesManager: React.FC<StaffAndFacilitiesManagerProps>
                     className="w-full p-2 bg-slate-50 border border-slate-300 rounded-lg font-bold"
                   >
                     <option value="pathologist">استشارى الباثولوجيا الإكلينيكية</option>
-                    <option value="verifier">طبيب الوحده</option>
+                    <option value="verifier">المدير الطبي للفرع</option>
                     <option value="chemist">كيميائي المعمل</option>
                     <option value="phlebotomist">القائم بالسحب</option>
                     <option value="visit_coordinator">مسؤول الزيارة</option>

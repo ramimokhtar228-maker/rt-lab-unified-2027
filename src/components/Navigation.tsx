@@ -16,7 +16,9 @@ import {
   Users2,
   BookOpen,
   ShieldCheck,
-  Zap
+  Zap,
+  CalendarDays,
+  Clock
 } from 'lucide-react';
 
 interface NavItem {
@@ -36,9 +38,16 @@ export const Navigation: React.FC = () => {
     reports,
     incomeRecords,
     inventory,
+    appointments,
+    currentUser,
     setIsLabInfoModalOpen,
     setIsCloudSyncOpen
   } = useApp();
+
+  const pendingAppointmentsCount = (appointments || []).filter(
+    a => a.status === 'pending_schedule' || a.status === 'awaiting_confirmation'
+  ).length;
+  const isFinancialAdmin = currentUser.role === 'admin_ceo' || currentUser.role === 'accountant';
 
   const pendingReportsCount = reports.filter(r => r.status === 'draft' || r.status === 'in_progress').length;
   const medicalReviewCount = reports.filter(r => {
@@ -56,6 +65,14 @@ export const Navigation: React.FC = () => {
       id: 'dashboard',
       labelAr: 'لوحة التحكم المركزية',
       icon: LayoutDashboard,
+      group: 'core'
+    },
+    {
+      id: 'appointments',
+      labelAr: 'حجز المواعيد والزيارات',
+      icon: CalendarDays,
+      badge: pendingAppointmentsCount > 0 ? pendingAppointmentsCount : undefined,
+      badgeColor: 'bg-teal-600',
       group: 'core'
     },
     {
@@ -104,7 +121,7 @@ export const Navigation: React.FC = () => {
     },
     {
       id: 'expenses_profit',
-      labelAr: 'المصروفات والأرباح (P&L)',
+      labelAr: isFinancialAdmin ? 'المصروفات والأرباح (P&L)' : 'المصروفات اليومية',
       icon: Receipt,
       group: 'financial'
     },
@@ -116,9 +133,15 @@ export const Navigation: React.FC = () => {
     },
     {
       id: 'lab_to_lab',
-      labelAr: 'معامل الإحالة الخارجية',
+      labelAr: 'معامل الإحالة الخارجية (لاب تو لاب)',
       icon: Network,
       group: 'financial'
+    },
+    {
+      id: 'attendance',
+      labelAr: 'الحضور والانصراف للعاملين',
+      icon: Clock,
+      group: 'core'
     },
     {
       id: 'inventory',
@@ -130,7 +153,7 @@ export const Navigation: React.FC = () => {
     },
     {
       id: 'hr',
-      labelAr: 'شؤون الموظفين والورديات',
+      labelAr: 'شؤون العاملين والمرتبات',
       icon: Users2,
       group: 'admin'
     },

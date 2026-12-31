@@ -27,7 +27,7 @@ export function openWhatsAppChat(phone: string, text: string): void {
   document.body.removeChild(link);
 }
 
-import { buildTestPrecautions, formatTestAbbreviation } from './whatsapp';
+import { buildTestPrecautions, formatArabicTestNameOnly } from './whatsapp';
 
 export function generateBookingWhatsAppMessage(params: {
   patientName: string;
@@ -53,8 +53,8 @@ export function generateBookingWhatsAppMessage(params: {
   netAmount: number;
   paymentMethod: string;
 }): string {
-  const uniqueTests = Array.from(new Set(params.tests.map(t => formatTestAbbreviation(t)).filter(Boolean)));
-  const testsLine = uniqueTests.join('  |  ');
+  const uniqueTests = Array.from(new Set(params.tests.map(t => formatArabicTestNameOnly(t)).filter(Boolean)));
+  const testsLine = uniqueTests.join('  —  ');
 
   const visitFee = params.isHomeVisit ? Math.max(0, Math.round(Number(params.visitFee) || 0)) : 0;
   const rawTestsSubtotal = Math.max(0, Math.round(Number(params.testsSubtotal ?? params.subtotal ?? 0)));
@@ -71,13 +71,13 @@ export function generateBookingWhatsAppMessage(params: {
     : 'يسعدنا تأكيد حجز موعدكم *للحضور وإجراء التحاليل الطبية بالفرع* بنجاح ✅';
 
   const loc = params.isHomeVisit
-    ? `🏠 *نوع الخدمة:* زيارة منزلية خاصة بأدوات معقمة\n📍 *الفرع المنفذ:* ${params.branchName || 'الفرع الرئيسي - بهتيم'}${branchSpecsText}\n📍 *العنوان:* ${params.address || 'مسجل لدى طاقم الزيارات'}${params.deliveryNotes ? ` (${params.deliveryNotes})` : ''}\n🩺 *أخصائي السحب المنزلي:* *${params.visitSpecialist || 'أخصائي السحب المعتمد'}*`
-    : `🏥 *نوع الخدمة:* استقبال بالفرع بدون انتظار\n📍 *الفرع:* ${params.branchName || 'الفرع الرئيسي - بهتيم'}${branchSpecsText}\n🏢 *العنوان:* ${params.branchAddress || BRANCH_MAIN_ADDRESS}\n👤 *مسؤول الاستقبال:* *${params.branchRepresentative || 'خدمة العملاء والاستقبال'}*`;
+    ? `🏠 *نوع الخدمة:* زيارة منزلية خاصة بأدوات معقمة\n📍 *الفرع المنفذ:* ${params.branchName || 'الفرع الرئيسي - بهتيم'}${branchSpecsText}\n📍 *العنوان:* ${params.address || 'مسجل لدى طاقم الزيارات'}${params.deliveryNotes ? ` (${params.deliveryNotes})` : ''}\n🩺 *مسؤول السحب المنزلي:* *${params.visitSpecialist || 'أخصائي السحب المعتمد'}*`
+    : `🏥 *نوع الخدمة:* استقبال بالفرع بدون انتظار\n📍 *الفرع:* ${params.branchName || 'الفرع الرئيسي - بهتيم'}${branchSpecsText}\n🏢 *العنوان:* ${params.branchAddress || BRANCH_MAIN_ADDRESS}\n👤 *السكرتارية الطبية والاستقبال:* *${params.branchRepresentative || 'خدمة العملاء والاستقبال'}*`;
 
-  const labTitle = params.labNameAr || LAB_NAME_AR;
+  const labTitle = (params.labNameAr || 'معامل آر تي للتحاليل الطبية والتشخيصية').replace(/\bRT\b/gi, 'آر تي');
 
   return `🏥 *${labTitle}*
-_تحت إشراف أ.د. رامي مختار — استشاريو الباثولوجيا الإكلينيكية (طب قصر العيني)_
+_تحت إشراف الأستاذ الدكتور رامي مختار — استشاري الباثولوجيا الإكلينيكية بطب قصر العيني_
 ━━━━━━━━━━━━━━━━━━━━
 أهلاً بحضرتك أ/ *${params.patientName}*
 ${intro}
@@ -87,7 +87,7 @@ ${intro}
 • *الموعد المحدد:* ${params.date} — الساعة ${params.time}
 ${loc}
 
-🧪 *الفحوصات المطلوبة (اختصارات معتمدة)*
+🧪 *التحاليل المطلوبة لهذا الحجز*
 • ${testsLine}
 
 💳 *البيان المالي*${rawTestsSubtotal > testsAfterDiscount ? `\n• إجمالي التحاليل قبل الخصم: ${rawTestsSubtotal} ج.م` : ''}${discount > 0 ? `\n• الخصم المطبق: -${discount} ج.م` : ''}
@@ -95,13 +95,13 @@ ${loc}
 • رسوم الزيارة: *${params.isHomeVisit ? (visitFee > 0 ? `${visitFee} ج.م` : 'مجانية (0 ج.م)') : '0 ج.م (حضور بالفرع)'}*
 • *الإجمالي المستحق:* *${finalTotal} ج.م*
 
-⚠️ *إرشادات التحضير والمواعيد*
+⚠️ *شروط التحاليل وإرشادات التحضير الخاصة بهذا الحجز فقط*
 ${precautions.map(p => `• ${p}`).join('\n')}
 • يرجى إبلاغنا مسبقاً في حال الرغبة في تعديل أو تأجيل الموعد.
 
 ━━━━━━━━━━━━━━━━━━━━
 📞 *خدمة العملاء:* ${params.branchPhone || '01100874444 / 01013242777'} | 💬 *واتساب:* 01100046841
-*معامل RT — دقة نتائجك تبدأ من الثقة*`;
+*معامل آر تي — دقة نتائجك تبدأ من الثقة*`;
 }
 
 export function generatePostSampleWhatsAppMessage(params: {

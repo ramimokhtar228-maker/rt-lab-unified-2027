@@ -50,7 +50,8 @@ import {
   ComprehensivePackage,
   LabStaffSignatures,
   StaffOptionItem,
-  StaffOptionRole
+  StaffOptionRole,
+  AppointmentRequest
 } from '../types';
 import {
   INITIAL_USERS,
@@ -72,6 +73,15 @@ import {
   INITIAL_INCOME_RECORDS,
   INITIAL_LOYALTY_DATA
 } from '../data/initialData';
+import {
+  buildDemoAppointment,
+  buildDemoInvoice,
+  buildDemoLoyalty,
+  buildDemoReport,
+  DEMO_APPOINTMENT_ID,
+  DEMO_INVOICE_ID,
+  DEMO_REPORT_ID
+} from '../data/demoCase';
 import { LAB_CATALOG, DEFAULT_STAFF, INITIAL_STAFF_SIGNATURE_OPTIONS, StaffSignatureOptionsMap } from '../data/labCatalog';
 import { INITIAL_PACKAGES } from '../data/packagesData';
 import { INITIAL_INDIVIDUAL_TESTS } from '../data/individualTestsData';
@@ -80,6 +90,7 @@ import { realtimeSyncManager } from '../utils/realtimeMultiDeviceSync';
 import { pushFullStoreToGitHub, pullFullStoreFromGitHub, syncInvoiceToDiagnostic, fetchDiagnosticCases, convertIncomeRecordToDiagnosticReport } from '../utils/githubSync';
 import {
   resolveUniqueLabIdentity,
+  getNextLabIdentity,
   dedupeReports,
   dedupeInvoices,
   unionReports,
@@ -129,6 +140,7 @@ const LOYALTY_KEY = `${STORAGE_PREFIX}loyalty_v3`;
 const INVENTORY_KEY = `${STORAGE_PREFIX}inventory_v3`;
 const EMPLOYEES_KEY = `${STORAGE_PREFIX}employees_v3`;
 const ATTENDANCE_KEY = `${STORAGE_PREFIX}attendance_v3`;
+const APPOINTMENTS_KEY = `${STORAGE_PREFIX}appointments_v1`;
 const PAYROLL_KEY = `${STORAGE_PREFIX}payroll_v3`;
 const CUSTOM_NORMALS_KEY = `${STORAGE_PREFIX}custom_normals_v1`;
 const LAB_TO_LAB_KEY = `${STORAGE_PREFIX}lab_to_lab_v3`;
@@ -349,11 +361,19 @@ interface AppContextType {
   syncAllDevicesNow: () => Promise<{ success: boolean; message: string; reportsCount?: number; invoicesCount?: number }>;
   healAndRestoreCases: () => Promise<{ success: boolean; message: string; count: number }>;
 
-  // Backups
+  // Appointments & Home Visits
+  appointments: AppointmentRequest[];
+  addAppointment: (req: Omit<AppointmentRequest, 'id' | 'appointmentNumber' | 'createdAt' | 'updatedAt'>) => AppointmentRequest;
+  updateAppointment: (id: string, updates: Partial<AppointmentRequest>) => void;
+  deleteAppointment: (id: string) => void;
+  confirmAndActivateAppointment: (id: string) => LabReport | null;
+
+  // Backups & Demo
   exportBackup: (password?: string) => Promise<string>;
   importBackup: (backupJson: string, password?: string) => Promise<{ success: boolean; message: string }>;
   resetToDefaultData: () => void;
   clearPatientRecordsOnly: () => void;
+  loadDemoCase: () => boolean;
 
   // Quick Action Modal Controls
   isPatientFormOpen: boolean;
@@ -584,7 +604,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       if (hash === 'catalog' || hash === 'catalog/individual' || paramTab === 'catalog') {
         return { tab: 'catalog', view: 'individual' };
       }
-      const validTabs = ['dashboard', 'admission', 'worklist', 'diagnostic_editor', 'medical_review', 'reports_archive', 'financial_income', 'expenses_profit', 'loyalty', 'lab_to_lab', 'inventory', 'hr', 'catalog', 'lab_info', 'audit_settings'];
+      const validTabs = ['dashboard', 'appointments', 'admission', 'worklist', 'diagnostic_editor', 'medical_review', 'reports_archive', 'financial_income', 'expenses_profit', 'loyalty', 'lab_to_lab', 'inventory', 'attendance', 'hr', 'catalog', 'lab_info', 'audit_settings'];
       if (hash && validTabs.includes(hash)) {
         return { tab: hash, view: 'individual' };
       }
@@ -837,6 +857,18 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       return saved ? JSON.parse(saved) : INITIAL_PAYROLL;
     } catch {
       return [];
+    }
+  });
+  const [appointments, setAppointments] = useState<AppointmentRequest[]>(() => {
+    try {
+      const saved = localStorage.getItem(APPOINTMENTS_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed)) return parsed;
+      }
+      return [buildDemoAppointment()];
+    } catch {
+      return [buildDemoAppointment()];
     }
   });
 
@@ -1177,6 +1209,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   useEffect(() => { safeSetLocalStorage(STAFF_OPTIONS_KEY, JSON.stringify(staffSignatureOptions)); syncIdbSnapshot(); }, [staffSignatureOptions, syncIdbSnapshot]);
   useEffect(() => { safeSetLocalStorage(EMPLOYEES_KEY, JSON.stringify(employees)); }, [employees]);
   useEffect(() => { safeSetLocalStorage(ATTENDANCE_KEY, JSON.stringify(attendance)); }, [attendance]);
+  useEffect(() => { safeSetLocalStorage(APPOINTMENTS_KEY, JSON.stringify(appointments)); }, [appointments]);
   useEffect(() => { safeSetLocalStorage(PAYROLL_KEY, JSON.stringify(payroll)); }, [payroll]);
   useEffect(() => { safeSetLocalStorage(LAB_TO_LAB_KEY, JSON.stringify(labToLabOrders)); }, [labToLabOrders]);
   useEffect(() => { safeSetLocalStorage(CLOSEOUTS_KEY, JSON.stringify(dailyCloseouts)); }, [dailyCloseouts]);
@@ -1919,21 +1952,21 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const hasPermission = useCallback((module: string): boolean => {
     if (currentUser.role === 'admin_ceo') return true;
     if (currentUser.role === 'accountant') {
-      return ['dashboard', 'admission', 'financial_income', 'expenses_profit', 'loyalty', 'reports_archive', 'catalog', 'lab_info', 'audit_settings'].includes(module);
-    }
-    if (currentUser.role === 'chemist') {
-      return ['dashboard', 'worklist', 'diagnostic_editor', 'medical_review', 'reports_archive', 'instruments', 'catalog', 'loyalty'].includes(module);
+      return ['dashboard', 'appointments', 'admission', 'financial_income', 'expenses_profit', 'loyalty', 'reports_archive', 'attendance', 'catalog', 'lab_info', 'audit_settings'].includes(module);
     }
     if (currentUser.role === 'receptionist') {
-      return ['dashboard', 'admission', 'financial_income', 'loyalty', 'reports_archive', 'catalog'].includes(module);
+      return ['dashboard', 'appointments', 'admission', 'worklist', 'diagnostic_editor', 'medical_review', 'reports_archive', 'attendance', 'lab_to_lab', 'expenses_profit', 'catalog', 'loyalty'].includes(module);
+    }
+    if (currentUser.role === 'chemist') {
+      return ['dashboard', 'appointments', 'admission', 'worklist', 'diagnostic_editor', 'medical_review', 'reports_archive', 'attendance', 'lab_to_lab', 'expenses_profit', 'catalog'].includes(module);
     }
     if (currentUser.role === 'lab_tech') {
-      return ['dashboard', 'worklist', 'medical_review', 'instruments', 'inventory', 'catalog'].includes(module);
+      return ['dashboard', 'appointments', 'worklist', 'diagnostic_editor', 'medical_review', 'reports_archive', 'attendance', 'lab_to_lab', 'expenses_profit', 'catalog'].includes(module);
     }
     if (currentUser.role === 'hr_officer') {
-      return ['dashboard', 'hr', 'catalog', 'audit_settings'].includes(module);
+      return ['dashboard', 'attendance', 'hr', 'catalog', 'audit_settings'].includes(module);
     }
-    return true;
+    return false;
   }, [currentUser]);
 
   const canEditCatalog = useMemo(() => {
@@ -2941,10 +2974,12 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       profiles: generatedProfiles,
       staff: {
         ...(staffSignatures || DEFAULT_STAFF),
-        ...(patient.responsibleDoctor ? { pathologist: patient.responsibleDoctor, showPathologist: true } : {}),
-        ...(patient.phlebotomist ? { phlebotomist: patient.phlebotomist, showPhlebotomist: true } : {}),
-        ...(patient.visitSpecialist ? { visitCoordinator: patient.visitSpecialist, showVisitCoordinator: true } : {}),
-        ...(patient.branchRepresentative && !patient.visitSpecialist ? { visitCoordinator: patient.branchRepresentative, showVisitCoordinator: true } : {})
+        ...(patient.responsibleDoctor ? { pathologist: patient.responsibleDoctor } : {}),
+        ...(patient.phlebotomist ? { phlebotomist: patient.phlebotomist } : {}),
+        ...(patient.visitSpecialist ? { visitCoordinator: patient.visitSpecialist } : {}),
+        ...(patient.branchRepresentative && !patient.visitSpecialist ? { visitCoordinator: patient.branchRepresentative } : {}),
+        showPhlebotomist: false,
+        showVisitCoordinator: false
       },
       status: 'draft',
       createdAt: new Date().toISOString(),
@@ -4633,6 +4668,116 @@ const recordAttendance = useCallback((employeeId: string, status: AttendanceReco
     logAction('DELETE', 'SETTINGS', 'مسح سجلات المرضى والفواتير فقط مع الاحتفاظ بالكتالوج والمخزون');
   }, [logAction]);
 
+  // Appointments CRUD & Confirmation Activation
+  const addAppointment = useCallback((req: Omit<AppointmentRequest, 'id' | 'appointmentNumber' | 'createdAt' | 'updatedAt'>): AppointmentRequest => {
+    const nowIso = new Date().toISOString();
+    const seq = String(appointments.length + 1).padStart(4, '0');
+    const year = new Date().getFullYear();
+    const newApt: AppointmentRequest = {
+      ...req,
+      id: `apt-${Date.now()}`,
+      appointmentNumber: `APT-${year}-${seq}`,
+      createdAt: nowIso,
+      updatedAt: nowIso
+    };
+    setAppointments(prev => [newApt, ...prev]);
+    logAction('CREATE', 'DIAGNOSTIC', `تسجيل طلب موعد جديد للمريض ${newApt.patientName} (${newApt.visitType === 'home_visit' ? 'زيارة منزلية' : 'حضور للفرع الرئيسي'})`);
+    return newApt;
+  }, [appointments.length, logAction]);
+
+  const updateAppointment = useCallback((id: string, updates: Partial<AppointmentRequest>) => {
+    setAppointments(prev => prev.map(apt => apt.id === id ? { ...apt, ...updates, updatedAt: new Date().toISOString() } : apt));
+  }, []);
+
+  const deleteAppointment = useCallback((id: string) => {
+    setAppointments(prev => prev.filter(apt => apt.id !== id));
+    logAction('DELETE', 'DIAGNOSTIC', `حذف طلب موعد رقم ${id}`);
+  }, [logAction]);
+
+  const confirmAndActivateAppointment = useCallback((id: string): LabReport | null => {
+    const apt = appointments.find(a => a.id === id);
+    if (!apt) return null;
+    if (apt.linkedReportId) {
+      updateAppointment(id, { status: 'confirmed', confirmedAt: apt.confirmedAt || new Date().toISOString() });
+      return reports.find(r => r.id === apt.linkedReportId) || null;
+    }
+
+    const identity = getNextLabIdentity(reports, incomeRecords);
+    const sampleDateIso = apt.scheduledDate && apt.scheduledTime
+      ? new Date(`${apt.scheduledDate}T${apt.scheduledTime}:00`).toISOString()
+      : new Date().toISOString();
+
+    const patientPayload: Patient = {
+      id: `pat-${Date.now()}`,
+      title: apt.gender === 'female' ? 'Mrs.' : 'Mr.',
+      fullName: apt.patientName,
+      age: apt.age || 30,
+      ageUnit: apt.ageUnit || 'years',
+      gender: apt.gender || 'male',
+      phone: apt.phone,
+      email: '',
+      address: apt.address || apt.branchName,
+      referringDoctorTitle: 'Himself',
+      referringDoctorName: '',
+      labNumber: identity.labNumber,
+      barcode: identity.barcode,
+      sampleDate: sampleDateIso,
+      reportingDate: new Date().toISOString(),
+      clinicalHistory: apt.notes || `موعد مؤكد — ${apt.requestedTests}`,
+      clinicalDiagnosis: apt.requestedTests,
+      branchName: apt.branchName,
+      phlebotomist: apt.phlebotomist,
+      visitSpecialist: apt.medicalSecretary,
+      receptionistName: apt.medicalSecretary || currentUser.nameAr,
+      bookingType: apt.visitType === 'home_visit' ? 'home_visit' : 'branch',
+      isHomeVisit: apt.visitType === 'home_visit',
+      totalCost: 0
+    } as any;
+
+    const testItem: InvoiceTestItem = {
+      id: `apt-item-${Date.now()}`,
+      code: 'LAB-REQ',
+      nameAr: apt.requestedTests || 'تحاليل مطلوبة حسب الموعد',
+      nameEn: apt.requestedTests || 'Requested Tests',
+      price: 0,
+      category: 'General',
+      itemKind: 'individual'
+    };
+
+    const created = createReportFromAdmission(patientPayload, [testItem]);
+    updateAppointment(id, {
+      status: 'confirmed',
+      confirmedAt: new Date().toISOString(),
+      linkedReportId: created.id
+    });
+    logAction('UPDATE', 'DIAGNOSTIC', `تأكيد موعد ${apt.appointmentNumber} وتفعيل حجز للمريض ${apt.patientName} برقم ${created.reportNumber}`);
+    return created;
+  }, [appointments, reports, incomeRecords, currentUser.nameAr, createReportFromAdmission, updateAppointment, logAction]);
+
+  const loadDemoCase = useCallback((): boolean => {
+    const exists = reports.some(r => r.id === DEMO_REPORT_ID);
+    const demoRep = buildDemoReport();
+    const demoInv = buildDemoInvoice();
+    const demoLoy = buildDemoLoyalty();
+    const demoApt = buildDemoAppointment();
+
+    if (!exists) {
+      setReports(prev => [demoRep, ...prev]);
+    }
+    if (!incomeRecords.some(i => i.id === DEMO_INVOICE_ID)) {
+      setIncomeRecords(prev => [demoInv, ...prev]);
+    }
+    if (!loyaltyProfiles.some(l => l.patientId === demoLoy.patientId)) {
+      setLoyaltyProfiles(prev => [demoLoy, ...prev]);
+    }
+    if (!appointments.some(a => a.id === DEMO_APPOINTMENT_ID)) {
+      setAppointments(prev => [demoApt, ...prev]);
+    }
+    setSelectedReportId(DEMO_REPORT_ID);
+    logAction('CREATE', 'SETTINGS', 'تحميل حالة تجريبية شاملة لاختبار كافة خصائص البرنامج');
+    return !exists;
+  }, [reports, incomeRecords, loyaltyProfiles, appointments, logAction]);
+
   // GitHub Cloud Sync
   const updateGithubConfig = useCallback((config: Partial<GitHubSyncConfig>) => {
     if (typeof window !== 'undefined' && typeof config.token === 'string') {
@@ -5203,10 +5348,17 @@ const recordAttendance = useCallback((employeeId: string, status: AttendanceReco
     syncAllDevicesNow,
     healAndRestoreCases,
 
+    appointments,
+    addAppointment,
+    updateAppointment,
+    deleteAppointment,
+    confirmAndActivateAppointment,
+
     exportBackup,
     importBackup,
     resetToDefaultData,
     clearPatientRecordsOnly,
+    loadDemoCase,
 
     isPatientFormOpen,
     setIsPatientFormOpen,

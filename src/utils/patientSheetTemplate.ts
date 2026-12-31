@@ -74,8 +74,10 @@ function renderDetailedRows(
           <div class="ps-group-flex">
             <div>
               <span class="ps-group-num">${pIdx + 1}.</span>
-              <strong dir="ltr">${esc(profileShort)}</strong>
+              <span class="ps-group-ar">${esc(profile.titleAr || profile.titleEn)}</span>
+              <strong class="ps-group-code" dir="ltr">${esc(profileShort)}</strong>
             </div>
+            <span class="ps-group-sample">${esc(profile.sampleType || '')}</span>
           </div>
         </td>
       </tr>
@@ -89,7 +91,10 @@ function renderDetailedRows(
       chunks.push(`
         <tr class="ps-data-row">
           <td class="c-idx font-mono">${rowIndex}</td>
-          <td class="c-test font-mono" dir="ltr">${esc(profileShort)}</td>
+          <td class="c-test">
+            <div class="ps-test-ar">${esc(profile.titleAr || profileShort)}</div>
+            <div class="ps-test-code font-mono" dir="ltr">${esc(profileShort)}</div>
+          </td>
           <td class="c-res"></td>
           <td class="c-notes">${esc(customNote)}</td>
         </tr>
@@ -107,7 +112,10 @@ function renderDetailedRows(
       chunks.push(`
         <tr class="ps-data-row">
           <td class="c-idx font-mono">${rowIndex}</td>
-          <td class="c-test font-mono" dir="ltr">${esc(shortAbbr)}</td>
+          <td class="c-test">
+            <div class="ps-test-main" dir="ltr">${esc(param.name)}</div>
+            ${shortAbbr && shortAbbr !== param.name ? `<div class="ps-test-code font-mono" dir="ltr">${esc(shortAbbr)}</div>` : ''}
+          </td>
           <td class="c-res font-mono" dir="ltr">${esc(existingVal)}</td>
           <td class="c-notes">${esc(customNote)}</td>
         </tr>
@@ -161,7 +169,10 @@ function renderSummaryRows(
     chunks.push(`
       <tr class="ps-data-row ps-summary-row">
         <td class="c-idx font-mono">${rowIndex}</td>
-        <td class="c-test font-mono" dir="ltr">${esc(shortAbbr)}</td>
+        <td class="c-test">
+          <div class="ps-test-ar">${esc(profile.titleAr || profile.titleEn || shortAbbr)}</div>
+          <div class="ps-test-code font-mono" dir="ltr">${esc(shortAbbr)}</div>
+        </td>
         <td class="c-res font-mono" dir="ltr">${esc(resultPreview)}</td>
         <td class="c-notes">${esc(customNote)}</td>
       </tr>
@@ -240,39 +251,51 @@ export function buildPatientSheetInnerHtml(opts: PatientSheetRenderOptions): str
         </div>
       </header>
 
-      <!-- Simple Patient Case Information (Name, Age, Complaints, Sample Day, Delivery Day) -->
+      <!-- Clear Patient Case Information (including Phlebotomist & Reception/Medical Secretary) -->
       <section class="ps-meta-grid">
         <div class="ps-meta-cell span-2">
           <label>اسم المريض</label>
           <div class="val lg">${esc(p.fullName)}</div>
         </div>
         <div class="ps-meta-cell">
-          <label>السن</label>
-          <div class="val">${esc(p.age)} ${ageUnitAr}</div>
+          <label>السن / النوع</label>
+          <div class="val">${esc(p.age)} ${ageUnitAr} — ${String(p.gender).toLowerCase() === 'male' ? 'ذكر' : 'أنثى'}</div>
         </div>
         <div class="ps-meta-cell">
-          <label>يوم السحب</label>
+          <label>تاريخ السحب</label>
           <div class="val font-mono" dir="ltr">${esc(sampleDateText || '—')}</div>
         </div>
         <div class="ps-meta-cell highlight-delivery">
-          <label>يوم التسليم</label>
+          <label>موعد التسليم</label>
           <div class="val font-mono" dir="ltr">${esc(expectedDeliveryText || '—')}</div>
         </div>
+        <div class="ps-meta-cell span-2">
+          <label>مسؤول السحب</label>
+          <div class="val">${esc(p.phlebotomist || handoverBy || '—')}</div>
+        </div>
+        <div class="ps-meta-cell span-2">
+          <label>السكرتارية الطبية / الاستقبال</label>
+          <div class="val">${esc(p.receptionistName || p.visitSpecialist || '—')}</div>
+        </div>
+        <div class="ps-meta-cell">
+          <label>الهاتف</label>
+          <div class="val font-mono" dir="ltr">${esc(p.phone || '—')}</div>
+        </div>
         <div class="ps-meta-cell span-full">
-          <label>الشكاوى</label>
+          <label>الشكوى / التشخيص المبدئي</label>
           <div class="val">${esc(resolvedComplaints)}</div>
         </div>
       </section>
 
-      <!-- Clean 4-Column Bench Table ONLY (No Normal Ranges, No Methods) -->
+      <!-- High-clarity 4-Column Bench Table -->
       <section class="ps-table-wrap">
         <table class="ps-table">
           <thead>
             <tr>
               <th class="c-idx">م</th>
-              <th class="c-test">اسم التحليل (اختصار فقط)</th>
-              <th class="c-res">النتيجة</th>
-              <th class="c-notes">ملاحظات القائم بالعمل</th>
+              <th class="c-test">اسم التحليل</th>
+              <th class="c-res">النتيجة (بخط واضح)</th>
+              <th class="c-notes">ملاحظات الكيميائي</th>
             </tr>
           </thead>
           <tbody>
@@ -287,22 +310,16 @@ export function buildPatientSheetInnerHtml(opts: PatientSheetRenderOptions): str
         <div class="ps-notes-body">${esc(benchNotes)}</div>
       </section>` : ''}
 
-      <!-- Signatures Block -->
+      <!-- Clean 2-Column Signatures Block -->
       <section class="ps-signatures">
-        <div class="ps-sig-box">
-          <div class="ps-sig-title">١. إمضاء القائم بالسحب / الاستلام</div>
-          <div class="ps-sig-field"><span>الاسم:</span> <strong>${esc(handoverBy || '.................................')}</strong></div>
-          <div class="ps-sig-field"><span>الإمضاء:</span> <span class="ps-line"></span></div>
-        </div>
-
         <div class="ps-sig-box primary">
-          <div class="ps-sig-title">٢. إمضاء القائم بالعمل (الكيميائي المختص)</div>
+          <div class="ps-sig-title">١. الكيميائي المختص (القائم بالعمل)</div>
           <div class="ps-sig-field"><span>الاسم:</span> <strong>${esc(assignedChemist || '.................................')}</strong></div>
           <div class="ps-sig-field"><span>الإمضاء:</span> <span class="ps-line"></span></div>
         </div>
 
         <div class="ps-sig-box">
-          <div class="ps-sig-title">٣. إمضاء المراجعة والاعتماد</div>
+          <div class="ps-sig-title">٢. المدير الطبي للفرع (المراجعة والاعتماد)</div>
           <div class="ps-sig-field"><span>الاسم:</span> <strong>${esc(report.staff?.verifiedBy || '.................................')}</strong></div>
           <div class="ps-sig-field"><span>الإمضاء:</span> <span class="ps-line"></span></div>
         </div>
@@ -419,72 +436,80 @@ export const PATIENT_SHEET_CSS = `
   .ps-meta-cell.span-2 { grid-column: span 2; }
   .ps-meta-cell.span-full { grid-column: 1 / -1; }
   .ps-meta-cell.highlight-delivery { border-color: #fda4af; background: #fff1f2; }
-  .ps-meta-cell label { display: block; font-size: 8.5px; font-weight: 800; color: #64748b; margin-bottom: 2px; }
-  .ps-meta-cell .val { font-size: 10.5px; font-weight: 800; color: #0f172a; line-height: 1.35; }
-  .ps-meta-cell .val.lg { font-size: 12px; color: #881337; }
+  .ps-meta-cell label { display: block; font-size: 9.5px; font-weight: 800; color: #475569; margin-bottom: 2px; }
+  .ps-meta-cell .val { font-size: 11.5px; font-weight: 800; color: #0f172a; line-height: 1.4; }
+  .ps-meta-cell .val.lg { font-size: 13.5px; color: #881337; }
 
-  .ps-table-wrap { margin-bottom: 10px; }
+  .ps-table-wrap { margin-bottom: 12px; }
   .ps-table {
     width: 100%;
     border-collapse: collapse;
-    border: 1.5px solid #334155;
-    font-size: 10.5px;
+    border: 2px solid #0f172a;
+    font-size: 11.5px;
   }
   .ps-table thead { display: table-header-group; }
   .ps-table th {
     background: #0f172a;
     color: #ffffff;
-    padding: 6.5px 8px;
-    font-size: 10px;
-    font-weight: 800;
+    padding: 8px 10px;
+    font-size: 11.5px;
+    font-weight: 900;
     border: 1px solid #334155;
     text-align: right;
   }
-  .ps-table th.c-idx, .ps-table td.c-idx { width: 7%; text-align: center; }
-  .ps-table th.c-test, .ps-table td.c-test { width: 31%; }
+  .ps-table th.c-idx, .ps-table td.c-idx { width: 6%; text-align: center; font-weight: 800; color: #334155; }
+  .ps-table th.c-test, .ps-table td.c-test { width: 34%; }
   .ps-table th.c-res, .ps-table td.c-res { width: 26%; text-align: center; }
-  .ps-table th.c-notes, .ps-table td.c-notes { width: 36%; }
+  .ps-table th.c-notes, .ps-table td.c-notes { width: 34%; }
 
   .ps-group-row { page-break-inside: avoid; break-inside: avoid; }
   .ps-group-row td {
-    background: #f1f5f9;
-    border: 1px solid #94a3b8;
-    padding: 4px 8px;
+    background: #e2e8f0;
+    border: 1.5px solid #475569;
+    padding: 6px 10px;
     color: #0f172a;
-    font-size: 10px;
+    font-size: 11.5px;
+    font-weight: 800;
   }
   .ps-group-flex { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-  .ps-group-num { color: #881337; font-weight: 900; margin-left: 4px; }
+  .ps-group-num { color: #881337; font-weight: 900; margin-left: 5px; }
+  .ps-group-ar { font-weight: 900; color: #0f172a; margin-left: 8px; }
+  .ps-group-code { font-size: 10px; color: #334155; background: #ffffff; border: 1px solid #94a3b8; border-radius: 4px; padding: 1px 6px; font-family: 'JetBrains Mono', monospace; }
+  .ps-group-sample { font-size: 9.5px; color: #475569; font-weight: 700; }
 
   .ps-data-row { page-break-inside: avoid; break-inside: avoid; }
+  .ps-data-row:nth-child(even) td { background: #f8fafc; }
   .ps-data-row td {
-    border: 1px solid #94a3b8;
-    padding: 6px 8px;
-    height: 9mm;
+    border: 1px solid #64748b;
+    padding: 7px 10px;
+    height: 11mm;
     vertical-align: middle;
   }
-  .ps-summary-row td { height: 11mm; }
-  .ps-data-row td.c-test { font-weight: 800; color: #0f172a; text-align: left; font-size: 11px; }
-  .ps-data-row td.c-res { background: #fffdfd; font-weight: 900; font-size: 11.5px; color: #881337; border-left: 1.5px solid #475569; border-right: 1.5px solid #475569; }
-  .ps-data-row td.c-notes { font-size: 9.5px; color: #334155; }
+  .ps-summary-row td { height: 13mm; }
+  .ps-data-row td.c-test { font-weight: 800; color: #0f172a; }
+  .ps-test-ar { font-size: 12px; font-weight: 900; color: #0f172a; line-height: 1.3; }
+  .ps-test-main { font-size: 12px; font-weight: 800; color: #0f172a; text-align: left; line-height: 1.3; }
+  .ps-test-code { font-size: 9.5px; font-weight: 700; color: #64748b; text-align: left; margin-top: 1px; }
+  .ps-data-row td.c-res { background: #ffffff; font-weight: 900; font-size: 13.5px; color: #881337; border-left: 2px solid #334155; border-right: 2px solid #334155; }
+  .ps-data-row td.c-notes { font-size: 10.5px; color: #1e293b; }
   .ps-blank-row td { background: #fafafa; }
 
   .ps-bench-notes {
-    border: 1px solid #cbd5e1;
+    border: 1.5px solid #94a3b8;
     border-radius: 6px;
-    padding: 6px 9px;
-    margin-bottom: 10px;
+    padding: 8px 11px;
+    margin-bottom: 12px;
     background: #f8fafc;
     page-break-inside: avoid;
     break-inside: avoid;
   }
-  .ps-notes-label { font-size: 9px; font-weight: 800; color: #334155; margin-bottom: 2px; }
-  .ps-notes-body { font-size: 9.5px; color: #0f172a; line-height: 1.5; white-space: pre-wrap; }
+  .ps-notes-label { font-size: 10px; font-weight: 900; color: #0f172a; margin-bottom: 3px; }
+  .ps-notes-body { font-size: 10.5px; color: #0f172a; line-height: 1.6; white-space: pre-wrap; }
 
   .ps-signatures {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 10px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
     page-break-inside: avoid;
     break-inside: avoid;
   }

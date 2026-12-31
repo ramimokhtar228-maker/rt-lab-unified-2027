@@ -1309,22 +1309,11 @@ export const ReportEditor: React.FC<ReportEditorProps> = ({
                 />
               </div>
 
-              {/* Phlebotomist (القائم بالسحب) */}
+              {/* Phlebotomist (مسؤول السحب - يظهر ببيانات المريض فقط) */}
               <div className="space-y-1">
                 <div className="flex items-center justify-between">
                   <label className="font-bold text-slate-700 flex items-center gap-1.5">
-                    <input
-                      type="checkbox"
-                      checked={report.staff?.showPhlebotomist !== false}
-                      onChange={(e) => onUpdateReport({
-                        ...report,
-                        staff: { ...report.staff, showPhlebotomist: e.target.checked },
-                        updatedAt: new Date().toISOString()
-                      })}
-                      className="w-3.5 h-3.5 accent-teal-700 rounded cursor-pointer"
-                      title="تفعيل ظهور القائم بالسحب في التقرير"
-                    />
-                    <span>القائم بالسحب (تفعيل بالتقرير):</span>
+                    <span>مسؤول السحب (بيانات المريض فقط):</span>
                   </label>
                   {(report.staff?.phlebotomist || report.patient.phlebotomist) && (
                     <button
@@ -1339,8 +1328,8 @@ export const ReportEditor: React.FC<ReportEditorProps> = ({
                 <input
                   type="text"
                   list="rt-phlebotomist-options"
-                  placeholder="اسم القائم بالسحب..."
-                  value={report.staff?.phlebotomist !== undefined ? report.staff.phlebotomist : (report.patient.phlebotomist || '')}
+                  placeholder="اسم مسؤول السحب..."
+                  value={report.patient.phlebotomist ?? report.staff?.phlebotomist ?? ''}
                   onChange={(e) => handleUpdatePatient({ phlebotomist: e.target.value })}
                   className="w-full px-3 py-1.5 rounded-lg border border-slate-300 focus:border-teal-600 focus:outline-none font-bold"
                 />
@@ -1351,22 +1340,11 @@ export const ReportEditor: React.FC<ReportEditorProps> = ({
                 </datalist>
               </div>
 
-              {/* Visit Coordinator (مسؤول الزيارة) */}
+              {/* Visit Coordinator / Medical Secretary (السكرتارية الطبية - تظهر ببيانات المريض فقط) */}
               <div className="space-y-1">
                 <div className="flex items-center justify-between">
                   <label className="font-bold text-slate-700 flex items-center gap-1.5">
-                    <input
-                      type="checkbox"
-                      checked={report.staff?.showVisitCoordinator !== false}
-                      onChange={(e) => onUpdateReport({
-                        ...report,
-                        staff: { ...report.staff, showVisitCoordinator: e.target.checked },
-                        updatedAt: new Date().toISOString()
-                      })}
-                      className="w-3.5 h-3.5 accent-amber-700 rounded cursor-pointer"
-                      title="تفعيل ظهور مسؤول الزيارة في التقرير"
-                    />
-                    <span>مسؤول الزيارة (تفعيل بالتقرير):</span>
+                    <span>السكرتارية الطبية / الاستقبال (بيانات المريض فقط):</span>
                   </label>
                   {(report.staff?.visitCoordinator || report.patient.visitSpecialist) && (
                     <button
@@ -1381,8 +1359,8 @@ export const ReportEditor: React.FC<ReportEditorProps> = ({
                 <input
                   type="text"
                   list="rt-visit-coordinator-options"
-                  placeholder="اسم مسؤول الزيارة..."
-                  value={report.staff?.visitCoordinator !== undefined ? report.staff.visitCoordinator : (report.patient.visitSpecialist || '')}
+                  placeholder="اسم السكرتارية الطبية أو مسؤول الزيارة..."
+                  value={report.patient.visitSpecialist ?? report.staff?.visitCoordinator ?? ''}
                   onChange={(e) => handleUpdatePatient({ visitSpecialist: e.target.value })}
                   className="w-full px-3 py-1.5 rounded-lg border border-slate-300 focus:border-amber-600 focus:outline-none font-bold"
                 />

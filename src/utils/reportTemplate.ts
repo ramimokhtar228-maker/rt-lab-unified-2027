@@ -457,23 +457,24 @@ export const REPORT_CSS = `
   .rt-patient .f.wide { grid-column: span 2; }
   .rt-patient label {
     display: block;
-    font-size: 8.5px;
-    letter-spacing: 0.08em;
+    font-size: 9px;
+    letter-spacing: 0.05em;
     text-transform: uppercase;
-    color: ${BRAND.muted};
-    font-weight: 700;
-    margin-bottom: 1px;
+    color: #334155;
+    font-weight: 800;
+    margin-bottom: 1.5px;
   }
   .rt-patient span.v {
     display: block;
-    font-size: 11.5px;
-    font-weight: 600;
-    color: ${BRAND.ink};
+    font-size: 12px;
+    font-weight: 700;
+    color: #0f172a;
+    line-height: 1.35;
     overflow-wrap: anywhere;
   }
   .rt-patient span.v.name {
-    font-size: 13.5px;
-    font-weight: 800;
+    font-size: 14.5px;
+    font-weight: 900;
     color: ${BRAND.navy};
   }
   .rt-patient .f-ar, .rt-patient .f-ar * {
@@ -482,7 +483,7 @@ export const REPORT_CSS = `
     text-transform: none !important;
   }
   .rt-patient .f-ar label {
-    font-size: 9px;
+    font-size: 9.5px;
     font-weight: 800;
     color: ${BRAND.navyBlue};
   }
@@ -554,10 +555,11 @@ export const REPORT_CSS = `
   .rt-table.has-chart th.c-chart { width: 15%; text-align: center; display: table-cell; }
 
   .rt-table tbody td {
-    padding: 6.5px 10px;
-    border-bottom: 1px solid #e2e8f0;
+    padding: 7px 10px;
+    border-bottom: 1px solid #cbd5e1;
     vertical-align: middle;
-    font-size: 11.5px;
+    font-size: 12px;
+    line-height: 1.4;
   }
   .rt-table tbody tr {
     page-break-inside: avoid;
@@ -570,21 +572,22 @@ export const REPORT_CSS = `
     background: #f1f5f9;
   }
   .rt-table td.test {
-    font-weight: 700;
+    font-weight: 800;
     color: #0f172a;
-    font-size: 12px;
+    font-size: 12.2px;
   }
   .rt-table td.test small {
     display: block;
-    font-weight: 500;
-    font-size: 9px;
-    color: #64748b;
+    font-weight: 600;
+    font-size: 9.2px;
+    color: #475569;
     margin-top: 1px;
   }
   .rt-table td.result {
     font-family: 'JetBrains Mono', 'Inter', monospace;
-    font-size: 12.5px;
-    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    font-size: 13px;
+    font-weight: 900;
     color: #0f172a;
   }
   .rt-table td.result.h {
@@ -610,7 +613,7 @@ export const REPORT_CSS = `
     font-weight: 900;
   }
   .rt-table td.unit {
-    color: #475569;
+    color: #334155;
     font-size: 11px;
     font-family: 'JetBrains Mono', monospace;
     font-weight: 600;
@@ -619,12 +622,13 @@ export const REPORT_CSS = `
     text-align: center;
   }
   .rt-table td.ref {
-    color: #334155;
-    font-size: 10.5px;
+    color: #1e293b;
+    font-size: 10.8px;
     font-weight: 600;
     font-family: 'JetBrains Mono', 'Inter', monospace;
+    font-variant-numeric: tabular-nums;
     white-space: pre-line;
-    line-height: 1.32;
+    line-height: 1.38;
     word-break: break-word;
   }
   .rt-table td.gauge-col {
@@ -1238,7 +1242,7 @@ export function resolveActiveSignatureBlocks(report: LabReport, lab?: LabInfo): 
   const rawChemist = repStaff.labChemist !== undefined ? repStaff.labChemist : (labStaff.labChemist ?? persistedGlobal.labChemist ?? DEFAULT_STAFF.labChemist);
   if (String(rawChemist || '').trim() && s.showChemist !== false) {
     blocks.push({
-      role: 'كيميائي المعمل',
+      role: 'الكيميائي المختص',
       name: String(rawChemist).trim(),
       title: String(s.chemistTitle || DEFAULT_STAFF.chemistTitle || '').trim(),
       license: s.chemistLicense || DEFAULT_STAFF.chemistLicense,
@@ -1249,9 +1253,9 @@ export function resolveActiveSignatureBlocks(report: LabReport, lab?: LabInfo): 
   const rawVerifier = repStaff.verifiedBy !== undefined ? repStaff.verifiedBy : (labStaff.verifiedBy ?? persistedGlobal.verifiedBy ?? DEFAULT_STAFF.verifiedBy);
   if (String(rawVerifier || '').trim() && s.showVerifier !== false) {
     blocks.push({
-      role: 'طبيب الوحده',
+      role: 'المدير الطبي للفرع',
       name: String(rawVerifier).trim(),
-      title: String(s.verifierTitle || DEFAULT_STAFF.verifierTitle || '').trim(),
+      title: String(s.verifierTitle || DEFAULT_STAFF.verifierTitle || 'المدير الطبي للفرع').trim(),
       license: s.verifierLicense || DEFAULT_STAFF.verifierLicense,
       signatureKey: s.verifierSignatureKey || 'auto'
     });
@@ -1260,7 +1264,7 @@ export function resolveActiveSignatureBlocks(report: LabReport, lab?: LabInfo): 
   const rawPathologist = repStaff.pathologist !== undefined ? repStaff.pathologist : (labStaff.pathologist ?? persistedGlobal.pathologist ?? DEFAULT_STAFF.pathologist);
   if (String(rawPathologist || '').trim() && s.showPathologist !== false) {
     blocks.push({
-      role: 'استشارى الباثولوجيا الإكلينيكية',
+      role: 'استشاري الباثولوجيا الإكلينيكية',
       name: String(rawPathologist).trim(),
       title: String(s.pathologistTitle || DEFAULT_STAFF.pathologistTitle || '').trim(),
       license: s.pathologistLicense || DEFAULT_STAFF.pathologistLicense,
@@ -1269,35 +1273,10 @@ export function resolveActiveSignatureBlocks(report: LabReport, lab?: LabInfo): 
     });
   }
 
-  const rawPhlebotomist =
-    repStaff.phlebotomist !== undefined
-      ? repStaff.phlebotomist
-      : (report.patient?.phlebotomist || labStaff.phlebotomist || persistedGlobal.phlebotomist || DEFAULT_STAFF.phlebotomist || '');
-  if (String(rawPhlebotomist || '').trim() && s.showPhlebotomist !== false) {
-    blocks.push({
-      role: 'القائم بالسحب',
-      name: String(rawPhlebotomist).trim(),
-      title: String(s.phlebotomistTitle || DEFAULT_STAFF.phlebotomistTitle || 'أخصائي سحب العينات').trim(),
-      license: s.phlebotomistLicense || DEFAULT_STAFF.phlebotomistLicense,
-      signatureKey: s.phlebotomistSignatureKey || 'auto'
-    });
-  }
+  // Note: Phlebotomist (مسؤول السحب) and Medical Secretary / Reception (السكرتارية الطبية)
+  // are placed in the Patient Information header ONLY — NOT in the signature block.
 
-  const rawVisitCoordinator =
-    repStaff.visitCoordinator !== undefined
-      ? repStaff.visitCoordinator
-      : (report.patient?.visitSpecialist || report.patient?.branchRepresentative || labStaff.visitCoordinator || persistedGlobal.visitCoordinator || DEFAULT_STAFF.visitCoordinator || '');
-  if (String(rawVisitCoordinator || '').trim() && s.showVisitCoordinator !== false) {
-    blocks.push({
-      role: 'مسؤول الزيارة',
-      name: String(rawVisitCoordinator).trim(),
-      title: String(s.visitCoordinatorTitle || DEFAULT_STAFF.visitCoordinatorTitle || 'مسؤول تنسيق الزيارة').trim(),
-      license: s.visitCoordinatorLicense || DEFAULT_STAFF.visitCoordinatorLicense,
-      signatureKey: s.visitCoordinatorSignatureKey || 'auto'
-    });
-  }
-
-  // Custom extra workers added directly to report or default staff
+  // Custom extra workers added directly via Audit / Signatures manager
   const extraList = Array.isArray(s.extraSignatures) ? s.extraSignatures : [];
   extraList.forEach((slot: any) => {
     if (slot && slot.isActive !== false && (String(slot.name || '').trim() || String(slot.roleTitle || '').trim())) {
@@ -2403,12 +2382,14 @@ function pageHtml(report: LabReport, profile: TestProfile, idx: number, total: n
         const persistedS = getPersistedGlobalStaffSignatures();
         const labS = (lab as any)?.staffSignatures || {};
         const repS = report.staff || {};
-        const phlebVal = repS.phlebotomist !== undefined ? repS.phlebotomist : (p.phlebotomist || labS.phlebotomist || persistedS.phlebotomist || DEFAULT_STAFF.phlebotomist || '');
-        const visitVal = repS.visitCoordinator !== undefined ? repS.visitCoordinator : (p.visitSpecialist || p.branchRepresentative || labS.visitCoordinator || persistedS.visitCoordinator || DEFAULT_STAFF.visitCoordinator || '');
-        const showPhleb = repS.showPhlebotomist !== false && Boolean(String(phlebVal || '').trim());
-        const showVisit = repS.showVisitCoordinator !== false && Boolean(String(visitVal || '').trim());
-        return `${showPhleb ? `<div class="f f-ar" dir="rtl"><label>القائم بالسحب</label><span class="v" dir="auto">${esc(phlebVal)}</span></div>` : ''}
-                ${showVisit ? `<div class="f f-ar" dir="rtl"><label>مسؤول الزيارة</label><span class="v" dir="auto">${esc(visitVal)}</span></div>` : ''}`;
+        const phlebVal = String(
+          p.phlebotomist || repS.phlebotomist || labS.phlebotomist || persistedS.phlebotomist || DEFAULT_STAFF.phlebotomist || ''
+        ).trim();
+        const secretaryVal = String(
+          p.receptionistName || p.branchRepresentative || p.visitSpecialist || repS.visitCoordinator || labS.visitCoordinator || persistedS.visitCoordinator || DEFAULT_STAFF.visitCoordinator || ''
+        ).trim();
+        return `${phlebVal ? `<div class="f f-ar" dir="rtl"><label>مسؤول السحب</label><span class="v" dir="auto">${esc(phlebVal)}</span></div>` : ''}
+                ${secretaryVal ? `<div class="f f-ar" dir="rtl"><label>السكرتارية الطبية / الاستقبال</label><span class="v" dir="auto">${esc(secretaryVal)}</span></div>` : ''}`;
       })()}
       ${diagnosis ? `<div class="f wide" style="grid-column: span 2;"><label>Clinical Diagnosis / Indication</label><span class="v" style="color: ${BRAND.red}; font-weight: 700;">${esc(diagnosis)}</span></div>` : ''}
     </div>
@@ -2450,7 +2431,7 @@ function pageHtml(report: LabReport, profile: TestProfile, idx: number, total: n
 
     <div class="rt-spacer"></div>
 
-    ${signatureBlock(report, lab)}
+    ${isLastClinicalPage(idx, total, report) ? signatureBlock(report, lab) : ''}
 
     <div style="margin-top: 2.5mm; padding-top: 1.5mm; border-top: 1px dashed #cbd5e1; font-size: 8px; color: #64748b; display: flex; justify-content: space-between; align-items: center;">
       <span>• The analytical results relate solely to the specimen received and tested. Clinical correlation is recommended.</span>
@@ -2463,6 +2444,11 @@ function pageHtml(report: LabReport, profile: TestProfile, idx: number, total: n
     </footer>
     </div>
   </section>`;
+}
+
+function isLastClinicalPage(idx: number, total: number, report: LabReport): boolean {
+  const hasInvoice = report.attachInvoiceToReport !== false;
+  return hasInvoice ? idx === total - 2 : idx === total - 1;
 }
 
 /**
@@ -2564,6 +2550,154 @@ function invoicePageHtml(
   </section>`;
 }
 
+function renderProfileSectionBlock(
+  profile: TestProfile,
+  report: LabReport,
+  showVisualChart: boolean
+): string {
+  const isOgtt = isOgttProfile(profile);
+  const isDfi = isDfiProfile(profile);
+  const allInterpretations = (profile.interpretations || (profile.interpretation ? [profile.interpretation] : [])).filter(Boolean);
+  const allComments = (profile.comments || (profile.comment ? [profile.comment] : [])).filter(Boolean);
+  const chartHtml = showVisualChart && !isOgtt && !isDfi ? renderProfileDiagnosticChartHtml(profile, report.patient) : '';
+  const notesHtml = allInterpretations
+    .map(interp => `<div class="rt-note" style="margin-top:2mm;padding:2mm 3mm;"><h4>Clinical Interpretation</h4><p>${esc(latin(interp))}</p></div>`)
+    .join('') +
+    allComments
+      .map(comm => `<div class="rt-note plain" style="margin-top:2mm;padding:2mm 3mm;"><h4>Technical Note</h4><p>${esc(latin(comm))}</p></div>`)
+      .join('');
+
+  return `
+    <div style="margin-bottom: 3.5mm; page-break-inside: avoid; break-inside: avoid;">
+      <div class="rt-title" style="margin-top: 1.5mm; margin-bottom: 1.5mm;">
+        <h2>${esc(latin(profile.titleEn, profile.titleAr || 'Laboratory Diagnostic Report'))}</h2>
+        <div class="meta">Specimen: ${esc(latin(profile.sampleType, 'Serum / Whole Blood'))}</div>
+      </div>
+      <table class="rt-table ${showVisualChart ? 'has-chart' : ''}">
+        <thead>
+          <tr>
+            <th class="c-test">Investigation</th>
+            <th class="c-result">Result</th>
+            <th class="c-unit">Unit</th>
+            <th class="c-flag">Flags</th>
+            <th class="c-ref">References</th>
+            ${showVisualChart ? '<th class="c-chart">Visual Gauge</th>' : ''}
+          </tr>
+        </thead>
+        <tbody>
+          ${profile.parameters.map(param => rowHtml(param, showVisualChart)).join('')}
+        </tbody>
+      </table>
+      ${chartHtml}
+      ${notesHtml}
+    </div>
+  `;
+}
+
+function estimateProfileLoad(profile: TestProfile, showVisualChart: boolean): number {
+  const paramCount = (profile.parameters || []).reduce((sum, param) => {
+    const refLines = Math.max(1, formatReferenceDisplay(param).split('\n').length);
+    return sum + Math.max(1, Math.ceil(refLines * 0.6));
+  }, 0);
+  const noteUnits = (profile.interpretation ? 2 : 0) + (profile.comment ? 1.5 : 0);
+  const chartUnits = showVisualChart ? 2.5 : 0;
+  return paramCount + noteUnits + chartUnits + 2.5;
+}
+
+function buildCombinedPackagePageHtml(
+  report: LabReport,
+  groupProfiles: TestProfile[],
+  idx: number,
+  total: number,
+  lab: LabInfo | undefined,
+  showVisualChart: boolean,
+  isLastClinical: boolean
+): string {
+  const p = report.patient;
+  const labName = latin(lab?.labNameEn, 'RT DIAGNOSTIC LABORATORIES');
+  const supervision = latin(lab?.supervisionEn, 'Kasr Al Ainy Faculty of Medicine Consultants');
+  const address = latin(lab?.mainAddress, 'Shubra El-Kheima, Egypt');
+  const phone = lab?.hotline || lab?.phone || '';
+  const doctor =
+    p.referringDoctorTitle === 'Herself' || p.referringDoctorTitle === 'Himself'
+      ? 'Self-Request'
+      : latin(`${p.referringDoctorTitle || ''} ${p.referringDoctorName || ''}`.trim(), 'General Request');
+  const diagnosis = latin(p.clinicalDiagnosis, '');
+  const general = isLastClinical ? latin(report.generalComment, '') : '';
+  const persistedS = getPersistedGlobalStaffSignatures();
+  const labS = (lab as any)?.staffSignatures || {};
+  const repS = report.staff || {};
+  const phlebVal = String(
+    p.phlebotomist || repS.phlebotomist || labS.phlebotomist || persistedS.phlebotomist || DEFAULT_STAFF.phlebotomist || ''
+  ).trim();
+  const secretaryVal = String(
+    p.receptionistName || p.branchRepresentative || p.visitSpecialist || repS.visitCoordinator || labS.visitCoordinator || persistedS.visitCoordinator || DEFAULT_STAFF.visitCoordinator || ''
+  ).trim();
+
+  const totalLoad = groupProfiles.reduce((s, pr) => s + estimateProfileLoad(pr, showVisualChart), 0);
+  const densityClass = totalLoad > 20 ? 'rt-dense-2' : totalLoad > 12 ? 'rt-dense-1' : '';
+
+  const pkgBanner = report.packageApplied?.titleAr
+    ? `<div style="margin: 0 0 2.5mm; padding: 1.5mm 3mm; background: #fff1f2; border: 1px solid #fecdd3; border-radius: 5px; font-size: 10px; font-weight: 800; color: #881337; direction: rtl; text-align: right;">
+        باقة التحاليل الشاملة: ${esc(report.packageApplied.titleAr)}
+      </div>`
+    : '';
+
+  return `
+  <section class="rt-page report-page-container ${densityClass}">
+    <div class="rt-topbar"></div>
+    <div class="rt-page-inner">
+      <header class="rt-head">
+        <div class="rt-brand">
+          ${rtLogoSvg(54, lab?.logoDataUrl)}
+          <div>
+            <h1>${esc(labName)}</h1>
+            <div class="sub">${esc(supervision)}</div>
+            <div class="accred">Clinical Pathology &amp; Diagnostic Laboratory Services</div>
+          </div>
+        </div>
+        <div class="rt-contact">
+          <div>${esc(address)}</div>
+          ${phone ? `<div><strong>Emergency Tel:</strong> ${esc(phone)}</div>` : ''}
+          <div><strong>Accreditation:</strong> ISO 15189 Aligned</div>
+        </div>
+      </header>
+
+      <div class="rt-patient">
+        <div class="f wide"><label>Patient Name</label><span class="v name" dir="auto">${esc(p.fullName || 'Patient')}</span></div>
+        <div class="f"><label>Lab / Reg No.</label><span class="v font-mono">${esc(p.labNumber)}</span></div>
+        <div class="f"><label>Age / Gender</label><span class="v">${esc(ageText(p.age, p.ageUnit))} / ${esc(formatGenderEn(p.gender))}</span></div>
+        <div class="f"><label>Collected</label><span class="v">${esc(fmtDate(p.sampleDate || report.createdAt || new Date().toISOString()))}</span></div>
+        <div class="f"><label>Reported</label><span class="v">${esc(fmtDate(p.reportingDate || new Date().toISOString()))}</span></div>
+        <div class="f wide"><label>Referred By</label><span class="v" dir="auto">${esc(doctor)}</span></div>
+        ${phlebVal ? `<div class="f f-ar" dir="rtl"><label>مسؤول السحب</label><span class="v" dir="auto">${esc(phlebVal)}</span></div>` : ''}
+        ${secretaryVal ? `<div class="f f-ar" dir="rtl"><label>السكرتارية الطبية / الاستقبال</label><span class="v" dir="auto">${esc(secretaryVal)}</span></div>` : ''}
+        ${diagnosis ? `<div class="f wide" style="grid-column: span 2;"><label>Clinical Diagnosis / Indication</label><span class="v" style="color: ${BRAND.red}; font-weight: 700;">${esc(diagnosis)}</span></div>` : ''}
+      </div>
+
+      ${pkgBanner}
+
+      ${groupProfiles.map(pr => renderProfileSectionBlock(pr, report, showVisualChart)).join('')}
+
+      ${general ? `<div class="rt-note plain"><h4>Clinical Diagnostic Note</h4><p>${esc(general)}</p></div>` : ''}
+
+      <div class="rt-spacer"></div>
+
+      ${isLastClinical ? signatureBlock(report, lab) : ''}
+
+      <div style="margin-top: 2mm; padding-top: 1.5mm; border-top: 1px dashed #cbd5e1; font-size: 8px; color: #64748b; display: flex; justify-content: space-between; align-items: center;">
+        <span>• The analytical results relate solely to the specimen received and tested. Clinical correlation is recommended.</span>
+        <span style="font-family: 'JetBrains Mono', monospace; font-weight: 700; color: #1e3a8a;">RT LAB VERIFIED REPORT</span>
+      </div>
+
+      <footer class="rt-foot">
+        <span>Lab ID: ${esc(report.reportNumber)} • Sample Barcode: ${esc(p.barcode || p.labNumber)} • Page ${idx + 1} of ${total}</span>
+        <span class="end">${idx === total - 1 ? '— END OF LABORATORY REPORT —' : 'CONTINUED ON NEXT PAGE'}</span>
+      </footer>
+    </div>
+  </section>`;
+}
+
 /** The report pages only (for embedding in the in-app preview). Wrap in <div class="rt-root">. */
 export function buildReportPages(
   report: LabReport,
@@ -2572,12 +2706,57 @@ export function buildReportPages(
   options?: ReportRenderOptions
 ): string {
   const shouldIncludeInvoice = options?.includeInvoice ?? (report.attachInvoiceToReport !== false);
-  const total = report.profiles.length + (shouldIncludeInvoice ? 1 : 0);
-  const profilePages = report.profiles
-    .map((pr, i) => pageHtml(report, pr, i, total, lab, showVisualChart))
+  const profiles = report.profiles || [];
+
+  // When a package is applied or multiple profiles exist, pack profiles sequentially
+  // one below another across 1 or more A4 pages; repeat patient header on every page
+  // and place signatures on the LAST clinical report page ONLY.
+  const hasSpecialProtocol = (pr: TestProfile) => isOgttProfile(pr) || isDfiProfile(pr);
+  const useSequentialFlow = Boolean(report.packageApplied) || (profiles.length > 1 && profiles.every(pr => !hasSpecialProtocol(pr)));
+
+  if (useSequentialFlow && profiles.length > 0) {
+    const MAX_PAGE_LOAD = 24;
+    const groups: TestProfile[][] = [];
+    let currentGroup: TestProfile[] = [];
+    let currentLoad = 0;
+
+    profiles.forEach(pr => {
+      const load = estimateProfileLoad(pr, showVisualChart);
+      if (currentGroup.length > 0 && currentLoad + load > MAX_PAGE_LOAD) {
+        groups.push(currentGroup);
+        currentGroup = [pr];
+        currentLoad = load;
+      } else {
+        currentGroup.push(pr);
+        currentLoad += load;
+      }
+    });
+    if (currentGroup.length > 0) groups.push(currentGroup);
+
+    const total = groups.length + (shouldIncludeInvoice ? 1 : 0);
+    const clinicalPages = groups
+      .map((grp, i) =>
+        buildCombinedPackagePageHtml(
+          report,
+          grp,
+          i,
+          total,
+          lab,
+          showVisualChart,
+          i === groups.length - 1
+        )
+      )
+      .join('');
+    if (!shouldIncludeInvoice) return clinicalPages;
+    return clinicalPages + invoicePageHtml(report, groups.length, total, lab, options);
+  }
+
+  const total = profiles.length + (shouldIncludeInvoice ? 1 : 0);
+  const profilePages = profiles
+    .map((pr, i) => pageHtml({ ...report, attachInvoiceToReport: shouldIncludeInvoice }, pr, i, total, lab, showVisualChart))
     .join('');
   if (!shouldIncludeInvoice) return profilePages;
-  return profilePages + invoicePageHtml(report, report.profiles.length, total, lab, options);
+  return profilePages + invoicePageHtml(report, profiles.length, total, lab, options);
 }
 
 export const REPORT_FONT_LINK =

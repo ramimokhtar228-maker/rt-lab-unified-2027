@@ -43,10 +43,10 @@ const ROLE_META: Record<
     selectPlaceholder: '-- اختر كيميائي المعمل --'
   },
   verifier: {
-    label: 'طبيب الوحده',
-    addLabel: 'إضافة طبيب',
-    defaultTitle: 'طبيب الوحدة والمراجعة الإكلينيكية',
-    selectPlaceholder: '-- اختر طبيب الوحده --'
+    label: 'المدير الطبي للفرع',
+    addLabel: 'إضافة مدير طبي للفرع',
+    defaultTitle: 'المدير الطبي للفرع والمراجعة الإكلينيكية',
+    selectPlaceholder: '-- اختر المدير الطبي للفرع --'
   },
   consultant: {
     label: 'استشارى الباثولوجيا الإكلينيكية',
@@ -79,6 +79,7 @@ export const StaffSignaturesPicker: React.FC<StaffSignaturesPickerProps> = ({
   onChange
 }) => {
   const {
+    currentUser,
     staffSignatures: globalStaffSignatures,
     staffSignatureOptions,
     addStaffSignatureOption,
@@ -86,6 +87,8 @@ export const StaffSignaturesPicker: React.FC<StaffSignaturesPickerProps> = ({
     deleteStaffSignatureOption,
     updateStaffSignatures
   } = useApp();
+
+  const isAdmin = currentUser?.role === 'admin_ceo';
 
   const signatures: LabStaffSignatures = {
     ...DEFAULT_STAFF,
@@ -155,11 +158,12 @@ export const StaffSignaturesPicker: React.FC<StaffSignaturesPickerProps> = ({
     } else if (role === 'verifier') {
       commitSignatures({ ...signatures, showVerifier: !showVerifier });
     } else if (role === 'consultant') {
+      if (!isAdmin) return;
       commitSignatures({ ...signatures, showPathologist: !showPathologist });
     } else if (role === 'phlebotomist') {
-      commitSignatures({ ...signatures, showPhlebotomist: !showPhlebotomist });
+      commitSignatures({ ...signatures, showPhlebotomist: false });
     } else if (role === 'visit_coordinator') {
-      commitSignatures({ ...signatures, showVisitCoordinator: !showVisitCoordinator });
+      commitSignatures({ ...signatures, showVisitCoordinator: false });
     }
   };
 
@@ -457,32 +461,42 @@ export const StaffSignaturesPicker: React.FC<StaffSignaturesPickerProps> = ({
         ? 'bg-blue-50/40 border-blue-200'
         : 'bg-slate-50 border-slate-200';
 
+    const isConsultantRestricted = cfg.role === 'consultant' && !isAdmin;
+    const isCheckboxDisabled = hideAll || isConsultantRestricted;
+
     return (
       <div className={`rounded-xl p-3.5 border transition space-y-2.5 ${cardBorder}`}>
         <div className="flex items-center justify-between gap-1.5">
-          <label className="flex items-center gap-2 cursor-pointer text-xs font-black text-slate-900">
+          <label className={`flex items-center gap-2 text-xs font-black text-slate-900 ${isCheckboxDisabled ? 'cursor-not-allowed' : 'cursor-pointer'}`}>
             <input
               type="checkbox"
               checked={cfg.isShown && !hideAll}
               onChange={() => handleToggleRole(cfg.role)}
-              disabled={hideAll}
-              className="w-4 h-4 rounded text-rose-700 focus:ring-rose-500"
+              disabled={isCheckboxDisabled}
+              className="w-4 h-4 rounded text-rose-700 focus:ring-rose-500 disabled:opacity-60"
             />
             <span>
               {cfg.index}. {meta.label}
             </span>
           </label>
           <div className="flex items-center gap-1">
-            <button
-              type="button"
-              onClick={() => handleOpenAdd(cfg.role)}
-              className="text-[11px] font-bold text-rose-800 hover:text-rose-950 bg-rose-50 hover:bg-rose-100 px-2 py-0.5 rounded-md border border-rose-200 flex items-center gap-1 transition cursor-pointer"
-              title={`إضافة ${meta.label} جديد للقائمة`}
-            >
-              <Plus className="w-3 h-3" />
-              <span>إضافة</span>
-            </button>
-            {cfg.nameValue && (
+            {isConsultantRestricted && (
+              <span className="text-[10px] font-bold text-amber-800 bg-amber-50 px-2 py-0.5 rounded-md border border-amber-200 whitespace-nowrap">
+                تحكم الإدارة فقط
+              </span>
+            )}
+            {!isConsultantRestricted && (
+              <button
+                type="button"
+                onClick={() => handleOpenAdd(cfg.role)}
+                className="text-[11px] font-bold text-rose-800 hover:text-rose-950 bg-rose-50 hover:bg-rose-100 px-2 py-0.5 rounded-md border border-rose-200 flex items-center gap-1 transition cursor-pointer"
+                title={`إضافة ${meta.label} جديد للقائمة`}
+              >
+                <Plus className="w-3 h-3" />
+                <span>إضافة</span>
+              </button>
+            )}
+            {cfg.nameValue && !isConsultantRestricted && (
               <button
                 type="button"
                 onClick={cfg.onClearSlot}
@@ -627,7 +641,7 @@ export const StaffSignaturesPicker: React.FC<StaffSignaturesPickerProps> = ({
               طاقم الاعتماد والإمضاءات اليدوية بالتقرير (بالعربية بالكامل)
             </h3>
             <p className="text-[11px] text-slate-500">
-              تعديل أو إضافة أو حذف أي عامل، وتفعيل القائم بالسحب ومسؤول الزيارة والإمضاءات اليدوية في التقرير
+              إدارة إضافة وتعديل وحذف أي عامل في خانات الإمضاءات بالتقرير (الكيميائي المختص، المدير الطبي للفرع، واستشاري الباثولوجيا بتحكم الإدارة فقط)
             </p>
           </div>
         </div>
@@ -751,39 +765,12 @@ export const StaffSignaturesPicker: React.FC<StaffSignaturesPickerProps> = ({
         })}
       </div>
 
-      {/* Phlebotomist & Visit Coordinator Cards (4 & 5) */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        {renderRoleCard({
-          index: 4,
-          role: 'phlebotomist',
-          isShown: showPhlebotomist,
-          nameValue: signatures.phlebotomist || '',
-          titleValue: signatures.phlebotomistTitle || '',
-          licenseValue: signatures.phlebotomistLicense || '',
-          sigKeyValue: signatures.phlebotomistSignatureKey || 'auto',
-          accent: 'emerald',
-          onNameChange: (val) => commitSignatures({ ...signatures, phlebotomist: val }),
-          onTitleChange: (val) => commitSignatures({ ...signatures, phlebotomistTitle: val }),
-          onLicenseChange: (val) => commitSignatures({ ...signatures, phlebotomistLicense: val }),
-          onSigKeyChange: (val) => commitSignatures({ ...signatures, phlebotomistSignatureKey: val }),
-          onClearSlot: () => commitSignatures({ ...signatures, phlebotomist: '', showPhlebotomist: false })
-        })}
-
-        {renderRoleCard({
-          index: 5,
-          role: 'visit_coordinator',
-          isShown: showVisitCoordinator,
-          nameValue: signatures.visitCoordinator || '',
-          titleValue: signatures.visitCoordinatorTitle || '',
-          licenseValue: signatures.visitCoordinatorLicense || '',
-          sigKeyValue: signatures.visitCoordinatorSignatureKey || 'auto',
-          accent: 'emerald',
-          onNameChange: (val) => commitSignatures({ ...signatures, visitCoordinator: val }),
-          onTitleChange: (val) => commitSignatures({ ...signatures, visitCoordinatorTitle: val }),
-          onLicenseChange: (val) => commitSignatures({ ...signatures, visitCoordinatorLicense: val }),
-          onSigKeyChange: (val) => commitSignatures({ ...signatures, visitCoordinatorSignatureKey: val }),
-          onClearSlot: () => commitSignatures({ ...signatures, visitCoordinator: '', showVisitCoordinator: false })
-        })}
+      {/* Note regarding Phlebotomist & Medical Secretary */}
+      <div className="rounded-xl border border-blue-200 bg-blue-50/70 px-4 py-3 text-xs font-semibold text-blue-950 flex items-center gap-2.5">
+        <ShieldCheck className="w-4 h-4 text-blue-700 shrink-0" />
+        <span>
+          <strong>ملاحظة تنظيمية:</strong> مسؤول السحب والسكرتارية الطبية الخاصة بالاستقبال يُدرجان مع <strong>بيانات المريض فقط</strong> في أعلى كل صفحة، ولا يظهران في خانات الإمضاءات أسفل التقرير. وتقتصر الإمضاءات على <strong>الكيميائي المختص</strong> و<strong>المدير الطبي للفرع</strong>، وخانة <strong>استشاري الباثولوجيا الإكلينيكية (أ.د. رامي مختار)</strong> حسب تحديد الإدارة.
+        </span>
       </div>
 
       {/* Extra Custom Workers / Signatures on Report */}

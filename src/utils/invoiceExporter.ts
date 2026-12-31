@@ -297,21 +297,26 @@ export function buildInvoiceMarkup(payload: InvoiceExportPayload): string {
 
     <!-- Signatures & Footer -->
     <div style="border-top: 1.5px solid #cbd5e1; padding-top: 10px;">
-      <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; text-align: center; font-size: 11px;">
+      <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; text-align: center; font-size: 10.5px; align-items: center;">
         <div>
           <div style="font-weight: 700; color: #64748b;">مسؤول الاستقبال والخزينة</div>
           <div style="font-weight: 800; color: #0f172a; padding: 4px 0;">${escapeHtml(payload.cashierName || 'الاستقبال والخزينة')}</div>
-          <div style="font-size: 9.5px; color: #64748b;">${escapeHtml(payload.branchName || 'فرع بهتيم الرئيسي')}</div>
+          <div style="font-size: 9px; color: #64748b;">${escapeHtml(payload.branchName || 'فرع بهتيم الرئيسي')}</div>
         </div>
         <div>
-          <div style="display: inline-block; border: 2px dashed #7f1d1d; border-radius: 50%; width: 52px; height: 52px; line-height: 48px; color: #7f1d1d; font-size: 10px; font-weight: 900;">
+          <div style="display: inline-block; border: 2px dashed #7f1d1d; border-radius: 50%; width: 52px; height: 52px; line-height: 48px; color: #7f1d1d; font-size: 9.5px; font-weight: 900;">
             ${payload.remainingAmount > 0 ? 'PARTIAL' : 'PAID ✓'}
           </div>
         </div>
         <div>
-          <div style="font-weight: 800; color: #7f1d1d;">الإشراف العلمي والإدارة</div>
-          <div style="font-weight: 700; color: #0f172a; padding: 4px 0; font-size: 10.5px;">${escapeHtml(supervisionAr)}</div>
-          <div style="font-size: 9.5px; color: #64748b;">${escapeHtml(accreditation)}</div>
+          <div style="font-weight: 800; color: #1e3a8a;">المدير المالي</div>
+          <div style="border-bottom: 1px dotted #94a3b8; height: 18px; width: 80%; margin: 4px auto;"></div>
+          <div style="font-size: 9px; color: #64748b;">التوقيع والاعتماد المالي</div>
+        </div>
+        <div>
+          <div style="font-weight: 800; color: #7f1d1d;">مدير المعامل</div>
+          <div style="font-weight: 700; color: #0f172a; padding: 3px 0; font-size: 10px;">أ.د. رامي مختار</div>
+          <div style="font-size: 9px; color: #64748b;">${escapeHtml(accreditation)}</div>
         </div>
       </div>
       <div style="text-align: center; font-size: 9px; color: #64748b; margin-top: 8px; padding-top: 5px; border-top: 1px solid #e2e8f0;">

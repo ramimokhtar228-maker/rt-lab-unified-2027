@@ -14,6 +14,8 @@ import { LoyaltyModule } from './components/LoyaltyModule';
 import { LabToLabModule } from './components/LabToLabModule';
 import { InventoryModule } from './components/InventoryModule';
 import { HRModule } from './components/HRModule';
+import { AttendanceModule } from './components/AttendanceModule';
+import { AppointmentsModule } from './components/AppointmentsModule';
 import { MedicalReviewModule } from './components/MedicalReviewModule';
 import { CatalogBrowser } from './components/CatalogBrowser';
 import { SettingsBackupModule } from './components/SettingsBackupModule';
@@ -213,6 +215,7 @@ const AppContent: React.FC = () => {
         ) : (
           <>
             {activeTab === 'dashboard' && <DashboardModule />}
+            {activeTab === 'appointments' && <AppointmentsModule />}
             {activeTab === 'admission' && <AdmissionModule onOpenInvoice={(rep) => setPatientInvoiceModalReport(rep)} />}
             {activeTab === 'worklist' && <WorklistModule />}
             {activeTab === 'medical_review' && (
@@ -300,6 +303,7 @@ const AppContent: React.FC = () => {
 
             {/* Admin Modules */}
             {activeTab === 'inventory' && <InventoryModule />}
+            {activeTab === 'attendance' && <AttendanceModule />}
             {activeTab === 'hr' && <HRModule />}
             {activeTab === 'catalog' && (
               <CatalogBrowser
