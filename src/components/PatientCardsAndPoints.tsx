@@ -1185,7 +1185,7 @@ export const PatientCardsAndPoints: React.FC<PatientCardsAndPointsProps> = ({
                   {cardFields.showFooter && (
                   <div className="relative z-10 border-t border-slate-800/80 pt-1.5 flex items-center justify-between text-[9px] text-slate-400 font-medium">
                     {cardFields.showAddress && (
-                    <div className="truncate max-w-[320px]">الفرع الرئيسي: ميدان بهتيم برج صيدلية العزبي الدور الثالث</div>
+                    <div className="truncate max-w-[320px]">الفرع الرئيسي: ميدان المساحة شارع الملك فيصل</div>
                     )}
                     {cardFields.showUsageNote && (
                     <div className="text-amber-300 font-bold">RT LAB HEALTH PASS</div>

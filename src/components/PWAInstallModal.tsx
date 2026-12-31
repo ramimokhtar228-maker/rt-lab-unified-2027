@@ -72,9 +72,9 @@ export const PWAInstallModal: React.FC<PWAInstallModalProps> = ({ isOpen, onClos
           {/* Unified App Icon Preview */}
           <div className="flex items-center gap-3 p-3 bg-gradient-to-r from-rose-50 to-amber-50 border border-rose-200 rounded-xl">
             <img
-              src={`${import.meta.env.BASE_URL}icon.svg`}
-              alt="RT Lab 2027 App Icon"
-              className="w-12 h-12 rounded-xl border-2 border-amber-400 shadow-md shrink-0 bg-slate-950"
+              src={`${import.meta.env.BASE_URL}pwa-192x192.png`}
+              alt="RT Labs Yacoub Official App Icon"
+              className="w-12 h-12 rounded-xl border-2 border-amber-400 shadow-md shrink-0 bg-slate-950 object-cover"
             />
             <div>
               <div className="text-xs font-extrabold text-slate-900 flex items-center gap-1.5">

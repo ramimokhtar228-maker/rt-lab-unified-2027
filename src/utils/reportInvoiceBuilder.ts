@@ -111,7 +111,10 @@ export function buildReportInvoicePayload(
     hotline: cachedLab.hotline || LAB_PHONE,
     phone: cachedLab.phone || LAB_PHONE_SECONDARY,
     whatsapp: cachedLab.whatsapp || LAB_WHATSAPP,
-    mainAddress: cachedLab.mainAddress || BRANCH_MAIN_ADDRESS,
+    mainAddress:
+      !cachedLab.mainAddress || /بهتيم|العزبى|العزبي|شبرا الخيمه|شبرا الخيمة|behteem/i.test(cachedLab.mainAddress)
+        ? BRANCH_MAIN_ADDRESS
+        : cachedLab.mainAddress,
     instapay: cachedLab.instapay || INSTAPAY_IPA,
     vodafoneCash: cachedLab.vodafoneCash || WALLET_VODAFONE
   };
@@ -275,7 +278,7 @@ export function buildReportInvoicePayload(
     referringDoctor: referringDoctorDisplay,
     sampleDateFormatted,
     reportingDateFormatted,
-    branchName: p.branchName || linkedInvoice?.branchName || linkedInvoice?.branch || 'الفرع الرئيسي - بهتيم',
+    branchName: p.branchName || linkedInvoice?.branchName || linkedInvoice?.branch || 'الفرع الرئيسي - ميدان المساحة شارع الملك فيصل',
     representativeLabel: isHomeVisitFlag ? 'مندوب الزيارة المنزلية' : 'مندوب استقبال الفرع',
     representativeName: repName,
     items,

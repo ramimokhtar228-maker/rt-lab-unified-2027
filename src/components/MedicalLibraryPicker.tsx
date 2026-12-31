@@ -8,7 +8,13 @@ import {
   AlertTriangle,
   ChevronDown,
   ChevronUp,
-  Stethoscope
+  Stethoscope,
+  ShieldCheck,
+  CheckSquare,
+  Square,
+  X,
+  Layers,
+  ListChecks
 } from 'lucide-react';
 import type { Patient, TestProfile } from '../types';
 import {
@@ -16,10 +22,13 @@ import {
   MedicalLibraryEntry,
   evaluateAnemiaSeverity,
   evaluateCbcSuggestions,
-  formatLibraryApplication,
-  getLibraryEntriesForProfile
+  formatMultipleLibraryApplications,
+  getLibraryEntriesForProfile,
+  getMedicalLibrarySections
 } from '../data/medicalInterpretationLibrary';
 import { isCBCProfile } from '../utils/cbcEngine';
+
+type LibraryTab = 'related' | 'normal_patterns' | 'all';
 
 interface MedicalLibraryPickerProps {
   profile: TestProfile;
@@ -36,14 +45,23 @@ export const MedicalLibraryPicker: React.FC<MedicalLibraryPickerProps> = ({
 }) => {
   const isCbc = isCBCProfile(profile);
   const [isOpen, setIsOpen] = useState<boolean>(isCbc);
-  const [showAllCatalog, setShowAllCatalog] = useState<boolean>(false);
+  const [activeTab, setActiveTab] = useState<LibraryTab>('related');
+  const [selectedSection, setSelectedSection] = useState<string>('ALL');
   const [searchQuery, setSearchQuery] = useState<string>('');
-  const [selectedEntryId, setSelectedEntryId] = useState<string>('');
+  const [previewEntryId, setPreviewEntryId] = useState<string>('');
+  const [selectedIds, setSelectedIds] = useState<string[]>([]);
   const [appliedBanner, setAppliedBanner] = useState<string>('');
 
-  const { primary, others } = useMemo(
+  const { primary } = useMemo(
     () => getLibraryEntriesForProfile(profile.profileCode, profile.titleEn, profile.titleAr),
     [profile.profileCode, profile.titleEn, profile.titleAr]
+  );
+
+  const allSections = useMemo(() => getMedicalLibrarySections(), []);
+
+  const normalEntries = useMemo(
+    () => MEDICAL_INTERPRETATION_LIBRARY.filter(e => e.source === 'normal_patterns'),
+    []
   );
 
   const cbcSuggestions = useMemo(
@@ -56,108 +74,152 @@ export const MedicalLibraryPicker: React.FC<MedicalLibraryPickerProps> = ({
     [isCbc, profile.parameters, patient?.gender]
   );
 
-  const availableEntries = useMemo(() => {
-    const baseList = showAllCatalog || primary.length === 0 ? MEDICAL_INTERPRETATION_LIBRARY : primary;
+  const filteredEntries = useMemo(() => {
+    let base: MedicalLibraryEntry[] = MEDICAL_INTERPRETATION_LIBRARY;
+    if (activeTab === 'related' && primary.length > 0 && !searchQuery.trim() && selectedSection === 'ALL') {
+      base = primary;
+    } else if (activeTab === 'normal_patterns') {
+      base = normalEntries;
+    }
+
+    if (selectedSection !== 'ALL') {
+      base = base.filter(e => e.sectionEn === selectedSection);
+    }
+
     const q = searchQuery.trim().toLowerCase();
-    if (!q) return baseList;
-    return MEDICAL_INTERPRETATION_LIBRARY.filter(e =>
-      e.conditionEn.toLowerCase().includes(q) ||
-      e.conditionAr.toLowerCase().includes(q) ||
-      e.sectionEn.toLowerCase().includes(q) ||
-      e.sectionAr.toLowerCase().includes(q) ||
-      e.suggestedComment.toLowerCase().includes(q) ||
-      e.typicalPattern.toLowerCase().includes(q) ||
-      e.recommendedInvestigations.some(r => r.toLowerCase().includes(q))
-    );
-  }, [showAllCatalog, primary, searchQuery]);
+    if (!q) return base;
+
+    const searchPool = activeTab === 'normal_patterns' ? normalEntries : MEDICAL_INTERPRETATION_LIBRARY;
+    return searchPool.filter(e => {
+      if (selectedSection !== 'ALL' && e.sectionEn !== selectedSection) return false;
+      return (
+        e.conditionEn.toLowerCase().includes(q) ||
+        e.conditionAr.toLowerCase().includes(q) ||
+        e.sectionEn.toLowerCase().includes(q) ||
+        e.sectionAr.toLowerCase().includes(q) ||
+        e.suggestedComment.toLowerCase().includes(q) ||
+        e.typicalPattern.toLowerCase().includes(q) ||
+        e.keywords.some(k => k.toLowerCase().includes(q)) ||
+        e.recommendedInvestigations.some(r => r.toLowerCase().includes(q))
+      );
+    });
+  }, [activeTab, primary, normalEntries, selectedSection, searchQuery]);
+
+  const selectedEntries = useMemo(
+    () =>
+      selectedIds
+        .map(id => MEDICAL_INTERPRETATION_LIBRARY.find(e => e.id === id))
+        .filter((e): e is MedicalLibraryEntry => Boolean(e)),
+    [selectedIds]
+  );
 
   const activeEntry: MedicalLibraryEntry | undefined = useMemo(() => {
-    if (selectedEntryId) {
-      return MEDICAL_INTERPRETATION_LIBRARY.find(e => e.id === selectedEntryId);
+    if (previewEntryId) {
+      const found = MEDICAL_INTERPRETATION_LIBRARY.find(e => e.id === previewEntryId);
+      if (found) return found;
     }
-    if (cbcSuggestions.length > 0) {
+    if (cbcSuggestions.length > 0 && activeTab === 'related') {
       return cbcSuggestions[0].entry;
     }
-    return availableEntries[0] || primary[0] || MEDICAL_INTERPRETATION_LIBRARY[0];
-  }, [selectedEntryId, cbcSuggestions, availableEntries, primary]);
+    return filteredEntries[0] || primary[0] || MEDICAL_INTERPRETATION_LIBRARY[0];
+  }, [previewEntryId, cbcSuggestions, activeTab, filteredEntries, primary]);
 
-  const handleApplyEntry = (entry: MedicalLibraryEntry, mode: 'replace' | 'append') => {
-    const formatted = formatLibraryApplication(entry, profile, mode);
+  const toggleSelect = (id: string) => {
+    setSelectedIds(prev => (prev.includes(id) ? prev.filter(x => x !== id) : [...prev, id]));
+    setPreviewEntryId(id);
+  };
+
+  const handleApplyMultiple = (entriesToApply: MedicalLibraryEntry[], mode: 'replace' | 'append') => {
+    if (entriesToApply.length === 0) return;
+
+    const formatted = formatMultipleLibraryApplications(entriesToApply, profile, mode);
     const updates: Partial<TestProfile> = {
       interpretation: formatted.interpretation,
-      interpretations: [formatted.interpretation],
+      interpretations: formatted.interpretations,
       comment: formatted.comment,
-      comments: [formatted.comment],
+      comments: formatted.comments,
       recommendedTests: formatted.recommendedTests
     };
 
-    if (entry.bloodFilmSuggestion && isCbc) {
-      const existingFilm = profile.bloodFilmFindings || {
-        rbcMorphology: '',
-        wbcMorphology: '',
-        plateletMorphology: ''
-      };
-      updates.bloodFilmFindings = {
-        ...existingFilm,
-        rbcMorphology: entry.id.includes('leukocytosis')
-          ? existingFilm.rbcMorphology
-          : entry.bloodFilmSuggestion,
-        wbcMorphology: entry.id.includes('leukocytosis')
-          ? entry.bloodFilmSuggestion
-          : existingFilm.wbcMorphology
-      };
+    if (isCbc) {
+      const rbcFilmEntry = entriesToApply.find(e => e.bloodFilmSuggestion && !e.id.includes('leukocytosis'));
+      const wbcFilmEntry = entriesToApply.find(e => e.bloodFilmSuggestion && e.id.includes('leukocytosis'));
+      if (rbcFilmEntry || wbcFilmEntry) {
+        const existingFilm = profile.bloodFilmFindings || {
+          rbcMorphology: '',
+          wbcMorphology: '',
+          plateletMorphology: ''
+        };
+        updates.bloodFilmFindings = {
+          ...existingFilm,
+          rbcMorphology: rbcFilmEntry?.bloodFilmSuggestion || existingFilm.rbcMorphology,
+          wbcMorphology: wbcFilmEntry?.bloodFilmSuggestion || existingFilm.wbcMorphology
+        };
+      }
     }
 
     onApply(updates);
-    setSelectedEntryId(entry.id);
     setAppliedBanner(
-      `✓ تم اعتماد التشخيص (${entry.conditionAr}) وإضافة ${entry.recommendedInvestigations.length} توصية متابعة`
+      entriesToApply.length === 1
+        ? `تم اعتماد (${entriesToApply[0].conditionAr}) وإضافة ${entriesToApply[0].recommendedInvestigations.length} توصية متابعة`
+        : `تم إدراج ${entriesToApply.length} تفسيرات طبية معتمدة و${formatted.recommendedTests.length} توصية متابعة بنجاح`
     );
-    setTimeout(() => setAppliedBanner(''), 4000);
+    setTimeout(() => setAppliedBanner(''), 4500);
   };
 
   const isDark = variant === 'dark';
+
+  const sourceBadge = (entry: MedicalLibraryEntry) => {
+    if (entry.source === 'normal_patterns') {
+      return (
+        <span className="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-600 text-white">
+          <ShieldCheck className="w-3 h-3" /> نمط طبيعي
+        </span>
+      );
+    }
+    if (entry.source === 'anemia_guide') {
+      return (
+        <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-rose-700 text-white">
+          دليل الأنيميا
+        </span>
+      );
+    }
+    return (
+      <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-sky-800 text-white">
+        أمراض وتخصصات
+      </span>
+    );
+  };
 
   return (
     <div
       className={`rounded-xl border transition-all ${
         isDark
-          ? 'bg-slate-900/90 border-indigo-700/60 text-slate-100'
-          : 'bg-gradient-to-br from-indigo-50/80 via-white to-rose-50/50 border-indigo-200 text-slate-900'
+          ? 'bg-slate-900/95 border-slate-700 text-slate-100'
+          : 'bg-slate-50 border-slate-300 text-slate-900'
       }`}
     >
       {/* Header */}
       <div
         className={`px-4 py-3 flex flex-wrap items-center justify-between gap-2 ${
-          isOpen ? (isDark ? 'border-b border-slate-700/80' : 'border-b border-indigo-100') : ''
+          isOpen ? (isDark ? 'border-b border-slate-700/80' : 'border-b border-slate-200 bg-white rounded-t-xl') : ''
         }`}
       >
         <div className="flex items-center gap-2.5">
-          <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-indigo-600 to-rose-700 text-white flex items-center justify-center shrink-0 shadow-xs">
+          <div className="w-8 h-8 rounded-lg bg-[#003b71] text-white flex items-center justify-center shrink-0">
             <BookOpen className="w-4 h-4" />
           </div>
           <div>
             <div className="flex items-center gap-2 flex-wrap">
-              <span className={`text-xs font-extrabold ${isDark ? 'text-white' : 'text-indigo-950'}`}>
-                المكتبة الطبية المعتمدة للتشخيص والتوصيات (RT LAB Medical Library)
+              <span className={`text-xs font-bold ${isDark ? 'text-white' : 'text-[#003b71]'}`}>
+                المكتبة الطبية المرجعية (RT Lab Medical Library)
               </span>
-              {primary.length > 0 && (
-                <span
-                  className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
-                    isDark ? 'bg-indigo-500/20 text-indigo-300' : 'bg-indigo-100 text-indigo-800'
-                  }`}
-                >
-                  {primary.length} حالة مرتبطة بهذا البروفايل
-                </span>
-              )}
-              {cbcSuggestions.length > 0 && (
-                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-600 dark:text-amber-300 border border-amber-500/30">
-                  ⚡ {cbcSuggestions.length} تشخيص مقترح تلقائياً للنتائج
-                </span>
-              )}
+              <span className={`text-[11px] font-medium ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
+                {MEDICAL_INTERPRETATION_LIBRARY.length} حالة ونمط · {allSections.length} قسماً طبياً · {normalEntries.length} نمطاً طبيعياً
+              </span>
             </div>
-            <p className={`text-[11px] ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
-              اختر التشخيص المناسب لإدراج التعليق الطبي المعتمد + التحاليل المقترحة للتشخيص تلقائياً في التقرير
+            <p className={`text-[11px] ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>
+              يمكنك تحديد أكثر من تفسير طبي أو نمط طبيعي وإدراجها جميعاً داخل التقرير بصياغة المعامل العالمية
             </p>
           </div>
         </div>
@@ -165,10 +227,10 @@ export const MedicalLibraryPicker: React.FC<MedicalLibraryPickerProps> = ({
         <button
           type="button"
           onClick={() => setIsOpen(prev => !prev)}
-          className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold border cursor-pointer transition-colors ${
+          className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold border cursor-pointer transition-colors whitespace-nowrap shrink-0 ${
             isDark
               ? 'bg-slate-800 hover:bg-slate-700 border-slate-600 text-slate-200'
-              : 'bg-white hover:bg-indigo-50 border-indigo-200 text-indigo-900'
+              : 'bg-white hover:bg-slate-100 border-slate-300 text-[#003b71]'
           }`}
         >
           {isOpen ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
@@ -180,80 +242,54 @@ export const MedicalLibraryPicker: React.FC<MedicalLibraryPickerProps> = ({
         <div className="p-4 space-y-3.5">
           {/* Live CBC Anemia & Left Shift Assessment Bar */}
           {isCbc && anemiaEval && (
-            <div
-              className={`rounded-lg p-3 border flex flex-wrap items-center justify-between gap-2 text-xs ${
-                isDark
-                  ? 'bg-slate-800/80 border-slate-700'
-                  : 'bg-slate-900 text-white border-slate-800'
-              }`}
-            >
+            <div className="rounded-lg p-3 border bg-slate-900 text-white border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs">
               <div className="flex flex-wrap items-center gap-3">
-                <span className="flex items-center gap-1.5 font-extrabold text-amber-300">
+                <span className="flex items-center gap-1.5 font-bold text-amber-300">
                   <Stethoscope className="w-4 h-4" />
                   <span>التصنيف السريري الآلي لصورة الدم:</span>
                 </span>
-                <span className="px-2 py-0.5 rounded bg-white/10 font-bold">
-                  الشدة: {anemiaEval.severityAr}
-                </span>
+                <span className="text-slate-200">الشدة: <strong>{anemiaEval.severityAr}</strong></span>
                 {anemiaEval.mcvClass !== 'Unknown' && (
-                  <span className="px-2 py-0.5 rounded bg-sky-500/20 text-sky-200 font-bold">
-                    الحجم: {anemiaEval.mcvClass}
-                  </span>
+                  <span className="text-sky-200">الحجم: <strong>{anemiaEval.mcvClass}</strong></span>
                 )}
                 {anemiaEval.mentzerIndex !== null && (
-                  <span
-                    className={`px-2 py-0.5 rounded font-bold ${
-                      anemiaEval.mentzerIndex < 13
-                        ? 'bg-cyan-500/20 text-cyan-200'
-                        : 'bg-rose-500/20 text-rose-200'
-                    }`}
-                  >
-                    Mentzer: {anemiaEval.mentzerIndex}
+                  <span className={anemiaEval.mentzerIndex < 13 ? 'text-cyan-200 font-mono' : 'text-rose-200 font-mono'}>
+                    Mentzer: <strong>{anemiaEval.mentzerIndex}</strong>
                   </span>
                 )}
                 {anemiaEval.bandCells !== null && (
-                  <span
-                    className={`px-2 py-0.5 rounded font-bold ${
-                      anemiaEval.isLeftShift
-                        ? 'bg-red-500/30 text-red-200 border border-red-400/50'
-                        : 'bg-emerald-500/20 text-emerald-200'
-                    }`}
-                  >
-                    Band Cells: {anemiaEval.bandCells}% {anemiaEval.isLeftShift ? '⚠ Left Shift' : '✓ طبيعي'}
+                  <span className={anemiaEval.isLeftShift ? 'text-red-300 font-bold' : 'text-emerald-300'}>
+                    Band Cells: {anemiaEval.bandCells}% {anemiaEval.isLeftShift ? '(Left Shift)' : '(طبيعي)'}
                   </span>
                 )}
               </div>
             </div>
           )}
 
-          {/* Automated CBC Suggestions Chips */}
+          {/* Automated CBC Suggestions */}
           {isCbc && cbcSuggestions.length > 0 && (
             <div className="space-y-1.5">
-              <div
-                className={`text-[11px] font-extrabold flex items-center gap-1.5 ${
-                  isDark ? 'text-amber-300' : 'text-amber-800'
-                }`}
-              >
+              <div className={`text-[11px] font-bold flex items-center gap-1.5 ${isDark ? 'text-amber-300' : 'text-amber-900'}`}>
                 <Sparkles className="w-3.5 h-3.5" />
-                <span>الاحتمالات التشخيصية المقترحة بناءً على نتائج المريض المدخلة (اضغط للاختيار):</span>
+                <span>مقترحات تلقائية بناءً على نتائج المريض (اضغط للتحديد أو إلغاء التحديد):</span>
               </div>
               <div className="flex flex-wrap gap-1.5">
                 {cbcSuggestions.map(s => {
-                  const isSel = activeEntry?.id === s.entry.id;
+                  const isChecked = selectedIds.includes(s.entry.id);
                   return (
                     <button
                       key={s.entry.id}
                       type="button"
-                      onClick={() => setSelectedEntryId(s.entry.id)}
-                      className={`text-right px-2.5 py-1.5 rounded-lg border text-[11px] font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
-                        isSel
-                          ? 'bg-rose-700 text-white border-rose-600 shadow-xs'
+                      onClick={() => toggleSelect(s.entry.id)}
+                      className={`text-right px-2.5 py-1.5 rounded-md border text-[11px] font-bold transition-colors cursor-pointer flex items-center gap-1.5 ${
+                        isChecked
+                          ? 'bg-[#003b71] text-white border-[#003b71]'
                           : isDark
                             ? 'bg-slate-800 hover:bg-slate-700 text-amber-200 border-amber-500/40'
                             : 'bg-amber-50 hover:bg-amber-100 text-amber-950 border-amber-300'
                       }`}
                     >
-                      <span>{s.confidence === 'High' ? '★' : '•'}</span>
+                      {isChecked ? <CheckSquare className="w-3.5 h-3.5 shrink-0" /> : <Square className="w-3.5 h-3.5 shrink-0 opacity-70" />}
                       <span>{s.entry.conditionAr}</span>
                       <span className="opacity-75 text-[10px]">({s.reasonsAr[0]})</span>
                     </button>
@@ -263,199 +299,276 @@ export const MedicalLibraryPicker: React.FC<MedicalLibraryPickerProps> = ({
             </div>
           )}
 
-          {/* Dropdown & Search Bar */}
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-2.5 items-end">
-            <div className="md:col-span-7">
-              <label className={`block text-[11px] font-bold mb-1 ${isDark ? 'text-slate-300' : 'text-slate-700'}`}>
-                اختيار الحالة الطبية من المكتبة (الأمراض الشائعة والأنيميا):
-              </label>
-              <select
-                value={activeEntry?.id || ''}
-                onChange={(e) => setSelectedEntryId(e.target.value)}
-                className={`w-full text-xs font-bold rounded-lg p-2.5 border focus:outline-none focus:ring-2 focus:ring-indigo-500 cursor-pointer ${
-                  isDark
-                    ? 'bg-slate-800 border-slate-600 text-white'
-                    : 'bg-white border-indigo-300 text-slate-900'
-                }`}
-              >
-                {cbcSuggestions.length > 0 && (
-                  <optgroup label="★ مقترح تلقائياً حسب نتائج CBC">
-                    {cbcSuggestions.map(s => (
-                      <option key={`sug-${s.entry.id}`} value={s.entry.id}>
-                        ★ {s.entry.conditionAr} — {s.entry.conditionEn}
-                      </option>
-                    ))}
-                  </optgroup>
-                )}
-                {primary.length > 0 && (
-                  <optgroup label={`📋 الحالات المرتبطة بالبروفايل (${primary.length})`}>
-                    {primary.map(e => (
-                      <option key={`pri-${e.id}`} value={e.id}>
-                        [{e.sectionNumber}] {e.conditionAr} — {e.conditionEn}
-                      </option>
-                    ))}
-                  </optgroup>
-                )}
-                {(showAllCatalog || primary.length === 0) && others.length > 0 && (
-                  <optgroup label={`📚 باقي أقسام المكتبة الطبية (${others.length})`}>
-                    {others.map(e => (
-                      <option key={`oth-${e.id}`} value={e.id}>
-                        [{e.sectionNumber}] {e.conditionAr} — {e.conditionEn}
-                      </option>
-                    ))}
-                  </optgroup>
-                )}
-              </select>
-            </div>
-
-            <div className="md:col-span-3">
-              <label className={`block text-[11px] font-bold mb-1 ${isDark ? 'text-slate-300' : 'text-slate-700'}`}>
-                بحث سريع داخل المكتبة:
-              </label>
-              <div className="relative">
-                <Search className="w-3.5 h-3.5 absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400" />
-                <input
-                  type="text"
-                  value={searchQuery}
-                  onChange={(e) => {
-                    setSearchQuery(e.target.value);
-                    if (e.target.value.trim()) setShowAllCatalog(true);
-                  }}
-                  placeholder="مثال: Ferritin, Thalassemia, TSH..."
-                  className={`w-full text-xs pr-8 pl-2.5 py-2.5 rounded-lg border focus:outline-none focus:ring-2 focus:ring-indigo-500 ${
-                    isDark
-                      ? 'bg-slate-800 border-slate-600 text-white placeholder:text-slate-500'
-                      : 'bg-white border-slate-300 text-slate-900'
-                  }`}
-                />
+          {/* Multi-Select Selected Basket */}
+          {selectedEntries.length > 0 && (
+            <div className={`rounded-lg p-3 border space-y-2.5 ${isDark ? 'bg-slate-800 border-sky-700' : 'bg-white border-[#003b71]/30'}`}>
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex items-center gap-2 text-xs font-bold text-[#003b71] dark:text-sky-300">
+                  <ListChecks className="w-4 h-4" />
+                  <span>التفسيرات المحددة للإدراج المتعدد ({selectedEntries.length}):</span>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setSelectedIds([])}
+                  className="text-[11px] font-bold text-rose-600 hover:text-rose-800 cursor-pointer"
+                >
+                  مسح التحديد بالكامل
+                </button>
               </div>
-            </div>
-
-            <div className="md:col-span-2">
-              <button
-                type="button"
-                onClick={() => setShowAllCatalog(prev => !prev)}
-                className={`w-full py-2.5 px-2.5 rounded-lg text-[11px] font-bold border cursor-pointer transition-colors ${
-                  showAllCatalog
-                    ? 'bg-indigo-600 text-white border-indigo-500'
-                    : isDark
-                      ? 'bg-slate-800 hover:bg-slate-700 text-slate-200 border-slate-600'
-                      : 'bg-white hover:bg-slate-100 text-slate-700 border-slate-300'
-                }`}
-              >
-                {showAllCatalog ? 'إظهار المرتبط فقط' : `كل المكتبة (${MEDICAL_INTERPRETATION_LIBRARY.length})`}
-              </button>
-            </div>
-          </div>
-
-          {/* Search Matches Strip if user searched */}
-          {searchQuery.trim() && (
-            <div className="flex flex-wrap gap-1.5 max-h-24 overflow-y-auto p-2 rounded-lg border border-dashed border-indigo-400/50">
-              {availableEntries.length > 0 ? (
-                availableEntries.map(e => (
-                  <button
-                    key={e.id}
-                    type="button"
-                    onClick={() => setSelectedEntryId(e.id)}
-                    className={`text-[11px] px-2.5 py-1 rounded-md border font-bold cursor-pointer ${
-                      activeEntry?.id === e.id
-                        ? 'bg-indigo-600 text-white border-indigo-500'
-                        : isDark
-                          ? 'bg-slate-800 text-slate-200 border-slate-700 hover:bg-slate-700'
-                          : 'bg-white text-slate-800 border-slate-300 hover:bg-indigo-50'
+              <div className="flex flex-wrap gap-1.5">
+                {selectedEntries.map((item, idx) => (
+                  <span
+                    key={item.id}
+                    className={`inline-flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-1 rounded border ${
+                      item.source === 'normal_patterns'
+                        ? 'bg-emerald-50 text-emerald-900 border-emerald-300'
+                        : 'bg-sky-50 text-slate-900 border-sky-200'
                     }`}
                   >
-                    {e.conditionAr}
-                  </button>
-                ))
-              ) : (
-                <span className="text-[11px] text-slate-400">لا توجد نتائج مطابقة للبحث.</span>
-              )}
+                    <span className="font-mono text-[10px] opacity-70">{idx + 1}.</span>
+                    <span>{item.conditionAr}</span>
+                    <button
+                      type="button"
+                      onClick={() => setSelectedIds(prev => prev.filter(id => id !== item.id))}
+                      className="text-slate-500 hover:text-rose-700 cursor-pointer"
+                      aria-label={`إزالة ${item.conditionAr}`}
+                    >
+                      <X className="w-3 h-3" />
+                    </button>
+                  </span>
+                ))}
+              </div>
+              <div className="flex flex-wrap items-center gap-2 pt-1.5 border-t border-slate-200/70">
+                <button
+                  type="button"
+                  onClick={() => handleApplyMultiple(selectedEntries, 'append')}
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md bg-[#003b71] hover:bg-[#002d57] text-white text-xs font-bold cursor-pointer transition-colors"
+                >
+                  <Plus className="w-3.5 h-3.5" />
+                  <span>إدراج المحدد ({selectedEntries.length}) بجانب التفسيرات الحالية</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleApplyMultiple(selectedEntries, 'replace')}
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md bg-rose-800 hover:bg-rose-900 text-white text-xs font-bold cursor-pointer transition-colors"
+                >
+                  <CheckCircle2 className="w-3.5 h-3.5" />
+                  <span>استبدال التقرير بالمحدد ({selectedEntries.length}) فقط</span>
+                </button>
+              </div>
             </div>
           )}
 
-          {/* Selected Entry Preview & 1-Click Apply */}
-          {activeEntry && (
-            <div
-              className={`rounded-xl p-3.5 border space-y-2.5 ${
-                isDark ? 'bg-slate-950/70 border-slate-700' : 'bg-white border-indigo-200 shadow-xs'
+          {/* Segmented Library Mode Tabs + Section Filter + Search */}
+          <div className="flex flex-wrap items-center gap-2">
+            <div className={`inline-flex items-center p-1 rounded-lg border ${isDark ? 'bg-slate-800 border-slate-700' : 'bg-white border-slate-300'}`}>
+              <button
+                type="button"
+                onClick={() => { setActiveTab('related'); setSelectedSection('ALL'); }}
+                className={`px-3 py-1.5 text-[11px] font-bold rounded-md cursor-pointer transition-colors whitespace-nowrap shrink-0 ${
+                  activeTab === 'related' ? 'bg-[#003b71] text-white' : isDark ? 'text-slate-300 hover:text-white' : 'text-slate-700 hover:bg-slate-100'
+                }`}
+              >
+                المرتبط بالتحليل ({primary.length})
+              </button>
+              <button
+                type="button"
+                onClick={() => { setActiveTab('normal_patterns'); setSelectedSection('ALL'); }}
+                className={`px-3 py-1.5 text-[11px] font-bold rounded-md cursor-pointer transition-colors whitespace-nowrap shrink-0 flex items-center gap-1 ${
+                  activeTab === 'normal_patterns' ? 'bg-emerald-700 text-white' : isDark ? 'text-emerald-300 hover:text-white' : 'text-emerald-800 hover:bg-emerald-50'
+                }`}
+              >
+                <ShieldCheck className="w-3.5 h-3.5" />
+                <span>الأنماط الطبيعية ({normalEntries.length})</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => { setActiveTab('all'); setSelectedSection('ALL'); }}
+                className={`px-3 py-1.5 text-[11px] font-bold rounded-md cursor-pointer transition-colors whitespace-nowrap shrink-0 flex items-center gap-1 ${
+                  activeTab === 'all' ? 'bg-[#003b71] text-white' : isDark ? 'text-slate-300 hover:text-white' : 'text-slate-700 hover:bg-slate-100'
+                }`}
+              >
+                <Layers className="w-3.5 h-3.5" />
+                <span>كل المكتبة ({MEDICAL_INTERPRETATION_LIBRARY.length})</span>
+              </button>
+            </div>
+
+            <select
+              value={selectedSection}
+              onChange={(e) => {
+                setSelectedSection(e.target.value);
+                if (e.target.value !== 'ALL' && activeTab === 'related') {
+                  setActiveTab('all');
+                }
+              }}
+              className={`text-[11px] font-bold rounded-lg px-2.5 py-2 border cursor-pointer ${
+                isDark ? 'bg-slate-800 border-slate-600 text-white' : 'bg-white border-slate-300 text-slate-900'
               }`}
+              aria-label="تصفية حسب القسم الطبي"
             >
+              <option value="ALL">جميع الأقسام الطبية ({allSections.length} قسماً)</option>
+              {allSections.map(sec => (
+                <option key={sec.sectionEn} value={sec.sectionEn}>
+                  {sec.sectionAr} ({sec.count})
+                </option>
+              ))}
+            </select>
+
+            <div className="relative flex-1 min-w-[200px]">
+              <Search className="w-3.5 h-3.5 absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400" />
+              <input
+                type="text"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="بحث عن مرض، تحليل، أو نمط طبيعي..."
+                className={`w-full text-xs pr-8 pl-2.5 py-2 rounded-lg border focus:outline-none focus:ring-2 focus:ring-[#003b71]/30 ${
+                  isDark ? 'bg-slate-800 border-slate-600 text-white placeholder:text-slate-500' : 'bg-white border-slate-300 text-slate-900'
+                }`}
+              />
+            </div>
+          </div>
+
+          {/* Scrollable Multi-Select Directory Grid */}
+          <div className={`grid grid-cols-1 md:grid-cols-2 gap-2 max-h-64 overflow-y-auto p-1 rounded-lg border ${isDark ? 'bg-slate-950/50 border-slate-800' : 'bg-white border-slate-200'}`}>
+            {filteredEntries.length > 0 ? (
+              filteredEntries.map(entry => {
+                const isChecked = selectedIds.includes(entry.id);
+                const isPreview = activeEntry?.id === entry.id;
+                return (
+                  <div
+                    key={entry.id}
+                    onClick={() => toggleSelect(entry.id)}
+                    className={`p-2.5 rounded-lg border text-right cursor-pointer transition-colors flex items-start gap-2.5 ${
+                      isChecked
+                        ? isDark
+                          ? 'bg-sky-950/60 border-sky-500 text-white'
+                          : 'bg-sky-50 border-[#003b71] text-slate-900'
+                        : isPreview
+                          ? isDark
+                            ? 'bg-slate-800 border-slate-600'
+                            : 'bg-slate-50 border-slate-300'
+                          : isDark
+                            ? 'bg-slate-900 border-slate-800 hover:bg-slate-800/80'
+                            : 'bg-white border-slate-200 hover:bg-slate-50'
+                    }`}
+                  >
+                    <div className="pt-0.5 shrink-0">
+                      {isChecked ? (
+                        <CheckSquare className="w-4 h-4 text-[#003b71] dark:text-sky-400" />
+                      ) : (
+                        <Square className="w-4 h-4 text-slate-400" />
+                      )}
+                    </div>
+                    <div className="min-w-0 flex-1 space-y-0.5">
+                      <div className="flex items-center justify-between gap-1.5 flex-wrap">
+                        <span className="text-[11px] font-bold leading-snug">{entry.conditionAr}</span>
+                        <span className="font-mono text-[10px] text-slate-500 shrink-0">{entry.sectionNumber}</span>
+                      </div>
+                      <div className="text-[10.5px] text-slate-500 truncate" dir="ltr">
+                        {entry.conditionEn} · {entry.sectionEn}
+                      </div>
+                      {entry.source === 'normal_patterns' && (
+                        <div className="text-[10px] font-semibold text-emerald-700 dark:text-emerald-400 line-clamp-1" dir="ltr">
+                          Normal: {entry.typicalPattern}
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                );
+              })
+            ) : (
+              <div className="col-span-full py-6 text-center text-xs text-slate-500">
+                لا توجد نتائج مطابقة للبحث أو القسم المحدد.
+              </div>
+            )}
+          </div>
+
+          {/* Active Entry Detailed Preview & Quick Single-Click Apply */}
+          {activeEntry && (
+            <div className={`rounded-lg p-3.5 border space-y-2.5 ${isDark ? 'bg-slate-950/70 border-slate-700' : 'bg-white border-slate-300'}`}>
               <div className="flex flex-wrap items-start justify-between gap-2">
-                <div>
+                <div className="space-y-1">
                   <div className="flex items-center gap-2 flex-wrap">
-                    <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-indigo-600 text-white">
-                      {activeEntry.source === 'anemia_guide' ? 'دليل الأنيميا' : 'الأمراض الشائعة'} • {activeEntry.sectionNumber}
-                    </span>
-                    <h4 className={`text-xs font-black ${isDark ? 'text-white' : 'text-slate-900'}`}>
-                      {activeEntry.conditionAr} — <span className="text-rose-600 dark:text-rose-400">{activeEntry.conditionEn}</span>
-                    </h4>
+                    {sourceBadge(activeEntry)}
+                    <span className="text-[10px] font-mono text-slate-500">{activeEntry.sectionNumber} · {activeEntry.sectionAr}</span>
                     {activeEntry.isCriticalEscalation && (
-                      <span className="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded bg-red-600 text-white">
-                        <AlertTriangle className="w-3 h-3" /> يستدعي تواصل وتبليغ عاجل
+                      <span className="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded bg-red-700 text-white">
+                        <AlertTriangle className="w-3 h-3" /> تنبيه طبي عاجل
                       </span>
                     )}
                   </div>
-                  <p className={`text-[11px] mt-1 ${isDark ? 'text-slate-400' : 'text-slate-600'}`} dir="ltr">
-                    <strong>Typical pattern:</strong> {activeEntry.typicalPattern}
+                  <h4 className={`text-xs font-bold ${isDark ? 'text-white' : 'text-slate-900'}`}>
+                    {activeEntry.conditionAr} — <span className="text-[#003b71] dark:text-sky-400">{activeEntry.conditionEn}</span>
+                  </h4>
+                  <p className={`text-[11px] ${isDark ? 'text-slate-400' : 'text-slate-600'}`} dir="ltr">
+                    <strong>{activeEntry.source === 'normal_patterns' ? 'Expected Normal Pattern:' : 'Typical Pattern:'}</strong>{' '}
+                    {activeEntry.typicalPattern}
                   </p>
                 </div>
               </div>
 
               <div
-                className={`p-2.5 rounded-lg border text-[11px] leading-relaxed ${
-                  isDark ? 'bg-slate-900 border-slate-800 text-slate-200' : 'bg-rose-50/70 border-rose-200 text-slate-800'
+                className={`p-2.5 rounded border text-[11px] leading-relaxed ${
+                  activeEntry.source === 'normal_patterns'
+                    ? isDark
+                      ? 'bg-emerald-950/30 border-emerald-800 text-emerald-100'
+                      : 'bg-emerald-50 border-emerald-200 text-emerald-950'
+                    : isDark
+                      ? 'bg-slate-900 border-slate-700 text-slate-200'
+                      : 'bg-slate-50 border-slate-200 text-slate-800'
                 }`}
                 dir="ltr"
               >
-                <div className="font-extrabold text-rose-700 dark:text-rose-300 mb-0.5">
-                  Suggested Laboratory Comment:
+                <div className="font-bold text-[#003b71] dark:text-sky-300 mb-0.5 text-[10.5px] uppercase tracking-wider">
+                  Mayo-Style Interpretive Comment
                 </div>
                 <div>{activeEntry.suggestedComment}</div>
                 {activeEntry.interpretiveNote && (
                   <div className="mt-1 text-[10.5px] opacity-85 italic">
-                    <strong>Interpretive note:</strong> {activeEntry.interpretiveNote}
+                    <strong>Note:</strong> {activeEntry.interpretiveNote}
                   </div>
                 )}
               </div>
 
-              <div className="space-y-1" dir="ltr">
-                <div className={`text-[11px] font-extrabold ${isDark ? 'text-emerald-300' : 'text-emerald-800'}`}>
-                  Recommended Follow-Up Tests / Correlations ({activeEntry.recommendedInvestigations.length}):
+              {activeEntry.recommendedInvestigations.length > 0 && (
+                <div className="space-y-1" dir="ltr">
+                  <div className="text-[10.5px] font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider">
+                    Recommended Follow-Up / Correlations ({activeEntry.recommendedInvestigations.length})
+                  </div>
+                  <ul className={`list-disc list-inside text-[11px] space-y-0.5 ${isDark ? 'text-slate-300' : 'text-slate-700'}`}>
+                    {activeEntry.recommendedInvestigations.map((item, idx) => (
+                      <li key={idx}>{item}</li>
+                    ))}
+                  </ul>
                 </div>
-                <ul className={`list-disc list-inside text-[11px] space-y-0.5 ${isDark ? 'text-slate-300' : 'text-slate-700'}`}>
-                  {activeEntry.recommendedInvestigations.map((item, idx) => (
-                    <li key={idx}>{item}</li>
-                  ))}
-                </ul>
-              </div>
+              )}
 
-              <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-200/20">
+              <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-200/70">
                 <div className="flex flex-wrap gap-2">
                   <button
                     type="button"
-                    onClick={() => handleApplyEntry(activeEntry, 'replace')}
-                    className="flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-gradient-to-r from-rose-700 to-indigo-700 hover:from-rose-600 hover:to-indigo-600 text-white text-xs font-extrabold shadow-sm cursor-pointer transition-all"
+                    onClick={() => handleApplyMultiple([activeEntry], 'append')}
+                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-[#003b71] hover:bg-[#002d57] text-white text-xs font-bold cursor-pointer transition-colors"
                   >
-                    <CheckCircle2 className="w-3.5 h-3.5" />
-                    <span>اعتماد الكومنت + التحاليل المقترحة في التقرير</span>
+                    <Plus className="w-3.5 h-3.5" />
+                    <span>إضافة هذا التفسير بجانب الحالية</span>
                   </button>
                   <button
                     type="button"
-                    onClick={() => handleApplyEntry(activeEntry, 'append')}
-                    className={`flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-bold border cursor-pointer transition-all ${
+                    onClick={() => handleApplyMultiple([activeEntry], 'replace')}
+                    className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-bold border cursor-pointer transition-colors ${
                       isDark
                         ? 'bg-slate-800 hover:bg-slate-700 border-slate-600 text-slate-200'
                         : 'bg-slate-100 hover:bg-slate-200 border-slate-300 text-slate-800'
                     }`}
                   >
-                    <Plus className="w-3.5 h-3.5" />
-                    <span>+ إضافة على التعليقات والتحاليل الحالية</span>
+                    <CheckCircle2 className="w-3.5 h-3.5" />
+                    <span>استبدال التقرير بهذا التفسير</span>
                   </button>
                 </div>
 
                 {appliedBanner && (
-                  <span className="text-[11px] font-bold text-emerald-500">{appliedBanner}</span>
+                  <span className="text-[11px] font-bold text-emerald-700 dark:text-emerald-400">{appliedBanner}</span>
                 )}
               </div>
             </div>

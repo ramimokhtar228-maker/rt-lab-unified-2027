@@ -136,7 +136,10 @@ export async function generateAndDownloadLoyaltyCard(params: LoyaltyCardParams):
     const phoneVal = params.phone || LAB_PHONE_SECONDARY;
     const whatsappVal = params.whatsapp || LAB_WHATSAPP;
     const contactDisplay = [hotlineVal, phoneVal].filter(Boolean).join(' / ');
-    const address = params.address || BRANCH_MAIN_ADDRESS;
+    const address =
+      !params.address || /بهتيم|العزبى|العزبي|شبرا الخيمه|شبرا الخيمة|behteem/i.test(params.address)
+        ? BRANCH_MAIN_ADDRESS
+        : params.address;
     const theme = params.theme || 'auto-tier';
 
     const egpPer100 = Number(params.egpPer100Points) || 10;

@@ -481,7 +481,7 @@ export const PatientForm: React.FC<PatientFormProps> = ({ patient, onChange, onR
             <Building2 className={`w-5 h-5 mt-0.5 ${bookingType === 'branch' ? 'text-rose-700' : 'text-slate-400'}`} />
             <div>
               <strong className="text-slate-900 block text-xs">حضور للفرع</strong>
-              <span className="text-[11px] text-slate-500">{patient.branchName || facilities?.[0]?.nameAr || 'الفرع الرئيسي - بهتيم'}</span>
+              <span className="text-[11px] text-slate-500">{patient.branchName || facilities?.[0]?.nameAr || 'الفرع الرئيسي - ميدان المساحة شارع الملك فيصل'}</span>
             </div>
           </button>
 
@@ -509,7 +509,7 @@ export const PatientForm: React.FC<PatientFormProps> = ({ patient, onChange, onR
                   <span>الفرع المختار للحضور</span>
                 </label>
                 <select
-                  value={patient.branchName || facilities?.[0]?.nameAr || 'الفرع الرئيسي - بهتيم'}
+                  value={patient.branchName || facilities?.[0]?.nameAr || 'الفرع الرئيسي - ميدان المساحة شارع الملك فيصل'}
                   onChange={(e) => {
                     const f = facilities?.find(br => br.nameAr === e.target.value);
                     onChange({ ...patient, branchName: e.target.value, branchId: f?.id });
@@ -553,7 +553,7 @@ export const PatientForm: React.FC<PatientFormProps> = ({ patient, onChange, onR
                   type="text"
                   value={patient.homeAddress || ''}
                   onChange={(e) => updateField('homeAddress', e.target.value)}
-                  placeholder="مثال: شارع 15 مايو المتفرع من بهتيم، عمارة 12، الدور الرابع، شقة 8"
+                  placeholder="مثال: ميدان المساحة، شارع الملك فيصل، عمارة 12، الدور الرابع، شقة 8"
                   className="w-full px-2.5 py-1.5 border border-slate-300 rounded-md"
                 />
               </div>
@@ -1016,7 +1016,7 @@ export const PatientForm: React.FC<PatientFormProps> = ({ patient, onChange, onR
           deliveryNotes: patient.deliveryNotes,
           visitSpecialist: patient.visitSpecialist || homeVisitTeam[0]?.name,
           branchRepresentative: patient.branchRepresentative || branchReceptionTeam[0]?.name,
-          branchName: patient.branchName || facilities?.[0]?.nameAr || 'الفرع الرئيسي - بهتيم',
+          branchName: patient.branchName || facilities?.[0]?.nameAr || 'الفرع الرئيسي - ميدان المساحة شارع الملك فيصل',
           branchAddress: facilities?.find(f => f.nameAr === patient.branchName)?.address,
           branchPhone: facilities?.find(f => f.nameAr === patient.branchName)?.phones?.join(' / '),
           testsDetails: (() => {

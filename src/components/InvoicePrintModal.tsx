@@ -286,7 +286,7 @@ export const InvoicePrintModal: React.FC<InvoicePrintModalProps> = ({ invoice: p
     reportingDateFormatted: matchingReport?.patient?.reportingDate
       ? new Date(matchingReport.patient.reportingDate).toLocaleDateString('en-GB')
       : 'خلال 24 ساعة',
-    branchName: branchObj?.nameAr || invoice.branch || 'الفرع الرئيسي - بهتيم',
+    branchName: branchObj?.nameAr || invoice.branch || 'الفرع الرئيسي - ميدان المساحة شارع الملك فيصل',
     representativeLabel: invoice.isHomeVisit || invoice.bookingType === 'home_visit' ? 'مندوب الزيارة المنزلية' : 'مندوب استقبال الفرع',
     representativeName: repName,
     items: (invoice.tests || []).map((t) => ({

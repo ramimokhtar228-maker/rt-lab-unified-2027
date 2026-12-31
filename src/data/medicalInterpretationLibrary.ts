@@ -1,6 +1,7 @@
 import type { Gender, Patient, TestParameter, TestProfile } from '../types';
+import { MEDICAL_LIBRARY_EXPANSION } from './medicalLibraryExpansion';
 
-export type MedicalLibrarySource = 'common_diseases' | 'anemia_guide';
+export type MedicalLibrarySource = 'common_diseases' | 'anemia_guide' | 'normal_patterns';
 
 export interface MedicalLibraryEntry {
   id: string;
@@ -1776,7 +1777,8 @@ export const MEDICAL_INTERPRETATION_LIBRARY: MedicalLibraryEntry[] = [
       'Ultrasound and clinical assessment based on gestational age and symptoms.',
       'Urgent evaluation for pain, bleeding, syncope or hemodynamic instability.'
     ]
-  }
+  },
+  ...MEDICAL_LIBRARY_EXPANSION
 ];
 
 function findParamVal(params: TestParameter[], matchTerms: string[], excludeTerms: string[] = []): number | null {
@@ -2100,6 +2102,121 @@ export function formatLibraryApplication(
     comment: prevComment && !prevComment.includes(entry.typicalPattern)
       ? `${prevComment}\n${patternComment}`
       : patternComment,
+    recommendedTests: mergedRecs
+  };
+}
+
+export interface MedicalLibrarySectionSummary {
+  sectionEn: string;
+  sectionAr: string;
+  count: number;
+  hasNormalPatterns: boolean;
+}
+
+/** Returns all unique departments/sections in the expanded RT Lab Medical Library with entry counts. */
+export function getMedicalLibrarySections(): MedicalLibrarySectionSummary[] {
+  const map = new Map<string, MedicalLibrarySectionSummary>();
+  for (const entry of MEDICAL_INTERPRETATION_LIBRARY) {
+    const existing = map.get(entry.sectionEn);
+    if (existing) {
+      existing.count += 1;
+      if (entry.source === 'normal_patterns') existing.hasNormalPatterns = true;
+    } else {
+      map.set(entry.sectionEn, {
+        sectionEn: entry.sectionEn,
+        sectionAr: entry.sectionAr,
+        count: 1,
+        hasNormalPatterns: entry.source === 'normal_patterns'
+      });
+    }
+  }
+  return Array.from(map.values());
+}
+
+/**
+ * Combines MULTIPLE selected medical library interpretations into structured report arrays
+ * so each selected clinical interpretation renders as its own clean Mayo-style comment block.
+ */
+export function formatMultipleLibraryApplications(
+  entries: MedicalLibraryEntry[],
+  existingProfile?: Pick<TestProfile, 'interpretation' | 'interpretations' | 'comment' | 'comments' | 'recommendedTests'>,
+  mode: 'replace' | 'append' = 'append'
+): {
+  interpretation: string;
+  interpretations: string[];
+  comment: string;
+  comments: string[];
+  recommendedTests: string[];
+} {
+  const newInterpretations = entries.map(entry => {
+    const header = `${entry.conditionEn}: `;
+    const body = entry.interpretiveNote
+      ? `${entry.suggestedComment}\nNote: ${entry.interpretiveNote}`
+      : entry.suggestedComment;
+    return entries.length > 1 ? `${header}${body}` : body;
+  });
+
+  const newComments = entries.map(
+    entry => `Typical pattern (${entry.conditionEn}): ${entry.typicalPattern}`
+  );
+
+  const newRecs = Array.from(
+    new Set(entries.flatMap(entry => entry.recommendedInvestigations))
+  );
+
+  if (mode === 'replace') {
+    return {
+      interpretation: newInterpretations[0] || '',
+      interpretations: newInterpretations,
+      comment: newComments[0] || '',
+      comments: newComments,
+      recommendedTests: newRecs
+    };
+  }
+
+  const prevInterps = (
+    existingProfile?.interpretations && existingProfile.interpretations.length > 0
+      ? existingProfile.interpretations
+      : existingProfile?.interpretation
+        ? [existingProfile.interpretation]
+        : []
+  )
+    .map(t => (t || '').trim())
+    .filter(Boolean);
+
+  const prevComms = (
+    existingProfile?.comments && existingProfile.comments.length > 0
+      ? existingProfile.comments
+      : existingProfile?.comment
+        ? [existingProfile.comment]
+        : []
+  )
+    .map(t => (t || '').trim())
+    .filter(Boolean);
+
+  const mergedInterps = [...prevInterps];
+  for (const item of newInterpretations) {
+    const trimmed = item.trim();
+    if (trimmed && !mergedInterps.some(existing => existing.includes(trimmed.slice(0, 48)))) {
+      mergedInterps.push(trimmed);
+    }
+  }
+
+  const mergedComms = [...prevComms];
+  for (const item of newComments) {
+    const trimmed = item.trim();
+    if (trimmed && !mergedComms.some(existing => existing.includes(trimmed.slice(0, 48)))) {
+      mergedComms.push(trimmed);
+    }
+  }
+
+  const mergedRecs = Array.from(new Set([...(existingProfile?.recommendedTests || []), ...newRecs]));
+
+  return {
+    interpretation: mergedInterps[0] || '',
+    interpretations: mergedInterps,
+    comment: mergedComms[0] || '',
+    comments: mergedComms,
     recommendedTests: mergedRecs
   };
 }

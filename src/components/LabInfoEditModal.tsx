@@ -61,7 +61,7 @@ export const LabInfoEditModal: React.FC<LabInfoEditModalProps> = ({
       hotline: '01100874444',
       phone: '01013242777',
       whatsapp: '01100046841',
-      mainAddress: 'ميدان بهتيم برج صيدليه العزبى الدور الثالث امام الأسانسير شبرا الخيمه',
+      mainAddress: 'ميدان المساحة شارع الملك فيصل',
       instapay: '01100874444 @instapay',
       vodafoneCash: '01124485444',
       logoDataUrl: ''
@@ -469,7 +469,7 @@ export const LabInfoEditModal: React.FC<LabInfoEditModalProps> = ({
             className="px-3 py-2 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition flex items-center gap-1.5"
           >
             <RefreshCw className="w-3.5 h-3.5" />
-            <span>استعادة البيانات الافتراضية (بهتيم / قصر العيني)</span>
+            <span>استعادة البيانات الافتراضية (ميدان المساحة - شارع الملك فيصل)</span>
           </button>
 
           <div className="flex items-center gap-3">

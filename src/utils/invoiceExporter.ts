@@ -81,7 +81,10 @@ export function buildInvoiceMarkup(payload: InvoiceExportPayload): string {
   const hotline = lab.hotline || LAB_PHONE;
   const phone = lab.phone || LAB_PHONE_SECONDARY;
   const whatsapp = lab.whatsapp || LAB_WHATSAPP;
-  const address = lab.mainAddress || BRANCH_MAIN_ADDRESS;
+  const address =
+    !lab.mainAddress || /بهتيم|العزبى|العزبي|شبرا الخيمه|شبرا الخيمة|behteem/i.test(lab.mainAddress)
+      ? BRANCH_MAIN_ADDRESS
+      : lab.mainAddress;
   const instapay = lab.instapay || INSTAPAY_IPA;
   const vodafone = lab.vodafoneCash || WALLET_VODAFONE;
 
@@ -214,7 +217,7 @@ export function buildInvoiceMarkup(payload: InvoiceExportPayload): string {
         <div><span style="color: #64748b;">تاريخ السحب: </span><span style="font-family: monospace;">${escapeHtml(payload.sampleDateFormatted)}</span></div>
         <div><span style="color: #64748b;">موعد الاستلام: </span><strong style="color: #7f1d1d; font-family: monospace;">${escapeHtml(payload.reportingDateFormatted || 'خلال 24 ساعة')}</strong></div>
         <div><span style="color: #64748b;">الطبيب المعالج: </span><strong>${escapeHtml(payload.referringDoctor || 'طلب فحص ذاتي')}</strong></div>
-        <div><span style="color: #64748b;">الفرع: </span><strong>${escapeHtml(payload.branchName || 'الفرع الرئيسي - بهتيم')}</strong></div>
+        <div><span style="color: #64748b;">الفرع: </span><strong>${escapeHtml(payload.branchName || 'الفرع الرئيسي - ميدان المساحة شارع الملك فيصل')}</strong></div>
         ${payload.representativeName ? `<div style="grid-column: span 2;"><span style="color: #64748b;">${escapeHtml(payload.representativeLabel || 'المسؤول')}: </span><strong>${escapeHtml(payload.representativeName)}</strong></div>` : ''}
       </div>
       <div style="text-align: center; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 6px 8px;">
@@ -301,7 +304,7 @@ export function buildInvoiceMarkup(payload: InvoiceExportPayload): string {
         <div>
           <div style="font-weight: 700; color: #64748b;">مسؤول الاستقبال والخزينة</div>
           <div style="font-weight: 800; color: #0f172a; padding: 4px 0;">${escapeHtml(payload.cashierName || 'الاستقبال والخزينة')}</div>
-          <div style="font-size: 9px; color: #64748b;">${escapeHtml(payload.branchName || 'فرع بهتيم الرئيسي')}</div>
+          <div style="font-size: 9px; color: #64748b;">${escapeHtml(payload.branchName || 'الفرع الرئيسي - ميدان المساحة شارع الملك فيصل')}</div>
         </div>
         <div>
           <div style="display: inline-block; border: 2px dashed #7f1d1d; border-radius: 50%; width: 52px; height: 52px; line-height: 48px; color: #7f1d1d; font-size: 9.5px; font-weight: 900;">

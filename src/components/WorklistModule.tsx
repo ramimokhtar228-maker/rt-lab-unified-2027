@@ -488,7 +488,7 @@ export const WorklistModule: React.FC = () => {
           linkedInv?.branchName ||
           linkedInv?.branch ||
           facilities?.[0]?.nameAr ||
-          'الفرع الرئيسي - بهتيم';
+          'الفرع الرئيسي - ميدان المساحة شارع الملك فيصل';
 
         return (
           <WhatsAppBookingModal

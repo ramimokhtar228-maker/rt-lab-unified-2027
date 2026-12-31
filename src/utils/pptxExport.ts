@@ -328,7 +328,7 @@ export async function exportReportToPPTX(
 
   const labName = latin(labInfo?.labNameEn, 'RT Diagnostic Laboratories');
   const supervision = latin(labInfo?.supervisionEn, 'Kasr Al Ainy Faculty of Medicine Consultants');
-  const address = latin(labInfo?.mainAddress, 'Behteem Square, El-Ezaby Tower, 3rd Floor, Shubra El-Kheima');
+  const address = latin(labInfo?.mainAddress, 'El-Mesaha Square, King Faisal St., Giza, Egypt');
   const phone = [labInfo?.phone, labInfo?.hotline].filter(Boolean).join('  |  ');
 
   pptx.author = labName;

@@ -206,6 +206,12 @@ export function latin(input?: string | null, fallback = ''): string {
   const raw = String(input);
   if (!raw.trim()) return fallback;
   const trimmedSingle = raw.trim();
+  if (/ميدان المساح[ةه]|شارع الملك فيصل|الملك فيصل/i.test(trimmedSingle)) {
+    return 'El-Mesaha Square, King Faisal St., Giza, Egypt';
+  }
+  if (/بهتيم|العزب[ىي]|برج صيدلي|شبرا الخيم[ةه]/i.test(trimmedSingle)) {
+    return 'El-Mesaha Square, King Faisal St., Giza, Egypt';
+  }
   if (KNOWN[trimmedSingle]) return KNOWN[trimmedSingle];
   if (KNOWN_STAFF_MAP[trimmedSingle]) return KNOWN_STAFF_MAP[trimmedSingle];
 
@@ -290,14 +296,19 @@ function fmtDate(d?: string): string {
 export const REPORT_CSS = `
   @page { size: A4 portrait; margin: 0; }
   * { box-sizing: border-box; }
-  .rt-root, .rt-root * { font-family: 'Plus Jakarta Sans', 'Cairo', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+  /* Mayo Clinic Laboratories International Clinical Report Typography System */
+  .rt-root, .rt-root * {
+    font-family: 'IBM Plex Sans', 'IBM Plex Sans Arabic', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+  }
   .rt-root {
-    color: ${BRAND.ink};
-    font-size: 11.5px;
-    line-height: 1.5;
+    color: #0f172a;
+    font-size: 11px;
+    line-height: 1.48;
+    letter-spacing: -0.004em;
     direction: ltr;
     text-align: left;
     -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
     font-variant-numeric: tabular-nums lining-nums;
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
@@ -478,7 +489,7 @@ export const REPORT_CSS = `
     color: ${BRAND.navy};
   }
   .rt-patient .f-ar, .rt-patient .f-ar * {
-    font-family: 'Cairo', 'Inter', sans-serif !important;
+    font-family: 'IBM Plex Sans Arabic', 'IBM Plex Sans', sans-serif !important;
     letter-spacing: 0 !important;
     text-transform: none !important;
   }
@@ -524,20 +535,20 @@ export const REPORT_CSS = `
   }
   .rt-table thead th {
     text-align: left;
-    font-size: 10.5px;
-    font-weight: 800;
-    letter-spacing: 0.06em;
+    font-size: 9.2px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
     color: #ffffff;
-    background: linear-gradient(135deg, #0e2747 0%, #1a3c63 100%);
-    padding: 8px 10px;
-    border-bottom: 2.5px solid #2563eb;
+    background: #003b71;
+    padding: 7.5px 10px;
+    border-bottom: 2px solid ${BRAND.red};
   }
   .rt-table thead th:first-child {
-    border-top-left-radius: 4px;
+    border-top-left-radius: 2px;
   }
   .rt-table thead th:last-child {
-    border-top-right-radius: 4px;
+    border-top-right-radius: 2px;
   }
   .rt-table th.c-test { width: 32%; }
   .rt-table th.c-result { width: 18%; }
@@ -555,10 +566,10 @@ export const REPORT_CSS = `
   .rt-table.has-chart th.c-chart { width: 15%; text-align: center; display: table-cell; }
 
   .rt-table tbody td {
-    padding: 7px 10px;
-    border-bottom: 1px solid #cbd5e1;
+    padding: 6.5px 10px;
+    border-bottom: 1px solid #d5dce4;
     vertical-align: middle;
-    font-size: 12px;
+    font-size: 11px;
     line-height: 1.4;
   }
   .rt-table tbody tr {
@@ -572,63 +583,65 @@ export const REPORT_CSS = `
     background: #f1f5f9;
   }
   .rt-table td.test {
-    font-weight: 800;
+    font-weight: 600;
     color: #0f172a;
-    font-size: 12.2px;
+    font-size: 11.2px;
+    letter-spacing: -0.005em;
   }
   .rt-table td.test small {
     display: block;
-    font-weight: 600;
-    font-size: 9.2px;
-    color: #475569;
+    font-weight: 500;
+    font-size: 8.6px;
+    color: #52606d;
     margin-top: 1px;
   }
   .rt-table td.result {
-    font-family: 'JetBrains Mono', 'Inter', monospace;
-    font-variant-numeric: tabular-nums;
-    font-size: 13px;
-    font-weight: 900;
+    font-family: 'IBM Plex Mono', 'IBM Plex Sans', monospace;
+    font-variant-numeric: tabular-nums lining-nums;
+    font-size: 11.8px;
+    font-weight: 700;
     color: #0f172a;
+    letter-spacing: -0.01em;
   }
   .rt-table td.result.h {
-    color: #b91c1c;
+    color: #991b1b;
     background: #fef2f2;
-    border-radius: 4px;
+    border-radius: 3px;
     padding: 2px 6px;
     display: inline-block;
   }
   .rt-table td.result.l {
-    color: #1e40af;
+    color: #003b71;
     background: #eff6ff;
-    border-radius: 4px;
+    border-radius: 3px;
     padding: 2px 6px;
     display: inline-block;
   }
   .rt-table td.result.c {
     color: #ffffff;
     background: #991b1b;
-    border-radius: 4px;
+    border-radius: 3px;
     padding: 2px 6px;
     display: inline-block;
-    font-weight: 900;
+    font-weight: 700;
   }
   .rt-table td.unit {
-    color: #334155;
-    font-size: 11px;
-    font-family: 'JetBrains Mono', monospace;
-    font-weight: 600;
+    color: #334e68;
+    font-size: 10px;
+    font-family: 'IBM Plex Sans', 'IBM Plex Mono', sans-serif;
+    font-weight: 500;
   }
   .rt-table td.flag {
     text-align: center;
   }
   .rt-table td.ref {
-    color: #1e293b;
-    font-size: 10.8px;
-    font-weight: 600;
-    font-family: 'JetBrains Mono', 'Inter', monospace;
-    font-variant-numeric: tabular-nums;
+    color: #243b53;
+    font-size: 9.8px;
+    font-weight: 500;
+    font-family: 'IBM Plex Mono', 'IBM Plex Sans', monospace;
+    font-variant-numeric: tabular-nums lining-nums;
     white-space: pre-line;
-    line-height: 1.38;
+    line-height: 1.42;
     word-break: break-word;
   }
   .rt-table td.gauge-col {
@@ -716,7 +729,7 @@ export const REPORT_CSS = `
     color: #64748b;
     font-weight: 700;
     margin-top: 1px;
-    font-family: 'Inter', sans-serif;
+    font-family: 'IBM Plex Sans', sans-serif;
   }
 
   /* CBC Diagnostic Visual Panel */
@@ -804,7 +817,7 @@ export const REPORT_CSS = `
   .cbc-index-val {
     font-size: 11px;
     font-weight: 900;
-    font-family: 'JetBrains Mono', monospace;
+    font-family: 'IBM Plex Mono', monospace;
     color: #0f172a;
     margin: 1px 0;
   }
@@ -873,7 +886,7 @@ export const REPORT_CSS = `
   .rt-diag-val {
     font-size: 11px;
     font-weight: 900;
-    font-family: 'JetBrains Mono', monospace;
+    font-family: 'IBM Plex Mono', monospace;
     color: #0f172a;
     margin: 1px 0;
   }
@@ -921,42 +934,50 @@ export const REPORT_CSS = `
   .rt-multi-bar-val {
     width: 22%;
     text-align: right;
-    font-family: 'JetBrains Mono', monospace;
+    font-family: 'IBM Plex Mono', monospace;
     font-weight: 800;
     color: #0f172a;
   }
 
-  /* Uncluttered Notes & Clinical Interpretation */
+  /* Mayo Clinic Laboratories style Interpretive Comments & Multiple Findings */
   .rt-note {
-    margin-top: 4mm;
-    padding: 3mm 4mm;
-    border-radius: 6px;
-    background: ${BRAND.redSoft};
-    border-left: 3px solid ${BRAND.red};
+    margin-top: 3mm;
+    padding: 2.6mm 3.8mm;
+    border-radius: 3px;
+    background: #f8fafc;
+    border: 1px solid #d5dce4;
+    border-top: 2px solid #003b71;
     page-break-inside: avoid;
     break-inside: avoid;
   }
   .rt-note h4 {
-    margin: 0 0 1.5mm;
-    font-size: 10px;
-    letter-spacing: 0.08em;
+    margin: 0 0 1.4mm;
+    font-size: 8.8px;
+    letter-spacing: 0.09em;
     text-transform: uppercase;
-    color: ${BRAND.red};
-    font-weight: 800;
+    color: #003b71;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #e2e8f0;
+    padding-bottom: 1mm;
   }
   .rt-note p {
     margin: 0;
-    font-size: 11px;
-    line-height: 1.55;
-    color: ${BRAND.ink};
+    font-size: 10.2px;
+    line-height: 1.56;
+    color: #102a43;
     white-space: pre-wrap;
+    font-family: 'IBM Plex Sans', 'IBM Plex Sans Arabic', sans-serif;
   }
   .rt-note.plain {
-    background: ${BRAND.navySoft};
-    border-left-color: ${BRAND.navyBlue};
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-top: 2px solid #64748b;
   }
   .rt-note.plain h4 {
-    color: ${BRAND.navyBlue};
+    color: #334e68;
   }
 
   .rt-film {
@@ -982,7 +1003,7 @@ export const REPORT_CSS = `
 
   /* Signatures Section: Arabic RTL, handwritten PNGs, dynamic workers */
   .rt-sign, .rt-sign * {
-    font-family: 'Cairo', 'Inter', sans-serif !important;
+    font-family: 'IBM Plex Sans Arabic', 'IBM Plex Sans', sans-serif !important;
     letter-spacing: 0 !important;
   }
   .rt-sign {
@@ -1047,7 +1068,7 @@ export const REPORT_CSS = `
   }
   .rt-sign .lic {
     font-size: 8px;
-    font-family: 'JetBrains Mono', 'Cairo', monospace !important;
+    font-family: 'IBM Plex Mono', 'IBM Plex Sans Arabic', monospace !important;
     color: ${BRAND.navyBlue};
     margin-top: 1.5px;
     font-weight: 700;
@@ -1189,10 +1210,10 @@ export const REPORT_CSS = `
   .rt-invoice-wrap {
     direction: rtl;
     width: 100%;
-    font-family: 'Cairo', 'Segoe UI', Tahoma, sans-serif;
+    font-family: 'IBM Plex Sans Arabic', 'IBM Plex Sans', 'Cairo', sans-serif;
   }
   .rt-invoice-wrap * {
-    font-family: 'Cairo', 'Segoe UI', Tahoma, sans-serif;
+    font-family: 'IBM Plex Sans Arabic', 'IBM Plex Sans', 'Cairo', sans-serif;
     letter-spacing: 0 !important;
   }
   .rt-invoice-wrap > div {
@@ -1645,7 +1666,7 @@ export function renderLipidVisualsHtml(params: TestParameter[]): string {
     </div>
     ${ratio !== null ? `
       <div style="margin-top: 1.5mm; padding-top: 1.5mm; border-top: 1px dashed #cbd5e1; display:flex; justify-content:space-between; align-items:center; font-size:8.5px;">
-        <span>Cardiovascular Risk Ratio (Chol / HDL): <strong style="font-family:'JetBrains Mono'; font-size:10px; color:${ratio>=4.5?'#b91c1c':'#15803d'};">${ratio}</strong> (Desirable < 4.5)</span>
+        <span>Cardiovascular Risk Ratio (Chol / HDL): <strong style="font-family:'IBM Plex Mono'; font-size:10px; color:${ratio>=4.5?'#b91c1c':'#15803d'};">${ratio}</strong> (Desirable < 4.5)</span>
         <span style="color:#64748b;">NCEP ATP III / ACC Guidelines</span>
       </div>
     ` : ''}
@@ -1773,7 +1794,7 @@ export function renderDiabetesVisualsHtml(params: TestParameter[]): string {
     </div>
     ${eag !== null ? `
       <div style="margin-top: 1.5mm; padding-top: 1.5mm; border-top: 1px dashed #cbd5e1; display:flex; justify-content:space-between; align-items:center; font-size:8.5px;">
-        <span>Estimated Average Glucose (eAG): <strong style="font-family:'JetBrains Mono'; font-size:10px; color:${eag>154?'#b91c1c':'#15803d'};">${eag} mg/dL</strong></span>
+        <span>Estimated Average Glucose (eAG): <strong style="font-family:'IBM Plex Mono'; font-size:10px; color:${eag>154?'#b91c1c':'#15803d'};">${eag} mg/dL</strong></span>
         <span style="color:#64748b;">American Diabetes Association (ADA) Consensus</span>
       </div>
     ` : ''}
@@ -2154,7 +2175,7 @@ function pageHtml(report: LabReport, profile: TestProfile, idx: number, total: n
   const p = report.patient;
   const labName = latin(lab?.labNameEn, 'RT Diagnostic Laboratories');
   const supervision = latin(lab?.supervisionEn, 'Kasr Al Ainy Faculty of Medicine Consultants');
-  const address = latin(lab?.mainAddress, 'Behteem Square, El-Ezaby Tower, 3rd Floor, Shubra El-Kheima');
+  const address = latin(lab?.mainAddress, 'El-Mesaha Square, King Faisal St., Giza, Egypt');
   const phone = [lab?.phone, lab?.hotline].filter(Boolean).join('  |  ');
   const doctor =
     p.referringDoctorTitle === 'Herself' || p.referringDoctorTitle === 'Himself'
@@ -2208,11 +2229,14 @@ function pageHtml(report: LabReport, profile: TestProfile, idx: number, total: n
       </div>`
     : '';
 
-  // Render interpretations HTML
+  // Render interpretations HTML (supports multiple clinical interpretations cleanly in Mayo Clinic style)
   const interpretationsHtml = allInterpretations
     .map((interp, i) => `
       <div class="rt-note">
-        <h4>Clinical Interpretation ${allInterpretations.length > 1 ? `#${i + 1}` : ''}</h4>
+        <h4>
+          <span>Clinical Interpretation${allInterpretations.length > 1 ? ` ${i + 1} of ${allInterpretations.length}` : ''}</span>
+          <span style="font-size:7.6px;color:#627d98;font-weight:600;letter-spacing:0.06em;">INTERPRETIVE COMMENT</span>
+        </h4>
         <p>${esc(latin(interp))}</p>
       </div>
     `)
@@ -2282,7 +2306,7 @@ function pageHtml(report: LabReport, profile: TestProfile, idx: number, total: n
               ${esc(ogttEval.clinicalSummaryEn)} • <b>${esc(ogttEval.clinicalSummaryAr)}</b>
             </div>
           </div>
-          <div style="text-align: right; font-family: 'JetBrains Mono', monospace; font-size: 8.5px; flex-shrink: 0; color: #334155;">
+          <div style="text-align: right; font-family: 'IBM Plex Mono', monospace; font-size: 8.5px; flex-shrink: 0; color: #334155;">
             <div>Fasting: <b>${ogttEval.fastingVal !== null ? `${ogttEval.fastingVal} mg/dL` : '—'}</b></div>
             <div>2-Hour: <b>${ogttEval.twoHourVal !== null ? `${ogttEval.twoHourVal} mg/dL` : '—'}</b></div>
             <div>Peak: <b>${ogttEval.peakVal !== null ? `${ogttEval.peakVal} mg/dL` : '—'}</b></div>
@@ -2319,7 +2343,7 @@ function pageHtml(report: LabReport, profile: TestProfile, idx: number, total: n
               ${esc(dfiEval.clinicalSummaryEn)}
             </div>
           </div>
-          <div style="text-align: right; font-family: 'JetBrains Mono', monospace; font-size: 8.5px; flex-shrink: 0; color: #0f172a; border-left: 1px solid ${dfiEval.statusColor}33; padding-left: 3mm;">
+          <div style="text-align: right; font-family: 'IBM Plex Mono', monospace; font-size: 8.5px; flex-shrink: 0; color: #0f172a; border-left: 1px solid ${dfiEval.statusColor}33; padding-left: 3mm;">
             <div>DFI: <b style="color: ${dfiEval.statusColor};">${dfiEval.dfiPercent !== null ? `${dfiEval.dfiPercent.toFixed(1)}%` : '—'}</b></div>
             <div>Intact DNA: <b>${dfiEval.intactPercent !== null ? `${dfiEval.intactPercent.toFixed(1)}%` : '—'}</b></div>
             ${dfiEval.hdsPercent !== null ? `<div>HDS: <b>${dfiEval.hdsPercent.toFixed(1)}%</b></div>` : `<div>Cells: <b>${dfiEval.totalAnalyzed || 500}</b></div>`}
@@ -2403,11 +2427,11 @@ function pageHtml(report: LabReport, profile: TestProfile, idx: number, total: n
     <table class="rt-table ${showVisualChart ? 'has-chart' : ''}">
       <thead>
         <tr>
-          <th class="c-test">Investigation</th>
+          <th class="c-test">Test Name</th>
           <th class="c-result">Result</th>
           <th class="c-unit">Unit</th>
-          <th class="c-flag">Flags</th>
-          <th class="c-ref">References</th>
+          <th class="c-flag">Flag</th>
+          <th class="c-ref">Reference Interval</th>
           ${showVisualChart ? '<th class="c-chart">Visual Gauge</th>' : ''}
         </tr>
       </thead>
@@ -2435,7 +2459,7 @@ function pageHtml(report: LabReport, profile: TestProfile, idx: number, total: n
 
     <div style="margin-top: 2.5mm; padding-top: 1.5mm; border-top: 1px dashed #cbd5e1; font-size: 8px; color: #64748b; display: flex; justify-content: space-between; align-items: center;">
       <span>• The analytical results relate solely to the specimen received and tested. Clinical correlation is recommended.</span>
-      <span style="font-family: 'JetBrains Mono', monospace; font-weight: 700; color: #1e3a8a;">RT LAB VERIFIED REPORT</span>
+      <span style="font-family: 'IBM Plex Mono', monospace; font-weight: 700; color: #1e3a8a;">RT LAB VERIFIED REPORT</span>
     </div>
 
     <footer class="rt-foot">
@@ -2557,14 +2581,34 @@ function renderProfileSectionBlock(
 ): string {
   const isOgtt = isOgttProfile(profile);
   const isDfi = isDfiProfile(profile);
-  const allInterpretations = (profile.interpretations || (profile.interpretation ? [profile.interpretation] : [])).filter(Boolean);
-  const allComments = (profile.comments || (profile.comment ? [profile.comment] : [])).filter(Boolean);
+  const allInterpretations: string[] = [];
+  if (profile.interpretations && Array.isArray(profile.interpretations)) {
+    profile.interpretations.forEach(t => {
+      if (t && t.trim() && !allInterpretations.includes(t.trim())) {
+        allInterpretations.push(t.trim());
+      }
+    });
+  }
+  if (profile.interpretation && profile.interpretation.trim() && !allInterpretations.includes(profile.interpretation.trim())) {
+    allInterpretations.unshift(profile.interpretation.trim());
+  }
+  const allComments: string[] = [];
+  if (profile.comments && Array.isArray(profile.comments)) {
+    profile.comments.forEach(t => {
+      if (t && t.trim() && !allComments.includes(t.trim())) {
+        allComments.push(t.trim());
+      }
+    });
+  }
+  if (profile.comment && profile.comment.trim() && !allComments.includes(profile.comment.trim())) {
+    allComments.unshift(profile.comment.trim());
+  }
   const chartHtml = showVisualChart && !isOgtt && !isDfi ? renderProfileDiagnosticChartHtml(profile, report.patient) : '';
   const notesHtml = allInterpretations
-    .map(interp => `<div class="rt-note" style="margin-top:2mm;padding:2mm 3mm;"><h4>Clinical Interpretation</h4><p>${esc(latin(interp))}</p></div>`)
+    .map((interp, i) => `<div class="rt-note" style="margin-top:2mm;padding:2mm 3mm;"><h4><span>Clinical Interpretation${allInterpretations.length > 1 ? ` ${i + 1} of ${allInterpretations.length}` : ''}</span><span style="font-size:7px;color:#627d98;font-weight:600;">INTERPRETIVE COMMENT</span></h4><p>${esc(latin(interp))}</p></div>`)
     .join('') +
     allComments
-      .map(comm => `<div class="rt-note plain" style="margin-top:2mm;padding:2mm 3mm;"><h4>Technical Note</h4><p>${esc(latin(comm))}</p></div>`)
+      .map((comm, i) => `<div class="rt-note plain" style="margin-top:2mm;padding:2mm 3mm;"><h4>Technical Note${allComments.length > 1 ? ` #${i + 1}` : ''}</h4><p>${esc(latin(comm))}</p></div>`)
       .join('');
 
   return `
@@ -2576,11 +2620,11 @@ function renderProfileSectionBlock(
       <table class="rt-table ${showVisualChart ? 'has-chart' : ''}">
         <thead>
           <tr>
-            <th class="c-test">Investigation</th>
+            <th class="c-test">Test Name</th>
             <th class="c-result">Result</th>
             <th class="c-unit">Unit</th>
-            <th class="c-flag">Flags</th>
-            <th class="c-ref">References</th>
+            <th class="c-flag">Flag</th>
+            <th class="c-ref">Reference Interval</th>
             ${showVisualChart ? '<th class="c-chart">Visual Gauge</th>' : ''}
           </tr>
         </thead>
@@ -2599,7 +2643,11 @@ function estimateProfileLoad(profile: TestProfile, showVisualChart: boolean): nu
     const refLines = Math.max(1, formatReferenceDisplay(param).split('\n').length);
     return sum + Math.max(1, Math.ceil(refLines * 0.6));
   }, 0);
-  const noteUnits = (profile.interpretation ? 2 : 0) + (profile.comment ? 1.5 : 0);
+  const interpCount = Math.max(
+    profile.interpretation?.trim() ? 1 : 0,
+    (profile.interpretations || []).filter(t => t && t.trim()).length
+  );
+  const noteUnits = interpCount * 1.8 + (profile.comment ? 1.5 : 0);
   const chartUnits = showVisualChart ? 2.5 : 0;
   return paramCount + noteUnits + chartUnits + 2.5;
 }
@@ -2616,7 +2664,7 @@ function buildCombinedPackagePageHtml(
   const p = report.patient;
   const labName = latin(lab?.labNameEn, 'RT DIAGNOSTIC LABORATORIES');
   const supervision = latin(lab?.supervisionEn, 'Kasr Al Ainy Faculty of Medicine Consultants');
-  const address = latin(lab?.mainAddress, 'Shubra El-Kheima, Egypt');
+  const address = latin(lab?.mainAddress, 'El-Mesaha Square, King Faisal St., Giza, Egypt');
   const phone = lab?.hotline || lab?.phone || '';
   const doctor =
     p.referringDoctorTitle === 'Herself' || p.referringDoctorTitle === 'Himself'
@@ -2687,7 +2735,7 @@ function buildCombinedPackagePageHtml(
 
       <div style="margin-top: 2mm; padding-top: 1.5mm; border-top: 1px dashed #cbd5e1; font-size: 8px; color: #64748b; display: flex; justify-content: space-between; align-items: center;">
         <span>• The analytical results relate solely to the specimen received and tested. Clinical correlation is recommended.</span>
-        <span style="font-family: 'JetBrains Mono', monospace; font-weight: 700; color: #1e3a8a;">RT LAB VERIFIED REPORT</span>
+        <span style="font-family: 'IBM Plex Mono', monospace; font-weight: 700; color: #1e3a8a;">RT LAB VERIFIED REPORT</span>
       </div>
 
       <footer class="rt-foot">
@@ -2760,7 +2808,7 @@ export function buildReportPages(
 }
 
 export const REPORT_FONT_LINK =
-  'https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700;800&display=swap';
+  'https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600;700&family=Cairo:wght@500;600;700;800&display=swap';
 
 /** Clean case name for PDF filename & print document title (supports Arabic and English). */
 export function reportCaseFileTitle(report: LabReport): string {
@@ -2798,22 +2846,22 @@ export function buildReportDocument(
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="${REPORT_FONT_LINK}" rel="stylesheet">
 <style>
-  body { margin: 0; background: #e2e8f0; font-family: 'Cairo', 'Plus Jakarta Sans', sans-serif; }
+  body { margin: 0; background: #e2e8f0; font-family: 'IBM Plex Sans', 'IBM Plex Sans Arabic', sans-serif; }
   .rt-page { box-shadow: 0 4px 20px rgba(0,0,0,.15); margin: 16px auto; }
   .bar { position: fixed; top: 12px; right: 12px; z-index: 99; display: flex; gap: 8px; }
   .bar button {
-    background: ${BRAND.red};
+    background: #003b71;
     color: #ffffff;
     border: 0;
     padding: 10px 18px;
-    border-radius: 8px;
-    font: 700 13px 'Cairo', 'Plus Jakarta Sans', sans-serif;
+    border-radius: 6px;
+    font: 600 13px 'IBM Plex Sans', 'IBM Plex Sans Arabic', sans-serif;
     cursor: pointer;
-    box-shadow: 0 4px 12px rgba(136,19,55,0.3);
+    box-shadow: 0 4px 12px rgba(0,59,113,0.28);
   }
   ${REPORT_CSS}
   @media print {
-    body { background: #ffffff !important; font-family: 'Cairo', 'Plus Jakarta Sans', sans-serif !important; }
+    body { background: #ffffff !important; font-family: 'IBM Plex Sans', 'IBM Plex Sans Arabic', sans-serif !important; }
     .bar { display: none !important; }
     .rt-page {
       box-shadow: none !important;

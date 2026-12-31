@@ -80,7 +80,7 @@ export const AppointmentsModule: React.FC = () => {
   const isAdmin = currentUser?.role === 'admin_ceo';
   const canSchedule = isAdmin || currentUser?.role === 'receptionist';
 
-  const defaultBranch = facilities?.[0]?.nameAr || 'الفرع الرئيسي — القصر العيني';
+  const defaultBranch = facilities?.[0]?.nameAr || 'الفرع الرئيسي - ميدان المساحة شارع الملك فيصل';
 
   const [search, setSearch] = useState('');
   const [filterType, setFilterType] = useState<'all' | AppointmentVisitType>('all');

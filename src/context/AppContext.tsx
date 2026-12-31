@@ -1,4 +1,12 @@
 import seedDatabase from '../../public/rt-database-sync.json';
+import {
+  isLegacyMainAddress,
+  OFFICIAL_MAIN_ADDRESS_AR,
+  OFFICIAL_MAIN_BRANCH_NAME_AR,
+  OFFICIAL_MAIN_BRANCH_NAME_EN,
+  OFFICIAL_MAIN_CITY_AR,
+  resolveLockedMainAddress
+} from '../utils/rtLogoAssets';
 import { useStampedCollection } from '../hooks/useStampedCollection';
 import { cloudVersionChanged } from '../utils/cloudPulse';
 import { startRealtimeChannel } from '../utils/realtimeChannel';
@@ -571,7 +579,7 @@ function buildInvoiceFromOrphanReport(rep: LabReport): IncomeRecord {
     paymentMethod: (pat.paymentMethod as any) || 'cash',
     paymentStatus,
     cashierName: 'استرجاع تلقائي',
-    branch: pat.branchName || 'الفرع الرئيسي - بهتيم',
+    branch: pat.branchName || 'الفرع الرئيسي - ميدان المساحة شارع الملك فيصل',
     syncStatus: 'synced',
     createdAt: nowIso,
     updatedAt: rep.updatedAt || nowIso
@@ -889,21 +897,45 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     }
   });
 
-  // 13. Lab Info & Branches
+  // 13. Lab Info & Branches (locked migration to new main branch address & official Yacoub logo)
   const [labInfo, setLabInfo] = useState<LabInfo>(() => {
     try {
       const saved = localStorage.getItem(LAB_INFO_KEY);
-      return saved ? JSON.parse(saved) : INITIAL_LAB_INFO;
+      if (saved) {
+        const parsed = JSON.parse(saved) as LabInfo;
+        return {
+          ...INITIAL_LAB_INFO,
+          ...parsed,
+          mainAddress: resolveLockedMainAddress(parsed.mainAddress)
+        };
+      }
+      return { ...INITIAL_LAB_INFO, mainAddress: OFFICIAL_MAIN_ADDRESS_AR };
     } catch {
-      return INITIAL_LAB_INFO;
+      return { ...INITIAL_LAB_INFO, mainAddress: OFFICIAL_MAIN_ADDRESS_AR };
     }
   });
   const [facilities, setFacilities] = useStampedCollection<LabFacility>(() => {
     try {
       const saved = localStorage.getItem(FACILITIES_KEY);
       if (saved) {
-        const parsed = JSON.parse(saved);
-        if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+        const parsed = JSON.parse(saved) as LabFacility[];
+        if (Array.isArray(parsed) && parsed.length > 0) {
+          return parsed.map((f, idx) =>
+            f.isMainBranch || f.id === 'branch-behteem' || idx === 0
+              ? {
+                  ...f,
+                  nameAr: isLegacyMainAddress(f.nameAr) || f.nameAr.includes('الفرع الرئيسي')
+                    ? OFFICIAL_MAIN_BRANCH_NAME_AR
+                    : f.nameAr,
+                  nameEn: isLegacyMainAddress(f.nameEn) || (f.nameEn || '').includes('Main Branch')
+                    ? OFFICIAL_MAIN_BRANCH_NAME_EN
+                    : f.nameEn,
+                  address: resolveLockedMainAddress(f.address),
+                  city: isLegacyMainAddress(f.city) ? OFFICIAL_MAIN_CITY_AR : f.city
+                }
+              : f
+          );
+        }
       }
       return INITIAL_FACILITIES;
     } catch {
@@ -1338,7 +1370,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
                 paymentMethod: (c.paymentMethod as any) || 'cash',
                 paymentStatus: (c.paymentStatus as any) || 'paid',
                 cashierName: 'استرجاع محلي',
-                branch: 'الفرع الرئيسي - بهتيم',
+                branch: 'الفرع الرئيسي - ميدان المساحة شارع الملك فيصل',
                 syncStatus: 'pending',
                 createdAt: c.sampleDate || new Date().toISOString(),
                 updatedAt: c.sampleDate || new Date().toISOString()
@@ -1743,7 +1775,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
                     paymentMethod: (c.paymentMethod as any) || 'cash',
                     paymentStatus: (c.paymentStatus as any) || (paid >= net ? 'paid' : 'pending'),
                     cashierName: 'مزامنة سحابية',
-                    branch: 'الفرع الرئيسي - بهتيم',
+                    branch: 'الفرع الرئيسي - ميدان المساحة شارع الملك فيصل',
                     syncStatus: 'synced',
                     createdAt: c.sampleDate || new Date().toISOString(),
                     updatedAt: c.sampleDate || new Date().toISOString()
@@ -3061,7 +3093,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       paymentMethod: (patient.paymentMethod as any) || 'cash',
       paymentStatus: pStatus,
       cashierName: patient.receptionistName || patient.branchRepresentative || currentUser?.nameAr || 'المسؤول',
-      branch: patient.branchName || patient.branchAddress || 'الفرع الرئيسي - بهتيم',
+      branch: patient.branchName || patient.branchAddress || 'الفرع الرئيسي - ميدان المساحة شارع الملك فيصل',
       syncStatus: 'synced',
       createdAt: new Date().toISOString(),
       updatedAt: new Date().toISOString()
@@ -4990,7 +5022,7 @@ const recordAttendance = useCallback((employeeId: string, status: AttendanceReco
             paymentMethod: (c.paymentMethod as any) || 'cash',
             paymentStatus: (c.paymentStatus as any) || (paid >= net ? 'paid' : 'pending'),
             cashierName: 'مزامنة سحابية',
-            branch: 'الفرع الرئيسي - بهتيم',
+            branch: 'الفرع الرئيسي - ميدان المساحة شارع الملك فيصل',
             syncStatus: 'synced',
             createdAt: c.sampleDate || new Date().toISOString(),
             updatedAt: c.sampleDate || new Date().toISOString()

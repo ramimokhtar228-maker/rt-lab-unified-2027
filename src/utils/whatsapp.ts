@@ -2,7 +2,7 @@ import { LabReport, LabInfo } from '../types/lab';
 import type { LoyaltyConfig, LoyaltyTier, PatientLoyaltyProfile } from '../types';
 import { nextTierProgress, pointsCashValue, redemptionSummaryText, resolveProfileTier, tierDiscountRate } from './loyaltyEngine';
 
-export const BRANCH_MAIN_ADDRESS = 'ميدان بهتيم برج صيدليه العزبى الدور الثالث امام الأسانسير شبرا الخيمه';
+export const BRANCH_MAIN_ADDRESS = 'ميدان المساحة شارع الملك فيصل';
 export const LAB_NAME_AR = 'معامل RT للتحاليل الطبية والتشخيصية';
 export const LAB_PHONE = '01100874444';
 export const LAB_PHONE_SECONDARY = '01013242777';
@@ -10,7 +10,7 @@ export const LAB_PHONES_DISPLAY = '01100874444 — 01013242777';
 export const LAB_WHATSAPP = '01100046841';
 export const INSTAPAY_IPA = '01100874444 @instapay';
 export const WALLET_VODAFONE = '01124485444';
-export const GOOGLE_MAPS_BRANCH_URL = 'https://maps.google.com/?q=30.1287,31.2842';
+export const GOOGLE_MAPS_BRANCH_URL = 'https://maps.google.com/?q=El-Mesaha+Square+King+Faisal+Street+Giza+Egypt';
 
 /** Formats Egyptian local numbers to standard international format (201xxxxxxxxx) */
 export function formatEgyptianPhoneForWhatsApp(phone: string): string {
@@ -402,13 +402,13 @@ export function formatBookingConfirmationWhatsAppMessage(params: {
   const locBlock = params.isHomeVisit
     ? [
         '• *نوع الخدمة:* سحب منزلي خاص بأدوات معقمة 🏠',
-        `• *الفرع المنفذ:* ${params.branchName || 'الفرع الرئيسي - بهتيم'}${branchSpecsText}`,
+        `• *الفرع المنفذ:* ${params.branchName || 'الفرع الرئيسي - ميدان المساحة شارع الملك فيصل'}${branchSpecsText}`,
         `• *العنوان:* ${params.address || 'مسجل لدى فريق الزيارات'}${params.deliveryNotes ? ` (${params.deliveryNotes})` : ''}`,
         `• *أخصائي الزيارة:* *${homeVisitSpecialist}*`
       ].join('\n')
     : [
         '• *نوع الخدمة:* استقبال بالفرع بدون انتظار 🏥',
-        `• *الفرع:* *${params.branchName || 'الفرع الرئيسي - بهتيم'}*${branchSpecsText}`,
+        `• *الفرع:* *${params.branchName || 'الفرع الرئيسي - ميدان المساحة شارع الملك فيصل'}*${branchSpecsText}`,
         `• *العنوان:* ${branchAddr}`,
         `• *الموقع على الخريطة:* ${mapsLink}`,
         `• *مسؤول الاستقبال:* *${branchRep}*`
@@ -520,7 +520,7 @@ export function formatAppointmentScheduleWhatsAppMessage(params: {
   const locationLine =
     params.visitType === 'home_visit'
       ? `• *العنوان:* ${params.address || 'سيتم التأكيد عند التواصل'}`
-      : `• *المكان:* ${params.branchName || 'الفرع الرئيسي - بهتيم'}`;
+      : `• *المكان:* ${params.branchName || 'الفرع الرئيسي - ميدان المساحة شارع الملك فيصل'}`;
 
   return `🏥 *${labTitle}*
 أهلاً بحضرتك أ/ *${params.patientName.trim()}*
