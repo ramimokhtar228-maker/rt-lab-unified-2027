@@ -163,6 +163,7 @@ interface AppContextType {
   setLanguage: (lang: Language) => void;
   currentUser: UserProfile;
   users: UserProfile[];
+  isAuthenticated: boolean;
   loginModalOpen: boolean;
   setLoginModalOpen: (open: boolean) => void;
   loginUser: (username: string, pin: string) => boolean;
@@ -583,7 +584,23 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   // 1. Language & Current User
   const [language, setLanguage] = useState<Language>('ar');
   const [users] = useState<UserProfile[]>(INITIAL_USERS);
-  const [currentUser, setCurrentUser] = useState<UserProfile>(INITIAL_USERS[0]);
+  const AUTH_SESSION_KEY = `${STORAGE_PREFIX}auth_user_v1`;
+  const [isAuthenticated, setIsAuthenticated] = useState<boolean>(() => {
+    try {
+      const savedId = localStorage.getItem(AUTH_SESSION_KEY);
+      return Boolean(savedId && INITIAL_USERS.some(u => u.id === savedId));
+    } catch {
+      return false;
+    }
+  });
+  const [currentUser, setCurrentUser] = useState<UserProfile>(() => {
+    try {
+      const savedId = localStorage.getItem(AUTH_SESSION_KEY);
+      const found = INITIAL_USERS.find(u => u.id === savedId);
+      if (found) return found;
+    } catch {}
+    return INITIAL_USERS[0];
+  });
   const [loginModalOpen, setLoginModalOpen] = useState(false);
 
   // 2. Active Tab & Catalog Sub-View (Synced with URL Hash & Query Params for direct links)
@@ -1930,9 +1947,13 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
   // Auth & Permissions
   const loginUser = useCallback((username: string, pin: string): boolean => {
-    const user = users.find(u => u.username.toLowerCase() === username.toLowerCase() && u.pin === pin);
+    const user = users.find(u => u.username.toLowerCase() === username.toLowerCase() && u.pin === pin.trim());
     if (user) {
       setCurrentUser(user);
+      setIsAuthenticated(true);
+      try {
+        localStorage.setItem(AUTH_SESSION_KEY, user.id);
+      } catch {}
       logAction('LOGIN', 'SECURITY', `تسجيل دخول ناجح للمستخدم ${user.nameAr} (${user.role})`);
       addNotification({
         title: `مرحباً ${user.nameAr}`,
@@ -1946,7 +1967,11 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
   const logout = useCallback(() => {
     logAction('LOGIN', 'SECURITY', `تسجيل خروج للمستخدم ${currentUser.nameAr}`);
-    setCurrentUser(INITIAL_USERS[0]);
+    setIsAuthenticated(false);
+    setLoginModalOpen(true);
+    try {
+      localStorage.removeItem(AUTH_SESSION_KEY);
+    } catch {}
   }, [currentUser, logAction]);
 
   const hasPermission = useCallback((module: string): boolean => {
@@ -5204,6 +5229,7 @@ const recordAttendance = useCallback((employeeId: string, status: AttendanceReco
     setLanguage,
     currentUser,
     users,
+    isAuthenticated,
     loginModalOpen,
     setLoginModalOpen,
     loginUser,

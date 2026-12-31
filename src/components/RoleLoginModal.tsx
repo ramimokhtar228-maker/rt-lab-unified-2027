@@ -5,6 +5,7 @@ import { RTLogo } from './RTLogo';
 
 export const RoleLoginModal: React.FC = () => {
   const {
+    isAuthenticated,
     loginModalOpen,
     setLoginModalOpen,
     users,
@@ -13,17 +14,20 @@ export const RoleLoginModal: React.FC = () => {
     language
   } = useApp();
 
-  const [selectedUsername, setSelectedUsername] = useState<string>(users[0].username);
+  const [selectedUsername, setSelectedUsername] = useState<string>(users[0]?.username || 'ceo');
   const [pin, setPin] = useState<string>('');
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
-  if (!loginModalOpen) return null;
+  const isVisible = !isAuthenticated || loginModalOpen;
+  if (!isVisible) return null;
+
+  const canDismiss = isAuthenticated;
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     const success = loginUser(selectedUsername, pin);
     if (!success) {
-      setErrorMsg(language === 'ar' ? 'رمز الـ PIN غير صحيح!' : 'Invalid PIN code!');
+      setErrorMsg(language === 'ar' ? 'رمز الدخول (PIN) غير صحيح!' : 'Invalid PIN code!');
     } else {
       setPin('');
       setErrorMsg(null);
@@ -39,37 +43,48 @@ export const RoleLoginModal: React.FC = () => {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
-      <div className="bg-white rounded-xl shadow-2xl border border-slate-200 max-w-md w-full overflow-hidden">
+    <div
+      className={`fixed inset-0 z-50 flex items-center justify-center p-4 ${
+        canDismiss
+          ? 'bg-slate-900/65 backdrop-blur-sm'
+          : 'bg-gradient-to-br from-slate-950 via-[#2a0612] to-slate-900'
+      }`}
+      dir="rtl"
+    >
+      <div className="bg-white rounded-2xl shadow-2xl border border-slate-200 max-w-md w-full overflow-hidden">
         {/* Modal Header */}
         <div className="px-5 py-4 bg-slate-900 text-white flex items-center justify-between border-b border-rose-900/40">
           <div className="flex items-center gap-3">
             <RTLogo size="sm" variant="badge" showSlogan={false} />
             <div>
-              <h3 className="font-bold text-sm">
-                {language === 'ar' ? 'تبديل المستخدم وتأكيد الصلاحية' : 'Role-Based Authentication'}
+              <h3 className="font-black text-base">
+                {canDismiss ? 'تبديل الحساب وتأكيد الصلاحية' : 'تسجيل الدخول — منظومة معامل RT'}
               </h3>
-              <p className="text-[10px] text-amber-300/90 font-semibold">منظومة معامل RT 2027</p>
+              <p className="text-[11px] text-amber-300 font-semibold">
+                {canDismiss ? 'اختر حساباً آخر وأدخل رمز الدخول' : 'يرجى اختيار الحساب وإدخال رمز الدخول للبدء'}
+              </p>
             </div>
           </div>
-          <button
-            onClick={() => setLoginModalOpen(false)}
-            className="text-slate-400 hover:text-white transition-colors"
-          >
-            <X className="w-5 h-5" />
-          </button>
+          {canDismiss && (
+            <button
+              type="button"
+              onClick={() => setLoginModalOpen(false)}
+              className="text-slate-400 hover:text-white transition-colors cursor-pointer"
+              aria-label="إغلاق"
+            >
+              <X className="w-5 h-5" />
+            </button>
+          )}
         </div>
 
         {/* Modal Body */}
         <div className="p-6">
-          <p className="text-xs text-slate-500 mb-4">
-            {language === 'ar'
-              ? 'اختر الحساب المطلوب وأدخل رمز الـ PIN المخصص للتحقق وضمان سرية البيانات المالية:'
-              : 'Select account and enter authorized PIN code:'}
-          </p>
+          <label className="block text-xs font-bold text-slate-700 mb-2">
+            اختر الحساب:
+          </label>
 
           {/* User selector cards */}
-          <div className="grid grid-cols-2 gap-2 mb-5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-5">
             {users.map(u => {
               const isSelected = selectedUsername === u.username;
               return (
@@ -77,20 +92,20 @@ export const RoleLoginModal: React.FC = () => {
                   key={u.id}
                   type="button"
                   onClick={() => handleSelectUser(u.username)}
-                  className={`p-3 text-right rounded-lg border transition-all text-xs ${
+                  className={`p-3 text-right rounded-xl border-2 transition-all text-xs cursor-pointer ${
                     isSelected
-                      ? 'border-rose-800 bg-rose-50 ring-1 ring-rose-800'
+                      ? 'border-rose-800 bg-rose-50 shadow-xs'
                       : 'border-slate-200 hover:border-slate-300 bg-white'
                   }`}
                 >
-                  <div className="font-bold text-slate-900">
-                    {language === 'ar' ? u.nameAr : u.nameEn}
+                  <div className="flex items-center gap-2 mb-1">
+                    <span className={`w-6 h-6 rounded-lg ${u.avatarColor} text-white text-[11px] font-black flex items-center justify-center shrink-0`}>
+                      {u.nameAr.charAt(0)}
+                    </span>
+                    <span className="font-black text-slate-900 leading-tight">{u.nameAr}</span>
                   </div>
-                  <div className="text-[11px] text-slate-500 mt-0.5">
-                    {language === 'ar' ? u.titleAr : u.titleEn}
-                  </div>
-                  <div className="mt-1 font-mono text-[10px] text-rose-900">
-                    PIN: {u.pin}
+                  <div className="text-[11px] text-slate-600 leading-snug">
+                    {u.titleAr}
                   </div>
                 </button>
               );
@@ -99,12 +114,13 @@ export const RoleLoginModal: React.FC = () => {
 
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
-              <label className="block text-xs font-bold text-slate-700 mb-1">
-                {language === 'ar' ? 'رمز الـ PIN (المكون من 4 أرقام):' : 'Enter 4-digit PIN:'}
+              <label className="block text-xs font-bold text-slate-700 mb-1.5">
+                رمز الدخول (PIN):
               </label>
               <div className="relative">
                 <input
                   type="password"
+                  inputMode="numeric"
                   maxLength={6}
                   value={pin}
                   onChange={e => {
@@ -112,33 +128,35 @@ export const RoleLoginModal: React.FC = () => {
                     setErrorMsg(null);
                   }}
                   autoFocus
-                  placeholder="••••"
-                  className="w-full text-center tracking-[0.5em] text-xl font-mono px-4 py-2.5 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-rose-800 focus:border-rose-800"
+                  placeholder="أدخل رمز الـ PIN"
+                  className="w-full text-center tracking-[0.4em] text-xl font-mono px-4 py-2.5 rounded-xl border-2 border-slate-300 focus:outline-none focus:ring-2 focus:ring-rose-800/30 focus:border-rose-800"
                 />
                 <KeyRound className="w-5 h-5 text-slate-400 absolute left-3 top-3 pointer-events-none" />
               </div>
             </div>
 
             {errorMsg && (
-              <div className="text-xs text-rose-600 font-semibold text-center bg-rose-50 py-1.5 rounded">
+              <div className="text-xs text-rose-700 font-bold text-center bg-rose-50 border border-rose-200 py-2 rounded-lg">
                 {errorMsg}
               </div>
             )}
 
-            <div className="flex gap-2 pt-2">
+            <div className="flex gap-2 pt-1">
               <button
                 type="submit"
-                className="flex-1 py-2.5 px-4 bg-rose-900 hover:bg-rose-950 text-white font-bold text-xs rounded-lg transition-colors shadow-sm"
+                className="flex-1 py-3 px-4 bg-rose-900 hover:bg-rose-800 text-white font-black text-sm rounded-xl transition-colors shadow-md cursor-pointer"
               >
-                {language === 'ar' ? 'تسجيل الدخول' : 'Authenticate & Sign In'}
+                تسجيل الدخول
               </button>
-              <button
-                type="button"
-                onClick={() => setLoginModalOpen(false)}
-                className="py-2.5 px-4 bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium text-xs rounded-lg transition-colors"
-              >
-                {language === 'ar' ? 'إلغاء' : 'Cancel'}
-              </button>
+              {canDismiss && (
+                <button
+                  type="button"
+                  onClick={() => setLoginModalOpen(false)}
+                  className="py-3 px-4 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs rounded-xl transition-colors cursor-pointer"
+                >
+                  إلغاء
+                </button>
+              )}
             </div>
           </form>
         </div>

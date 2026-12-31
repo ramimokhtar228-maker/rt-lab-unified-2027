@@ -19,7 +19,9 @@ import {
   Smartphone,
   Laptop,
   Sun,
-  SunMedium
+  SunMedium,
+  LogIn,
+  LogOut
 } from 'lucide-react';
 import { RTLogo } from './RTLogo';
 import { PWAInstallButton } from './PWAInstallButton';
@@ -34,6 +36,8 @@ import {
 export const Header: React.FC = () => {
   const {
     currentUser,
+    isAuthenticated,
+    logout,
     setLoginModalOpen,
     reports,
     incomeRecords,
@@ -105,11 +109,15 @@ export const Header: React.FC = () => {
           <div className="flex flex-wrap items-center gap-2 sm:gap-3">
             {/* Today's Quick Metrics */}
             <div className="hidden lg:flex items-center gap-3 bg-slate-800/80 border border-slate-700/70 rounded-xl px-3 py-1.5 text-xs font-medium">
-              <div className="text-center px-1">
-                <span className="text-[10px] text-slate-400 block">إيراد اليوم</span>
-                <span className="font-mono font-bold text-emerald-400">{todayRevenue.toLocaleString('en-US')} ج.م</span>
-              </div>
-              <div className="h-6 w-px bg-slate-700" />
+              {(currentUser.role === 'admin_ceo' || currentUser.role === 'accountant') && (
+                <>
+                  <div className="text-center px-1">
+                    <span className="text-[10px] text-slate-400 block">إيراد اليوم</span>
+                    <span className="font-mono font-bold text-emerald-400">{todayRevenue.toLocaleString('en-US')} ج.م</span>
+                  </div>
+                  <div className="h-6 w-px bg-slate-700" />
+                </>
+              )}
               <div className="text-center px-1">
                 <span className="text-[10px] text-slate-400 block">عينات اليوم</span>
                 <span className="font-mono font-bold text-rose-300">{todaySamples}</span>
@@ -260,20 +268,37 @@ export const Header: React.FC = () => {
               )}
             </div>
 
-            {/* Current User Pill / Switch Role */}
-            <button
-              onClick={() => setLoginModalOpen(true)}
-              className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 transition-colors cursor-pointer text-right"
-            >
-              <div className={`w-7 h-7 rounded-lg ${currentUser.avatarColor} text-white flex items-center justify-center font-bold text-xs`}>
-                {currentUser.nameAr.charAt(0)}
-              </div>
-              <div className="leading-tight hidden sm:block">
-                <span className="font-bold text-xs text-white block">{currentUser.nameAr}</span>
-                <span className="text-[10px] text-rose-300 block">{currentUser.titleAr.split(' - ')[0]}</span>
-              </div>
-              <ChevronDown className="w-3.5 h-3.5 text-slate-400" />
-            </button>
+            {/* Clear Login / Switch Account & Logout Controls */}
+            <div className="flex items-center gap-1.5">
+              <button
+                type="button"
+                onClick={() => setLoginModalOpen(true)}
+                className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 border border-amber-300 transition-colors cursor-pointer text-right shadow-sm whitespace-nowrap"
+                title="تسجيل الدخول أو تبديل الحساب"
+              >
+                <LogIn className="w-4 h-4 shrink-0" />
+                <div className="leading-tight">
+                  <span className="font-black text-xs block">
+                    {isAuthenticated ? 'تبديل الحساب' : 'تسجيل الدخول'}
+                  </span>
+                  <span className="text-[10px] font-bold text-slate-900/80 hidden sm:block">
+                    {currentUser.nameAr}
+                  </span>
+                </div>
+              </button>
+
+              {isAuthenticated && (
+                <button
+                  type="button"
+                  onClick={logout}
+                  className="flex items-center gap-1 px-2.5 py-2 rounded-xl bg-rose-900/80 hover:bg-rose-800 text-rose-100 border border-rose-700/70 transition-colors cursor-pointer text-xs font-bold whitespace-nowrap"
+                  title="تسجيل الخروج وقفل الحساب"
+                >
+                  <LogOut className="w-3.5 h-3.5" />
+                  <span className="hidden sm:inline">خروج</span>
+                </button>
+              )}
+            </div>
           </div>
         </div>
       </div>
