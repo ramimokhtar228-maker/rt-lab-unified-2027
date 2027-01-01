@@ -1034,7 +1034,7 @@ export function mergeCasesQueueIntoStore(storeData: any, rawCases: any[]) {
         paymentMethod: (c.paymentMethod as any) || 'cash',
         paymentStatus: pStatus as any,
         cashierName: 'حجز موبايل (الفرع)',
-        branch: 'الفرع الرئيسي - ميدان المساحة شارع الملك فيصل',
+        branch: 'الفرع الرئيسي - ميدان المساحة شارع الملك فيصل - الجيزة',
         syncStatus: 'synced',
         createdAt: createdDate,
         updatedAt: createdDate,
@@ -1081,7 +1081,7 @@ export function mergeCasesQueueIntoStore(storeData: any, rawCases: any[]) {
         paymentMethod: (c.paymentMethod as any) || 'cash',
         paymentStatus: pStatus as any,
         cashierName: 'حجز موبايل (الفرع)',
-        branch: 'الفرع الرئيسي - ميدان المساحة شارع الملك فيصل',
+        branch: 'الفرع الرئيسي - ميدان المساحة شارع الملك فيصل - الجيزة',
         syncStatus: 'synced',
         createdAt: createdDate,
         updatedAt: createdDate

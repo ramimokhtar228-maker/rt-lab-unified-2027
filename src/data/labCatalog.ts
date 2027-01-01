@@ -49,12 +49,14 @@ export interface StaffSignatureOptionsMap {
 export const INITIAL_STAFF_SIGNATURE_OPTIONS: StaffSignatureOptionsMap = {
   chemists: [
     { id: 'c-0', name: 'د/ رحاب علي', title: 'أخصائي تحاليل طبية', role: 'chemist', license: 'EGY-SCI-88402', signatureKey: 'rehab' },
+    { id: 'c-zaytoun', name: 'أ/ أحمد زيتون', title: 'أخصائي تحاليل طبية', role: 'chemist', license: '', signatureKey: 'ahmed' },
     { id: 'c-1', name: 'د/ عمر فؤاد القاضي', title: 'أخصائي أول كيمياء إكلينيكية وهرمونات', role: 'chemist', license: 'EGY-SCI-88405', signatureKey: 'auto' },
     { id: 'c-2', name: 'د/ آية محمود الباز', title: 'أخصائية أمراض الدم والمناعة والمزارع', role: 'chemist', license: 'EGY-SCI-91204', signatureKey: 'auto' },
     { id: 'c-3', name: 'د/ كريم حسن الديب', title: 'كيميائي تحاليل طبية وتشخيصية', role: 'chemist', license: 'EGY-SCI-65432', signatureKey: 'auto' },
     { id: 'c-4', name: 'د/ هبة الشناوي', title: 'كيميائي المعمل — الفحوصات الطارئة', role: 'chemist', license: 'EGY-SCI-77210', signatureKey: 'auto' }
   ],
   verifiers: [
+    { id: 'v-0', name: 'أ/ أحمد زيتون', title: 'المراجعة والاعتماد المعملي', role: 'verifier', license: '', signatureKey: 'ahmed' },
     { id: 'v-1', name: 'د/ عمر فؤاد القاضي', title: 'طبيب الوحدة والمراجعة الإكلينيكية', role: 'verifier', license: 'EGY-MED-11024', signatureKey: 'auto' },
     { id: 'v-2', name: 'د/ دعاء الشافعي', title: 'طبيب الوحدة — مراجعة الجودة', role: 'verifier', license: 'EGY-MED-55412', signatureKey: 'auto' },
     { id: 'v-3', name: 'د/ مصطفى العوضي', title: 'طبيب الوحدة — اعتماد النتائج', role: 'verifier', license: 'EGY-MED-33109', signatureKey: 'auto' }

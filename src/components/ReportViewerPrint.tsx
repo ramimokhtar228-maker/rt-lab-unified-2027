@@ -40,8 +40,6 @@ interface ReportViewerPrintProps {
   onBackToEdit: () => void;
   onOpenInvoice?: () => void;
   onOpenLabInfoModal?: () => void;
-  onOpenIllustrationsModal?: (profileId: string) => void;
-  onOpenSmartReport?: () => void;
   onExportFinished?: () => void;
 }
 
@@ -50,8 +48,6 @@ export const ReportViewerPrint: React.FC<ReportViewerPrintProps> = ({
   onBackToEdit,
   onOpenInvoice,
   onOpenLabInfoModal,
-  onOpenIllustrationsModal,
-  onOpenSmartReport,
   onExportFinished
 }) => {
   const {

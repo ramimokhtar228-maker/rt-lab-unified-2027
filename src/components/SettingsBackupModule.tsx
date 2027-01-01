@@ -16,6 +16,7 @@ import { WhatsAppAlertSettings } from './WhatsAppAlertSettings';
 import { StaffAndFacilitiesManager } from './StaffAndFacilitiesManager';
 import { StaffSignaturesPicker } from './StaffSignaturesPicker';
 import { AuditLogModule } from './AuditLogModule';
+import { UserAccountsManager } from './UserAccountsManager';
 
 export const SettingsBackupModule: React.FC = () => {
   const {
@@ -121,6 +122,9 @@ export const SettingsBackupModule: React.FC = () => {
             : 'Export and restore complete lab databases protected with military-grade AES-GCM encryption.'}
         </p>
       </div>
+
+      {/* Admin User Accounts & PIN Management */}
+      <UserAccountsManager />
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         

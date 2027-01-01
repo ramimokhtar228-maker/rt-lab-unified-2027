@@ -93,7 +93,7 @@ export const WhatsAppBookingModal: React.FC<WhatsAppBookingModalProps> = ({
   const [visitSpecialist, setVisitSpecialist] = useState<string>(bookingData.visitSpecialist || '');
   const [branchRepresentative, setBranchRepresentative] = useState<string>(bookingData.branchRepresentative || '');
   const [selectedBranchName, setSelectedBranchName] = useState<string>(
-    bookingData.branchName || facilities?.[0]?.nameAr || 'الفرع الرئيسي - ميدان المساحة شارع الملك فيصل'
+    bookingData.branchName || facilities?.[0]?.nameAr || 'الفرع الرئيسي - ميدان المساحة شارع الملك فيصل - الجيزة'
   );
   const [isEditingMessage, setIsEditingMessage] = useState(false);
   const [copied, setCopied] = useState(false);
@@ -159,7 +159,7 @@ export const WhatsAppBookingModal: React.FC<WhatsAppBookingModalProps> = ({
     const defaultBranchRep =
       bookingData.branchRepresentative || branchReceptionTeam[0]?.name || 'أ/ هدى السيد رضوان';
     const defaultBranch =
-      bookingData.branchName || facilities?.[0]?.nameAr || 'الفرع الرئيسي - ميدان المساحة شارع الملك فيصل';
+      bookingData.branchName || facilities?.[0]?.nameAr || 'الفرع الرئيسي - ميدان المساحة شارع الملك فيصل - الجيزة';
 
     const matchedBranch = (facilities || []).find(f => f.nameAr === defaultBranch) || facilities?.[0];
 

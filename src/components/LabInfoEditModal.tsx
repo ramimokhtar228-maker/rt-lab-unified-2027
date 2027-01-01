@@ -61,7 +61,7 @@ export const LabInfoEditModal: React.FC<LabInfoEditModalProps> = ({
       hotline: '01100874444',
       phone: '01013242777',
       whatsapp: '01100046841',
-      mainAddress: 'ميدان المساحة شارع الملك فيصل',
+      mainAddress: 'ميدان المساحة شارع الملك فيصل - الجيزة',
       instapay: '01100874444 @instapay',
       vodafoneCash: '01124485444',
       logoDataUrl: ''

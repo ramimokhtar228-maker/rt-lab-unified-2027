@@ -107,7 +107,8 @@ export default defineConfig(() => {
           ]
         },
         devOptions: {
-          enabled: false
+          enabled: true,
+          type: 'module'
         }
       }),
       {
@@ -124,6 +125,10 @@ export default defineConfig(() => {
         },
       },
     ],
+    build: {
+      target: ['es2019', 'chrome87', 'edge88', 'firefox78', 'safari14'],
+      cssTarget: ['chrome87', 'edge88', 'firefox78', 'safari14'],
+    },
     resolve: {
       alias: {
         '@': path.resolve(__dirname, '.'),

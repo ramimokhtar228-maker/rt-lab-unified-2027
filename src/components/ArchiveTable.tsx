@@ -45,7 +45,6 @@ interface ArchiveTableProps {
   onNewPatientClick?: () => void;
   onOpenInvoice?: (report: LabReport) => void;
   onClearPatients?: () => void;
-  onOpenSmartReport?: (report: LabReport) => void;
   onBulkDeleteReports?: (reportIds: string[]) => void;
   onBulkUpdateStatus?: (reportIds: string[], status: ReportStatus) => void;
 }
@@ -65,7 +64,6 @@ export const ArchiveTable: React.FC<ArchiveTableProps> = ({
   onNewPatientClick,
   onOpenInvoice,
   onClearPatients,
-  onOpenSmartReport,
   onBulkDeleteReports,
   onBulkUpdateStatus
 }) => {

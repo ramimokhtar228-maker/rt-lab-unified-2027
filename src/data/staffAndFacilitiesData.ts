@@ -20,7 +20,7 @@ export const INITIAL_LAB_INFO: LabInfo = SEED_LAB_INFO || {
   hotline: "01100874444",
   phone: "01013242777",
   whatsapp: "01100046841",
-  mainAddress: "ميدان المساحة شارع الملك فيصل",
+  mainAddress: "ميدان المساحة شارع الملك فيصل - الجيزة",
   instapay: "01100874444 @instapay",
   vodafoneCash: "01124485444"
 };
@@ -28,10 +28,10 @@ export const INITIAL_LAB_INFO: LabInfo = SEED_LAB_INFO || {
 export const INITIAL_FACILITIES: LabFacility[] = SEED_FACILITIES || [
   {
     id: "branch-behteem",
-    nameAr: "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل",
-    nameEn: "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل",
+    nameAr: "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل - الجيزة",
+    nameEn: "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل - الجيزة",
     branchCode: "MAIN-01",
-    address: "ميدان المساحة شارع الملك فيصل",
+    address: "ميدان المساحة شارع الملك فيصل - الجيزة",
     city: "الجيزة - شارع الملك فيصل",
     phones: ["01100874444", "01013242777"],
     whatsapp: "01100046841",
@@ -98,7 +98,7 @@ export const INITIAL_STAFF_MEMBERS: StaffMember[] = SEED_STAFF || [
     licenseNumber: "EGY-MED-48201",
     phone: "01001234567",
     branchId: "branch-behteem",
-    branchName: "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل",
+    branchName: "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل - الجيزة",
     signatureLabel: "أ.د. رامي مختار - استشاري الباثولوجيا الإكلينيكية والكيميائية - كلية طب قصر العيني",
     isActive: true,
     nationalId: "28001010101234"
@@ -113,7 +113,7 @@ export const INITIAL_STAFF_MEMBERS: StaffMember[] = SEED_STAFF || [
     licenseNumber: "EGY-MGT-11024",
     phone: "01099887766",
     branchId: "branch-behteem",
-    branchName: "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل",
+    branchName: "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل - الجيزة",
     signatureLabel: "أ/ سارة الشربيني - إدارة الجودة والتشغيل",
     isActive: true,
     nationalId: "29005051203456"
@@ -129,7 +129,7 @@ export const INITIAL_STAFF_MEMBERS: StaffMember[] = SEED_STAFF || [
     licenseNumber: "EGY-ACC-98421",
     phone: "01122334455",
     branchId: "branch-behteem",
-    branchName: "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل",
+    branchName: "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل - الجيزة",
     signatureLabel: "أ/ أحمد الشناوي - رئيس الحسابات والمالية",
     isActive: true,
     nationalId: "28812041401234"
@@ -144,7 +144,7 @@ export const INITIAL_STAFF_MEMBERS: StaffMember[] = SEED_STAFF || [
     licenseNumber: "EGY-ACC-77519",
     phone: "01233445566",
     branchId: "branch-behteem",
-    branchName: "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل",
+    branchName: "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل - الجيزة",
     signatureLabel: "أ/ مروان عادل - محاسب الخزينة",
     isActive: true,
     nationalId: "29408101602345"
@@ -160,7 +160,7 @@ export const INITIAL_STAFF_MEMBERS: StaffMember[] = SEED_STAFF || [
     licenseNumber: "EGY-REC-33201",
     phone: "01055443322",
     branchId: "branch-behteem",
-    branchName: "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل",
+    branchName: "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل - الجيزة",
     signatureLabel: "أ/ هدى رضوان - خدمة العملاء والاستقبال",
     isActive: true,
     nationalId: "29603021804567"
@@ -191,7 +191,7 @@ export const INITIAL_STAFF_MEMBERS: StaffMember[] = SEED_STAFF || [
     licenseNumber: "EGY-SCI-88402",
     phone: "01066778899",
     branchId: "branch-behteem",
-    branchName: "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل",
+    branchName: "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل - الجيزة",
     signatureLabel: "د/ عمر فؤاد - أخصائي الكيمياء الإكلينيكية",
     isActive: true,
     nationalId: "29202021203456"
@@ -206,7 +206,7 @@ export const INITIAL_STAFF_MEMBERS: StaffMember[] = SEED_STAFF || [
     licenseNumber: "EGY-SCI-91204",
     phone: "01288990011",
     branchId: "branch-behteem",
-    branchName: "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل",
+    branchName: "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل - الجيزة",
     signatureLabel: "د/ آية الباز - أخصائية أمراض الدم والمناعة",
     isActive: true,
     nationalId: "29509091901234"
@@ -237,7 +237,7 @@ export const INITIAL_STAFF_MEMBERS: StaffMember[] = SEED_STAFF || [
     licenseNumber: "EGY-NUR-77651",
     phone: "01011223344",
     branchId: "branch-behteem",
-    branchName: "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل",
+    branchName: "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل - الجيزة",
     signatureLabel: "أ/ يوسف المنشاوي - تمريض سحب العينات",
     isActive: true,
     nationalId: "29906061607890"

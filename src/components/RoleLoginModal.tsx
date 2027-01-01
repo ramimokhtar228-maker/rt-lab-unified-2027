@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useApp } from '../context/AppContext';
 import { X, KeyRound } from 'lucide-react';
 import { RTLogo } from './RTLogo';
@@ -17,6 +17,12 @@ export const RoleLoginModal: React.FC = () => {
   const [selectedUsername, setSelectedUsername] = useState<string>(users[0]?.username || 'ceo');
   const [pin, setPin] = useState<string>('');
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (users.length > 0 && !users.some(u => u.username === selectedUsername)) {
+      setSelectedUsername(users[0].username);
+    }
+  }, [users, selectedUsername]);
 
   const isVisible = !isAuthenticated || loginModalOpen;
   if (!isVisible) return null;

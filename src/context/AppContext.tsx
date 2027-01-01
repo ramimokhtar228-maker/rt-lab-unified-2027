@@ -176,6 +176,9 @@ interface AppContextType {
   setLoginModalOpen: (open: boolean) => void;
   loginUser: (username: string, pin: string) => boolean;
   logout: () => void;
+  addUser: (user: Omit<UserProfile, 'id'>) => { success: boolean; error?: string };
+  updateUser: (id: string, updates: Partial<Omit<UserProfile, 'id'>>) => { success: boolean; error?: string };
+  deleteUser: (id: string) => { success: boolean; error?: string };
   hasPermission: (module: string) => boolean;
   canEditCatalog: boolean;
 
@@ -579,7 +582,7 @@ function buildInvoiceFromOrphanReport(rep: LabReport): IncomeRecord {
     paymentMethod: (pat.paymentMethod as any) || 'cash',
     paymentStatus,
     cashierName: 'استرجاع تلقائي',
-    branch: pat.branchName || 'الفرع الرئيسي - ميدان المساحة شارع الملك فيصل',
+    branch: pat.branchName || 'الفرع الرئيسي - ميدان المساحة شارع الملك فيصل - الجيزة',
     syncStatus: 'synced',
     createdAt: nowIso,
     updatedAt: rep.updatedAt || nowIso
@@ -591,12 +594,26 @@ const AppContext = createContext<AppContextType | undefined>(undefined);
 export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   // 1. Language & Current User
   const [language, setLanguage] = useState<Language>('ar');
-  const [users] = useState<UserProfile[]>(INITIAL_USERS);
+  const USERS_STORAGE_KEY = `${STORAGE_PREFIX}users_v1`;
+  const [users, setUsers] = useState<UserProfile[]>(() => {
+    try {
+      const saved = localStorage.getItem(USERS_STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed) && parsed.length > 0) {
+          return parsed as UserProfile[];
+        }
+      }
+    } catch {}
+    return INITIAL_USERS;
+  });
   const AUTH_SESSION_KEY = `${STORAGE_PREFIX}auth_user_v1`;
   const [isAuthenticated, setIsAuthenticated] = useState<boolean>(() => {
     try {
       const savedId = localStorage.getItem(AUTH_SESSION_KEY);
-      return Boolean(savedId && INITIAL_USERS.some(u => u.id === savedId));
+      const savedUsersRaw = localStorage.getItem(USERS_STORAGE_KEY);
+      const availableUsers: UserProfile[] = savedUsersRaw ? (JSON.parse(savedUsersRaw) || INITIAL_USERS) : INITIAL_USERS;
+      return Boolean(savedId && Array.isArray(availableUsers) && availableUsers.some(u => u.id === savedId));
     } catch {
       return false;
     }
@@ -604,12 +621,21 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const [currentUser, setCurrentUser] = useState<UserProfile>(() => {
     try {
       const savedId = localStorage.getItem(AUTH_SESSION_KEY);
-      const found = INITIAL_USERS.find(u => u.id === savedId);
+      const savedUsersRaw = localStorage.getItem(USERS_STORAGE_KEY);
+      const availableUsers: UserProfile[] = savedUsersRaw ? (JSON.parse(savedUsersRaw) || INITIAL_USERS) : INITIAL_USERS;
+      const found = Array.isArray(availableUsers) ? availableUsers.find(u => u.id === savedId) : undefined;
       if (found) return found;
+      if (Array.isArray(availableUsers) && availableUsers.length > 0) return availableUsers[0];
     } catch {}
     return INITIAL_USERS[0];
   });
   const [loginModalOpen, setLoginModalOpen] = useState(false);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(USERS_STORAGE_KEY, JSON.stringify(users));
+    } catch {}
+  }, [users, USERS_STORAGE_KEY]);
 
   // 2. Active Tab & Catalog Sub-View (Synced with URL Hash & Query Params for direct links)
   const resolveInitialRoute = (): { tab: string; view: 'individual' | 'profiles' | 'packages' } => {
@@ -1370,7 +1396,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
                 paymentMethod: (c.paymentMethod as any) || 'cash',
                 paymentStatus: (c.paymentStatus as any) || 'paid',
                 cashierName: 'استرجاع محلي',
-                branch: 'الفرع الرئيسي - ميدان المساحة شارع الملك فيصل',
+                branch: 'الفرع الرئيسي - ميدان المساحة شارع الملك فيصل - الجيزة',
                 syncStatus: 'pending',
                 createdAt: c.sampleDate || new Date().toISOString(),
                 updatedAt: c.sampleDate || new Date().toISOString()
@@ -1775,7 +1801,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
                     paymentMethod: (c.paymentMethod as any) || 'cash',
                     paymentStatus: (c.paymentStatus as any) || (paid >= net ? 'paid' : 'pending'),
                     cashierName: 'مزامنة سحابية',
-                    branch: 'الفرع الرئيسي - ميدان المساحة شارع الملك فيصل',
+                    branch: 'الفرع الرئيسي - ميدان المساحة شارع الملك فيصل - الجيزة',
                     syncStatus: 'synced',
                     createdAt: c.sampleDate || new Date().toISOString(),
                     updatedAt: c.sampleDate || new Date().toISOString()
@@ -2005,6 +2031,65 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       localStorage.removeItem(AUTH_SESSION_KEY);
     } catch {}
   }, [currentUser, logAction]);
+
+  const addUser = useCallback((newUserData: Omit<UserProfile, 'id'>): { success: boolean; error?: string } => {
+    const cleanUsername = newUserData.username.trim().toLowerCase();
+    if (!cleanUsername) return { success: false, error: 'اسم المستخدم مطلوب.' };
+    if (users.some(u => u.username.toLowerCase() === cleanUsername)) {
+      return { success: false, error: 'اسم المستخدم مسجل بالفعل لحساب آخر.' };
+    }
+    const created: UserProfile = {
+      ...newUserData,
+      id: `user-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+      username: cleanUsername,
+      pin: newUserData.pin.trim()
+    };
+    setUsers(prev => [...prev, created]);
+    logAction('CREATE', 'SECURITY', `إنشاء حساب مستخدم جديد: ${created.nameAr} (@${created.username})`);
+    return { success: true };
+  }, [users, logAction]);
+
+  const updateUser = useCallback((id: string, updates: Partial<Omit<UserProfile, 'id'>>): { success: boolean; error?: string } => {
+    const existing = users.find(u => u.id === id);
+    if (!existing) return { success: false, error: 'الحساب غير موجود.' };
+    if (updates.username) {
+      const cleanUsername = updates.username.trim().toLowerCase();
+      if (users.some(u => u.id !== id && u.username.toLowerCase() === cleanUsername)) {
+        return { success: false, error: 'اسم المستخدم مستخدم بالفعل لحساب آخر.' };
+      }
+      updates = { ...updates, username: cleanUsername };
+    }
+    if (updates.role && updates.role !== 'admin_ceo' && existing.role === 'admin_ceo') {
+      const adminCount = users.filter(u => u.role === 'admin_ceo').length;
+      if (adminCount <= 1) {
+        return { success: false, error: 'يجب الإبقاء على حساب إدارة عليا واحد على الأقل.' };
+      }
+    }
+    const updatedUser: UserProfile = { ...existing, ...updates };
+    setUsers(prev => prev.map(u => (u.id === id ? updatedUser : u)));
+    if (currentUser.id === id) {
+      setCurrentUser(updatedUser);
+    }
+    logAction('UPDATE', 'SECURITY', `تحديث بيانات / الرقم السري للحساب: ${updatedUser.nameAr} (@${updatedUser.username})`);
+    return { success: true };
+  }, [users, currentUser.id, logAction]);
+
+  const deleteUser = useCallback((id: string): { success: boolean; error?: string } => {
+    const target = users.find(u => u.id === id);
+    if (!target) return { success: false, error: 'الحساب غير موجود.' };
+    if (id === currentUser.id) {
+      return { success: false, error: 'لا يمكنك حذف حسابك الحالي أثناء تسجيل الدخول.' };
+    }
+    if (target.role === 'admin_ceo') {
+      const adminCount = users.filter(u => u.role === 'admin_ceo').length;
+      if (adminCount <= 1) {
+        return { success: false, error: 'لا يمكن حذف آخر حساب إدارة عليا في النظام.' };
+      }
+    }
+    setUsers(prev => prev.filter(u => u.id !== id));
+    logAction('DELETE', 'SECURITY', `حذف حساب المستخدم: ${target.nameAr} (@${target.username})`);
+    return { success: true };
+  }, [users, currentUser.id, logAction]);
 
   const hasPermission = useCallback((module: string): boolean => {
     if (currentUser.role === 'admin_ceo') return true;
@@ -3093,7 +3178,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       paymentMethod: (patient.paymentMethod as any) || 'cash',
       paymentStatus: pStatus,
       cashierName: patient.receptionistName || patient.branchRepresentative || currentUser?.nameAr || 'المسؤول',
-      branch: patient.branchName || patient.branchAddress || 'الفرع الرئيسي - ميدان المساحة شارع الملك فيصل',
+      branch: patient.branchName || patient.branchAddress || 'الفرع الرئيسي - ميدان المساحة شارع الملك فيصل - الجيزة',
       syncStatus: 'synced',
       createdAt: new Date().toISOString(),
       updatedAt: new Date().toISOString()
@@ -5022,7 +5107,7 @@ const recordAttendance = useCallback((employeeId: string, status: AttendanceReco
             paymentMethod: (c.paymentMethod as any) || 'cash',
             paymentStatus: (c.paymentStatus as any) || (paid >= net ? 'paid' : 'pending'),
             cashierName: 'مزامنة سحابية',
-            branch: 'الفرع الرئيسي - ميدان المساحة شارع الملك فيصل',
+            branch: 'الفرع الرئيسي - ميدان المساحة شارع الملك فيصل - الجيزة',
             syncStatus: 'synced',
             createdAt: c.sampleDate || new Date().toISOString(),
             updatedAt: c.sampleDate || new Date().toISOString()
@@ -5266,6 +5351,9 @@ const recordAttendance = useCallback((employeeId: string, status: AttendanceReco
     setLoginModalOpen,
     loginUser,
     logout,
+    addUser,
+    updateUser,
+    deleteUser,
     hasPermission,
     canEditCatalog,
 

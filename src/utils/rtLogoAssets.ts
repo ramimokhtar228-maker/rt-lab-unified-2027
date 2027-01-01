@@ -5,18 +5,22 @@ export const RT_LOGO_DARK_SRC = './assets/aistudio/image_7ebc8c58.png';
 export const RT_LOGO_PWA_SRC = './pwa-192x192.png';
 
 /** Canonical, locked Main Branch identity across the entire RT Lab 2027 system */
-export const OFFICIAL_MAIN_ADDRESS_AR = 'ميدان المساحة شارع الملك فيصل';
-export const OFFICIAL_MAIN_ADDRESS_EN = 'ميدان المساحة شارع الملك فيصل';
-export const OFFICIAL_MAIN_BRANCH_NAME_AR = 'الفرع الرئيسي - ميدان المساحة شارع الملك فيصل';
-export const OFFICIAL_MAIN_BRANCH_NAME_EN = 'الفرع الرئيسي - ميدان المساحة شارع الملك فيصل';
+export const OFFICIAL_MAIN_ADDRESS_AR = 'ميدان المساحة شارع الملك فيصل - الجيزة';
+export const OFFICIAL_MAIN_ADDRESS_EN = 'ميدان المساحة شارع الملك فيصل - الجيزة';
+export const OFFICIAL_MAIN_BRANCH_NAME_AR = 'الفرع الرئيسي - ميدان المساحة شارع الملك فيصل - الجيزة';
+export const OFFICIAL_MAIN_BRANCH_NAME_EN = 'الفرع الرئيسي - ميدان المساحة شارع الملك فيصل - الجيزة';
 export const OFFICIAL_MAIN_CITY_AR = 'الجيزة - شارع الملك فيصل';
 export const OFFICIAL_GOOGLE_MAPS_URL = 'https://maps.google.com/?q=El-Mesaha+Square+King+Faisal+Street+Giza+Egypt';
 
 const LEGACY_ADDRESS_REGEX = /بهتيم|العزبى|العزبي|برج صيدلي|behteem|el-ezaby|ezaby|shubra el-kheima|شبرا الخيمه|شبرا الخيمة/i;
+const MISSING_GIZA_MAIN_REGEX = /ميدان المساح[ةه].*فيصل/i;
 
 export function isLegacyMainAddress(addr?: string | null): boolean {
   if (!addr || !String(addr).trim()) return true;
-  return LEGACY_ADDRESS_REGEX.test(String(addr));
+  const str = String(addr).trim();
+  if (LEGACY_ADDRESS_REGEX.test(str)) return true;
+  if (MISSING_GIZA_MAIN_REGEX.test(str) && !str.includes('الجيزة')) return true;
+  return false;
 }
 
 export function resolveLockedMainAddress(addr?: string | null): string {

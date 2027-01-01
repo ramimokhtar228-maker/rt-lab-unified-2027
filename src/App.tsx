@@ -23,8 +23,6 @@ import { LabAndBranchesModule } from './components/LabAndBranchesModule';
 import { BarcodeScannerModal } from './components/BarcodeScannerModal';
 import { RoleLoginModal } from './components/RoleLoginModal';
 import { CloudSyncModal } from './components/CloudSyncModal';
-import { SmartReportModal } from './components/SmartReportModal';
-import { DiseaseIllustrationsModal } from './components/DiseaseIllustrationsModal';
 import { LabInfoEditModal } from './components/LabInfoEditModal';
 import { PatientInvoiceModal } from './components/PatientInvoiceModal';
 import { TestCatalogModal } from './components/TestCatalogModal';
@@ -84,10 +82,6 @@ const AppContent: React.FC = () => {
   } = useApp();
 
   const [archiveSearch, setArchiveSearch] = useState('');
-  const [smartReportModalOpen, setSmartReportModalOpen] = useState(false);
-  const [activeSmartReport, setActiveSmartReport] = useState<LabReport | null>(null);
-  const [illustrationsModalOpen, setIllustrationsModalOpen] = useState(false);
-  const [activeProfileIdForIllustration, setActiveProfileIdForIllustration] = useState<string | null>(null);
   const [patientInvoiceModalReport, setPatientInvoiceModalReport] = useState<LabReport | null>(null);
   const [catalogModalOpen, setCatalogModalOpen] = useState(false);
   const [manualTestModalOpen, setManualTestModalOpen] = useState(false);
@@ -165,24 +159,6 @@ const AppContent: React.FC = () => {
     reportIds.forEach(id => updateReport(id, { status }));
   };
 
-  // Open illustrations modal for profile
-  const handleOpenIllustrations = (profileId: string) => {
-    setActiveProfileIdForIllustration(profileId);
-    setIllustrationsModalOpen(true);
-  };
-
-  const handleAttachIllustration = (illustration: any) => {
-    if (!selectedReport || !activeProfileIdForIllustration) return;
-    const updatedProfiles = selectedReport.profiles.map(prof => {
-      if (prof.id === activeProfileIdForIllustration) {
-        return { ...prof, attachedIllustration: illustration };
-      }
-      return prof;
-    });
-    updateReport(selectedReport.id, { profiles: updatedProfiles });
-    setIllustrationsModalOpen(false);
-  };
-
   // Current active report fallback
   const currentReport = selectedReport || reports[0];
 
@@ -204,11 +180,6 @@ const AppContent: React.FC = () => {
               onBackToEdit={() => setIsPrintPreviewActive(false)}
               onOpenInvoice={() => setPatientInvoiceModalReport(currentReport)}
               onOpenLabInfoModal={() => setIsLabInfoModalOpen(true)}
-              onOpenIllustrationsModal={(pId) => handleOpenIllustrations(pId)}
-              onOpenSmartReport={() => {
-                setActiveSmartReport(currentReport);
-                setSmartReportModalOpen(true);
-              }}
               onExportFinished={() => markReportFinished(currentReport)}
             />
           </div>
@@ -249,11 +220,6 @@ const AppContent: React.FC = () => {
                     onOpenCatalog={() => setCatalogModalOpen(true)}
                     onOpenManualTest={() => setManualTestModalOpen(true)}
                     onOpenInvoice={() => setPatientInvoiceModalReport(currentReport)}
-                    onOpenIllustrationsModal={(pId) => handleOpenIllustrations(pId)}
-                    onOpenSmartReport={() => {
-                      setActiveSmartReport(currentReport);
-                      setSmartReportModalOpen(true);
-                    }}
                   />
                 </div>
               ) : (
@@ -286,10 +252,6 @@ const AppContent: React.FC = () => {
                 onRestoreDatabase={handleRestoreDatabase}
                 onNewPatientClick={() => setIsPatientFormOpen(true)}
                 onOpenInvoice={(rep) => setPatientInvoiceModalReport(rep)}
-                onOpenSmartReport={(rep) => {
-                  setActiveSmartReport(rep);
-                  setSmartReportModalOpen(true);
-                }}
                 onBulkDeleteReports={handleBulkDelete}
                 onBulkUpdateStatus={handleBulkUpdateStatus}
               />
@@ -367,32 +329,6 @@ const AppContent: React.FC = () => {
 
       {/* 3. Role-Based Login Modal */}
       <RoleLoginModal />
-
-      {/* 4. Smart Report Modal */}
-      {smartReportModalOpen && activeSmartReport && (
-        <SmartReportModal
-          isOpen={smartReportModalOpen}
-          onClose={() => setSmartReportModalOpen(false)}
-          report={activeSmartReport}
-          onAttachToReport={(insights: string) => {
-            if (activeSmartReport) {
-              updateReport(activeSmartReport.id, {
-                generalComment: `${activeSmartReport.generalComment || ''}\n${insights}`.trim()
-              });
-            }
-            setSmartReportModalOpen(false);
-          }}
-        />
-      )}
-
-      {/* 5. Disease Illustrations Modal */}
-      {illustrationsModalOpen && (
-        <DiseaseIllustrationsModal
-          isOpen={illustrationsModalOpen}
-          onClose={() => setIllustrationsModalOpen(false)}
-          onSelectIllustration={handleAttachIllustration}
-        />
-      )}
 
       {/* 6. Lab Info & Branches Edit Modal */}
       {isLabInfoModalOpen && (

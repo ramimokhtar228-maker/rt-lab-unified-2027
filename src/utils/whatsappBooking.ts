@@ -1,4 +1,4 @@
-export const BRANCH_MAIN_ADDRESS = 'ميدان المساحة شارع الملك فيصل';
+export const BRANCH_MAIN_ADDRESS = 'ميدان المساحة شارع الملك فيصل - الجيزة';
 export const LAB_NAME_AR = 'معامل RT للتحاليل الطبية والتشخيصية';
 export const LAB_PHONE = '01100874444';
 export const LAB_PHONE_SECONDARY = '01013242777';
@@ -71,8 +71,8 @@ export function generateBookingWhatsAppMessage(params: {
     : 'يسعدنا تأكيد حجز موعدكم *للحضور وإجراء التحاليل الطبية بالفرع* بنجاح ✅';
 
   const loc = params.isHomeVisit
-    ? `🏠 *نوع الخدمة:* زيارة منزلية خاصة بأدوات معقمة\n📍 *الفرع المنفذ:* ${params.branchName || 'الفرع الرئيسي - ميدان المساحة شارع الملك فيصل'}${branchSpecsText}\n📍 *العنوان:* ${params.address || 'مسجل لدى طاقم الزيارات'}${params.deliveryNotes ? ` (${params.deliveryNotes})` : ''}\n🩺 *مسؤول السحب المنزلي:* *${params.visitSpecialist || 'أخصائي السحب المعتمد'}*`
-    : `🏥 *نوع الخدمة:* استقبال بالفرع بدون انتظار\n📍 *الفرع:* ${params.branchName || 'الفرع الرئيسي - ميدان المساحة شارع الملك فيصل'}${branchSpecsText}\n🏢 *العنوان:* ${params.branchAddress || BRANCH_MAIN_ADDRESS}\n👤 *السكرتارية الطبية والاستقبال:* *${params.branchRepresentative || 'خدمة العملاء والاستقبال'}*`;
+    ? `🏠 *نوع الخدمة:* زيارة منزلية خاصة بأدوات معقمة\n📍 *الفرع المنفذ:* ${params.branchName || 'الفرع الرئيسي - ميدان المساحة شارع الملك فيصل - الجيزة'}${branchSpecsText}\n📍 *العنوان:* ${params.address || 'مسجل لدى طاقم الزيارات'}${params.deliveryNotes ? ` (${params.deliveryNotes})` : ''}\n🩺 *مسؤول السحب المنزلي:* *${params.visitSpecialist || 'أخصائي السحب المعتمد'}*`
+    : `🏥 *نوع الخدمة:* استقبال بالفرع بدون انتظار\n📍 *الفرع:* ${params.branchName || 'الفرع الرئيسي - ميدان المساحة شارع الملك فيصل - الجيزة'}${branchSpecsText}\n🏢 *العنوان:* ${params.branchAddress || BRANCH_MAIN_ADDRESS}\n👤 *السكرتارية الطبية والاستقبال:* *${params.branchRepresentative || 'خدمة العملاء والاستقبال'}*`;
 
   const labTitle = (params.labNameAr || 'معامل آر تي للتحاليل الطبية والتشخيصية').replace(/\bRT\b/gi, 'آر تي');
 

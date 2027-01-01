@@ -1,15 +1,14 @@
 import React, { useState } from 'react';
-import { LabReport, TestProfile, TestParameter, LabStaffSignatures, ReportStatus, ComprehensivePackage, DiseaseIllustration } from '../types/lab';
+import { LabReport, TestProfile, TestParameter, LabStaffSignatures, ReportStatus, ComprehensivePackage } from '../types/lab';
 import { calculateFlag, formatReferenceDisplay, runAutomaticCalculations, formatGenderAr } from '../utils/calculator';
 import { COMMON_INTERPRETATIONS, STAFF_OPTIONS } from '../data/labCatalog';
-import { suggestHematologicalIllustration, DISEASE_ILLUSTRATIONS } from '../data/diseaseIllustrations';
+import { CLINICAL_DIAGNOSIS_CATEGORIES, ALL_CLINICAL_DIAGNOSIS_ITEMS } from '../data/clinicalSymptoms';
 import { ColouredRangeChart } from './ColouredRangeChart';
 import { FlagBadge } from './FlagBadge';
 import { QuickResultPicker } from './QuickResultPicker';
 import { ParameterEditModal } from './ParameterEditModal';
 import { AddParameterModal } from './AddParameterModal';
 import { StaffSignaturesPicker } from './StaffSignaturesPicker';
-import { DiseaseIllustrationsModal } from './DiseaseIllustrationsModal';
 import { OGTTEditorSection } from './OGTTEditorSection';
 import { isOgttProfile } from '../utils/ogttEngine';
 import { CBCEditorSection } from './CBCEditorSection';
@@ -65,8 +64,6 @@ interface ReportEditorProps {
   onOpenCatalog: () => void;
   onOpenManualTest: () => void;
   onOpenInvoice?: () => void;
-  onOpenIllustrationsModal?: (profileId: string) => void;
-  onOpenSmartReport?: () => void;
 }
 
 export const ReportEditor: React.FC<ReportEditorProps> = ({
@@ -79,9 +76,7 @@ export const ReportEditor: React.FC<ReportEditorProps> = ({
   onExportPPTX,
   onOpenCatalog,
   onOpenManualTest,
-  onOpenInvoice,
-  onOpenIllustrationsModal,
-  onOpenSmartReport
+  onOpenInvoice
 }) => {
   const { packages, applyPackageToReport, reports, setSelectedReportId, syncAllDevicesNow, saveParameterNormalPermanently, openPatientSheet, staffSignatureOptions, staffMembers } = useApp();
   const [isManualSyncing, setIsManualSyncing] = useState(false);
@@ -98,8 +93,9 @@ export const ReportEditor: React.FC<ReportEditorProps> = ({
   const [activationSuccessAlert, setActivationSuccessAlert] = useState<string | null>(null);
   const [editorFeedback, setEditorFeedback] = useState<{ type: 'info' | 'warning' | 'success'; message: string } | null>(null);
   const [showMoreTools, setShowMoreTools] = useState(false);
-  const [isIllustrationsModalOpen, setIsIllustrationsModalOpen] = useState(false);
-  const [profileForIllustration, setProfileForIllustration] = useState<string>('');
+  const [diagSearch, setDiagSearch] = useState<string>('');
+  const [diagCategory, setDiagCategory] = useState<string>('all');
+  const [showDiagPicker, setShowDiagPicker] = useState<boolean>(true);
   const [manualRecommendInput, setManualRecommendInput] = useState<string>('');
   const [investigationFilter, setInvestigationFilter] = useState<string>('');
 
@@ -1410,51 +1406,140 @@ export const ReportEditor: React.FC<ReportEditorProps> = ({
               </div>
 
               {/* Clinical Diagnosis / Indication */}
-              <div className="space-y-1 lg:col-span-4 bg-rose-50/50 p-3 rounded-xl border border-rose-200">
-                <div className="flex items-center justify-between">
-                  <label className="font-bold text-rose-950 flex items-center gap-1.5">
-                    <span>التشخيص الإكلينيكي بالتقرير (Clinical Diagnosis / Indication):</span>
-                    <span className="text-[10px] text-rose-700 font-semibold">(يظهر في هيدر التقرير المطبوع)</span>
+              <div className="space-y-2 lg:col-span-4 bg-rose-50/50 p-3.5 rounded-xl border border-rose-200">
+                <div className="flex items-center justify-between flex-wrap gap-2">
+                  <label className="font-bold text-rose-950 flex items-center gap-1.5 flex-wrap">
+                    <span>التشخيص الإكلينيكي والأعراض بالتقرير (Clinical Diagnosis / Symptoms):</span>
+                    <span className="text-[10px] text-rose-700 font-semibold">(يظهر في هيدر التقرير المطبوع · يدعم الاختيار المتعدد)</span>
                   </label>
-                  {(report.patient.clinicalDiagnosis || report.patient.clinicalHistory) && (
+                  <div className="flex items-center gap-2">
                     <button
                       type="button"
-                      onClick={() => handleUpdatePatient({ clinicalDiagnosis: '', clinicalHistory: '' })}
-                      className="text-[11px] text-red-600 hover:text-red-800 font-bold cursor-pointer"
+                      onClick={() => setShowDiagPicker(prev => !prev)}
+                      className="text-[11px] bg-white border border-rose-300 text-rose-900 hover:bg-rose-100 px-2.5 py-0.5 rounded-lg font-bold cursor-pointer"
                     >
-                      حذف التشخيص
+                      {showDiagPicker ? 'إخفاء القائمة' : `عرض جميع الأعراض (${ALL_CLINICAL_DIAGNOSIS_ITEMS.length})`}
                     </button>
-                  )}
+                    {(report.patient.clinicalDiagnosis || report.patient.clinicalHistory) && (
+                      <button
+                        type="button"
+                        onClick={() => handleUpdatePatient({ clinicalDiagnosis: '', clinicalHistory: '' })}
+                        className="text-[11px] text-red-600 hover:text-red-800 font-bold cursor-pointer"
+                      >
+                        مسح الكل
+                      </button>
+                    )}
+                  </div>
                 </div>
                 <input
                   type="text"
-                  placeholder="مثال: Microcytic Hypochromic Anemia, Type 2 Diabetes Mellitus, Dyslipidemia, Routine Wellness..."
+                  placeholder="اختر عرضاً أو أكثر من القائمة أدناه أو اكتب التشخيص الإكلينيكي يدوياً..."
                   value={report.patient.clinicalDiagnosis || report.patient.clinicalHistory || ''}
                   onChange={(e) => handleUpdatePatient({ clinicalDiagnosis: e.target.value, clinicalHistory: e.target.value })}
-                  className="w-full px-3 py-1.5 rounded-lg border border-slate-300 focus:border-rose-600 focus:outline-none font-bold text-slate-900 bg-white"
+                  className="w-full px-3 py-2 rounded-lg border border-slate-300 focus:border-rose-600 focus:outline-none font-bold text-slate-900 bg-white"
                 />
-                <div className="flex items-center gap-1.5 flex-wrap pt-1">
-                  <span className="text-[10px] text-slate-500 font-semibold">اقتراحات سريعة:</span>
-                  {[
-                    'Microcytic Hypochromic Anemia',
-                    'Iron Deficiency Anemia (IDA)',
-                    'Beta Thalassemia Trait',
-                    'Type 2 Diabetes Mellitus (T2DM)',
-                    'Dyslipidemia & Atherosclerosis Risk',
-                    'Thyroid Dysfunction (Hypo/Hyperthyroidism)',
-                    'Suspected Bacterial Sepsis',
-                    'Routine Comprehensive Health Checkup'
-                  ].map((diag) => (
-                    <button
-                      key={diag}
-                      type="button"
-                      onClick={() => handleUpdatePatient({ clinicalDiagnosis: diag, clinicalHistory: diag })}
-                      className="text-[10px] bg-white hover:bg-rose-100 text-rose-900 border border-rose-200 px-2 py-0.5 rounded cursor-pointer transition-colors"
-                    >
-                      + {diag}
-                    </button>
-                  ))}
-                </div>
+                {showDiagPicker && (() => {
+                  const currentRaw = (report.patient.clinicalDiagnosis || report.patient.clinicalHistory || '').trim();
+                  const selectedParts = currentRaw
+                    ? currentRaw.split(/[,،]+/).map(s => s.trim()).filter(Boolean)
+                    : [];
+                  const q = diagSearch.trim().toLowerCase();
+                  const filtered = ALL_CLINICAL_DIAGNOSIS_ITEMS.filter(item => {
+                    const matchCat = diagCategory === 'all' || item.categoryId === diagCategory;
+                    if (!matchCat) return false;
+                    if (!q) return true;
+                    return (
+                      item.en.toLowerCase().includes(q) ||
+                      item.ar.toLowerCase().includes(q) ||
+                      item.categoryAr.toLowerCase().includes(q)
+                    );
+                  });
+
+                  const toggleDiag = (en: string) => {
+                    const exists = selectedParts.some(p => p.toLowerCase() === en.toLowerCase());
+                    const nextParts = exists
+                      ? selectedParts.filter(p => p.toLowerCase() !== en.toLowerCase())
+                      : [...selectedParts, en];
+                    const nextVal = nextParts.join(', ');
+                    handleUpdatePatient({ clinicalDiagnosis: nextVal, clinicalHistory: nextVal });
+                  };
+
+                  return (
+                    <div className="space-y-2 pt-1">
+                      <div className="flex flex-col sm:flex-row gap-2">
+                        <div className="relative flex-1">
+                          <Search className="w-3.5 h-3.5 text-slate-400 absolute right-2.5 top-2 pointer-events-none" />
+                          <input
+                            type="text"
+                            value={diagSearch}
+                            onChange={(e) => setDiagSearch(e.target.value)}
+                            placeholder="ابحث في الأعراض بالعربي أو الإنجليزي (مثال: أنيميا، صداع، كحة، سكر، حرقان، دوخة، فيتامين د...)"
+                            className="w-full pr-8 pl-3 py-1.5 text-[11px] rounded-lg border border-rose-200 bg-white focus:border-rose-500 focus:outline-none font-semibold"
+                          />
+                        </div>
+                        <span className="text-[10px] font-bold text-rose-800 bg-white border border-rose-200 rounded-lg px-2.5 py-1.5 flex items-center justify-center shrink-0">
+                          {filtered.length} عرض / تشخيص متاح
+                        </span>
+                      </div>
+
+                      <div className="flex items-center gap-1 flex-wrap">
+                        <button
+                          type="button"
+                          onClick={() => setDiagCategory('all')}
+                          className={`text-[10px] font-bold px-2.5 py-1 rounded-lg border cursor-pointer transition-colors ${
+                            diagCategory === 'all'
+                              ? 'bg-rose-900 text-white border-rose-900'
+                              : 'bg-white text-slate-700 border-slate-200 hover:bg-rose-100'
+                          }`}
+                        >
+                          الكل ({ALL_CLINICAL_DIAGNOSIS_ITEMS.length})
+                        </button>
+                        {CLINICAL_DIAGNOSIS_CATEGORIES.map(cat => (
+                          <button
+                            key={cat.id}
+                            type="button"
+                            onClick={() => setDiagCategory(cat.id)}
+                            className={`text-[10px] font-bold px-2.5 py-1 rounded-lg border cursor-pointer transition-colors ${
+                              diagCategory === cat.id
+                                ? 'bg-rose-900 text-white border-rose-900'
+                                : 'bg-white text-slate-700 border-slate-200 hover:bg-rose-100'
+                            }`}
+                          >
+                            {cat.labelAr} ({cat.items.length})
+                          </button>
+                        ))}
+                      </div>
+
+                      <div className="max-h-52 overflow-y-auto bg-white rounded-xl border border-rose-200 p-2 flex flex-wrap gap-1.5">
+                        {filtered.map(item => {
+                          const isSelected = selectedParts.some(p => p.toLowerCase() === item.en.toLowerCase());
+                          return (
+                            <button
+                              key={`${item.categoryId}-${item.en}`}
+                              type="button"
+                              onClick={() => toggleDiag(item.en)}
+                              title={`${item.ar} — ${item.en}`}
+                              className={`text-[10px] px-2.5 py-1 rounded-lg border cursor-pointer transition-all text-right flex items-center gap-1.5 ${
+                                isSelected
+                                  ? 'bg-rose-900 text-white border-rose-900 shadow-xs font-bold'
+                                  : 'bg-rose-50/40 hover:bg-rose-100 text-rose-950 border-rose-200 font-semibold'
+                              }`}
+                            >
+                              <span>{isSelected ? '✓' : '+'}</span>
+                              <span>{item.ar}</span>
+                              <span className={`font-mono text-[9px] ${isSelected ? 'text-rose-200' : 'text-slate-500'}`}>({item.en})</span>
+                            </button>
+                          );
+                        })}
+                        {filtered.length === 0 && (
+                          <div className="w-full text-center py-4 text-[11px] text-slate-500">
+                            لا توجد نتائج مطابقة لـ "{diagSearch}". يمكنك كتابة التشخيص مباشرة في الخانة أعلاه.
+                          </div>
+                        )}
+                      </div>
+                    </div>
+                  );
+                })()}
               </div>
             </div>
           </div>
@@ -1679,55 +1764,6 @@ export const ReportEditor: React.FC<ReportEditorProps> = ({
                   <span>إضافة تحليل هنا</span>
                 </button>
 
-                {/* Attach Disease Illustration Button */}
-                {onOpenIllustrationsModal && (
-                  <button
-                    type="button"
-                    onClick={() => onOpenIllustrationsModal(currentProfile.id)}
-                    className="flex items-center gap-1.5 px-3 py-1.5 bg-gradient-to-r from-amber-600 to-rose-600 hover:from-amber-500 hover:to-rose-500 text-white rounded-lg font-bold shadow-xs active:scale-95 transition-all"
-                    title="إرفاق رسم توضيحي لأمراض الدم أو إنفوجرام للأعضاء والتحاليل"
-                  >
-                    <Sparkles className="w-3.5 h-3.5 text-amber-200" />
-                    <span>🎨 أطلس الرسومات المرضية</span>
-                  </button>
-                )}
-
-                {/* Auto Suggest Hematology Illustration for CBC */}
-                {(currentProfile.profileCode === 'CBC' || currentProfile.titleEn.toLowerCase().includes('blood')) && (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      const { updatedParams } = runAutomaticCalculations(currentProfile.parameters, {
-                        age: report.patient.age,
-                        gender: report.patient.gender
-                      });
-                      const suggested = suggestHematologicalIllustration(updatedParams);
-                      handleUpdateProfile(currentProfile.id, {
-                        attachedIllustration: suggested,
-                        parameters: updatedParams
-                      });
-                      showEditorFeedback('success', `تم اقتراح وربط شريحة مرضية تلقائياً: ${suggested.titleAr} (${suggested.titleEn})`);
-                    }}
-                    className="flex items-center gap-1.5 px-2.5 py-1.5 bg-emerald-700 hover:bg-emerald-600 text-white rounded-lg font-bold shadow-xs transition-all text-xs cursor-pointer"
-                    title="فحص مؤشرات الدم واقتراح شريحة مجهرية مطابقة لنتائج المريض آلياً"
-                  >
-                    <span>💡 اقتراح شريحة آلية</span>
-                  </button>
-                )}
-
-                {/* Smart Clinical Report Button */}
-                {onOpenSmartReport && (
-                  <button
-                    type="button"
-                    onClick={onOpenSmartReport}
-                    className="flex items-center gap-1.5 px-3 py-1.5 bg-gradient-to-r from-amber-600 via-orange-600 to-rose-700 hover:from-amber-500 hover:to-rose-600 text-white rounded-lg font-bold shadow-xs active:scale-95 transition-all text-xs cursor-pointer"
-                    title="فتح التقرير الإكلينيكي الذكي وتحليل مؤشرات الأعضاء والمؤشرات السريرية"
-                  >
-                    <Sparkles className="w-3.5 h-3.5 text-amber-200" />
-                    <span>⚡ التقرير الذكي والاستشاري</span>
-                  </button>
-                )}
-
                 {/* Move Profile Up/Down */}
                 <div className="flex items-center gap-1 bg-slate-100 p-0.5 rounded-lg border border-slate-200">
                   <button
@@ -1773,55 +1809,7 @@ export const ReportEditor: React.FC<ReportEditorProps> = ({
               </div>
             )}
 
-            {/* Attached Disease Illustration / Infogram Banner */}
-            {currentProfile.attachedIllustration && (
-              <div className="bg-amber-50/70 border border-amber-200 rounded-xl p-3 flex items-center justify-between gap-3 text-xs">
-                <div className="flex items-center gap-3">
-                  {currentProfile.attachedIllustration.imageUrl && (
-                    <img
-                      src={currentProfile.attachedIllustration.imageUrl}
-                      alt={currentProfile.attachedIllustration.titleEn}
-                      className="w-16 h-12 rounded object-cover border border-amber-300 shadow-2xs"
-                    />
-                  )}
-                  <div>
-                    <div className="flex items-center gap-2">
-                      <span className="font-bold text-amber-950 text-sm">
-                        {currentProfile.attachedIllustration.titleAr}
-                      </span>
-                      <span className="text-slate-500 font-serif italic text-xs">
-                        ({currentProfile.attachedIllustration.titleEn})
-                      </span>
-                      <span className="text-[10px] bg-amber-200 text-amber-900 px-2 py-0.5 rounded-full font-bold">
-                        {currentProfile.attachedIllustration.category}
-                      </span>
-                    </div>
-                    <p className="text-[11px] text-slate-700 mt-0.5">
-                      {currentProfile.attachedIllustration.descriptionAr}
-                    </p>
-                  </div>
-                </div>
-                <div className="flex items-center gap-2">
-                  {onOpenIllustrationsModal && (
-                    <button
-                      type="button"
-                      onClick={() => onOpenIllustrationsModal(currentProfile.id)}
-                      className="px-2.5 py-1 bg-white hover:bg-amber-100 text-amber-900 border border-amber-300 rounded-lg text-xs font-bold transition"
-                    >
-                      تغيير الرسم
-                    </button>
-                  )}
-                  <button
-                    type="button"
-                    onClick={() => handleUpdateProfile(currentProfile.id, { attachedIllustration: undefined })}
-                    className="p-1 text-red-600 hover:text-red-800 text-xs font-bold"
-                    title="إزالة الرسم من التقرير"
-                  >
-                    ✕
-                  </button>
-                </div>
-              </div>
-            )}
+
 
             {/* OGTT Live Protocol, Sampling Guide (75g Glucose), and Dynamic Auto-Generated Curve */}
             {isOgttProfile(currentProfile) && (
@@ -2142,9 +2130,6 @@ export const ReportEditor: React.FC<ReportEditorProps> = ({
                 ? currentProfile.comments
                 : (currentProfile.comment ? [currentProfile.comment] : []);
 
-              const attachedAtlas = currentProfile.attachedIllustration ||
-                (currentProfile.selectedIllustrationId ? DISEASE_ILLUSTRATIONS.find(d => d.id === currentProfile.selectedIllustrationId) : undefined);
-
               const currentRecs = currentProfile.recommendedTests || [];
 
               return (
@@ -2285,66 +2270,7 @@ export const ReportEditor: React.FC<ReportEditorProps> = ({
                     )}
                   </div>
 
-                  {/* 3. Medical Atlas & Infographic Selector */}
-                  <div className="bg-rose-50/60 rounded-xl p-4 border border-rose-200 space-y-3">
-                    <div className="flex items-center justify-between">
-                      <div className="flex items-center gap-2 text-rose-950 font-bold text-xs">
-                        <Microscope className="w-4 h-4 text-rose-700" />
-                        <span>الأطلس الطبي والإنفوجرافيك التشخيصي (Diagnostic Medical Atlas):</span>
-                        <span className="text-[10px] text-rose-600 font-semibold">(يظهر كشريحة / رسم توضيحي بالتقرير المطبوع)</span>
-                      </div>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setProfileForIllustration(currentProfile.id);
-                          setIsIllustrationsModalOpen(true);
-                        }}
-                        className="flex items-center gap-1.5 px-3 py-1.5 bg-gradient-to-r from-rose-900 to-rose-700 hover:from-rose-800 hover:to-rose-600 text-white rounded-lg text-xs font-bold shadow-xs transition-all cursor-pointer"
-                      >
-                        <Sparkles className="w-3.5 h-3.5 text-amber-300" />
-                        <span>{attachedAtlas ? 'تغيير رسم الأطلس' : 'اختيار رسم / إنفوجرافيك من الأطلس'}</span>
-                      </button>
-                    </div>
 
-                    {attachedAtlas ? (
-                      <div className="bg-white p-3 rounded-xl border border-rose-200 flex items-start gap-4 shadow-xs">
-                        <div className="w-32 h-20 rounded-lg overflow-hidden bg-slate-950 shrink-0 border border-slate-300 flex items-center justify-center">
-                          <img src={attachedAtlas.imageUrl || ''} alt={attachedAtlas.titleEn} className="w-full h-full object-cover" />
-                        </div>
-                        <div className="flex-1 min-w-0">
-                          <div className="flex items-center justify-between gap-2">
-                            <h4 className="text-xs font-extrabold text-rose-950">{attachedAtlas.titleEn}</h4>
-                            <button
-                              type="button"
-                              onClick={() => handleUpdateProfile(currentProfile.id, { selectedIllustrationId: undefined, attachedIllustration: undefined })}
-                              className="text-red-600 hover:text-red-800 text-xs font-bold flex items-center gap-1 cursor-pointer"
-                            >
-                              <X className="w-3.5 h-3.5" />
-                              <span>إلغاء الرسم من هذا التقرير</span>
-                            </button>
-                          </div>
-                          <p className="text-[11px] text-slate-700 mt-1 leading-relaxed">{attachedAtlas.pathologySummaryEn}</p>
-                          <div className="text-[10px] text-slate-500 mt-1 font-mono">
-                            الكود: {attachedAtlas.code} | الفئة: {attachedAtlas.category}
-                          </div>
-                        </div>
-                      </div>
-                    ) : (
-                      <div className="text-[11px] text-slate-500 bg-white/70 p-3 rounded-lg border border-dashed border-rose-300 flex items-center justify-between">
-                        <span>لم يتم إرفاق إنفوجرافيك بعد. يمكنك اختيار رسم مجهري أو إنفوجرام يشرح نتيجة المريض بوضوح.</span>
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setProfileForIllustration(currentProfile.id);
-                            setIsIllustrationsModalOpen(true);
-                          }}
-                          className="text-xs font-bold text-rose-800 hover:text-rose-950 underline cursor-pointer"
-                        >
-                          تصفح الأطلس الطبي الآن
-                        </button>
-                      </div>
-                    )}
-                  </div>
 
                   {/* 4. Recommended Follow-up Investigations (قائمة التحاليل المقترحة للمتابعة) */}
                   <div className="bg-slate-50 rounded-xl p-4 border border-slate-200 space-y-3">
@@ -2701,27 +2627,6 @@ export const ReportEditor: React.FC<ReportEditorProps> = ({
         </div>
       )}
 
-      {/* Disease Illustrations & Medical Atlas Modal */}
-      <DiseaseIllustrationsModal
-        isOpen={isIllustrationsModalOpen}
-        onClose={() => {
-          setIsIllustrationsModalOpen(false);
-          setProfileForIllustration('');
-        }}
-        selectedIllustrationId={
-          report.profiles.find(p => p.id === profileForIllustration)?.selectedIllustrationId
-        }
-        onSelectIllustration={(illustration) => {
-          if (profileForIllustration) {
-            handleUpdateProfile(profileForIllustration, {
-              selectedIllustrationId: illustration.id,
-              attachedIllustration: illustration
-            });
-          }
-          setIsIllustrationsModalOpen(false);
-          setProfileForIllustration('');
-        }}
-      />
     </div>
   );
 };

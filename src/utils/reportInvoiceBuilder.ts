@@ -278,7 +278,7 @@ export function buildReportInvoicePayload(
     referringDoctor: referringDoctorDisplay,
     sampleDateFormatted,
     reportingDateFormatted,
-    branchName: p.branchName || linkedInvoice?.branchName || linkedInvoice?.branch || 'الفرع الرئيسي - ميدان المساحة شارع الملك فيصل',
+    branchName: p.branchName || linkedInvoice?.branchName || linkedInvoice?.branch || 'الفرع الرئيسي - ميدان المساحة شارع الملك فيصل - الجيزة',
     representativeLabel: isHomeVisitFlag ? 'مندوب الزيارة المنزلية' : 'مندوب استقبال الفرع',
     representativeName: repName,
     items,

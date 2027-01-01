@@ -274,7 +274,7 @@ export const INITIAL_EMPLOYEES: Employee[] = [
     department: "الإدارة العليا والمختبر",
     basicSalary: 0,
     phone: "01100874444",
-    branch: "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل",
+    branch: "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل - الجيزة",
     nationalId: "27501010100000",
     shiftHours: 8,
     hireDate: "2026-01-01",
@@ -290,7 +290,7 @@ export const INITIAL_EMPLOYEES: Employee[] = [
     department: "الكيمياء الطبية وأمراض الدم",
     basicSalary: 12000,
     phone: "01013242777",
-    branch: "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل",
+    branch: "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل - الجيزة",
     nationalId: "29405050100000",
     shiftHours: 8,
     hireDate: "2026-03-01",
@@ -306,7 +306,7 @@ export const INITIAL_EMPLOYEES: Employee[] = [
     department: "الاستقبال وخدمة المرضى",
     basicSalary: 7500,
     phone: "01100046841",
-    branch: "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل",
+    branch: "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل - الجيزة",
     nationalId: "29608120100000",
     shiftHours: 8,
     hireDate: "2026-04-01",
@@ -322,7 +322,7 @@ export const INITIAL_EMPLOYEES: Employee[] = [
     department: "سحب العينات",
     basicSalary: 8000,
     phone: "01124485444",
-    branch: "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل",
+    branch: "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل - الجيزة",
     nationalId: "29301150100000",
     shiftHours: 8,
     hireDate: "2026-04-15",
@@ -348,7 +348,7 @@ export const INITIAL_LAB_INFO: LabInfo = {
   hotline: "01100874444",
   phone: "01013242777",
   whatsapp: "01100046841",
-  mainAddress: "ميدان المساحة شارع الملك فيصل",
+  mainAddress: "ميدان المساحة شارع الملك فيصل - الجيزة",
   instapay: "01100874444 @instapay",
   vodafoneCash: "01124485444"
 };
@@ -356,10 +356,10 @@ export const INITIAL_LAB_INFO: LabInfo = {
 export const INITIAL_FACILITIES: LabFacility[] = [
   {
     id: "branch-behteem",
-    nameAr: "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل",
-    nameEn: "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل",
+    nameAr: "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل - الجيزة",
+    nameEn: "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل - الجيزة",
     branchCode: "MAIN-01",
-    address: "ميدان المساحة شارع الملك فيصل",
+    address: "ميدان المساحة شارع الملك فيصل - الجيزة",
     city: "الجيزة - شارع الملك فيصل",
     phones: ["01100874444", "01013242777"],
     whatsapp: "01100046841",
@@ -410,7 +410,7 @@ export const INITIAL_STAFF_MEMBERS: StaffMember[] = [
     licenseNumber: "EGY-MED-48201",
     phone: "01001234567",
     branchId: "branch-behteem",
-    branchName: "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل",
+    branchName: "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل - الجيزة",
     signatureLabel: "أ.د. رامي مختار - استشاري الباثولوجيا الإكلينيكية والكيميائية - كلية طب قصر العيني",
     isActive: true,
     nationalId: "28001010101234"
@@ -425,7 +425,7 @@ export const INITIAL_STAFF_MEMBERS: StaffMember[] = [
     licenseNumber: "EGY-MGT-11024",
     phone: "01099887766",
     branchId: "branch-behteem",
-    branchName: "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل",
+    branchName: "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل - الجيزة",
     signatureLabel: "أ/ سارة الشربيني - إدارة الجودة والتشغيل",
     isActive: true,
     nationalId: "29005051203456"
@@ -441,7 +441,7 @@ export const INITIAL_STAFF_MEMBERS: StaffMember[] = [
     licenseNumber: "EGY-ACC-98421",
     phone: "01122334455",
     branchId: "branch-behteem",
-    branchName: "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل",
+    branchName: "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل - الجيزة",
     signatureLabel: "أ/ أحمد الشناوي - رئيس الحسابات والمالية",
     isActive: true,
     nationalId: "28812041401234"
@@ -456,7 +456,7 @@ export const INITIAL_STAFF_MEMBERS: StaffMember[] = [
     licenseNumber: "EGY-ACC-77519",
     phone: "01233445566",
     branchId: "branch-behteem",
-    branchName: "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل",
+    branchName: "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل - الجيزة",
     signatureLabel: "أ/ مروان عادل - محاسب الخزينة",
     isActive: true,
     nationalId: "29408101602345"
@@ -472,7 +472,7 @@ export const INITIAL_STAFF_MEMBERS: StaffMember[] = [
     licenseNumber: "EGY-REC-33201",
     phone: "01055443322",
     branchId: "branch-behteem",
-    branchName: "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل",
+    branchName: "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل - الجيزة",
     signatureLabel: "أ/ هدى رضوان - خدمة العملاء والاستقبال",
     isActive: true,
     nationalId: "29603021804567"
@@ -503,7 +503,7 @@ export const INITIAL_STAFF_MEMBERS: StaffMember[] = [
     licenseNumber: "EGY-SCI-88402",
     phone: "01066778899",
     branchId: "branch-behteem",
-    branchName: "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل",
+    branchName: "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل - الجيزة",
     signatureLabel: "د/ عمر فؤاد - أخصائي الكيمياء الإكلينيكية",
     isActive: true,
     nationalId: "29202021203456"
@@ -518,7 +518,7 @@ export const INITIAL_STAFF_MEMBERS: StaffMember[] = [
     licenseNumber: "EGY-SCI-91204",
     phone: "01288990011",
     branchId: "branch-behteem",
-    branchName: "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل",
+    branchName: "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل - الجيزة",
     signatureLabel: "د/ آية الباز - أخصائية أمراض الدم والمناعة",
     isActive: true,
     nationalId: "29509091901234"
@@ -549,7 +549,7 @@ export const INITIAL_STAFF_MEMBERS: StaffMember[] = [
     licenseNumber: "EGY-NUR-77651",
     phone: "01011223344",
     branchId: "branch-behteem",
-    branchName: "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل",
+    branchName: "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل - الجيزة",
     signatureLabel: "أ/ يوسف المنشاوي - تمريض سحب العينات",
     isActive: true,
     nationalId: "29906061607890"

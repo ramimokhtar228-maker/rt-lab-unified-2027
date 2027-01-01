@@ -537,8 +537,7 @@ export async function exportReportToPPTX(
     }
     const general = idx === profilesToRender.length - 1 ? latin(safeReport.generalComment) : '';
     const bf = profile.bloodFilmFindings;
-    const illustration = profile.attachedIllustration ||
-      (profile.selectedIllustrationId ? DISEASE_ILLUSTRATIONS.find(d => d.id === profile.selectedIllustrationId) : undefined);
+    const illustration = undefined as any;
     const recommendedTests = (profile.recommendedTests || []).filter(t => Boolean(t && t.trim()));
     const isOgtt = isOgttProfile(profile);
     const isDfi = isDfiProfile(profile);

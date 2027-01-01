@@ -142,12 +142,12 @@ function renderGuideModal(isIOS: boolean, onClose: () => void) {
           <div className="bg-slate-800/90 p-4 rounded-2xl border border-slate-700/60 shadow-sm">
             <div className="flex items-center gap-2 font-black text-sky-300 mb-2.5">
               <Laptop className="w-4 h-4 text-sky-400" />
-              <span>على اللابتوب والكمبيوتر (Windows / Mac / Chromebook):</span>
+              <span>على اللابتوب والكمبيوتر (Windows 10 / Windows 7 / Mac):</span>
             </div>
             <ol className="list-decimal list-inside space-y-2 text-slate-300 leading-relaxed">
-              <li>في متصفح Google Chrome أو Microsoft Edge، ستجد أيقونة تثبيت صغيرة <strong>(⤓ أو Install)</strong> على أقصى يمين شريط العنوان URL.</li>
-              <li>اضغط عليها ثم اختر <strong>"تثبيت" (Install)</strong>.</li>
-              <li>سيتم فتح البرنامج في نافذة مستقلة أنيقة بدون شريط المتصفح وتظهر أيقونة المعمل على سطح المكتب وشريط المهام.</li>
+              <li>في <strong>Windows 10 / 11</strong> (متصفح Chrome أو Edge): اضغط على أيقونة التثبيت <strong>(⤓)</strong> في شريط العنوان ثم اختر <strong>"تثبيت" (Install)</strong>.</li>
+              <li>في <strong>Windows 7</strong> (متصفح Google Chrome 109 أو Edge 109): افتح قائمة الثلاث نقاط <strong>(⋮)</strong> ← <strong>"المزيد من الأدوات" (More tools)</strong> ← <strong>"إنشاء اختصار" (Create shortcut)</strong> ← فعّل خيار <strong>"الفتح كنافذة" (Open as window)</strong> ثم اضغط Create.</li>
+              <li>سيتم وضع أيقونة معامل RT على سطح المكتب وشريط المهام وفتح البرنامج مباشرة كبرنامج مستقل بدون أشرطة المتصفح.</li>
             </ol>
           </div>
 

@@ -2,7 +2,7 @@ import { LabReport, LabInfo } from '../types/lab';
 import type { LoyaltyConfig, LoyaltyTier, PatientLoyaltyProfile } from '../types';
 import { nextTierProgress, pointsCashValue, redemptionSummaryText, resolveProfileTier, tierDiscountRate } from './loyaltyEngine';
 
-export const BRANCH_MAIN_ADDRESS = 'ميدان المساحة شارع الملك فيصل';
+export const BRANCH_MAIN_ADDRESS = 'ميدان المساحة شارع الملك فيصل - الجيزة';
 export const LAB_NAME_AR = 'معامل RT للتحاليل الطبية والتشخيصية';
 export const LAB_PHONE = '01100874444';
 export const LAB_PHONE_SECONDARY = '01013242777';
@@ -402,13 +402,13 @@ export function formatBookingConfirmationWhatsAppMessage(params: {
   const locBlock = params.isHomeVisit
     ? [
         '• *نوع الخدمة:* سحب منزلي خاص بأدوات معقمة 🏠',
-        `• *الفرع المنفذ:* ${params.branchName || 'الفرع الرئيسي - ميدان المساحة شارع الملك فيصل'}${branchSpecsText}`,
+        `• *الفرع المنفذ:* ${params.branchName || 'الفرع الرئيسي - ميدان المساحة شارع الملك فيصل - الجيزة'}${branchSpecsText}`,
         `• *العنوان:* ${params.address || 'مسجل لدى فريق الزيارات'}${params.deliveryNotes ? ` (${params.deliveryNotes})` : ''}`,
         `• *أخصائي الزيارة:* *${homeVisitSpecialist}*`
       ].join('\n')
     : [
         '• *نوع الخدمة:* استقبال بالفرع بدون انتظار 🏥',
-        `• *الفرع:* *${params.branchName || 'الفرع الرئيسي - ميدان المساحة شارع الملك فيصل'}*${branchSpecsText}`,
+        `• *الفرع:* *${params.branchName || 'الفرع الرئيسي - ميدان المساحة شارع الملك فيصل - الجيزة'}*${branchSpecsText}`,
         `• *العنوان:* ${branchAddr}`,
         `• *الموقع على الخريطة:* ${mapsLink}`,
         `• *مسؤول الاستقبال:* *${branchRep}*`
@@ -520,7 +520,7 @@ export function formatAppointmentScheduleWhatsAppMessage(params: {
   const locationLine =
     params.visitType === 'home_visit'
       ? `• *العنوان:* ${params.address || 'سيتم التأكيد عند التواصل'}`
-      : `• *المكان:* ${params.branchName || 'الفرع الرئيسي - ميدان المساحة شارع الملك فيصل'}`;
+      : `• *المكان:* ${params.branchName || 'الفرع الرئيسي - ميدان المساحة شارع الملك فيصل - الجيزة'}`;
 
   return `🏥 *${labTitle}*
 أهلاً بحضرتك أ/ *${params.patientName.trim()}*

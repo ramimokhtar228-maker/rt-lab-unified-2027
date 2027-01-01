@@ -444,7 +444,7 @@ export function runGlobalDataUpgrade(): { upgradedReportsCount: number; success:
       hotline: INITIAL_LAB_INFO.hotline,
       emergencyPhone: INITIAL_LAB_INFO.phone,
       phone: INITIAL_LAB_INFO.phone,
-      branchesSummary: 'الفرع الرئيسي - ميدان المساحة شارع الملك فيصل',
+      branchesSummary: 'الفرع الرئيسي - ميدان المساحة شارع الملك فيصل - الجيزة',
       mainAddress: INITIAL_LAB_INFO.mainAddress,
       cairoAddress: INITIAL_LAB_INFO.mainAddress,
       gizaAddress: 'شارع القصر العيني أمام مستشفى قصر العيني الفرنساوي - القاهرة',

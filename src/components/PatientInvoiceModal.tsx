@@ -469,7 +469,7 @@ export const PatientInvoiceModal: React.FC<PatientInvoiceModalProps> = ({
     referringDoctor: p.referringDoctorName || 'طلب فحص ذاتي (Self-Request)',
     sampleDateFormatted,
     reportingDateFormatted,
-    branchName: p.branchName || linkedInvoice?.branchName || linkedInvoice?.branch || 'الفرع الرئيسي - ميدان المساحة شارع الملك فيصل',
+    branchName: p.branchName || linkedInvoice?.branchName || linkedInvoice?.branch || 'الفرع الرئيسي - ميدان المساحة شارع الملك فيصل - الجيزة',
     representativeLabel: isHomeVisitFlag ? 'مندوب الزيارة المنزلية' : 'مندوب استقبال الفرع',
     representativeName: repName,
     items,
@@ -901,7 +901,7 @@ export const PatientInvoiceModal: React.FC<PatientInvoiceModalProps> = ({
                   </div>
                   <div>
                     <span className="text-slate-500">الفرع: </span>
-                    <strong>{p.branchName || linkedInvoice?.branchName || 'الفرع الرئيسي - ميدان المساحة شارع الملك فيصل'}</strong>
+                    <strong>{p.branchName || linkedInvoice?.branchName || 'الفرع الرئيسي - ميدان المساحة شارع الملك فيصل - الجيزة'}</strong>
                   </div>
                   {repName && (
                     <div className="sm:col-span-2 pt-1 border-t border-slate-200/70">
@@ -1310,7 +1310,7 @@ export const PatientInvoiceModal: React.FC<PatientInvoiceModalProps> = ({
                 <div>
                   <div className="text-[11px] font-bold text-slate-500">مسؤول الاستقبال والخزينة</div>
                   <div className="text-xs text-slate-900 py-1 font-bold">{linkedInvoice?.cashierName || 'الاستقبال والخزينة'}</div>
-                  <div className="text-[10px] text-slate-400">{p.branchName || 'الفرع الرئيسي - ميدان المساحة شارع الملك فيصل'}</div>
+                  <div className="text-[10px] text-slate-400">{p.branchName || 'الفرع الرئيسي - ميدان المساحة شارع الملك فيصل - الجيزة'}</div>
                 </div>
 
                 <div>

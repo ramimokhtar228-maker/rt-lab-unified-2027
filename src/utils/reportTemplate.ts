@@ -2213,9 +2213,8 @@ function pageHtml(report: LabReport, profile: TestProfile, idx: number, total: n
   const general = idx === total - 1 ? latin(report.generalComment) : '';
   const bf = profile.bloodFilmFindings;
 
-  // Attached medical atlas / infographic
-  const illustration = profile.attachedIllustration || 
-    (profile.selectedIllustrationId ? DISEASE_ILLUSTRATIONS.find(d => d.id === profile.selectedIllustrationId) : undefined);
+  // Attached medical atlas / infographic removed per lab policy
+  const illustration = undefined as any;
 
   // Recommended follow-up tests
   const recommendedTests = (profile.recommendedTests || []).filter(t => Boolean(t && t.trim()));

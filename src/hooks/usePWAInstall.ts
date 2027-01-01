@@ -55,13 +55,25 @@ export function usePWAInstall() {
       window.__rtDeferredInstallPrompt = null;
     };
 
-    const mq = window.matchMedia('(display-mode: standalone)');
-    mq.addEventListener?.('change', checkStandalone);
+    const mq = window.matchMedia ? window.matchMedia('(display-mode: standalone)') : null;
+    if (mq) {
+      if (typeof mq.addEventListener === 'function') {
+        mq.addEventListener('change', checkStandalone);
+      } else if (typeof (mq as any).addListener === 'function') {
+        (mq as any).addListener(checkStandalone);
+      }
+    }
     window.addEventListener('beforeinstallprompt', handleBeforeInstallPrompt);
     window.addEventListener('appinstalled', handleAppInstalled);
 
     return () => {
-      mq.removeEventListener?.('change', checkStandalone);
+      if (mq) {
+        if (typeof mq.removeEventListener === 'function') {
+          mq.removeEventListener('change', checkStandalone);
+        } else if (typeof (mq as any).removeListener === 'function') {
+          (mq as any).removeListener(checkStandalone);
+        }
+      }
       window.removeEventListener('beforeinstallprompt', handleBeforeInstallPrompt);
       window.removeEventListener('appinstalled', handleAppInstalled);
     };
