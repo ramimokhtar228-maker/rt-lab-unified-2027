@@ -79,7 +79,6 @@
     --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue",
       "Noto Sans", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji",
       "Segoe UI Symbol", "Noto Color Emoji";
-    --font-serif: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
     --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
       "Courier New", monospace;
     --color-red-50: oklch(97.1% .013 17.38);
@@ -96,7 +95,6 @@
     --color-orange-50: oklch(98% .016 73.684);
     --color-orange-200: oklch(90.1% .076 70.697);
     --color-orange-300: oklch(83.7% .128 66.29);
-    --color-orange-600: oklch(64.6% .222 41.116);
     --color-orange-800: oklch(47% .157 37.304);
     --color-orange-900: oklch(40.8% .123 38.172);
     --color-amber-50: oklch(98.7% .022 95.277);
@@ -1155,6 +1153,10 @@
     max-height: calc(var(--spacing) * 48);
   }
 
+  .max-h-52 {
+    max-height: calc(var(--spacing) * 52);
+  }
+
   .max-h-56 {
     max-height: calc(var(--spacing) * 56);
   }
@@ -1537,6 +1539,13 @@
     --tw-scale-x: 105%;
     --tw-scale-y: 105%;
     --tw-scale-z: 105%;
+    scale: var(--tw-scale-x) var(--tw-scale-y);
+  }
+
+  .scale-110 {
+    --tw-scale-x: 110%;
+    --tw-scale-y: 110%;
+    --tw-scale-z: 110%;
     scale: var(--tw-scale-x) var(--tw-scale-y);
   }
 
@@ -3456,6 +3465,10 @@
     background-color: var(--color-emerald-700);
   }
 
+  .bg-emerald-800 {
+    background-color: var(--color-emerald-800);
+  }
+
   .bg-emerald-900 {
     background-color: var(--color-emerald-900);
   }
@@ -3622,6 +3635,10 @@
 
   .bg-purple-700 {
     background-color: var(--color-purple-700);
+  }
+
+  .bg-purple-800 {
+    background-color: var(--color-purple-800);
   }
 
   .bg-purple-950\/50 {
@@ -4466,16 +4483,6 @@
     }
   }
 
-  .bg-white\/70 {
-    background-color: #ffffffb3;
-  }
-
-  @supports (color: color-mix(in lab, red, red)) {
-    .bg-white\/70 {
-      background-color: color-mix(in oklab, var(--color-white) 70%, transparent);
-    }
-  }
-
   .bg-white\/80 {
     background-color: #fffc;
   }
@@ -4796,12 +4803,6 @@
 
   .via-indigo-950 {
     --tw-gradient-via: var(--color-indigo-950);
-    --tw-gradient-via-stops: var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-via) var(--tw-gradient-via-position), var(--tw-gradient-to) var(--tw-gradient-to-position);
-    --tw-gradient-stops: var(--tw-gradient-via-stops);
-  }
-
-  .via-orange-600 {
-    --tw-gradient-via: var(--color-orange-600);
     --tw-gradient-via-stops: var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-via) var(--tw-gradient-via-position), var(--tw-gradient-to) var(--tw-gradient-to-position);
     --tw-gradient-stops: var(--tw-gradient-via-stops);
   }
@@ -5471,10 +5472,6 @@
 
   .font-sans {
     font-family: var(--font-sans);
-  }
-
-  .font-serif {
-    font-family: var(--font-serif);
   }
 
   .text-2xl {
@@ -6536,6 +6533,11 @@
     --tw-ring-color: var(--color-white);
   }
 
+  .ring-offset-2 {
+    --tw-ring-offset-width: 2px;
+    --tw-ring-offset-shadow: var(--tw-ring-inset, ) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);
+  }
+
   .blur-2xl {
     --tw-blur: blur(var(--blur-2xl));
     filter: var(--tw-blur, ) var(--tw-brightness, ) var(--tw-contrast, ) var(--tw-grayscale, ) var(--tw-hue-rotate, ) var(--tw-invert, ) var(--tw-saturate, ) var(--tw-sepia, ) var(--tw-drop-shadow, );
@@ -6804,6 +6806,10 @@
       border-color: var(--color-purple-300);
     }
 
+    .hover\:border-red-300:hover {
+      border-color: var(--color-red-300);
+    }
+
     .hover\:border-red-400:hover {
       border-color: var(--color-red-400);
     }
@@ -7066,6 +7072,10 @@
 
     .hover\:bg-red-100:hover {
       background-color: var(--color-red-100);
+    }
+
+    .hover\:bg-red-700:hover {
+      background-color: var(--color-red-700);
     }
 
     .hover\:bg-red-800:hover {

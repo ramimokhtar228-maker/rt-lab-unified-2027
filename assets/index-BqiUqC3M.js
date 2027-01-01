@@ -779,7 +779,7 @@ var require_react_dom_production = /* @__PURE__ */ __commonJSMin(((exports) => {
 					fetchPriority: "string" === typeof options.fetchPriority ? options.fetchPriority : void 0
 				});
 			}
-		} else options ?? Internals.d.M(href);
+		} else null == options && Internals.d.M(href);
 	};
 	exports.preload = function(href, options) {
 		if ("string" === typeof href && "object" === typeof options && null !== options && "string" === typeof options.as) {
@@ -1737,7 +1737,7 @@ var require_react_dom_client_production = /* @__PURE__ */ __commonJSMin(((export
 				}
 				defaultValue = children;
 			}
-			defaultValue ??= "";
+			null == defaultValue && (defaultValue = "");
 			value = defaultValue;
 		}
 		defaultValue = getToStringValue(value);
@@ -3789,10 +3789,10 @@ var require_react_dom_client_production = /* @__PURE__ */ __commonJSMin(((export
 				index: 0
 			})));
 		}
-		memoCache ??= {
+		null == memoCache && (memoCache = {
 			data: [],
 			index: 0
-		};
+		});
 		null === updateQueue && (updateQueue = createFunctionComponentUpdateQueue(), currentlyRenderingFiber.updateQueue = updateQueue);
 		updateQueue.memoCache = memoCache;
 		updateQueue = memoCache.data[memoCache.index];
@@ -9929,7 +9929,7 @@ var require_react_dom_client_production = /* @__PURE__ */ __commonJSMin(((export
 		return !1;
 	}
 	function addFragmentHandleToInstance(instance, fragmentInstance) {
-		instance.reactFragments ??= /* @__PURE__ */ new Set();
+		null == instance.reactFragments && (instance.reactFragments = /* @__PURE__ */ new Set());
 		instance.reactFragments.add(fragmentInstance);
 	}
 	function commitNewChildToFragmentInstance(childInstance, fragmentInstance) {
@@ -10477,14 +10477,14 @@ var require_react_dom_client_production = /* @__PURE__ */ __commonJSMin(((export
 		prior ? prior.parentNode.insertBefore(instance, prior.nextSibling) : (precedence = 9 === root.nodeType ? root.head : root, precedence.insertBefore(instance, precedence.firstChild));
 	}
 	function adoptPreloadPropsForStylesheet(stylesheetProps, preloadProps) {
-		stylesheetProps.crossOrigin ??= preloadProps.crossOrigin;
-		stylesheetProps.referrerPolicy ??= preloadProps.referrerPolicy;
-		stylesheetProps.title ??= preloadProps.title;
+		null == stylesheetProps.crossOrigin && (stylesheetProps.crossOrigin = preloadProps.crossOrigin);
+		null == stylesheetProps.referrerPolicy && (stylesheetProps.referrerPolicy = preloadProps.referrerPolicy);
+		null == stylesheetProps.title && (stylesheetProps.title = preloadProps.title);
 	}
 	function adoptPreloadPropsForScript(scriptProps, preloadProps) {
-		scriptProps.crossOrigin ??= preloadProps.crossOrigin;
-		scriptProps.referrerPolicy ??= preloadProps.referrerPolicy;
-		scriptProps.integrity ??= preloadProps.integrity;
+		null == scriptProps.crossOrigin && (scriptProps.crossOrigin = preloadProps.crossOrigin);
+		null == scriptProps.referrerPolicy && (scriptProps.referrerPolicy = preloadProps.referrerPolicy);
+		null == scriptProps.integrity && (scriptProps.integrity = preloadProps.integrity);
 	}
 	var tagCaches = null;
 	function getHydratableHoistableCache(type, keyAttribute, ownerDocument) {
@@ -11222,7 +11222,7 @@ var __vitePreload = function preload(baseModule, deps, importerUrl) {
 	if (deps && deps.length > 0) {
 		let preloadedHrefs;
 		const cspNonceMeta = document.querySelector("meta[property=csp-nonce]");
-		const cspNonce = cspNonceMeta?.nonce || cspNonceMeta?.getAttribute("nonce");
+		const cspNonce = (cspNonceMeta === null || cspNonceMeta === void 0 ? void 0 : cspNonceMeta.nonce) || (cspNonceMeta === null || cspNonceMeta === void 0 ? void 0 : cspNonceMeta.getAttribute("nonce"));
 		function allSettled(promises) {
 			return Promise.all(promises.map((p) => Promise.resolve(p).then((value) => ({
 				status: "fulfilled",
@@ -11267,7 +11267,7 @@ var __vitePreload = function preload(baseModule, deps, importerUrl) {
 				link.href = dep.href;
 				if (cspNonce) link.setAttribute("nonce", cspNonce);
 				if (failedCssLink) delete failedCssLinks[dep.href];
-				if (failedCssLink?.isConnected) failedCssLink.replaceWith(link);
+				if (failedCssLink === null || failedCssLink === void 0 ? void 0 : failedCssLink.isConnected) failedCssLink.replaceWith(link);
 				else document.head.appendChild(link);
 				if (isCss) return new Promise((res, rej) => {
 					const handleSettle = (e) => {
@@ -11316,7 +11316,7 @@ function registerSW(options = {}) {
 					type: "classic"
 				});
 			}).catch((e) => {
-				onRegisterError?.(e);
+				onRegisterError === null || onRegisterError === void 0 || onRegisterError(e);
 			});
 			if (!wb) return;
 			wb.addEventListener("activated", (event) => {
@@ -11326,13 +11326,13 @@ function registerSW(options = {}) {
 				}
 			});
 			wb.addEventListener("installed", (event) => {
-				if (!event.isUpdate) onOfflineReady?.();
+				if (!event.isUpdate) onOfflineReady === null || onOfflineReady === void 0 || onOfflineReady();
 			});
 			wb.register({ immediate }).then((r) => {
 				if (onRegisteredSW) onRegisteredSW("./sw.js", r);
-				else onRegistered?.(r);
+				else onRegistered === null || onRegistered === void 0 || onRegistered(r);
 			}).catch((e) => {
-				onRegisterError?.(e);
+				onRegisterError === null || onRegisterError === void 0 || onRegisterError(e);
 			});
 		}
 	}
@@ -11515,7 +11515,7 @@ var rt_database_sync_default = {
 		"hotline": "01100874444",
 		"phone": "01013242777",
 		"whatsapp": "01100046841",
-		"mainAddress": "ميدان المساحة شارع الملك فيصل",
+		"mainAddress": "ميدان المساحة شارع الملك فيصل - الجيزة",
 		"instapay": "01100874444 @instapay",
 		"vodafoneCash": "01124485444"
 	},
@@ -18398,10 +18398,10 @@ var rt_database_sync_default = {
 	facilities: [
 		{
 			"id": "branch-behteem",
-			"nameAr": "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل",
-			"nameEn": "Main Branch - El-Mesaha Square, King Faisal St.",
+			"nameAr": "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل - الجيزة",
+			"nameEn": "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل - الجيزة",
 			"branchCode": "MAIN-01",
-			"address": "ميدان المساحة شارع الملك فيصل",
+			"address": "ميدان المساحة شارع الملك فيصل - الجيزة",
 			"city": "الجيزة - شارع الملك فيصل",
 			"phones": ["01100874444", "01013242777"],
 			"whatsapp": "01100046841",
@@ -18464,14 +18464,18 @@ var rt_database_sync_default = {
 var RT_LOGO_LIGHT_SRC = "./assets/aistudio/image_12298761.png";
 var RT_LOGO_DARK_SRC = "./assets/aistudio/image_7ebc8c58.png";
 /** Canonical, locked Main Branch identity across the entire RT Lab 2027 system */
-var OFFICIAL_MAIN_ADDRESS_AR = "ميدان المساحة شارع الملك فيصل";
-var OFFICIAL_MAIN_BRANCH_NAME_AR = "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل";
-var OFFICIAL_MAIN_BRANCH_NAME_EN = "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل";
+var OFFICIAL_MAIN_ADDRESS_AR = "ميدان المساحة شارع الملك فيصل - الجيزة";
+var OFFICIAL_MAIN_BRANCH_NAME_AR = "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل - الجيزة";
+var OFFICIAL_MAIN_BRANCH_NAME_EN = "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل - الجيزة";
 var OFFICIAL_MAIN_CITY_AR = "الجيزة - شارع الملك فيصل";
 var LEGACY_ADDRESS_REGEX = /بهتيم|العزبى|العزبي|برج صيدلي|behteem|el-ezaby|ezaby|shubra el-kheima|شبرا الخيمه|شبرا الخيمة/i;
+var MISSING_GIZA_MAIN_REGEX = /ميدان المساح[ةه].*فيصل/i;
 function isLegacyMainAddress(addr) {
 	if (!addr || !String(addr).trim()) return true;
-	return LEGACY_ADDRESS_REGEX.test(String(addr));
+	const str = String(addr).trim();
+	if (LEGACY_ADDRESS_REGEX.test(str)) return true;
+	if (MISSING_GIZA_MAIN_REGEX.test(str) && !str.includes("الجيزة")) return true;
+	return false;
 }
 function resolveLockedMainAddress(addr) {
 	if (isLegacyMainAddress(addr)) return OFFICIAL_MAIN_ADDRESS_AR;
@@ -18504,7 +18508,7 @@ function getStoredCustomLogoUrl() {
 		const raw = window.localStorage.getItem("rt_lab_2027_lab_info_v3");
 		if (!raw) return "";
 		const parsed = JSON.parse(raw);
-		return typeof parsed?.logoDataUrl === "string" ? parsed.logoDataUrl.trim() : "";
+		return typeof (parsed === null || parsed === void 0 ? void 0 : parsed.logoDataUrl) === "string" ? parsed.logoDataUrl.trim() : "";
 	} catch {
 		return "";
 	}
@@ -18573,10 +18577,10 @@ function targetKey(owner, repo, branch) {
 	return `${owner}/${repo}/${branch}`;
 }
 async function cloudVersionChanged(cfg) {
-	const token = cfg?.token;
-	const owner = cfg?.owner || cfg?.repoOwner || "ramimokhtar228-maker";
-	const repo = cfg?.repo || cfg?.repoName || "rt-lab-unified-2027";
-	const branch = cfg?.branch || "main";
+	const token = cfg === null || cfg === void 0 ? void 0 : cfg.token;
+	const owner = (cfg === null || cfg === void 0 ? void 0 : cfg.owner) || (cfg === null || cfg === void 0 ? void 0 : cfg.repoOwner) || "ramimokhtar228-maker";
+	const repo = (cfg === null || cfg === void 0 ? void 0 : cfg.repo) || (cfg === null || cfg === void 0 ? void 0 : cfg.repoName) || "rt-lab-unified-2027";
+	const branch = (cfg === null || cfg === void 0 ? void 0 : cfg.branch) || "main";
 	if (!token || !owner || !repo) return true;
 	if (rateLimitRemaining < 15) return false;
 	const key = targetKey(owner, repo, branch);
@@ -18711,7 +18715,7 @@ function connect() {
 	};
 	socket.onerror = () => {
 		try {
-			socket?.close();
+			socket === null || socket === void 0 || socket.close();
 		} catch {}
 	};
 }
@@ -18814,8 +18818,9 @@ function clearDeletedCollection(collection) {
 }
 /** طابع زمني لكل سجل لمعرفة الأحدث عند التعارض بين الأجهزة */
 function recordStamp(record) {
+	var _ref, _ref2, _ref3, _ref4, _ref5, _ref6, _ref7, _record$updatedAt;
 	if (!record || typeof record !== "object") return 0;
-	const raw = record.updatedAt ?? record.updated_date ?? record.lastModified ?? record.modifiedAt ?? record.timestamp ?? record.createdAt ?? record.created_date ?? record.date ?? "";
+	const raw = (_ref = (_ref2 = (_ref3 = (_ref4 = (_ref5 = (_ref6 = (_ref7 = (_record$updatedAt = record.updatedAt) !== null && _record$updatedAt !== void 0 ? _record$updatedAt : record.updated_date) !== null && _ref7 !== void 0 ? _ref7 : record.lastModified) !== null && _ref6 !== void 0 ? _ref6 : record.modifiedAt) !== null && _ref5 !== void 0 ? _ref5 : record.timestamp) !== null && _ref4 !== void 0 ? _ref4 : record.createdAt) !== null && _ref3 !== void 0 ? _ref3 : record.created_date) !== null && _ref2 !== void 0 ? _ref2 : record.date) !== null && _ref !== void 0 ? _ref : "";
 	if (typeof raw === "number") return raw;
 	const parsed = Date.parse(String(raw));
 	return Number.isFinite(parsed) ? parsed : 0;
@@ -18831,25 +18836,25 @@ function fillGaps(winner, other) {
 /** دمج مجموعة كاملة: الأحدث يفوز، الحقول الناقصة تُكمّل، والمحذوف لا يعود */
 /** Keeps already entered results when two copies of the same report are merged. */
 function mergeReportProfiles(winner, other) {
-	const winnerProfiles = Array.isArray(winner?.profiles) ? winner.profiles : [];
-	const otherProfiles = Array.isArray(other?.profiles) ? other.profiles : [];
+	const winnerProfiles = Array.isArray(winner === null || winner === void 0 ? void 0 : winner.profiles) ? winner.profiles : [];
+	const otherProfiles = Array.isArray(other === null || other === void 0 ? void 0 : other.profiles) ? other.profiles : [];
 	if (winnerProfiles.length === 0) return otherProfiles;
 	if (otherProfiles.length === 0) return winnerProfiles;
 	const used = /* @__PURE__ */ new Set();
 	const hasValue = (value) => value !== void 0 && value !== null && String(value).trim() !== "";
 	const mergedProfiles = winnerProfiles.map((prof) => {
-		const twinIdx = otherProfiles.findIndex((p, i) => !used.has(i) && (p?.id && prof?.id && p.id === prof.id || p?.profileCode && prof?.profileCode && p.profileCode === prof.profileCode || p?.titleEn && prof?.titleEn && p.titleEn === prof.titleEn || p?.titleAr && prof?.titleAr && p.titleAr === prof.titleAr));
+		const twinIdx = otherProfiles.findIndex((p, i) => !used.has(i) && ((p === null || p === void 0 ? void 0 : p.id) && (prof === null || prof === void 0 ? void 0 : prof.id) && p.id === prof.id || (p === null || p === void 0 ? void 0 : p.profileCode) && (prof === null || prof === void 0 ? void 0 : prof.profileCode) && p.profileCode === prof.profileCode || (p === null || p === void 0 ? void 0 : p.titleEn) && (prof === null || prof === void 0 ? void 0 : prof.titleEn) && p.titleEn === prof.titleEn || (p === null || p === void 0 ? void 0 : p.titleAr) && (prof === null || prof === void 0 ? void 0 : prof.titleAr) && p.titleAr === prof.titleAr));
 		if (twinIdx < 0) return prof;
 		used.add(twinIdx);
 		const twin = otherProfiles[twinIdx];
-		const twinParams = Array.isArray(twin?.parameters) ? twin.parameters : [];
-		const parameters = (Array.isArray(prof?.parameters) ? prof.parameters : []).map((param) => {
-			if (hasValue(param?.result)) return param;
-			const twinParam = twinParams.find((p) => p?.id && param?.id && p.id === param.id || p?.name && param?.name && p.name === param.name);
+		const twinParams = Array.isArray(twin === null || twin === void 0 ? void 0 : twin.parameters) ? twin.parameters : [];
+		const parameters = (Array.isArray(prof === null || prof === void 0 ? void 0 : prof.parameters) ? prof.parameters : []).map((param) => {
+			if (hasValue(param === null || param === void 0 ? void 0 : param.result)) return param;
+			const twinParam = twinParams.find((p) => (p === null || p === void 0 ? void 0 : p.id) && (param === null || param === void 0 ? void 0 : param.id) && p.id === param.id || (p === null || p === void 0 ? void 0 : p.name) && (param === null || param === void 0 ? void 0 : param.name) && p.name === param.name);
 			if (twinParam && hasValue(twinParam.result)) return {
 				...param,
 				result: twinParam.result,
-				flag: twinParam.flag || param?.flag
+				flag: twinParam.flag || (param === null || param === void 0 ? void 0 : param.flag)
 			};
 			return param;
 		});
@@ -18970,8 +18975,8 @@ function mergeStaffSignatureOptionsSafe(localOpts, cloudOpts, cloudNewer) {
 	];
 	const out = { ...cloudNewer ? cloudOpts : localOpts };
 	roleKeys.forEach((rk) => {
-		const primary = Array.isArray(cloudNewer ? cloudOpts?.[rk] : localOpts?.[rk]) ? cloudNewer ? cloudOpts[rk] : localOpts[rk] : [];
-		const secondary = Array.isArray(cloudNewer ? localOpts?.[rk] : cloudOpts?.[rk]) ? cloudNewer ? localOpts[rk] : cloudOpts[rk] : [];
+		const primary = Array.isArray(cloudNewer ? cloudOpts === null || cloudOpts === void 0 ? void 0 : cloudOpts[rk] : localOpts === null || localOpts === void 0 ? void 0 : localOpts[rk]) ? cloudNewer ? cloudOpts[rk] : localOpts[rk] : [];
+		const secondary = Array.isArray(cloudNewer ? localOpts === null || localOpts === void 0 ? void 0 : localOpts[rk] : cloudOpts === null || cloudOpts === void 0 ? void 0 : cloudOpts[rk]) ? cloudNewer ? localOpts[rk] : cloudOpts[rk] : [];
 		const seen = /* @__PURE__ */ new Set();
 		const combined = [];
 		[...primary, ...secondary].forEach((item) => {
@@ -18991,11 +18996,11 @@ function mergeSettingsObject(key, local, cloud, cloudStamps = {}) {
 	if (!cloud || typeof cloud !== "object") return local;
 	if (!local || typeof local !== "object") return cloud;
 	const localStamp = Date.parse(String(getSettingsStamps()[key] || "")) || 0;
-	const cloudStamp = Date.parse(String(cloudStamps?.[key] || "")) || 0;
+	const cloudStamp = Date.parse(String((cloudStamps === null || cloudStamps === void 0 ? void 0 : cloudStamps[key]) || "")) || 0;
 	if (key === "staffSignatureOptions") {
 		const cloudNewer = cloudStamp > localStamp;
 		const merged = mergeStaffSignatureOptionsSafe(local, cloud, cloudNewer);
-		if (cloudNewer && cloudStamps?.[key]) {
+		if (cloudNewer && (cloudStamps === null || cloudStamps === void 0 ? void 0 : cloudStamps[key])) {
 			const stamps = getSettingsStamps();
 			stamps[key] = cloudStamps[key];
 			writeJSON(STAMPS_KEY, stamps);
@@ -19015,7 +19020,7 @@ function mergeSettingsObject(key, local, cloud, cloudStamps = {}) {
 	}
 	if (cloudStamp > localStamp) {
 		const stamps = getSettingsStamps();
-		if (cloudStamps?.[key]) {
+		if (cloudStamps === null || cloudStamps === void 0 ? void 0 : cloudStamps[key]) {
 			stamps[key] = cloudStamps[key];
 			writeJSON(STAMPS_KEY, stamps);
 		} else stampSetting(key);
@@ -19164,9 +19169,10 @@ function normalizeInvoiceRef(ref) {
 }
 /** حساب المستوى المستحق تلقائياً حسب رصيد النقاط الإجمالي */
 function computeLoyaltyTier(points, config) {
-	if (points >= (config?.tiers?.VIP?.minPoints ?? 3e3)) return "VIP";
-	if (points >= (config?.tiers?.Platinum?.minPoints ?? 1500)) return "Platinum";
-	if (points >= (config?.tiers?.Gold?.minPoints ?? 500)) return "Gold";
+	var _config$tiers$VIP$min, _config$tiers, _config$tiers$Platinu, _config$tiers2, _config$tiers$Gold$mi, _config$tiers3;
+	if (points >= ((_config$tiers$VIP$min = config === null || config === void 0 || (_config$tiers = config.tiers) === null || _config$tiers === void 0 || (_config$tiers = _config$tiers.VIP) === null || _config$tiers === void 0 ? void 0 : _config$tiers.minPoints) !== null && _config$tiers$VIP$min !== void 0 ? _config$tiers$VIP$min : 3e3)) return "VIP";
+	if (points >= ((_config$tiers$Platinu = config === null || config === void 0 || (_config$tiers2 = config.tiers) === null || _config$tiers2 === void 0 || (_config$tiers2 = _config$tiers2.Platinum) === null || _config$tiers2 === void 0 ? void 0 : _config$tiers2.minPoints) !== null && _config$tiers$Platinu !== void 0 ? _config$tiers$Platinu : 1500)) return "Platinum";
+	if (points >= ((_config$tiers$Gold$mi = config === null || config === void 0 || (_config$tiers3 = config.tiers) === null || _config$tiers3 === void 0 || (_config$tiers3 = _config$tiers3.Gold) === null || _config$tiers3 === void 0 ? void 0 : _config$tiers3.minPoints) !== null && _config$tiers$Gold$mi !== void 0 ? _config$tiers$Gold$mi : 500)) return "Gold";
 	return "Silver";
 }
 /** حسم فئة الكارت الفعلية مع احترام التعديل اليدوي لبيانات الكارت */
@@ -19178,7 +19184,7 @@ function resolveProfileTier(profile, config) {
 /** القيمة النقدية للرصيد الحالي (قيمة دقيقة والقيمة القابلة للاستبدال بوحدات 100 نقطة) */
 function pointsCashValue(points, config) {
 	const pts = Math.max(0, Number(points) || 0);
-	const egpPer100 = Math.max(0, Number(config?.egpPer100Points) || 10);
+	const egpPer100 = Math.max(0, Number(config === null || config === void 0 ? void 0 : config.egpPer100Points) || 10);
 	const egpPerPoint = egpPer100 / 100;
 	return {
 		exactEGP: Math.round(pts * egpPerPoint * 100) / 100,
@@ -19189,8 +19195,8 @@ function pointsCashValue(points, config) {
 }
 /** ملخص نصي واضح لقواعد احتساب واستبدال النقاط يظهر على الكارت والفاتورة والواتساب */
 function redemptionSummaryText(config) {
-	const ptsPerEgp = Number(config?.pointsPerEGP) || 1;
-	const egpPer100 = Number(config?.egpPer100Points) || 10;
+	const ptsPerEgp = Number(config === null || config === void 0 ? void 0 : config.pointsPerEGP) || 1;
+	const egpPer100 = Number(config === null || config === void 0 ? void 0 : config.egpPer100Points) || 10;
 	const earnLabel = ptsPerEgp >= 1 ? `كل 1 ج.م تحاليل = ${ptsPerEgp} نقطة` : `كل ${Math.round(1 / ptsPerEgp)} ج.م تحاليل = 1 نقطة`;
 	return `نظام الاستبدال: كل 100 نقطة = ${egpPer100} ج.م خصم (النقطة = ${(egpPer100 / 100).toFixed(2)} ج.م) · ${earnLabel}`;
 }
@@ -19198,10 +19204,10 @@ function redemptionSummaryText(config) {
 * حساب المبلغ المدفوع للتحاليل فقط واستبعاد رسوم الزيارة أو السحب المنزلي
 */
 function calculateTestsOnlyPaidAmount(invoice, config) {
-	const paid = Math.max(0, Number(invoice?.paidAmount) || 0);
+	const paid = Math.max(0, Number(invoice === null || invoice === void 0 ? void 0 : invoice.paidAmount) || 0);
 	if (paid <= 0) return 0;
-	if (!(config?.excludeVisitFee !== false)) return paid;
-	const fee = Math.max(0, Number(invoice?.visitFee) || 0);
+	if (!((config === null || config === void 0 ? void 0 : config.excludeVisitFee) !== false)) return paid;
+	const fee = Math.max(0, Number(invoice === null || invoice === void 0 ? void 0 : invoice.visitFee) || 0);
 	if (fee <= 0) return paid;
 	const net = Number(invoice.netAmount !== void 0 ? invoice.netAmount : (invoice.subtotal || 0) - (invoice.discount || 0));
 	const testsNet = Math.max(0, net - fee);
@@ -19210,13 +19216,14 @@ function calculateTestsOnlyPaidAmount(invoice, config) {
 /** النقاط المكتسبة من مبلغ مدفوع للتحاليل */
 function pointsForAmount(amount, config) {
 	if (!amount || amount <= 0) return 0;
-	if (config?.minBookingAmountForPoints && amount < config.minBookingAmountForPoints) return 0;
-	const rate = Number(config?.pointsPerEGP) || 0;
+	if ((config === null || config === void 0 ? void 0 : config.minBookingAmountForPoints) && amount < config.minBookingAmountForPoints) return 0;
+	const rate = Number(config === null || config === void 0 ? void 0 : config.pointsPerEGP) || 0;
 	return Math.floor(amount * rate);
 }
 /** نسبة الخصم الممنوحة للمستوى الحالي */
 function tierDiscountRate(tier, config) {
-	return config?.tiers?.[tier || "Silver"]?.discountRate || 0;
+	var _config$tiers4;
+	return (config === null || config === void 0 || (_config$tiers4 = config.tiers) === null || _config$tiers4 === void 0 || (_config$tiers4 = _config$tiers4[tier || "Silver"]) === null || _config$tiers4 === void 0 ? void 0 : _config$tiers4.discountRate) || 0;
 }
 /** التحقق هل مُنحت نقاط هذه الفاتورة بالفعل للمريض لمنع التكرار (INV- أو RT-) */
 function hasEarnedForInvoice(profile, invoiceNumber) {
@@ -19247,7 +19254,7 @@ function syncCardNumberTier(cardNumber, newTier, fallbackBarcode) {
 function createAutoLoyaltyProfile(params) {
 	const { patientName, phone, barcode, testsPaidAmount, invoiceNumber, config, chronicConditions, bloodGroup, emergencyContact } = params;
 	const earnedPoints = pointsForAmount(testsPaidAmount, config);
-	const welcomeBonus = Number(config?.welcomeBonusPoints) || 0;
+	const welcomeBonus = Number(config === null || config === void 0 ? void 0 : config.welcomeBonusPoints) || 0;
 	const initialTotalPoints = earnedPoints + welcomeBonus;
 	const tier = computeLoyaltyTier(initialTotalPoints, config);
 	const safeBarcode = String(barcode || "").trim() || `RT-${Math.floor(1e4 + Math.random() * 9e4)}`;
@@ -19289,7 +19296,8 @@ function createAutoLoyaltyProfile(params) {
 }
 /** الترقية القادمة ونسبة التقدم داخل المستوى الحالي */
 function nextTierProgress(profile, config) {
-	const points = profile?.totalPoints || 0;
+	var _config$tiers$tier$mi, _config$tiers5, _config$tiers$nextTie, _config$tiers6;
+	const points = (profile === null || profile === void 0 ? void 0 : profile.totalPoints) || 0;
 	const tier = resolveProfileTier(profile, config);
 	const nextTier = LOYALTY_TIER_ORDER[LOYALTY_TIER_ORDER.indexOf(tier) + 1];
 	if (!nextTier) return {
@@ -19298,8 +19306,8 @@ function nextTierProgress(profile, config) {
 		pointsNeeded: 0,
 		progressPct: 100
 	};
-	const currentMin = config?.tiers?.[tier]?.minPoints ?? 0;
-	const nextMin = config?.tiers?.[nextTier]?.minPoints ?? 1e3;
+	const currentMin = (_config$tiers$tier$mi = config === null || config === void 0 || (_config$tiers5 = config.tiers) === null || _config$tiers5 === void 0 || (_config$tiers5 = _config$tiers5[tier]) === null || _config$tiers5 === void 0 ? void 0 : _config$tiers5.minPoints) !== null && _config$tiers$tier$mi !== void 0 ? _config$tiers$tier$mi : 0;
+	const nextMin = (_config$tiers$nextTie = config === null || config === void 0 || (_config$tiers6 = config.tiers) === null || _config$tiers6 === void 0 || (_config$tiers6 = _config$tiers6[nextTier]) === null || _config$tiers6 === void 0 ? void 0 : _config$tiers6.minPoints) !== null && _config$tiers$nextTie !== void 0 ? _config$tiers$nextTie : 1e3;
 	const span = Math.max(1, nextMin - currentMin);
 	return {
 		tier,
@@ -22852,7 +22860,7 @@ var INITIAL_USERS = [
 		titleEn: "Chief Accountant & Treasury"
 	}
 ];
-var INITIAL_PROFIT_CONFIG = rt_database_sync_default?.profitConfig || {
+var INITIAL_PROFIT_CONFIG = (rt_database_sync_default === null || rt_database_sync_default === void 0 ? void 0 : rt_database_sync_default.profitConfig) || {
 	ceoPercentage: 45,
 	labPercentage: 45,
 	emergencyFundPercentage: 10,
@@ -22869,7 +22877,7 @@ var INITIAL_GITHUB_CONFIG = {
 	lastSyncAt: null,
 	status: "idle"
 };
-var DEFAULT_LOYALTY_CONFIG = rt_database_sync_default?.loyaltyConfig || {
+var DEFAULT_LOYALTY_CONFIG = (rt_database_sync_default === null || rt_database_sync_default === void 0 ? void 0 : rt_database_sync_default.loyaltyConfig) || {
 	pointsPerEGP: 1.1,
 	egpPer100Points: 30,
 	excludeVisitFee: true,
@@ -23060,7 +23068,7 @@ var INITIAL_EMPLOYEES = [
 		department: "الإدارة العليا والمختبر",
 		basicSalary: 0,
 		phone: "01100874444",
-		branch: "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل",
+		branch: "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل - الجيزة",
 		nationalId: "27501010100000",
 		shiftHours: 8,
 		hireDate: "2026-01-01",
@@ -23076,7 +23084,7 @@ var INITIAL_EMPLOYEES = [
 		department: "الكيمياء الطبية وأمراض الدم",
 		basicSalary: 12e3,
 		phone: "01013242777",
-		branch: "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل",
+		branch: "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل - الجيزة",
 		nationalId: "29405050100000",
 		shiftHours: 8,
 		hireDate: "2026-03-01",
@@ -23092,7 +23100,7 @@ var INITIAL_EMPLOYEES = [
 		department: "الاستقبال وخدمة المرضى",
 		basicSalary: 7500,
 		phone: "01100046841",
-		branch: "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل",
+		branch: "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل - الجيزة",
 		nationalId: "29608120100000",
 		shiftHours: 8,
 		hireDate: "2026-04-01",
@@ -23108,7 +23116,7 @@ var INITIAL_EMPLOYEES = [
 		department: "سحب العينات",
 		basicSalary: 8e3,
 		phone: "01124485444",
-		branch: "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل",
+		branch: "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل - الجيزة",
 		nationalId: "29301150100000",
 		shiftHours: 8,
 		hireDate: "2026-04-15",
@@ -23129,17 +23137,17 @@ var INITIAL_LAB_INFO$1 = {
 	hotline: "01100874444",
 	phone: "01013242777",
 	whatsapp: "01100046841",
-	mainAddress: "ميدان المساحة شارع الملك فيصل",
+	mainAddress: "ميدان المساحة شارع الملك فيصل - الجيزة",
 	instapay: "01100874444 @instapay",
 	vodafoneCash: "01124485444"
 };
 var INITIAL_FACILITIES = [
 	{
 		id: "branch-behteem",
-		nameAr: "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل",
-		nameEn: "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل",
+		nameAr: "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل - الجيزة",
+		nameEn: "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل - الجيزة",
 		branchCode: "MAIN-01",
-		address: "ميدان المساحة شارع الملك فيصل",
+		address: "ميدان المساحة شارع الملك فيصل - الجيزة",
 		city: "الجيزة - شارع الملك فيصل",
 		phones: ["01100874444", "01013242777"],
 		whatsapp: "01100046841",
@@ -23188,7 +23196,7 @@ var INITIAL_STAFF_MEMBERS = [
 		licenseNumber: "EGY-MED-48201",
 		phone: "01001234567",
 		branchId: "branch-behteem",
-		branchName: "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل",
+		branchName: "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل - الجيزة",
 		signatureLabel: "أ.د. رامي مختار - استشاري الباثولوجيا الإكلينيكية والكيميائية - كلية طب قصر العيني",
 		isActive: true,
 		nationalId: "28001010101234"
@@ -23203,7 +23211,7 @@ var INITIAL_STAFF_MEMBERS = [
 		licenseNumber: "EGY-MGT-11024",
 		phone: "01099887766",
 		branchId: "branch-behteem",
-		branchName: "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل",
+		branchName: "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل - الجيزة",
 		signatureLabel: "أ/ سارة الشربيني - إدارة الجودة والتشغيل",
 		isActive: true,
 		nationalId: "29005051203456"
@@ -23218,7 +23226,7 @@ var INITIAL_STAFF_MEMBERS = [
 		licenseNumber: "EGY-ACC-98421",
 		phone: "01122334455",
 		branchId: "branch-behteem",
-		branchName: "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل",
+		branchName: "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل - الجيزة",
 		signatureLabel: "أ/ أحمد الشناوي - رئيس الحسابات والمالية",
 		isActive: true,
 		nationalId: "28812041401234"
@@ -23233,7 +23241,7 @@ var INITIAL_STAFF_MEMBERS = [
 		licenseNumber: "EGY-ACC-77519",
 		phone: "01233445566",
 		branchId: "branch-behteem",
-		branchName: "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل",
+		branchName: "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل - الجيزة",
 		signatureLabel: "أ/ مروان عادل - محاسب الخزينة",
 		isActive: true,
 		nationalId: "29408101602345"
@@ -23248,7 +23256,7 @@ var INITIAL_STAFF_MEMBERS = [
 		licenseNumber: "EGY-REC-33201",
 		phone: "01055443322",
 		branchId: "branch-behteem",
-		branchName: "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل",
+		branchName: "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل - الجيزة",
 		signatureLabel: "أ/ هدى رضوان - خدمة العملاء والاستقبال",
 		isActive: true,
 		nationalId: "29603021804567"
@@ -23278,7 +23286,7 @@ var INITIAL_STAFF_MEMBERS = [
 		licenseNumber: "EGY-SCI-88402",
 		phone: "01066778899",
 		branchId: "branch-behteem",
-		branchName: "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل",
+		branchName: "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل - الجيزة",
 		signatureLabel: "د/ عمر فؤاد - أخصائي الكيمياء الإكلينيكية",
 		isActive: true,
 		nationalId: "29202021203456"
@@ -23293,7 +23301,7 @@ var INITIAL_STAFF_MEMBERS = [
 		licenseNumber: "EGY-SCI-91204",
 		phone: "01288990011",
 		branchId: "branch-behteem",
-		branchName: "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل",
+		branchName: "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل - الجيزة",
 		signatureLabel: "د/ آية الباز - أخصائية أمراض الدم والمناعة",
 		isActive: true,
 		nationalId: "29509091901234"
@@ -23323,7 +23331,7 @@ var INITIAL_STAFF_MEMBERS = [
 		licenseNumber: "EGY-NUR-77651",
 		phone: "01011223344",
 		branchId: "branch-behteem",
-		branchName: "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل",
+		branchName: "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل - الجيزة",
 		signatureLabel: "أ/ يوسف المنشاوي - تمريض سحب العينات",
 		isActive: true,
 		nationalId: "29906061607890"
@@ -23806,9 +23814,9 @@ var INITIAL_PACKAGES = [
 	}
 ];
 // src/data/staffAndFacilitiesData.ts
-var SEED_LAB_INFO = rt_database_sync_default?.labInfo;
-Array.isArray(rt_database_sync_default?.facilities) && rt_database_sync_default.facilities.length > 0 && rt_database_sync_default.facilities;
-Array.isArray(rt_database_sync_default?.staffMembers) && rt_database_sync_default.staffMembers.length > 0 && rt_database_sync_default.staffMembers;
+var SEED_LAB_INFO = rt_database_sync_default === null || rt_database_sync_default === void 0 ? void 0 : rt_database_sync_default.labInfo;
+Array.isArray(rt_database_sync_default === null || rt_database_sync_default === void 0 ? void 0 : rt_database_sync_default.facilities) && rt_database_sync_default.facilities.length > 0 && rt_database_sync_default.facilities;
+Array.isArray(rt_database_sync_default === null || rt_database_sync_default === void 0 ? void 0 : rt_database_sync_default.staffMembers) && rt_database_sync_default.staffMembers.length > 0 && rt_database_sync_default.staffMembers;
 var INITIAL_LAB_INFO = SEED_LAB_INFO || {
 	labNameAr: "معامل RT للتحاليل الطبية والتشخيصية",
 	labNameEn: "RT Diagnostic Laboratories",
@@ -23820,7 +23828,7 @@ var INITIAL_LAB_INFO = SEED_LAB_INFO || {
 	hotline: "01100874444",
 	phone: "01013242777",
 	whatsapp: "01100046841",
-	mainAddress: "ميدان المساحة شارع الملك فيصل",
+	mainAddress: "ميدان المساحة شارع الملك فيصل - الجيزة",
 	instapay: "01100874444 @instapay",
 	vodafoneCash: "01124485444"
 };
@@ -23955,7 +23963,7 @@ function extractOgttData(parameters = []) {
 			statusEn = "Provisional Diabetes Mellitus Curve (ADA Criteria)";
 			statusColor = "#dc2626";
 			badgeBg = "#fef2f2";
-			clinicalSummaryAr = `قيمة السكر بعد ساعتين (${twoHourVal ?? "—"} مغ/دل) أو الصائم (${fastingVal ?? "—"} مغ/دل) تجاوزت الحد التشخيصي لداء السكري (≥ 200 بعد ساعتين أو ≥ 126 صائم). يوصى بمراجعة الطبيب المعالج والفحص التراكمي HbA1c.`;
+			clinicalSummaryAr = `قيمة السكر بعد ساعتين (${twoHourVal !== null && twoHourVal !== void 0 ? twoHourVal : "—"} مغ/دل) أو الصائم (${fastingVal !== null && fastingVal !== void 0 ? fastingVal : "—"} مغ/دل) تجاوزت الحد التشخيصي لداء السكري (≥ 200 بعد ساعتين أو ≥ 126 صائم). يوصى بمراجعة الطبيب المعالج والفحص التراكمي HbA1c.`;
 			clinicalSummaryEn = `Glucose value at 2 hours (≥ 200 mg/dL) or fasting (≥ 126 mg/dL) meets criteria for provisional Diabetes Mellitus. Clinical correlation and HbA1c testing recommended.`;
 		} else if (twoHourVal !== null && twoHourVal >= 140 || fastingVal !== null && fastingVal >= 100) {
 			status = "impaired";
@@ -23963,7 +23971,7 @@ function extractOgttData(parameters = []) {
 			statusEn = "Impaired Glucose Tolerance (IGT / Pre-Diabetes)";
 			statusColor = "#d97706";
 			badgeBg = "#fffbeb";
-			clinicalSummaryAr = `قيمة السكر بعد ساعتين (${twoHourVal ?? "—"} مغ/دل) تقع في نطاق اضطراب تحمل الجلوكوز (140 - 199 مغ/دل) أو صائم (100 - 125 مغ/دل). تشير لمرحلة ما قبل السكري (Pre-Diabetes)، يوصى بنظام غذائي ومتابعة دورية.`;
+			clinicalSummaryAr = `قيمة السكر بعد ساعتين (${twoHourVal !== null && twoHourVal !== void 0 ? twoHourVal : "—"} مغ/دل) تقع في نطاق اضطراب تحمل الجلوكوز (140 - 199 مغ/دل) أو صائم (100 - 125 مغ/دل). تشير لمرحلة ما قبل السكري (Pre-Diabetes)، يوصى بنظام غذائي ومتابعة دورية.`;
 			clinicalSummaryEn = `2-Hour post-load glucose falls in the impaired range (140 - 199 mg/dL) indicating Impaired Glucose Tolerance (Pre-Diabetes). Lifestyle intervention and follow-up recommended.`;
 		} else if (twoHourVal !== null && twoHourVal < 140 && (fastingVal === null || fastingVal < 100)) {
 			status = "normal";
@@ -24483,11 +24491,12 @@ function parseParamText(params, matchers) {
 	return "";
 }
 function inferMethodType(profile) {
-	if (profile?.dfiMeta?.methodType) return profile.dfiMeta.methodType;
-	const code = (profile?.profileCode || "").toUpperCase();
+	var _profile$dfiMeta;
+	if (profile === null || profile === void 0 || (_profile$dfiMeta = profile.dfiMeta) === null || _profile$dfiMeta === void 0 ? void 0 : _profile$dfiMeta.methodType) return profile.dfiMeta.methodType;
+	const code = ((profile === null || profile === void 0 ? void 0 : profile.profileCode) || "").toUpperCase();
 	if (code.includes("AUTO") || code === "SDFI") return "automated";
 	if (code.includes("MANUAL")) return "manual";
-	const params = profile?.parameters || [];
+	const params = (profile === null || profile === void 0 ? void 0 : profile.parameters) || [];
 	const methodText = parseParamText(params, [
 		"method",
 		"assay platform",
@@ -24499,16 +24508,17 @@ function inferMethodType(profile) {
 	return "manual";
 }
 function inferReferenceLab(profile) {
-	if (profile?.dfiMeta?.referenceLab) return profile.dfiMeta.referenceLab;
-	const params = profile?.parameters || [];
+	var _profile$dfiMeta2;
+	if (profile === null || profile === void 0 || (_profile$dfiMeta2 = profile.dfiMeta) === null || _profile$dfiMeta2 === void 0 ? void 0 : _profile$dfiMeta2.referenceLab) return profile.dfiMeta.referenceLab;
+	const params = (profile === null || profile === void 0 ? void 0 : profile.parameters) || [];
 	const labText = [
 		parseParamText(params, [
 			"reference lab",
 			"protocol",
 			"benchmark"
 		]),
-		profile?.interpretation || "",
-		profile?.comment || "",
+		(profile === null || profile === void 0 ? void 0 : profile.interpretation) || "",
+		(profile === null || profile === void 0 ? void 0 : profile.comment) || "",
 		...params.map((p) => `${p.textReference || ""} ${p.method || ""}`)
 	].join(" ");
 	if (/mayo/i.test(labText)) return "mayoclinic";
@@ -24516,38 +24526,39 @@ function inferReferenceLab(profile) {
 	return "lifelabs";
 }
 function extractDfiData(profile) {
+	var _profile$dfiMeta3, _profile$dfiMeta4, _profile$dfiMeta5, _profile$dfiMeta6, _profile$dfiMeta7, _profile$dfiMeta8, _profile$dfiMeta9, _profile$dfiMeta10, _ref, _profile$dfiMeta$tota, _profile$dfiMeta11, _profile$dfiMeta$larg, _profile$dfiMeta12, _profile$dfiMeta$medi, _profile$dfiMeta13, _profile$dfiMeta$smal, _profile$dfiMeta14, _profile$dfiMeta$noHa, _profile$dfiMeta15, _profile$dfiMeta$degr, _profile$dfiMeta16, _profile$dfiMeta$mode, _profile$dfiMeta17, _profile$dfiMeta$high, _profile$dfiMeta18, _profile$dfiMeta$hdsP, _profile$dfiMeta19, _profile$dfiMeta$sdDf, _profile$dfiMeta20;
 	const params = profile.parameters || [];
 	const methodType = inferMethodType(profile);
 	const methodSpec = DFI_METHOD_PROTOCOLS[methodType];
 	const referenceLab = inferReferenceLab(profile);
 	const labSpec = DFI_REFERENCE_LABS[referenceLab];
-	const assayTechnique = profile.dfiMeta?.assayTechnique || parseParamText(params, ["method", "assay platform"]) || methodSpec.techniqueDefault;
-	const clinicalIndication = profile.dfiMeta?.clinicalIndication?.trim() || "To rule out sperm DNA fragmentation / Male infertility evaluation";
-	const sampleSuitability = profile.dfiMeta?.sampleSuitability || "Suitable";
-	const spermConcentration = profile.dfiMeta?.spermConcentration?.trim() || parseParamText(params, ["concentration"]) || "";
-	const spermViability = profile.dfiMeta?.spermViability?.trim() || parseParamText(params, ["viability"]) || "";
-	const totalMotility = profile.dfiMeta?.totalMotility?.trim() || parseParamText(params, ["motility"]) || "";
-	const customSlideImage = profile.dfiMeta?.customSlideImage;
-	const abstinenceDays = profile.dfiMeta?.abstinenceDays || parseParamText(params, ["abstinence"]) || "3 Days";
-	const totalAnalyzed = profile.dfiMeta?.totalSpermAnalyzed ?? parseParamNum(params, [
+	const assayTechnique = ((_profile$dfiMeta3 = profile.dfiMeta) === null || _profile$dfiMeta3 === void 0 ? void 0 : _profile$dfiMeta3.assayTechnique) || parseParamText(params, ["method", "assay platform"]) || methodSpec.techniqueDefault;
+	const clinicalIndication = ((_profile$dfiMeta4 = profile.dfiMeta) === null || _profile$dfiMeta4 === void 0 || (_profile$dfiMeta4 = _profile$dfiMeta4.clinicalIndication) === null || _profile$dfiMeta4 === void 0 ? void 0 : _profile$dfiMeta4.trim()) || "To rule out sperm DNA fragmentation / Male infertility evaluation";
+	const sampleSuitability = ((_profile$dfiMeta5 = profile.dfiMeta) === null || _profile$dfiMeta5 === void 0 ? void 0 : _profile$dfiMeta5.sampleSuitability) || "Suitable";
+	const spermConcentration = ((_profile$dfiMeta6 = profile.dfiMeta) === null || _profile$dfiMeta6 === void 0 || (_profile$dfiMeta6 = _profile$dfiMeta6.spermConcentration) === null || _profile$dfiMeta6 === void 0 ? void 0 : _profile$dfiMeta6.trim()) || parseParamText(params, ["concentration"]) || "";
+	const spermViability = ((_profile$dfiMeta7 = profile.dfiMeta) === null || _profile$dfiMeta7 === void 0 || (_profile$dfiMeta7 = _profile$dfiMeta7.spermViability) === null || _profile$dfiMeta7 === void 0 ? void 0 : _profile$dfiMeta7.trim()) || parseParamText(params, ["viability"]) || "";
+	const totalMotility = ((_profile$dfiMeta8 = profile.dfiMeta) === null || _profile$dfiMeta8 === void 0 || (_profile$dfiMeta8 = _profile$dfiMeta8.totalMotility) === null || _profile$dfiMeta8 === void 0 ? void 0 : _profile$dfiMeta8.trim()) || parseParamText(params, ["motility"]) || "";
+	const customSlideImage = (_profile$dfiMeta9 = profile.dfiMeta) === null || _profile$dfiMeta9 === void 0 ? void 0 : _profile$dfiMeta9.customSlideImage;
+	const abstinenceDays = ((_profile$dfiMeta10 = profile.dfiMeta) === null || _profile$dfiMeta10 === void 0 ? void 0 : _profile$dfiMeta10.abstinenceDays) || parseParamText(params, ["abstinence"]) || "3 Days";
+	const totalAnalyzed = (_ref = (_profile$dfiMeta$tota = (_profile$dfiMeta11 = profile.dfiMeta) === null || _profile$dfiMeta11 === void 0 ? void 0 : _profile$dfiMeta11.totalSpermAnalyzed) !== null && _profile$dfiMeta$tota !== void 0 ? _profile$dfiMeta$tota : parseParamNum(params, [
 		"total spermatozoa",
 		"total events",
 		"sperm scored",
 		"events analyzed"
-	]) ?? methodSpec.cellsScoredDefault;
-	const largeHalo = profile.dfiMeta?.largeHaloPercent ?? parseParamNum(params, ["large halo"]);
-	const mediumHalo = profile.dfiMeta?.mediumHaloPercent ?? parseParamNum(params, ["medium halo"]);
-	const smallHalo = profile.dfiMeta?.smallHaloPercent ?? parseParamNum(params, ["small halo"]);
-	const noHalo = profile.dfiMeta?.noHaloPercent ?? parseParamNum(params, [
+	])) !== null && _ref !== void 0 ? _ref : methodSpec.cellsScoredDefault;
+	const largeHalo = (_profile$dfiMeta$larg = (_profile$dfiMeta12 = profile.dfiMeta) === null || _profile$dfiMeta12 === void 0 ? void 0 : _profile$dfiMeta12.largeHaloPercent) !== null && _profile$dfiMeta$larg !== void 0 ? _profile$dfiMeta$larg : parseParamNum(params, ["large halo"]);
+	const mediumHalo = (_profile$dfiMeta$medi = (_profile$dfiMeta13 = profile.dfiMeta) === null || _profile$dfiMeta13 === void 0 ? void 0 : _profile$dfiMeta13.mediumHaloPercent) !== null && _profile$dfiMeta$medi !== void 0 ? _profile$dfiMeta$medi : parseParamNum(params, ["medium halo"]);
+	const smallHalo = (_profile$dfiMeta$smal = (_profile$dfiMeta14 = profile.dfiMeta) === null || _profile$dfiMeta14 === void 0 ? void 0 : _profile$dfiMeta14.smallHaloPercent) !== null && _profile$dfiMeta$smal !== void 0 ? _profile$dfiMeta$smal : parseParamNum(params, ["small halo"]);
+	const noHalo = (_profile$dfiMeta$noHa = (_profile$dfiMeta15 = profile.dfiMeta) === null || _profile$dfiMeta15 === void 0 ? void 0 : _profile$dfiMeta15.noHaloPercent) !== null && _profile$dfiMeta$noHa !== void 0 ? _profile$dfiMeta$noHa : parseParamNum(params, [
 		"without halo",
 		"no halo",
 		"absent halo"
 	]);
-	const degraded = profile.dfiMeta?.degradedPercent ?? parseParamNum(params, ["degraded", "ghost"]);
-	const moderateDfi = profile.dfiMeta?.moderateDfiPercent ?? parseParamNum(params, ["moderate dfi"]);
-	const highDfi = profile.dfiMeta?.highDfiPercent ?? parseParamNum(params, ["high dfi population", "high dfi"]);
-	const hdsPercent = profile.dfiMeta?.hdsPercent ?? parseParamNum(params, ["high dna stainability", "hds"]);
-	const sdDfi = profile.dfiMeta?.sdDfi ?? parseParamNum(params, ["sd-dfi", "standard deviation of dfi"]);
+	const degraded = (_profile$dfiMeta$degr = (_profile$dfiMeta16 = profile.dfiMeta) === null || _profile$dfiMeta16 === void 0 ? void 0 : _profile$dfiMeta16.degradedPercent) !== null && _profile$dfiMeta$degr !== void 0 ? _profile$dfiMeta$degr : parseParamNum(params, ["degraded", "ghost"]);
+	const moderateDfi = (_profile$dfiMeta$mode = (_profile$dfiMeta17 = profile.dfiMeta) === null || _profile$dfiMeta17 === void 0 ? void 0 : _profile$dfiMeta17.moderateDfiPercent) !== null && _profile$dfiMeta$mode !== void 0 ? _profile$dfiMeta$mode : parseParamNum(params, ["moderate dfi"]);
+	const highDfi = (_profile$dfiMeta$high = (_profile$dfiMeta18 = profile.dfiMeta) === null || _profile$dfiMeta18 === void 0 ? void 0 : _profile$dfiMeta18.highDfiPercent) !== null && _profile$dfiMeta$high !== void 0 ? _profile$dfiMeta$high : parseParamNum(params, ["high dfi population", "high dfi"]);
+	const hdsPercent = (_profile$dfiMeta$hdsP = (_profile$dfiMeta19 = profile.dfiMeta) === null || _profile$dfiMeta19 === void 0 ? void 0 : _profile$dfiMeta19.hdsPercent) !== null && _profile$dfiMeta$hdsP !== void 0 ? _profile$dfiMeta$hdsP : parseParamNum(params, ["high dna stainability", "hds"]);
+	const sdDfi = (_profile$dfiMeta$sdDf = (_profile$dfiMeta20 = profile.dfiMeta) === null || _profile$dfiMeta20 === void 0 ? void 0 : _profile$dfiMeta20.sdDfi) !== null && _profile$dfiMeta$sdDf !== void 0 ? _profile$dfiMeta$sdDf : parseParamNum(params, ["sd-dfi", "standard deviation of dfi"]);
 	let dfiPercent = parseParamNum(params, [
 		"dna fragmentation index",
 		"total dfi",
@@ -24613,13 +24624,14 @@ function extractDfiData(profile) {
 				"Repeat DFI after 8–12 weeks of antioxidant & lifestyle protocol"
 			];
 		} else if (dfiPercent < 30 && referenceLab !== "cleveland") {
+			var _labSpec$tiers$, _labSpec$tiers$2, _labSpec$tiers$3, _labSpec$tiers$4;
 			tierStatus = "elevated";
-			tierLabelEn = labSpec.tiers[2]?.labelEn || "Elevated DNA Fragmentation";
-			tierLabelAr = labSpec.tiers[2]?.labelAr || "ارتفاع ملحوظ في تكسير الحمض النووي";
-			fertilityPotentialEn = labSpec.tiers[2]?.fertilityPotentialEn || "Reduced Fertility Potential";
+			tierLabelEn = ((_labSpec$tiers$ = labSpec.tiers[2]) === null || _labSpec$tiers$ === void 0 ? void 0 : _labSpec$tiers$.labelEn) || "Elevated DNA Fragmentation";
+			tierLabelAr = ((_labSpec$tiers$2 = labSpec.tiers[2]) === null || _labSpec$tiers$2 === void 0 ? void 0 : _labSpec$tiers$2.labelAr) || "ارتفاع ملحوظ في تكسير الحمض النووي";
+			fertilityPotentialEn = ((_labSpec$tiers$3 = labSpec.tiers[2]) === null || _labSpec$tiers$3 === void 0 ? void 0 : _labSpec$tiers$3.fertilityPotentialEn) || "Reduced Fertility Potential";
 			statusColor = "#ea580c";
 			badgeBg = "#fff7ed";
-			clinicalSummaryEn = `DNA Fragmentation Index (DFI = ${dfiPercent.toFixed(1)}%) is elevated (${labSpec.tiers[2]?.rangeText || "25–30%"}) per ${labSpec.shortName} standards, reflecting reduced natural & IUI fertility potential. Urological/Andrology evaluation for varicocele, genital tract infection, and oxidative stress is recommended; advanced sperm selection (PICSI / MACS / Microfluidic sorting) may benefit ART outcomes.`;
+			clinicalSummaryEn = `DNA Fragmentation Index (DFI = ${dfiPercent.toFixed(1)}%) is elevated (${((_labSpec$tiers$4 = labSpec.tiers[2]) === null || _labSpec$tiers$4 === void 0 ? void 0 : _labSpec$tiers$4.rangeText) || "25–30%"}) per ${labSpec.shortName} standards, reflecting reduced natural & IUI fertility potential. Urological/Andrology evaluation for varicocele, genital tract infection, and oxidative stress is recommended; advanced sperm selection (PICSI / MACS / Microfluidic sorting) may benefit ART outcomes.`;
 			clinicalSummaryAr = `ارتفاع ملحوظ في نسبة تكسير الحمض النووي (${dfiPercent.toFixed(1)}%) طبقاً لمعايير ${labSpec.shortName}، مما قد يقلل فرص الحمل الطبيعي أو التلقيح الصناعي البسيط. يُوصى بفحص دوالي الخصية وعلاج الإجهاد التأكسدي واستخدام تقنيات فرز الحيوانات المنوية بالحقن المجهري.`;
 			recommendations = [
 				"Andrology Consultation & Scrotal Doppler Ultrasound",
@@ -24655,8 +24667,8 @@ function extractDfiData(profile) {
 	if (dfiPercent !== null) {
 		const clampedDfi = Math.min(100, Math.max(0, dfiPercent));
 		if (methodType === "manual" && (smallHalo !== null || noHalo !== null || degraded !== null)) {
-			const modPart = Math.max(0, smallHalo ?? clampedDfi * .58);
-			const sumFrag = modPart + Math.max(0, (noHalo ?? 0) + (degraded ?? 0));
+			const modPart = Math.max(0, smallHalo !== null && smallHalo !== void 0 ? smallHalo : clampedDfi * .58);
+			const sumFrag = modPart + Math.max(0, (noHalo !== null && noHalo !== void 0 ? noHalo : 0) + (degraded !== null && degraded !== void 0 ? degraded : 0));
 			if (sumFrag > 0) {
 				modFragCategoryPct = Math.round(modPart / sumFrag * clampedDfi);
 				highFragCategoryPct = Math.max(0, Math.round(clampedDfi - modFragCategoryPct));
@@ -24666,8 +24678,8 @@ function extractDfiData(profile) {
 			}
 			lowFragCategoryPct = Math.max(0, 100 - modFragCategoryPct - highFragCategoryPct);
 		} else if (methodType === "automated" && (moderateDfi !== null || highDfi !== null)) {
-			const mVal = Math.max(0, moderateDfi ?? 0);
-			const sumFrag = mVal + Math.max(0, highDfi ?? 0);
+			const mVal = Math.max(0, moderateDfi !== null && moderateDfi !== void 0 ? moderateDfi : 0);
+			const sumFrag = mVal + Math.max(0, highDfi !== null && highDfi !== void 0 ? highDfi : 0);
 			if (sumFrag > 0) {
 				modFragCategoryPct = Math.round(mVal / sumFrag * clampedDfi);
 				highFragCategoryPct = Math.max(0, Math.round(clampedDfi - modFragCategoryPct));
@@ -24942,7 +24954,7 @@ function buildDfiParameters(methodType, referenceLab, existingParams) {
 */
 function generateDfiSvgChart(evalData, width = 680, height = 266) {
 	const dfi = evalData.dfiPercent;
-	const effectiveDfi = dfi ?? 14;
+	const effectiveDfi = dfi !== null && dfi !== void 0 ? dfi : 14;
 	const barX = 28;
 	const barW = width - 56;
 	const barY = 44;
@@ -25209,6 +25221,7 @@ function generateDfiMicroscopyFieldSvg(evalData) {
 * Generates Structured Reference Lab Summary, Microscopy Count / Protocol & Thresholds Block for A4 Report
 */
 function generateDfiProtocolHtml(evalData) {
+	var _evalData$intactPerce, _evalData$dfiPercent;
 	const escHtml = (s) => String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 	const tierRows = evalData.labSpec.tiers.map((t) => {
 		const isActive = evalData.dfiPercent !== null && evalData.dfiPercent >= t.min && evalData.dfiPercent <= t.max;
@@ -25240,8 +25253,8 @@ function generateDfiProtocolHtml(evalData) {
             <tbody>
               <tr style="font-family: 'JetBrains Mono', monospace; font-weight: 800;">
                 <td style="padding: 3px 5px; border: 1px solid #cbd5e1; color: #0f172a;">${evalData.totalAnalyzed || 500}</td>
-                <td style="padding: 3px 5px; border: 1px solid #cbd5e1; color: #059669;">${evalData.negativeCellsCount !== null ? `${evalData.negativeCellsCount} (${evalData.intactPercent?.toFixed(1)}%)` : "—"}</td>
-                <td style="padding: 3px 5px; border: 1px solid #cbd5e1; color: ${evalData.statusColor};">${evalData.positiveCellsCount !== null ? `${evalData.positiveCellsCount} (${evalData.dfiPercent?.toFixed(1)}%)` : "—"}</td>
+                <td style="padding: 3px 5px; border: 1px solid #cbd5e1; color: #059669;">${evalData.negativeCellsCount !== null ? `${evalData.negativeCellsCount} (${(_evalData$intactPerce = evalData.intactPercent) === null || _evalData$intactPerce === void 0 ? void 0 : _evalData$intactPerce.toFixed(1)}%)` : "—"}</td>
+                <td style="padding: 3px 5px; border: 1px solid #cbd5e1; color: ${evalData.statusColor};">${evalData.positiveCellsCount !== null ? `${evalData.positiveCellsCount} (${(_evalData$dfiPercent = evalData.dfiPercent) === null || _evalData$dfiPercent === void 0 ? void 0 : _evalData$dfiPercent.toFixed(1)}%)` : "—"}</td>
               </tr>
             </tbody>
           </table>
@@ -25395,6 +25408,14 @@ var INITIAL_STAFF_SIGNATURE_OPTIONS = {
 			signatureKey: "rehab"
 		},
 		{
+			id: "c-zaytoun",
+			name: "أ/ أحمد زيتون",
+			title: "أخصائي تحاليل طبية",
+			role: "chemist",
+			license: "",
+			signatureKey: "ahmed"
+		},
+		{
 			id: "c-1",
 			name: "د/ عمر فؤاد القاضي",
 			title: "أخصائي أول كيمياء إكلينيكية وهرمونات",
@@ -25428,6 +25449,14 @@ var INITIAL_STAFF_SIGNATURE_OPTIONS = {
 		}
 	],
 	verifiers: [
+		{
+			id: "v-0",
+			name: "أ/ أحمد زيتون",
+			title: "المراجعة والاعتماد المعملي",
+			role: "verifier",
+			license: "",
+			signatureKey: "ahmed"
+		},
 		{
 			id: "v-1",
 			name: "د/ عمر فؤاد القاضي",
@@ -27399,7 +27428,7 @@ function buildDemoReport() {
 			clinicalHistory: "متابعة دورية ضمن الباقة الشاملة للاطمئنان على صورة الدم ووظائف الكبد والدهون",
 			clinicalDiagnosis: "فحص شامل دوري — حالة تجريبية",
 			fastingHours: 12,
-			branchName: "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل",
+			branchName: "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل - الجيزة",
 			phlebotomist: "أ/ يوسف طارق المنشاوي",
 			visitSpecialist: "أ/ هدى السيد رضوان",
 			receptionistName: "أ/ هدى السيد رضوان",
@@ -27715,14 +27744,14 @@ function buildDemoInvoice() {
 		visitAddress: "مدينة نصر — شارع عباس العقاد — القاهرة",
 		visitSpecialist: "أ/ هدى السيد رضوان",
 		receptionistName: "أ/ هدى السيد رضوان",
-		branchName: "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل",
+		branchName: "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل - الجيزة",
 		netAmount: 750,
 		paidAmount: 750,
 		remainingAmount: 0,
 		paymentMethod: "instapay",
 		paymentStatus: "paid",
 		cashierName: "أ/ هدى السيد رضوان",
-		branch: "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل",
+		branch: "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل - الجيزة",
 		notes: "فاتورة تجريبية لباقة شاملة — مدفوعة بالكامل.",
 		syncStatus: "local_only",
 		createdAt: nowIso,
@@ -27770,7 +27799,7 @@ function buildDemoAppointment() {
 		ageUnit: "years",
 		gender: "female",
 		visitType: "home_visit",
-		branchName: "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل",
+		branchName: "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل - الجيزة",
 		address: "المعادي — دجلة — عمارة 14 الدور الثالث",
 		requestedTests: "صورة دم كاملة، سكر صائم، سكر تراكمي، صورة دهون كاملة، وظائف غدة درقية",
 		medicalSecretary: "أ/ هدى السيد رضوان",
@@ -27883,7 +27912,7 @@ var mqttLoader = null;
 async function loadMqtt() {
 	if (mqttLib) return mqttLib;
 	if (!mqttLoader) mqttLoader = new Function("url", "return import(url)")("https://esm.sh/mqtt@5.10.4").then((mod) => {
-		mqttLib = mod?.default || mod;
+		mqttLib = (mod === null || mod === void 0 ? void 0 : mod.default) || mod;
 		return mqttLib;
 	}).catch(() => null);
 	return mqttLoader;
@@ -28018,10 +28047,11 @@ var RealtimeMultiDeviceSyncEngine = class {
 				keepalive: 30
 			});
 			this.mqttClient.on("connect", () => {
+				var _this$mqttClient;
 				this.cloudConnected = true;
 				this.isConnected = true;
 				this.notifyStatus();
-				this.mqttClient?.subscribe([TOPIC_ACTIONS, TOPIC_PRESENCE], { qos: 1 }, (err) => {
+				(_this$mqttClient = this.mqttClient) === null || _this$mqttClient === void 0 || _this$mqttClient.subscribe([TOPIC_ACTIONS, TOPIC_PRESENCE], { qos: 1 }, (err) => {
 					if (!err) {
 						this.sendPresencePing();
 						this.broadcastAction("REQUEST_LATEST_STATE", { requestedBy: this.deviceName });
@@ -28044,7 +28074,7 @@ var RealtimeMultiDeviceSyncEngine = class {
 				}
 			});
 			this.mqttClient.on("error", (err) => {
-				console.warn("MQTT Connection Warning:", err?.message || err);
+				console.warn("MQTT Connection Warning:", (err === null || err === void 0 ? void 0 : err.message) || err);
 				this.cloudConnected = false;
 				this.notifyStatus();
 			});
@@ -28110,8 +28140,9 @@ var RealtimeMultiDeviceSyncEngine = class {
 		}, 15e3);
 	}
 	handleIncomingMessage(msg, source) {
+		var _msg$payload, _msg$payload2, _msg$payload3;
 		if (!msg || !msg.action) return;
-		const msgKey = `${msg.senderDeviceId}_${msg.action}_${msg.timestamp}_${msg.payload?.id || msg.payload?.report?.id || msg.payload?.invoice?.id || ""}`;
+		const msgKey = `${msg.senderDeviceId}_${msg.action}_${msg.timestamp}_${((_msg$payload = msg.payload) === null || _msg$payload === void 0 ? void 0 : _msg$payload.id) || ((_msg$payload2 = msg.payload) === null || _msg$payload2 === void 0 || (_msg$payload2 = _msg$payload2.report) === null || _msg$payload2 === void 0 ? void 0 : _msg$payload2.id) || ((_msg$payload3 = msg.payload) === null || _msg$payload3 === void 0 || (_msg$payload3 = _msg$payload3.invoice) === null || _msg$payload3 === void 0 ? void 0 : _msg$payload3.id) || ""}`;
 		if (this.seenMessageIds.has(msgKey)) return;
 		this.seenMessageIds.add(msgKey);
 		if (this.seenMessageIds.size > 800) {
@@ -28142,11 +28173,15 @@ var RealtimeMultiDeviceSyncEngine = class {
 	}
 	describeAction(action, payload) {
 		switch (action) {
-			case "ADMIT_PATIENT": return `تسجيل مريض جديد: ${payload?.name || payload?.patient?.name || payload?.patient?.fullName || "مريض"} (رقم المعمل: ${payload?.labNumber || ""})`;
-			case "UPDATE_REPORT": return `تحديث تقرير فحص: ${payload?.patient?.name || payload?.patient?.fullName || payload?.reportNumber || "فحص"}`;
+			case "ADMIT_PATIENT":
+				var _payload$patient, _payload$patient2;
+				return `تسجيل مريض جديد: ${(payload === null || payload === void 0 ? void 0 : payload.name) || (payload === null || payload === void 0 || (_payload$patient = payload.patient) === null || _payload$patient === void 0 ? void 0 : _payload$patient.name) || (payload === null || payload === void 0 || (_payload$patient2 = payload.patient) === null || _payload$patient2 === void 0 ? void 0 : _payload$patient2.fullName) || "مريض"} (رقم المعمل: ${(payload === null || payload === void 0 ? void 0 : payload.labNumber) || ""})`;
+			case "UPDATE_REPORT":
+				var _payload$patient3, _payload$patient4;
+				return `تحديث تقرير فحص: ${(payload === null || payload === void 0 || (_payload$patient3 = payload.patient) === null || _payload$patient3 === void 0 ? void 0 : _payload$patient3.name) || (payload === null || payload === void 0 || (_payload$patient4 = payload.patient) === null || _payload$patient4 === void 0 ? void 0 : _payload$patient4.fullName) || (payload === null || payload === void 0 ? void 0 : payload.reportNumber) || "فحص"}`;
 			case "UPDATE_TEST_RESULT": return `تعديل نتيجة تحليل مخبري لحظياً`;
 			case "DELETE_REPORT": return `حذف تقرير فحص رقم ${payload}`;
-			case "UPDATE_INVOICE": return `تحديث فاتورة مالية (${payload?.patientName || payload?.invoiceNumber || ""})`;
+			case "UPDATE_INVOICE": return `تحديث فاتورة مالية (${(payload === null || payload === void 0 ? void 0 : payload.patientName) || (payload === null || payload === void 0 ? void 0 : payload.invoiceNumber) || ""})`;
 			case "DELETE_INVOICE": return `حذف فاتورة مالية`;
 			case "UPDATE_CATALOG": return `تحديث قائمة تحاليل الكتالوج`;
 			case "UPDATE_PACKAGES": return `تحديث باقات التحاليل الشاملة`;
@@ -28278,6 +28313,7 @@ var RealtimeMultiDeviceSyncEngine = class {
 		this.notifyPresence();
 	}
 	async broadcastAction(action, payload, meta) {
+		var _payload$report, _payload$invoice;
 		const msg = {
 			action,
 			senderDeviceId: this.deviceId,
@@ -28287,7 +28323,7 @@ var RealtimeMultiDeviceSyncEngine = class {
 			payload,
 			meta
 		};
-		const outKey = `${this.deviceId}_${action}_${msg.timestamp}_${payload?.id || payload?.report?.id || payload?.invoice?.id || ""}`;
+		const outKey = `${this.deviceId}_${action}_${msg.timestamp}_${(payload === null || payload === void 0 ? void 0 : payload.id) || (payload === null || payload === void 0 || (_payload$report = payload.report) === null || _payload$report === void 0 ? void 0 : _payload$report.id) || (payload === null || payload === void 0 || (_payload$invoice = payload.invoice) === null || _payload$invoice === void 0 ? void 0 : _payload$invoice.id) || ""}`;
 		this.seenMessageIds.add(outKey);
 		this.lastSyncedAt = /* @__PURE__ */ new Date();
 		if (this.broadcastChannel) try {
@@ -28381,14 +28417,16 @@ function getHighestLabCounter(reports = [], incomeRecords = []) {
 		}
 	};
 	(reports || []).forEach((report) => {
-		inspectValue(report?.reportNumber);
-		inspectValue(report?.patient?.labNumber);
-		inspectBarcode(report?.patient?.barcode);
+		var _report$patient, _report$patient2;
+		inspectValue(report === null || report === void 0 ? void 0 : report.reportNumber);
+		inspectValue(report === null || report === void 0 || (_report$patient = report.patient) === null || _report$patient === void 0 ? void 0 : _report$patient.labNumber);
+		inspectBarcode(report === null || report === void 0 || (_report$patient2 = report.patient) === null || _report$patient2 === void 0 ? void 0 : _report$patient2.barcode);
 	});
 	(incomeRecords || []).forEach((inv) => {
-		inspectValue(inv?.labNumber);
-		inspectValue(inv?.invoiceNumber?.replace(/^INV-/i, "RT-"));
-		inspectBarcode(inv?.barcode);
+		var _inv$invoiceNumber;
+		inspectValue(inv === null || inv === void 0 ? void 0 : inv.labNumber);
+		inspectValue(inv === null || inv === void 0 || (_inv$invoiceNumber = inv.invoiceNumber) === null || _inv$invoiceNumber === void 0 ? void 0 : _inv$invoiceNumber.replace(/^INV-/i, "RT-"));
+		inspectBarcode(inv === null || inv === void 0 ? void 0 : inv.barcode);
 	});
 	return {
 		year,
@@ -28407,19 +28445,21 @@ function getNextLabIdentity(reports = [], incomeRecords = []) {
 function resolveUniqueLabIdentity(reports = [], desiredLabNumber, desiredBarcode, incomeRecords = []) {
 	const taken = /* @__PURE__ */ new Set();
 	(reports || []).forEach((report) => {
+		var _report$patient3, _report$patient4;
 		[
-			report?.reportNumber,
-			report?.patient?.labNumber,
-			report?.patient?.barcode
+			report === null || report === void 0 ? void 0 : report.reportNumber,
+			report === null || report === void 0 || (_report$patient3 = report.patient) === null || _report$patient3 === void 0 ? void 0 : _report$patient3.labNumber,
+			report === null || report === void 0 || (_report$patient4 = report.patient) === null || _report$patient4 === void 0 ? void 0 : _report$patient4.barcode
 		].forEach((value) => {
 			if (value) taken.add(String(value).trim().toUpperCase());
 		});
 	});
 	(incomeRecords || []).forEach((inv) => {
+		var _inv$invoiceNumber2;
 		[
-			inv?.labNumber,
-			inv?.barcode,
-			inv?.invoiceNumber?.replace(/^INV-/i, "RT-")
+			inv === null || inv === void 0 ? void 0 : inv.labNumber,
+			inv === null || inv === void 0 ? void 0 : inv.barcode,
+			inv === null || inv === void 0 || (_inv$invoiceNumber2 = inv.invoiceNumber) === null || _inv$invoiceNumber2 === void 0 ? void 0 : _inv$invoiceNumber2.replace(/^INV-/i, "RT-")
 		].forEach((value) => {
 			if (value) taken.add(String(value).trim().toUpperCase());
 		});
@@ -28435,34 +28475,37 @@ function resolveUniqueLabIdentity(reports = [], desiredLabNumber, desiredBarcode
 function countEnteredResults(report) {
 	if (!report || !Array.isArray(report.profiles)) return 0;
 	return report.profiles.reduce((total, profile) => {
-		return total + (profile?.parameters || []).filter((p) => p?.result && String(p.result).trim() !== "").length;
+		return total + ((profile === null || profile === void 0 ? void 0 : profile.parameters) || []).filter((p) => (p === null || p === void 0 ? void 0 : p.result) && String(p.result).trim() !== "").length;
 	}, 0);
 }
 function reportTimestamp(report) {
-	return new Date(report?.updatedAt || report?.createdAt || 0).getTime() || 0;
+	return new Date((report === null || report === void 0 ? void 0 : report.updatedAt) || (report === null || report === void 0 ? void 0 : report.createdAt) || 0).getTime() || 0;
 }
 function reportDuplicateKey(report) {
-	const barcode = String(report?.patient?.barcode || "").trim().toUpperCase();
-	const number = String(report?.reportNumber || report?.patient?.labNumber || "").trim().toUpperCase();
-	return `${barcode || number || `id:${report?.id}`}|${normalizePatientName(report?.patient?.fullName)}`;
+	var _report$patient5, _report$patient6, _report$patient7;
+	const barcode = String((report === null || report === void 0 || (_report$patient5 = report.patient) === null || _report$patient5 === void 0 ? void 0 : _report$patient5.barcode) || "").trim().toUpperCase();
+	const number = String((report === null || report === void 0 ? void 0 : report.reportNumber) || (report === null || report === void 0 || (_report$patient6 = report.patient) === null || _report$patient6 === void 0 ? void 0 : _report$patient6.labNumber) || "").trim().toUpperCase();
+	return `${barcode || number || `id:${report === null || report === void 0 ? void 0 : report.id}`}|${normalizePatientName(report === null || report === void 0 || (_report$patient7 = report.patient) === null || _report$patient7 === void 0 ? void 0 : _report$patient7.fullName)}`;
 }
 /** Identity-safe lookup: matches by exact ID, OR same number/barcode ONLY if patient names are compatible. */
 function findMatchingReportIndex(list, target) {
+	var _target$patient, _target$patient2, _target$patient3;
 	if (!target) return -1;
 	const targetId = String(target.id || "").trim();
 	if (targetId) {
-		const byId = list.findIndex((r) => String(r?.id || "").trim() === targetId);
+		const byId = list.findIndex((r) => String((r === null || r === void 0 ? void 0 : r.id) || "").trim() === targetId);
 		if (byId >= 0) return byId;
 	}
-	const targetNum = String(target.reportNumber || target.patient?.labNumber || "").trim().toUpperCase();
-	const targetBc = String(target.patient?.barcode || "").trim().toUpperCase();
-	const targetName = target.patient?.fullName;
+	const targetNum = String(target.reportNumber || ((_target$patient = target.patient) === null || _target$patient === void 0 ? void 0 : _target$patient.labNumber) || "").trim().toUpperCase();
+	const targetBc = String(((_target$patient2 = target.patient) === null || _target$patient2 === void 0 ? void 0 : _target$patient2.barcode) || "").trim().toUpperCase();
+	const targetName = (_target$patient3 = target.patient) === null || _target$patient3 === void 0 ? void 0 : _target$patient3.fullName;
 	return list.findIndex((r) => {
+		var _r$patient, _r$patient2, _r$patient3;
 		if (!r) return false;
-		const rNum = String(r.reportNumber || r.patient?.labNumber || "").trim().toUpperCase();
-		const rBc = String(r.patient?.barcode || "").trim().toUpperCase();
+		const rNum = String(r.reportNumber || ((_r$patient = r.patient) === null || _r$patient === void 0 ? void 0 : _r$patient.labNumber) || "").trim().toUpperCase();
+		const rBc = String(((_r$patient2 = r.patient) === null || _r$patient2 === void 0 ? void 0 : _r$patient2.barcode) || "").trim().toUpperCase();
 		if (!Boolean(targetNum && rNum && targetNum === rNum) && !Boolean(targetBc && rBc && targetBc === rBc)) return false;
-		return namesCompatibleForIdentity(r.patient?.fullName, targetName);
+		return namesCompatibleForIdentity((_r$patient3 = r.patient) === null || _r$patient3 === void 0 ? void 0 : _r$patient3.fullName, targetName);
 	});
 }
 /** Identity-safe invoice lookup: matches by exact ID, OR same invoiceNumber/labNumber/barcode ONLY if patient names are compatible. */
@@ -28470,7 +28513,7 @@ function findMatchingInvoiceIndex(list, target) {
 	if (!target) return -1;
 	const targetId = String(target.id || "").trim();
 	if (targetId) {
-		const byId = list.findIndex((i) => String(i?.id || "").trim() === targetId);
+		const byId = list.findIndex((i) => String((i === null || i === void 0 ? void 0 : i.id) || "").trim() === targetId);
 		if (byId >= 0) return byId;
 	}
 	const targetInv = String(target.invoiceNumber || "").trim().toUpperCase();
@@ -28531,10 +28574,11 @@ function dedupeReports(reports) {
 	const collapsed = [];
 	let changed = false;
 	reports.forEach((report) => {
+		var _ref, _kept$patient, _report$patient8, _base$patient$isHomeV, _base$patient, _twin$patient, _base$patient2, _twin$patient2, _base$patient3, _twin$patient3, _base$patient4, _twin$patient4, _base$patient5, _twin$patient5;
 		if (!report) return;
 		const key = reportDuplicateKey(report);
 		const idKey = report.id ? String(report.id).trim() : "";
-		const existingIndex = (idKey ? indexById.get(idKey) : void 0) ?? indexByKey.get(key);
+		const existingIndex = (_ref = idKey ? indexById.get(idKey) : void 0) !== null && _ref !== void 0 ? _ref : indexByKey.get(key);
 		if (existingIndex === void 0) {
 			const idx = collapsed.length;
 			if (idKey) indexById.set(idKey, idx);
@@ -28543,7 +28587,7 @@ function dedupeReports(reports) {
 			return;
 		}
 		const kept = collapsed[existingIndex];
-		if (!namesCompatibleForIdentity(kept.patient?.fullName, report.patient?.fullName)) {
+		if (!namesCompatibleForIdentity((_kept$patient = kept.patient) === null || _kept$patient === void 0 ? void 0 : _kept$patient.fullName, (_report$patient8 = report.patient) === null || _report$patient8 === void 0 ? void 0 : _report$patient8.fullName)) {
 			const idx = collapsed.length;
 			if (idKey) indexById.set(idKey, idx);
 			collapsed.push(report);
@@ -28572,8 +28616,8 @@ function dedupeReports(reports) {
 				})
 			};
 		});
-		const isHome = base.patient?.isHomeVisit ?? twin.patient?.isHomeVisit;
-		const bType = base.patient?.bookingType || twin.patient?.bookingType || (isHome ? "home_visit" : "branch");
+		const isHome = (_base$patient$isHomeV = (_base$patient = base.patient) === null || _base$patient === void 0 ? void 0 : _base$patient.isHomeVisit) !== null && _base$patient$isHomeV !== void 0 ? _base$patient$isHomeV : (_twin$patient = twin.patient) === null || _twin$patient === void 0 ? void 0 : _twin$patient.isHomeVisit;
+		const bType = ((_base$patient2 = base.patient) === null || _base$patient2 === void 0 ? void 0 : _base$patient2.bookingType) || ((_twin$patient2 = twin.patient) === null || _twin$patient2 === void 0 ? void 0 : _twin$patient2.bookingType) || (isHome ? "home_visit" : "branch");
 		const maxTime = Math.max(keptTime, repTime);
 		collapsed[existingIndex] = {
 			...twin,
@@ -28582,11 +28626,11 @@ function dedupeReports(reports) {
 			patient: {
 				...twin.patient || {},
 				...base.patient || {},
-				phone: base.patient?.phone || twin.patient?.phone || "",
-				homeAddress: base.patient?.homeAddress || twin.patient?.homeAddress || "",
+				phone: ((_base$patient3 = base.patient) === null || _base$patient3 === void 0 ? void 0 : _base$patient3.phone) || ((_twin$patient3 = twin.patient) === null || _twin$patient3 === void 0 ? void 0 : _twin$patient3.phone) || "",
+				homeAddress: ((_base$patient4 = base.patient) === null || _base$patient4 === void 0 ? void 0 : _base$patient4.homeAddress) || ((_twin$patient4 = twin.patient) === null || _twin$patient4 === void 0 ? void 0 : _twin$patient4.homeAddress) || "",
 				bookingType: bType,
 				isHomeVisit: Boolean(isHome),
-				paidAmount: Math.max(base.patient?.paidAmount || 0, twin.patient?.paidAmount || 0)
+				paidAmount: Math.max(((_base$patient5 = base.patient) === null || _base$patient5 === void 0 ? void 0 : _base$patient5.paidAmount) || 0, ((_twin$patient5 = twin.patient) === null || _twin$patient5 === void 0 ? void 0 : _twin$patient5.paidAmount) || 0)
 			},
 			profiles,
 			updatedAt: maxTime > 0 ? new Date(maxTime).toISOString() : base.updatedAt || base.createdAt || twin.updatedAt || ""
@@ -28595,9 +28639,9 @@ function dedupeReports(reports) {
 	return changed ? collapsed : reports;
 }
 function invoiceDuplicateKey(invoice) {
-	const barcode = String(invoice?.barcode || "").trim().toUpperCase();
-	const number = String(invoice?.invoiceNumber || invoice?.labNumber || "").trim().toUpperCase();
-	return `${barcode || number || `id:${invoice?.id}`}|${normalizePatientName(invoice?.patientName)}`;
+	const barcode = String((invoice === null || invoice === void 0 ? void 0 : invoice.barcode) || "").trim().toUpperCase();
+	const number = String((invoice === null || invoice === void 0 ? void 0 : invoice.invoiceNumber) || (invoice === null || invoice === void 0 ? void 0 : invoice.labNumber) || "").trim().toUpperCase();
+	return `${barcode || number || `id:${invoice === null || invoice === void 0 ? void 0 : invoice.id}`}|${normalizePatientName(invoice === null || invoice === void 0 ? void 0 : invoice.patientName)}`;
 }
 /** Union of two invoice lists preserving distinct patients even on collided numbers. */
 function unionInvoices(localInvoices, cloudInvoices) {
@@ -28641,10 +28685,11 @@ function dedupeInvoices(invoices) {
 	const collapsed = [];
 	let changed = false;
 	invoices.forEach((invoice) => {
+		var _ref2, _ref3, _base$netAmount;
 		if (!invoice) return;
 		const key = invoiceDuplicateKey(invoice);
 		const idKey = invoice.id ? String(invoice.id).trim() : "";
-		const existingIndex = (idKey ? indexById.get(idKey) : void 0) ?? indexByKey.get(key);
+		const existingIndex = (_ref2 = idKey ? indexById.get(idKey) : void 0) !== null && _ref2 !== void 0 ? _ref2 : indexByKey.get(key);
 		if (existingIndex === void 0) {
 			const idx = collapsed.length;
 			if (idKey) indexById.set(idKey, idx);
@@ -28664,7 +28709,7 @@ function dedupeInvoices(invoices) {
 		const twinTime = new Date(invoice.updatedAt || invoice.createdAt || 0).getTime() || 0;
 		const base = keptTime >= twinTime ? kept : invoice;
 		const twin = base === kept ? invoice : kept;
-		const netAmount = base.netAmount ?? twin.netAmount ?? 0;
+		const netAmount = (_ref3 = (_base$netAmount = base.netAmount) !== null && _base$netAmount !== void 0 ? _base$netAmount : twin.netAmount) !== null && _ref3 !== void 0 ? _ref3 : 0;
 		const paidAmount = Math.max(base.paidAmount || 0, twin.paidAmount || 0);
 		const maxTime = Math.max(keptTime, twinTime);
 		collapsed[existingIndex] = {
@@ -28702,31 +28747,43 @@ function findOrphanPairs(reports, incomeRecords, isDeletedReportFn, isDeletedInv
 			}
 		})) return;
 		if (!safeReports.some((r) => {
-			if (r.id === candidateRepId || r.id === inv.id || r.invoiceId === inv.id) return namesCompatibleForIdentity(r.patient?.fullName, inv.patientName);
-			const sameLab = Boolean(inv.labNumber && (r.reportNumber === inv.labNumber || r.patient?.labNumber === inv.labNumber));
-			const sameBc = Boolean(inv.barcode && r.patient?.barcode === inv.barcode);
-			return (sameLab || sameBc) && namesCompatibleForIdentity(r.patient?.fullName, inv.patientName);
+			var _r$patient5, _r$patient6, _r$patient7;
+			if (r.id === candidateRepId || r.id === inv.id || r.invoiceId === inv.id) {
+				var _r$patient4;
+				return namesCompatibleForIdentity((_r$patient4 = r.patient) === null || _r$patient4 === void 0 ? void 0 : _r$patient4.fullName, inv.patientName);
+			}
+			const sameLab = Boolean(inv.labNumber && (r.reportNumber === inv.labNumber || ((_r$patient5 = r.patient) === null || _r$patient5 === void 0 ? void 0 : _r$patient5.labNumber) === inv.labNumber));
+			const sameBc = Boolean(inv.barcode && ((_r$patient6 = r.patient) === null || _r$patient6 === void 0 ? void 0 : _r$patient6.barcode) === inv.barcode);
+			return (sameLab || sameBc) && namesCompatibleForIdentity((_r$patient7 = r.patient) === null || _r$patient7 === void 0 ? void 0 : _r$patient7.fullName, inv.patientName);
 		})) missingFromReports.push(inv);
 	});
 	safeReports.forEach((rep) => {
-		const pName = normalizePatientName(rep.patient?.fullName);
+		var _rep$patient, _rep$patient2, _rep$patient3, _rep$patient4;
+		const pName = normalizePatientName((_rep$patient = rep.patient) === null || _rep$patient === void 0 ? void 0 : _rep$patient.fullName);
 		if (!pName || pName === "مريض") return;
 		if (isDeletedReportFn(rep)) return;
-		const repLab = rep.reportNumber || rep.patient?.labNumber || "";
-		const repBc = rep.patient?.barcode || "";
+		const repLab = rep.reportNumber || ((_rep$patient2 = rep.patient) === null || _rep$patient2 === void 0 ? void 0 : _rep$patient2.labNumber) || "";
+		const repBc = ((_rep$patient3 = rep.patient) === null || _rep$patient3 === void 0 ? void 0 : _rep$patient3.barcode) || "";
 		if (isDeletedInvoiceFn({
 			id: rep.invoiceId || (rep.id.startsWith("rep-") ? rep.id.replace(/^rep-/, "") : `inv-${rep.id}`),
 			invoiceNumber: repLab,
 			labNumber: repLab,
 			barcode: repBc,
-			patientName: rep.patient?.fullName
+			patientName: (_rep$patient4 = rep.patient) === null || _rep$patient4 === void 0 ? void 0 : _rep$patient4.fullName
 		})) return;
 		if (!safeInvoices.some((inv) => {
-			if (rep.invoiceId && inv.id === rep.invoiceId) return namesCompatibleForIdentity(inv.patientName, rep.patient?.fullName);
-			if (rep.id === `rep-${inv.id}` || rep.id === inv.id) return namesCompatibleForIdentity(inv.patientName, rep.patient?.fullName);
+			var _rep$patient7;
+			if (rep.invoiceId && inv.id === rep.invoiceId) {
+				var _rep$patient5;
+				return namesCompatibleForIdentity(inv.patientName, (_rep$patient5 = rep.patient) === null || _rep$patient5 === void 0 ? void 0 : _rep$patient5.fullName);
+			}
+			if (rep.id === `rep-${inv.id}` || rep.id === inv.id) {
+				var _rep$patient6;
+				return namesCompatibleForIdentity(inv.patientName, (_rep$patient6 = rep.patient) === null || _rep$patient6 === void 0 ? void 0 : _rep$patient6.fullName);
+			}
 			const sameLab = Boolean(repLab && inv.labNumber === repLab);
 			const sameBc = Boolean(repBc && inv.barcode === repBc);
-			return (sameLab || sameBc) && namesCompatibleForIdentity(inv.patientName, rep.patient?.fullName);
+			return (sameLab || sameBc) && namesCompatibleForIdentity(inv.patientName, (_rep$patient7 = rep.patient) === null || _rep$patient7 === void 0 ? void 0 : _rep$patient7.fullName);
 		})) missingFromInvoices.push(rep);
 	});
 	return {
@@ -29281,9 +29338,9 @@ function calculateFlag(resultStr, minNormal, maxNormal, panicLow, panicHigh, con
 	if (!resultStr || resultStr.trim() === "") return "";
 	const trimmed = resultStr.trim();
 	const lower = trimmed.toLowerCase();
-	const refLower = (context?.textReference || "").toLowerCase().trim();
-	const nameLower = (context?.name || "").toLowerCase().trim();
-	const isUrine = (context?.profileCode || "").toUpperCase() === "URINE";
+	const refLower = ((context === null || context === void 0 ? void 0 : context.textReference) || "").toLowerCase().trim();
+	const nameLower = ((context === null || context === void 0 ? void 0 : context.name) || "").toLowerCase().trim();
+	const isUrine = ((context === null || context === void 0 ? void 0 : context.profileCode) || "").toUpperCase() === "URINE";
 	if (/^[+-]?\d+(?:\.\d+)?$/.test(trimmed)) {
 		const num = parseFloat(trimmed);
 		if (minNormal !== void 0 || maxNormal !== void 0 || panicLow !== void 0 || panicHigh !== void 0) {
@@ -29587,7 +29644,7 @@ function runAutomaticCalculations(parameters, patientContext) {
 			"hematocrit",
 			"hct",
 			"pcv"
-		], approxHct, "Calculated (HGB × 3)", patientContext?.profileCode)) {
+		], approxHct, "Calculated (HGB × 3)", patientContext === null || patientContext === void 0 ? void 0 : patientContext.profileCode)) {
 			hct = approxHct;
 			applied.push(`HCT (~${approxHct}%)`);
 		}
@@ -29880,7 +29937,7 @@ function runAutomaticCalculations(parameters, patientContext) {
 			const bunCrRatio = Number((bunVal / serumCreat).toFixed(1));
 			if (setVal(paramsCopy, ["bun/creatinine ratio", "bun/cr ratio"], bunCrRatio, "Normal: 10 - 20")) applied.push(`BUN/Cr Ratio (${bunCrRatio})`);
 		}
-		if (patientContext?.age && patientContext.age >= 18) {
+		if ((patientContext === null || patientContext === void 0 ? void 0 : patientContext.age) && patientContext.age >= 18) {
 			const age = patientContext.age;
 			const isFemale = patientContext.gender === "female";
 			const k = isFemale ? .7 : .9;
@@ -29924,14 +29981,14 @@ function runAutomaticCalculations(parameters, patientContext) {
 	let computedDfi = null;
 	if (smallHalo !== null || noHalo !== null || degradedHalo !== null) {
 		computedDfi = Number(((smallHalo || 0) + (noHalo || 0) + (degradedHalo || 0)).toFixed(1));
-		if (setVal(paramsCopy, ["dna fragmentation index"], computedDfi, "Calculated: Small Halo% + Without Halo% + Degraded%", patientContext?.profileCode)) applied.push(`DFI (${computedDfi}%)`);
+		if (setVal(paramsCopy, ["dna fragmentation index"], computedDfi, "Calculated: Small Halo% + Without Halo% + Degraded%", patientContext === null || patientContext === void 0 ? void 0 : patientContext.profileCode)) applied.push(`DFI (${computedDfi}%)`);
 	} else if (modDfi !== null || highDfiPop !== null) {
 		computedDfi = Number(((modDfi || 0) + (highDfiPop || 0)).toFixed(1));
-		if (setVal(paramsCopy, ["dna fragmentation index"], computedDfi, "Calculated: Moderate DFI% + High DFI%", patientContext?.profileCode)) applied.push(`DFI (${computedDfi}%)`);
+		if (setVal(paramsCopy, ["dna fragmentation index"], computedDfi, "Calculated: Moderate DFI% + High DFI%", patientContext === null || patientContext === void 0 ? void 0 : patientContext.profileCode)) applied.push(`DFI (${computedDfi}%)`);
 	} else computedDfi = getVal(paramsCopy, ["dna fragmentation index"]);
 	if (computedDfi !== null) {
 		const intactCalc = Number(Math.max(0, 100 - computedDfi).toFixed(1));
-		if (setVal(paramsCopy, ["intact sperm dna", "intact double-stranded dna"], intactCalc, "Calculated: 100% - DFI%", patientContext?.profileCode)) applied.push(`Intact DNA (${intactCalc}%)`);
+		if (setVal(paramsCopy, ["intact sperm dna", "intact double-stranded dna"], intactCalc, "Calculated: 100% - DFI%", patientContext === null || patientContext === void 0 ? void 0 : patientContext.profileCode)) applied.push(`Intact DNA (${intactCalc}%)`);
 	}
 	return {
 		updatedParams: paramsCopy,
@@ -30322,9 +30379,9 @@ async function loadIdbSnapshot() {
 // src/utils/upgradeSavedData.ts
 var MIGRATION_VERSION_KEY = "rt_lab_2027_migration_v1";
 var CUSTOM_NORMALS_STORAGE_KEY = "rt_lab_2027_custom_normals_v1";
-var SEED_TESTS = Array.isArray(rt_database_sync_default?.testCatalog) && rt_database_sync_default.testCatalog.length > 0 ? rt_database_sync_default.testCatalog : INITIAL_INDIVIDUAL_TESTS;
-var SEED_PACKAGES = Array.isArray(rt_database_sync_default?.packages) && rt_database_sync_default.packages.length > 0 ? rt_database_sync_default.packages : INITIAL_PACKAGES;
-var SEED_PROFILES = Array.isArray(rt_database_sync_default?.diagnosticProfiles) && rt_database_sync_default.diagnosticProfiles.length > 0 ? rt_database_sync_default.diagnosticProfiles : LAB_CATALOG;
+var SEED_TESTS = Array.isArray(rt_database_sync_default === null || rt_database_sync_default === void 0 ? void 0 : rt_database_sync_default.testCatalog) && rt_database_sync_default.testCatalog.length > 0 ? rt_database_sync_default.testCatalog : INITIAL_INDIVIDUAL_TESTS;
+var SEED_PACKAGES = Array.isArray(rt_database_sync_default === null || rt_database_sync_default === void 0 ? void 0 : rt_database_sync_default.packages) && rt_database_sync_default.packages.length > 0 ? rt_database_sync_default.packages : INITIAL_PACKAGES;
+var SEED_PROFILES = Array.isArray(rt_database_sync_default === null || rt_database_sync_default === void 0 ? void 0 : rt_database_sync_default.diagnosticProfiles) && rt_database_sync_default.diagnosticProfiles.length > 0 ? rt_database_sync_default.diagnosticProfiles : LAB_CATALOG;
 function getDeletedSet(collection) {
 	if (typeof window === "undefined") return /* @__PURE__ */ new Set();
 	const list = getDeletedMap()[collection] || [];
@@ -30399,18 +30456,18 @@ function mergeCatalogWithDefaults(savedCatalog, localCatalog) {
 				nameAr: existing.nameAr || defTest.nameAr,
 				nameEn: existing.nameEn || defTest.nameEn,
 				sampleType: existing.sampleType || defTest.sampleType,
-				textReference: custom?.textReference !== void 0 ? custom.textReference : existing.textReference !== void 0 ? existing.textReference : defTest.textReference,
-				minNormal: custom?.minNormal !== void 0 ? custom.minNormal : existing.minNormal !== void 0 ? existing.minNormal : defTest.minNormal,
-				maxNormal: custom?.maxNormal !== void 0 ? custom.maxNormal : existing.maxNormal !== void 0 ? existing.maxNormal : defTest.maxNormal,
-				panicLow: custom?.panicLow !== void 0 ? custom.panicLow : existing.panicLow,
-				panicHigh: custom?.panicHigh !== void 0 ? custom.panicHigh : existing.panicHigh,
+				textReference: (custom === null || custom === void 0 ? void 0 : custom.textReference) !== void 0 ? custom.textReference : existing.textReference !== void 0 ? existing.textReference : defTest.textReference,
+				minNormal: (custom === null || custom === void 0 ? void 0 : custom.minNormal) !== void 0 ? custom.minNormal : existing.minNormal !== void 0 ? existing.minNormal : defTest.minNormal,
+				maxNormal: (custom === null || custom === void 0 ? void 0 : custom.maxNormal) !== void 0 ? custom.maxNormal : existing.maxNormal !== void 0 ? existing.maxNormal : defTest.maxNormal,
+				panicLow: (custom === null || custom === void 0 ? void 0 : custom.panicLow) !== void 0 ? custom.panicLow : existing.panicLow,
+				panicHigh: (custom === null || custom === void 0 ? void 0 : custom.panicHigh) !== void 0 ? custom.panicHigh : existing.panicHigh,
 				turnaroundTime: existing.turnaroundTime || defTest.turnaroundTime,
 				fastingInstructions: existing.fastingInstructions || defTest.fastingInstructions,
 				price: typeof existing.price === "number" && existing.price >= 0 ? existing.price : defTest.price,
 				cost: typeof existing.cost === "number" && existing.cost >= 0 ? existing.cost : defTest.cost,
 				category: existing.category || defTest.category,
-				unit: custom?.unit || existing.unit || defTest.unit,
-				method: custom?.method || existing.method || defTest.method
+				unit: (custom === null || custom === void 0 ? void 0 : custom.unit) || existing.unit || defTest.unit,
+				method: (custom === null || custom === void 0 ? void 0 : custom.method) || existing.method || defTest.method
 			});
 		} else merged.push(custom ? {
 			...defTest,
@@ -30554,7 +30611,7 @@ function mergeProfilesWithDefaults(savedProfiles, localProfiles) {
 	if (hasLocal) localProfiles.forEach(addCandidate);
 	const isLegacyCbcTemplate = (params) => {
 		if (!Array.isArray(params) || params.length === 0) return true;
-		const names = params.map((p) => (p?.name || "").toLowerCase().trim());
+		const names = params.map((p) => ((p === null || p === void 0 ? void 0 : p.name) || "").toLowerCase().trim());
 		const hasObsolete = names.some((n) => n.includes("rdw-sd") || n.includes("r.d.w-sd") || n === "mpv" || n.includes("mean platelet") || n === "pct" || n.includes("plateletcrit") || n.includes("pdw") || n.includes("p-lcr") || n.includes("nlr") || n.includes("neutrophil/lymphocyte") || n.includes("mentzer") || n.includes("green"));
 		const hasHaemoglobinEdta = names.some((n) => n.includes("haemoglobin (edta blood)"));
 		const hasBandCells = names.some((n) => n.includes("band"));
@@ -30617,9 +30674,10 @@ function getInfogramForProfile(profileCode, titleEn) {
 * - Attaches pathological infograms for LFT, KFT, Lipid, Glycemic, Thyroid, Urine
 */
 function upgradeSingleReport(report) {
+	var _report$attachInvoice, _report$showInvoiceDe;
 	const updatedReport = { ...report };
-	updatedReport.attachInvoiceToReport = report.attachInvoiceToReport ?? true;
-	updatedReport.showInvoiceDetails = report.showInvoiceDetails ?? true;
+	updatedReport.attachInvoiceToReport = (_report$attachInvoice = report.attachInvoiceToReport) !== null && _report$attachInvoice !== void 0 ? _report$attachInvoice : true;
+	updatedReport.showInvoiceDetails = (_report$showInvoiceDe = report.showInvoiceDetails) !== null && _report$showInvoiceDe !== void 0 ? _report$showInvoiceDe : true;
 	updatedReport.staff = {
 		...DEFAULT_STAFF,
 		...report.staff
@@ -30743,20 +30801,20 @@ function upgradeSingleReport(report) {
 					const match = findMatchingCbcParam(params, catParam.name);
 					const pKey = normalizeTestKey(catParam.code || "") || normalizeTestKey(catParam.name);
 					const custom = customNormals[pKey];
-					const finalMin = custom?.minNormal !== void 0 ? custom.minNormal : catParam.minNormal;
-					const finalMax = custom?.maxNormal !== void 0 ? custom.maxNormal : catParam.maxNormal;
-					const finalTextRef = custom?.textReference !== void 0 ? custom.textReference : catParam.textReference;
-					const finalUnit = custom?.unit !== void 0 ? custom.unit : catParam.unit;
+					const finalMin = (custom === null || custom === void 0 ? void 0 : custom.minNormal) !== void 0 ? custom.minNormal : catParam.minNormal;
+					const finalMax = (custom === null || custom === void 0 ? void 0 : custom.maxNormal) !== void 0 ? custom.maxNormal : catParam.maxNormal;
+					const finalTextRef = (custom === null || custom === void 0 ? void 0 : custom.textReference) !== void 0 ? custom.textReference : catParam.textReference;
+					const finalUnit = (custom === null || custom === void 0 ? void 0 : custom.unit) !== void 0 ? custom.unit : catParam.unit;
 					const hasCompletedDiff = params.some((ep) => (ep.name || "").toLowerCase().includes("neutrophil") && ep.result !== void 0 && String(ep.result).trim() !== "");
 					const isBandTarget = (catParam.name || "").toLowerCase().includes("band");
-					const resultVal = match?.result !== void 0 && String(match.result).trim() !== "" ? match.result : isBandTarget && hasCompletedDiff ? "0" : "";
+					const resultVal = (match === null || match === void 0 ? void 0 : match.result) !== void 0 && String(match.result).trim() !== "" ? match.result : isBandTarget && hasCompletedDiff ? "0" : "";
 					return {
 						...catParam,
 						minNormal: finalMin,
 						maxNormal: finalMax,
 						textReference: finalTextRef,
 						unit: finalUnit,
-						id: match?.id || `p-mig-${idx}-${Date.now()}`,
+						id: (match === null || match === void 0 ? void 0 : match.id) || `p-mig-${idx}-${Date.now()}`,
 						result: resultVal,
 						flag: resultVal ? calculateFlag(resultVal, finalMin, finalMax, catParam.panicLow, catParam.panicHigh, {
 							textReference: finalTextRef,
@@ -30794,8 +30852,8 @@ function upgradeSingleReport(report) {
 			return {
 				...prof,
 				profileCode: "CBC",
-				titleEn: cbcCatalog?.titleEn || "Complete Blood Picture",
-				titleAr: cbcCatalog?.titleAr || "صورة الدم الكاملة (Complete Blood Picture)",
+				titleEn: (cbcCatalog === null || cbcCatalog === void 0 ? void 0 : cbcCatalog.titleEn) || "Complete Blood Picture",
+				titleAr: (cbcCatalog === null || cbcCatalog === void 0 ? void 0 : cbcCatalog.titleAr) || "صورة الدم الكاملة (Complete Blood Picture)",
 				category: "Hematology",
 				sampleType: "EDTA Whole Blood",
 				parameters: normalizedParams,
@@ -30845,15 +30903,15 @@ function runGlobalDataUpgrade() {
 			hotline: INITIAL_LAB_INFO.hotline,
 			emergencyPhone: INITIAL_LAB_INFO.phone,
 			phone: INITIAL_LAB_INFO.phone,
-			branchesSummary: "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل",
+			branchesSummary: "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل - الجيزة",
 			mainAddress: INITIAL_LAB_INFO.mainAddress,
 			cairoAddress: INITIAL_LAB_INFO.mainAddress,
 			gizaAddress: "شارع القصر العيني أمام مستشفى قصر العيني الفرنساوي - القاهرة",
 			alexAddress: ""
 		};
 		if (!localStorage.getItem("rt_lab_contacts")) safeSetLocalStorage("rt_lab_contacts", JSON.stringify(officialContacts));
-		if (!localStorage.getItem("rt_lab_2027_lab_info_v3")) safeSetLocalStorage("rt_lab_2027_lab_info_v3", JSON.stringify(rt_database_sync_default?.labInfo || INITIAL_LAB_INFO));
-		if (!localStorage.getItem("rt_lab_2027_staff_signatures_v3")) safeSetLocalStorage("rt_lab_2027_staff_signatures_v3", JSON.stringify(rt_database_sync_default?.staffSignatures || DEFAULT_STAFF));
+		if (!localStorage.getItem("rt_lab_2027_lab_info_v3")) safeSetLocalStorage("rt_lab_2027_lab_info_v3", JSON.stringify((rt_database_sync_default === null || rt_database_sync_default === void 0 ? void 0 : rt_database_sync_default.labInfo) || INITIAL_LAB_INFO));
+		if (!localStorage.getItem("rt_lab_2027_staff_signatures_v3")) safeSetLocalStorage("rt_lab_2027_staff_signatures_v3", JSON.stringify((rt_database_sync_default === null || rt_database_sync_default === void 0 ? void 0 : rt_database_sync_default.staffSignatures) || DEFAULT_STAFF));
 		const savedTestCatalogRaw = localStorage.getItem("rt_lab_2027_test_catalog_v3");
 		const mergedTestCatalog = mergeCatalogWithDefaults(savedTestCatalogRaw ? JSON.parse(savedTestCatalogRaw) : []);
 		safeSetLocalStorage("rt_lab_2027_test_catalog_v3", JSON.stringify(mergedTestCatalog));
@@ -30957,13 +31015,14 @@ function importDeletionTombstones(remoteReports, remoteInvoices) {
 	if (changed) persist(registry);
 }
 function registerReportDeletion(report) {
+	var _report$patient, _report$patient2, _report$patient3;
 	if (!report || !report.id) return;
 	const registry = getDeletionTombstones();
 	registry.reports = upsert(registry.reports, {
 		id: report.id,
-		reportNumber: report.reportNumber || report.patient?.labNumber,
-		barcode: report.patient?.barcode || report.barcode,
-		patientName: report.patient?.fullName || report.fullName || report.patientName,
+		reportNumber: report.reportNumber || ((_report$patient = report.patient) === null || _report$patient === void 0 ? void 0 : _report$patient.labNumber),
+		barcode: ((_report$patient2 = report.patient) === null || _report$patient2 === void 0 ? void 0 : _report$patient2.barcode) || report.barcode,
+		patientName: ((_report$patient3 = report.patient) === null || _report$patient3 === void 0 ? void 0 : _report$patient3.fullName) || report.fullName || report.patientName,
 		deletedAt: (/* @__PURE__ */ new Date()).toISOString()
 	});
 	persist(registry);
@@ -31046,10 +31105,11 @@ function matchesAnyTombstoneNameSafe(candidates, patientName) {
 	return candidates.some((t) => !t.patientName || !patientName || namesCompatible(t.patientName, patientName));
 }
 function keepRecord(record, index) {
+	var _record$patient, _record$patient2;
 	if (!record) return false;
-	const barcode = record.barcode || record.patient?.barcode;
+	const barcode = record.barcode || ((_record$patient = record.patient) === null || _record$patient === void 0 ? void 0 : _record$patient.barcode);
 	const number = record.reportNumber || record.invoiceNumber || record.labNumber;
-	const patientName = record.patientName || record.fullName || record.patient?.fullName || "";
+	const patientName = record.patientName || record.fullName || ((_record$patient2 = record.patient) === null || _record$patient2 === void 0 ? void 0 : _record$patient2.fullName) || "";
 	if (barcode && PROTECTED_IDENTIFIERS.has(barcode)) return true;
 	if (number && PROTECTED_IDENTIFIERS.has(number)) return true;
 	if (record.id && PROTECTED_IDENTIFIERS.has(record.id)) return true;
@@ -31102,6 +31162,7 @@ function resolveCredentials(arg1, arg2, arg3) {
 }
 async function testGitHubConnection(arg1, owner, repo) {
 	try {
+		var _data$permissions, _data$permissions2;
 		const creds = resolveCredentials(arg1, owner, repo);
 		const res = await fetch(`https://api.github.com/repos/${creds.owner}/${creds.repo}?_=${Date.now()}`, { headers: {
 			Authorization: `token ${creds.token}`,
@@ -31135,7 +31196,7 @@ async function testGitHubConnection(arg1, owner, repo) {
 			};
 		}
 		const data = await res.json();
-		const canPush = Boolean(data?.permissions?.push || data?.permissions?.admin || scopes.includes("repo"));
+		const canPush = Boolean((data === null || data === void 0 || (_data$permissions = data.permissions) === null || _data$permissions === void 0 ? void 0 : _data$permissions.push) || (data === null || data === void 0 || (_data$permissions2 = data.permissions) === null || _data$permissions2 === void 0 ? void 0 : _data$permissions2.admin) || scopes.includes("repo"));
 		return {
 			success: true,
 			message: canPush ? `تم الاتصال بنجاح بمستودع: ${data.full_name} (صلاحيات القراءة والكتابة مفعلة)` : `تم الاتصال بالمستودع: ${data.full_name} (صلاحية قراءة فقط - يتطلب صلاحية repo للتعديل)`,
@@ -31195,12 +31256,13 @@ async function fetchDiagnosticCases(arg1, arg2, arg3) {
 				const numOrCode = rep.reportNumber || pat.labNumber || pat.barcode || rep.id;
 				const key = makeSeenKey(numOrCode || rep.id, pName);
 				if (numOrCode && !seenKeys.has(key)) {
+					var _rep$packageApplied;
 					seenKeys.add(key);
 					const testNames = [];
 					if (Array.isArray(rep.profiles)) rep.profiles.forEach((p) => {
 						if (p.titleAr || p.titleEn) testNames.push(p.titleAr || p.titleEn);
 					});
-					if (rep.packageApplied?.titleAr) testNames.unshift(`باقة: ${rep.packageApplied.titleAr}`);
+					if ((_rep$packageApplied = rep.packageApplied) === null || _rep$packageApplied === void 0 ? void 0 : _rep$packageApplied.titleAr) testNames.unshift(`باقة: ${rep.packageApplied.titleAr}`);
 					const safeLab = rep.reportNumber || pat.labNumber || `RT-${cases.length + 1}`;
 					cases.push({
 						id: rep.id || `rep-${cases.length + 1}`,
@@ -31225,6 +31287,7 @@ async function fetchDiagnosticCases(arg1, arg2, arg3) {
 				const numOrCode = c.reportNumber || c.labNumber || c.barcode || c.invoiceNumber || c.id;
 				const key = makeSeenKey(numOrCode || c.id, pName);
 				if (numOrCode && !seenKeys.has(key)) {
+					var _ref, _c$netAmount, _c$paidAmount;
 					seenKeys.add(key);
 					const safeLab = c.reportNumber || c.labNumber || (c.barcode ? `RT-${String(c.barcode).replace("RT-", "")}` : `RT-${cases.length + 1}`);
 					const testNames = Array.isArray(c.tests) ? c.tests.map((t) => t.nameAr || t.nameEn) : Array.isArray(c.testNames) ? c.testNames : ["تحاليل مخبرية"];
@@ -31238,8 +31301,8 @@ async function fetchDiagnosticCases(arg1, arg2, arg3) {
 						phone: c.phone || "",
 						referringDoctorName: c.referringDoctor || "كشف معمل",
 						sampleDate: c.createdAt || c.sampleDate || (/* @__PURE__ */ new Date()).toISOString(),
-						totalCost: c.netAmount ?? c.totalCost ?? 0,
-						paidAmount: c.paidAmount ?? 0,
+						totalCost: (_ref = (_c$netAmount = c.netAmount) !== null && _c$netAmount !== void 0 ? _c$netAmount : c.totalCost) !== null && _ref !== void 0 ? _ref : 0,
+						paidAmount: (_c$paidAmount = c.paidAmount) !== null && _c$paidAmount !== void 0 ? _c$paidAmount : 0,
 						paymentStatus: c.paymentStatus || "paid",
 						invoiceNumber: c.invoiceNumber || `INV-${String(safeLab).replace("RT-", "")}`,
 						tests: c.tests,
@@ -31281,10 +31344,11 @@ async function fetchDiagnosticCases(arg1, arg2, arg3) {
 				const numOrCode = item.reportNumber || item.labNumber || item.barcode || item.id;
 				const key = makeSeenKey(numOrCode || item.id, pName);
 				if (numOrCode && !seenKeys.has(key)) {
+					var _ref2, _item$isHomeVisit, _ref3, _item$visitFee, _ref4, _item$discount, _ref5, _item$testsSubtotal, _ref6, _item$remainingAmount;
 					seenKeys.add(key);
-					const isHome = item.isHomeVisit ?? (item.patient && item.patient.isHomeVisit) ?? (item.bookingType === "home_visit" || item.patient && item.patient.bookingType === "home_visit");
+					const isHome = (_ref2 = (_item$isHomeVisit = item.isHomeVisit) !== null && _item$isHomeVisit !== void 0 ? _item$isHomeVisit : item.patient && item.patient.isHomeVisit) !== null && _ref2 !== void 0 ? _ref2 : item.bookingType === "home_visit" || item.patient && item.patient.bookingType === "home_visit";
 					const bType = item.bookingType || item.patient && item.patient.bookingType || (isHome ? "home_visit" : "branch");
-					const vFee = item.visitFee ?? (item.patient && item.patient.visitFee) ?? 0;
+					const vFee = (_ref3 = (_item$visitFee = item.visitFee) !== null && _item$visitFee !== void 0 ? _item$visitFee : item.patient && item.patient.visitFee) !== null && _ref3 !== void 0 ? _ref3 : 0;
 					const vAddr = item.visitAddress || item.homeAddress || item.patient && item.patient.homeAddress || "";
 					const safeLab = item.reportNumber || item.labNumber || (item.barcode ? `RT-${String(item.barcode).replace("RT-", "")}` : `RT-${cases.length + 1}`);
 					const safeInv = item.invoiceNumber || item.patient && item.patient.invoiceNumber || `INV-${String(safeLab).replace("RT-", "")}`;
@@ -31311,9 +31375,9 @@ async function fetchDiagnosticCases(arg1, arg2, arg3) {
 						homeAddress: vAddr,
 						deliveryNotes: item.deliveryNotes || item.patient && item.patient.deliveryNotes,
 						visitSpecialist: item.visitSpecialist || item.patient && item.patient.visitSpecialist,
-						discount: item.discount ?? (item.patient && item.patient.discountApplied) ?? 0,
-						testsSubtotal: item.testsSubtotal ?? (item.patient && item.patient.testsSubtotal) ?? item.netAmount,
-						remainingAmount: item.remainingAmount ?? (item.patient && item.patient.remainingAmount) ?? 0,
+						discount: (_ref4 = (_item$discount = item.discount) !== null && _item$discount !== void 0 ? _item$discount : item.patient && item.patient.discountApplied) !== null && _ref4 !== void 0 ? _ref4 : 0,
+						testsSubtotal: (_ref5 = (_item$testsSubtotal = item.testsSubtotal) !== null && _item$testsSubtotal !== void 0 ? _item$testsSubtotal : item.patient && item.patient.testsSubtotal) !== null && _ref5 !== void 0 ? _ref5 : item.netAmount,
+						remainingAmount: (_ref6 = (_item$remainingAmount = item.remainingAmount) !== null && _item$remainingAmount !== void 0 ? _item$remainingAmount : item.patient && item.patient.remainingAmount) !== null && _ref6 !== void 0 ? _ref6 : 0,
 						paymentMethod: item.paymentMethod || item.patient && item.patient.paymentMethod || "cash"
 					});
 				}
@@ -31349,6 +31413,7 @@ async function fetchDiagnosticCases(arg1, arg2, arg3) {
 	}
 }
 function convertIncomeRecordToDiagnosticReport(rec) {
+	var _rec$isHomeVisit;
 	const nowIso = rec.createdAt || (/* @__PURE__ */ new Date()).toISOString();
 	const profiles = rec.tests.map((test, idx) => {
 		const code = test.code ? test.code.toUpperCase() : "GENERAL";
@@ -31385,7 +31450,7 @@ function convertIncomeRecordToDiagnosticReport(rec) {
 			bloodGroup: "O+",
 			totalCost: rec.netAmount,
 			bookingType: rec.bookingType || (rec.isHomeVisit ? "home_visit" : "branch"),
-			isHomeVisit: rec.isHomeVisit ?? rec.bookingType === "home_visit",
+			isHomeVisit: (_rec$isHomeVisit = rec.isHomeVisit) !== null && _rec$isHomeVisit !== void 0 ? _rec$isHomeVisit : rec.bookingType === "home_visit",
 			homeAddress: rec.visitAddress || rec.homeAddress,
 			visitFee: rec.visitFee || 0,
 			visitSpecialist: rec.visitSpecialist,
@@ -31672,11 +31737,11 @@ function getStandardParametersForTest(code, nameAr, nameEn, testItem) {
 		id: `p-${Date.now()}-${Math.random().toString(36).substr(2, 4)}`,
 		name: nameAr && nameEn && nameAr !== nameEn ? `${nameAr} (${nameEn})` : nameAr || nameEn,
 		result: "",
-		unit: testItem?.unit || "",
-		minNormal: testItem?.minNormal,
-		maxNormal: testItem?.maxNormal,
-		textReference: testItem?.textReference || (testItem?.minNormal !== void 0 && testItem?.maxNormal !== void 0 ? `${testItem.minNormal} - ${testItem.maxNormal} ${testItem.unit || ""}` : "قيد الفحص المخبري"),
-		method: testItem?.method || "Automated Clinical Assay",
+		unit: (testItem === null || testItem === void 0 ? void 0 : testItem.unit) || "",
+		minNormal: testItem === null || testItem === void 0 ? void 0 : testItem.minNormal,
+		maxNormal: testItem === null || testItem === void 0 ? void 0 : testItem.maxNormal,
+		textReference: (testItem === null || testItem === void 0 ? void 0 : testItem.textReference) || ((testItem === null || testItem === void 0 ? void 0 : testItem.minNormal) !== void 0 && (testItem === null || testItem === void 0 ? void 0 : testItem.maxNormal) !== void 0 ? `${testItem.minNormal} - ${testItem.maxNormal} ${testItem.unit || ""}` : "قيد الفحص المخبري"),
+		method: (testItem === null || testItem === void 0 ? void 0 : testItem.method) || "Automated Clinical Assay",
 		flag: "NORMAL"
 	}];
 }
@@ -31705,10 +31770,11 @@ async function syncInvoiceToDiagnostic(record, config) {
 					}
 					if (Array.isArray(reportsList)) {
 						const existingIdx = reportsList.findIndex((r) => {
+							var _rep$patient;
 							const rep = r;
 							if (rep.id === newReport.id) return true;
 							const matchesNum = rep.reportNumber === record.labNumber || rep.patient && rep.patient.barcode === record.barcode;
-							return Boolean(matchesNum && namesCompatibleForIdentity(rep.patient?.fullName, record.patientName));
+							return Boolean(matchesNum && namesCompatibleForIdentity((_rep$patient = rep.patient) === null || _rep$patient === void 0 ? void 0 : _rep$patient.fullName, record.patientName));
 						});
 						if (existingIdx >= 0) reportsList[existingIdx] = {
 							...reportsList[existingIdx],
@@ -31787,10 +31853,11 @@ function mergeCasesQueueIntoStore(storeData, rawCases) {
 	if (!Array.isArray(storeData.reports)) storeData.reports = [];
 	if (!Array.isArray(storeData.incomeRecords)) storeData.incomeRecords = [];
 	const repMatchesCase = (r, cId, num, code, pName) => {
+		var _r$patient, _r$patient2, _r$patient3;
 		if (cId && r.id === cId) return true;
-		const sameNum = Boolean(num && (r.reportNumber === num || r.patient?.labNumber === num));
-		const sameBc = Boolean(code && r.patient?.barcode === code);
-		return (sameNum || sameBc) && namesCompatibleForIdentity(r.patient?.fullName, pName);
+		const sameNum = Boolean(num && (r.reportNumber === num || ((_r$patient = r.patient) === null || _r$patient === void 0 ? void 0 : _r$patient.labNumber) === num));
+		const sameBc = Boolean(code && ((_r$patient2 = r.patient) === null || _r$patient2 === void 0 ? void 0 : _r$patient2.barcode) === code);
+		return (sameNum || sameBc) && namesCompatibleForIdentity((_r$patient3 = r.patient) === null || _r$patient3 === void 0 ? void 0 : _r$patient3.fullName, pName);
 	};
 	const invMatchesCase = (i, cId, invNum, num, code, pName) => {
 		if (cId && (i.id === cId || i.id === cId.replace(/^rep-/, ""))) return true;
@@ -31799,25 +31866,26 @@ function mergeCasesQueueIntoStore(storeData, rawCases) {
 		return (sameNum || sameBc) && namesCompatibleForIdentity(i.patientName, pName);
 	};
 	rawCases.forEach((c) => {
+		var _ref7, _ref8, _c$netAmount2, _ref9, _c$paidAmount2, _ref10, _c$isHomeVisit, _ref11, _c$visitFee, _ref12, _c$age, _ref13, _c$discount, _ref14, _c$testsSubtotal;
 		const code = c.barcode || c.patient && c.patient.barcode || "";
 		const num = String(c.reportNumber || c.labNumber || c.id || "");
 		const invNum = c.invoiceNumber || c.patient && c.patient.invoiceNumber || (num ? `INV-${num.replace("RT-", "")}` : `INV-${Date.now()}`);
 		const pName = c.patientName || c.patient && c.patient.fullName || c.fullName || "مريض";
 		const cId = String(c.id || "");
 		const alreadyInReports = storeData.reports.some((r) => repMatchesCase(r, cId, num, code, pName));
-		const net = c.netAmount ?? (c.patient && c.patient.totalCost) ?? c.totalCost ?? 0;
-		const paid = c.paidAmount ?? (c.patient && c.patient.paidAmount) ?? (c.paymentStatus === "paid" ? net : 0);
+		const net = (_ref7 = (_ref8 = (_c$netAmount2 = c.netAmount) !== null && _c$netAmount2 !== void 0 ? _c$netAmount2 : c.patient && c.patient.totalCost) !== null && _ref8 !== void 0 ? _ref8 : c.totalCost) !== null && _ref7 !== void 0 ? _ref7 : 0;
+		const paid = (_ref9 = (_c$paidAmount2 = c.paidAmount) !== null && _c$paidAmount2 !== void 0 ? _c$paidAmount2 : c.patient && c.patient.paidAmount) !== null && _ref9 !== void 0 ? _ref9 : c.paymentStatus === "paid" ? net : 0;
 		const pStatus = c.paymentStatus || c.patient && c.patient.paymentStatus || (paid >= net ? "paid" : "pending");
-		const isHome = Boolean(c.isHomeVisit ?? (c.patient && c.patient.isHomeVisit) ?? c.bookingType === "home_visit");
+		const isHome = Boolean((_ref10 = (_c$isHomeVisit = c.isHomeVisit) !== null && _c$isHomeVisit !== void 0 ? _c$isHomeVisit : c.patient && c.patient.isHomeVisit) !== null && _ref10 !== void 0 ? _ref10 : c.bookingType === "home_visit");
 		const bType = c.bookingType || c.patient && c.patient.bookingType || (isHome ? "home_visit" : "branch");
-		const vFee = c.visitFee ?? (c.patient && c.patient.visitFee) ?? 0;
+		const vFee = (_ref11 = (_c$visitFee = c.visitFee) !== null && _c$visitFee !== void 0 ? _c$visitFee : c.patient && c.patient.visitFee) !== null && _ref11 !== void 0 ? _ref11 : 0;
 		const vAddr = c.visitAddress || c.homeAddress || c.patient && c.patient.homeAddress || "";
 		const phone = c.phone || c.patient && c.patient.phone || "";
 		const doctor = c.referringDoctor || c.patient && c.patient.referringDoctorName || c.referringDoctorName || "كشف معمل";
-		const age = c.age ?? (c.patient && c.patient.age) ?? 30;
+		const age = (_ref12 = (_c$age = c.age) !== null && _c$age !== void 0 ? _c$age : c.patient && c.patient.age) !== null && _ref12 !== void 0 ? _ref12 : 30;
 		const gender = c.gender || c.patient && c.patient.gender || "female";
-		const disc = c.discount ?? (c.patient && c.patient.discountApplied) ?? 0;
-		const testsSub = c.testsSubtotal ?? (c.patient && c.patient.testsSubtotal) ?? net;
+		const disc = (_ref13 = (_c$discount = c.discount) !== null && _c$discount !== void 0 ? _c$discount : c.patient && c.patient.discountApplied) !== null && _ref13 !== void 0 ? _ref13 : 0;
+		const testsSub = (_ref14 = (_c$testsSubtotal = c.testsSubtotal) !== null && _c$testsSubtotal !== void 0 ? _c$testsSubtotal : c.patient && c.patient.testsSubtotal) !== null && _ref14 !== void 0 ? _ref14 : net;
 		const createdDate = c.createdAt || c.sampleDate || (/* @__PURE__ */ new Date()).toISOString();
 		const actualTests = Array.isArray(c.tests) && c.tests.length > 0 ? c.tests : Array.isArray(c.testNames) && c.testNames.length > 0 ? c.testNames.map((tName, idx) => ({
 			id: `tst-${idx}-${c.id || Date.now()}`,
@@ -31856,7 +31924,7 @@ function mergeCasesQueueIntoStore(storeData, rawCases) {
 				paymentMethod: c.paymentMethod || "cash",
 				paymentStatus: pStatus,
 				cashierName: "حجز موبايل (الفرع)",
-				branch: "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل",
+				branch: "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل - الجيزة",
 				syncStatus: "synced",
 				createdAt: createdDate,
 				updatedAt: createdDate,
@@ -31899,7 +31967,7 @@ function mergeCasesQueueIntoStore(storeData, rawCases) {
 				paymentMethod: c.paymentMethod || "cash",
 				paymentStatus: pStatus,
 				cashierName: "حجز موبايل (الفرع)",
-				branch: "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل",
+				branch: "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل - الجيزة",
 				syncStatus: "synced",
 				createdAt: createdDate,
 				updatedAt: createdDate
@@ -31909,6 +31977,7 @@ function mergeCasesQueueIntoStore(storeData, rawCases) {
 	});
 }
 async function pushSingleCaseToGitHub(creds, record, retryCount = 0) {
+	var _record$isHomeVisit;
 	const apiUrl = `https://api.github.com/repos/${creds.owner}/${creds.repo}/contents/public/rt-cases-sync.json`;
 	let existingCases = [];
 	let existingSha;
@@ -31928,7 +31997,7 @@ async function pushSingleCaseToGitHub(creds, record, retryCount = 0) {
 			if (Array.isArray(parsed)) existingCases = parsed;
 		}
 	} catch {}
-	const isHome = record.isHomeVisit ?? record.bookingType === "home_visit";
+	const isHome = (_record$isHomeVisit = record.isHomeVisit) !== null && _record$isHomeVisit !== void 0 ? _record$isHomeVisit : record.bookingType === "home_visit";
 	const bType = record.bookingType || (isHome ? "home_visit" : "branch");
 	const vFee = record.visitFee || 0;
 	const vAddr = record.visitAddress || record.homeAddress || "";
@@ -32069,18 +32138,18 @@ async function executeFullStorePush(creds, storePayload) {
 		} catch {}
 		const buildSafeFullData = (remoteData) => {
 			const tombstones = getDeletionTombstones();
-			const cloudReports = Array.isArray(remoteData?.reports) ? remoteData.reports : [];
-			const cloudInvoices = Array.isArray(remoteData?.incomeRecords) ? remoteData.incomeRecords : [];
+			const cloudReports = Array.isArray(remoteData === null || remoteData === void 0 ? void 0 : remoteData.reports) ? remoteData.reports : [];
+			const cloudInvoices = Array.isArray(remoteData === null || remoteData === void 0 ? void 0 : remoteData.incomeRecords) ? remoteData.incomeRecords : [];
 			const mergedCollections = {};
 			Object.keys(storePayload).forEach((key) => {
 				if (key === "reports" || key === "incomeRecords" || key === "deletedMap" || key === "settingsStamps") return;
 				const localValue = storePayload[key];
 				if (Array.isArray(localValue)) {
-					const cloudValue = remoteData?.[key];
+					const cloudValue = remoteData === null || remoteData === void 0 ? void 0 : remoteData[key];
 					mergedCollections[key] = mergeCollection(key, localValue, Array.isArray(cloudValue) ? cloudValue : []);
 				} else mergedCollections[key] = localValue;
 			});
-			if (!Array.isArray(mergedCollections.auditLogs) && Array.isArray(remoteData?.auditLogs)) mergedCollections.auditLogs = remoteData.auditLogs.slice(0, 500);
+			if (!Array.isArray(mergedCollections.auditLogs) && Array.isArray(remoteData === null || remoteData === void 0 ? void 0 : remoteData.auditLogs)) mergedCollections.auditLogs = remoteData.auditLogs.slice(0, 500);
 			else if (Array.isArray(mergedCollections.auditLogs)) mergedCollections.auditLogs = mergedCollections.auditLogs.slice(0, 500);
 			const safePayload = {
 				...remoteData || {},
@@ -32088,8 +32157,8 @@ async function executeFullStorePush(creds, storePayload) {
 				...mergedCollections,
 				reports: filterDeletedReports(unionReports(Array.isArray(storePayload.reports) ? storePayload.reports : [], cloudReports)),
 				incomeRecords: filterDeletedInvoices(unionInvoices(Array.isArray(storePayload.incomeRecords) ? storePayload.incomeRecords : [], cloudInvoices)),
-				packages: Array.isArray(storePayload.packages) ? mergePackagesWithDefaults(remoteData?.packages || [], storePayload.packages) : storePayload.packages,
-				diagnosticProfiles: Array.isArray(storePayload.diagnosticProfiles) ? mergeProfilesWithDefaults(remoteData?.diagnosticProfiles || [], storePayload.diagnosticProfiles) : storePayload.diagnosticProfiles,
+				packages: Array.isArray(storePayload.packages) ? mergePackagesWithDefaults((remoteData === null || remoteData === void 0 ? void 0 : remoteData.packages) || [], storePayload.packages) : storePayload.packages,
+				diagnosticProfiles: Array.isArray(storePayload.diagnosticProfiles) ? mergeProfilesWithDefaults((remoteData === null || remoteData === void 0 ? void 0 : remoteData.diagnosticProfiles) || [], storePayload.diagnosticProfiles) : storePayload.diagnosticProfiles,
 				deletedReports: tombstones.reports,
 				deletedInvoices: tombstones.invoices,
 				deletedMap: getDeletedMap()
@@ -32102,7 +32171,8 @@ async function executeFullStorePush(creds, storePayload) {
 			const casesPayload = (safePayload.reports || []).map((r) => {
 				const pat = r.patient || {};
 				const testsList = (r.profiles || []).map((p) => {
-					const firstParam = p.parameters?.[0];
+					var _p$parameters;
+					const firstParam = (_p$parameters = p.parameters) === null || _p$parameters === void 0 ? void 0 : _p$parameters[0];
 					return {
 						id: p.id,
 						code: p.profileCode || p.code,
@@ -32110,10 +32180,10 @@ async function executeFullStorePush(creds, storePayload) {
 						nameEn: p.titleEn,
 						category: p.category,
 						sampleType: p.sampleType,
-						unit: firstParam?.unit || "",
-						minNormal: firstParam?.minNormal,
-						maxNormal: firstParam?.maxNormal,
-						textReference: firstParam?.textReference || ""
+						unit: (firstParam === null || firstParam === void 0 ? void 0 : firstParam.unit) || "",
+						minNormal: firstParam === null || firstParam === void 0 ? void 0 : firstParam.minNormal,
+						maxNormal: firstParam === null || firstParam === void 0 ? void 0 : firstParam.maxNormal,
+						textReference: (firstParam === null || firstParam === void 0 ? void 0 : firstParam.textReference) || ""
 					};
 				});
 				return {
@@ -32291,8 +32361,9 @@ async function pullFullStoreFromGitHub(arg1, options = {}) {
 				Accept: "application/vnd.github.v3+json"
 			} });
 			if (headRes.ok) {
+				var _headData$object;
 				const headData = await headRes.json();
-				latestSha = typeof headData?.object?.sha === "string" ? headData.object.sha : void 0;
+				latestSha = typeof (headData === null || headData === void 0 || (_headData$object = headData.object) === null || _headData$object === void 0 ? void 0 : _headData$object.sha) === "string" ? headData.object.sha : void 0;
 				if (!options.force && latestSha && localStorage.getItem("rt_2027_head_commit_sha") === latestSha) return {
 					success: true,
 					data: null,
@@ -32398,7 +32469,7 @@ function decodeBase64Utf8(base64) {
 	return new TextDecoder("utf-8").decode(bytes);
 }
 // src/utils/whatsapp.ts
-var BRANCH_MAIN_ADDRESS = "ميدان المساحة شارع الملك فيصل";
+var BRANCH_MAIN_ADDRESS = "ميدان المساحة شارع الملك فيصل - الجيزة";
 /** Formats Egyptian local numbers to standard international format (201xxxxxxxxx) */
 function formatEgyptianPhoneForWhatsApp(phone) {
 	let cleaned = phone.replace(/[^0-9]/g, "");
@@ -33053,7 +33124,10 @@ function formatTestAbbreviation(t) {
 	if (en) {
 		const words = en.replace(/\(.*?\)/g, "").trim().split(/\s+/).filter(Boolean);
 		if (words.length >= 2) {
-			const initials = words.filter((w) => !/^(of|and|in|the|for|with|total|serum|blood)$/i.test(w)).map((w) => w[0]?.toUpperCase() || "").join("").slice(0, 6);
+			const initials = words.filter((w) => !/^(of|and|in|the|for|with|total|serum|blood)$/i.test(w)).map((w) => {
+				var _w$;
+				return ((_w$ = w[0]) === null || _w$ === void 0 ? void 0 : _w$.toUpperCase()) || "";
+			}).join("").slice(0, 6);
 			if (initials.length >= 2) return initials;
 		}
 		return en.slice(0, 20);
@@ -33062,13 +33136,14 @@ function formatTestAbbreviation(t) {
 }
 /** Executive RT Medical Booking Confirmation Message */
 function formatBookingConfirmationWhatsAppMessage(params) {
-	const labTitle = (params.customLabInfo?.labNameAr || "معامل آر تي للتحاليل الطبية والتشخيصية").replace(/\bRT\b/gi, "آر تي");
-	const supervision = (params.customLabInfo?.supervisionAr || "تحت إشراف الأستاذ الدكتور رامي مختار — استشاري الباثولوجيا الإكلينيكية بطب قصر العيني").replace(/\bCEO\b/gi, "");
-	const branchAddr = params.branchAddress || params.customLabInfo?.mainAddress || "ميدان المساحة شارع الملك فيصل";
-	const contactPhone = params.branchPhone || params.customLabInfo?.phone || params.customLabInfo?.hotline || "01100874444";
-	const whatsappLine = params.customLabInfo?.whatsapp || "01100046841";
-	const instapay = (params.customLabInfo?.instapay || "01100874444 @instapay").replace(/@instapay/gi, "").trim();
-	const vodafoneCash = params.customLabInfo?.vodafoneCash || "01124485444";
+	var _params$customLabInfo, _params$customLabInfo2, _params$customLabInfo3, _params$customLabInfo4, _params$customLabInfo5, _params$customLabInfo6, _params$customLabInfo7, _params$customLabInfo8;
+	const labTitle = (((_params$customLabInfo = params.customLabInfo) === null || _params$customLabInfo === void 0 ? void 0 : _params$customLabInfo.labNameAr) || "معامل آر تي للتحاليل الطبية والتشخيصية").replace(/\bRT\b/gi, "آر تي");
+	const supervision = (((_params$customLabInfo2 = params.customLabInfo) === null || _params$customLabInfo2 === void 0 ? void 0 : _params$customLabInfo2.supervisionAr) || "تحت إشراف الأستاذ الدكتور رامي مختار — استشاري الباثولوجيا الإكلينيكية بطب قصر العيني").replace(/\bCEO\b/gi, "");
+	const branchAddr = params.branchAddress || ((_params$customLabInfo3 = params.customLabInfo) === null || _params$customLabInfo3 === void 0 ? void 0 : _params$customLabInfo3.mainAddress) || "ميدان المساحة شارع الملك فيصل - الجيزة";
+	const contactPhone = params.branchPhone || ((_params$customLabInfo4 = params.customLabInfo) === null || _params$customLabInfo4 === void 0 ? void 0 : _params$customLabInfo4.phone) || ((_params$customLabInfo5 = params.customLabInfo) === null || _params$customLabInfo5 === void 0 ? void 0 : _params$customLabInfo5.hotline) || "01100874444";
+	const whatsappLine = ((_params$customLabInfo6 = params.customLabInfo) === null || _params$customLabInfo6 === void 0 ? void 0 : _params$customLabInfo6.whatsapp) || "01100046841";
+	const instapay = (((_params$customLabInfo7 = params.customLabInfo) === null || _params$customLabInfo7 === void 0 ? void 0 : _params$customLabInfo7.instapay) || "01100874444 @instapay").replace(/@instapay/gi, "").trim();
+	const vodafoneCash = ((_params$customLabInfo8 = params.customLabInfo) === null || _params$customLabInfo8 === void 0 ? void 0 : _params$customLabInfo8.vodafoneCash) || "01124485444";
 	const mapsLink = params.branchGoogleMapsUrl || "https://maps.google.com/?q=El-Mesaha+Square+King+Faisal+Street+Giza+Egypt";
 	let testsBlock = "";
 	const uniqueArabicNames = (list) => {
@@ -33111,12 +33186,12 @@ function formatBookingConfirmationWhatsAppMessage(params) {
 	const introLine = params.isHomeVisit ? "يسعدنا تأكيد حجز موعد *الزيارة المنزلية لسحب العينات الطبية* بنجاح ✅" : "يسعدنا تأكيد حجز موعدكم *للحضور وإجراء التحاليل الطبية بالفرع* بنجاح ✅";
 	const locBlock = params.isHomeVisit ? [
 		"• *نوع الخدمة:* سحب منزلي خاص بأدوات معقمة 🏠",
-		`• *الفرع المنفذ:* ${params.branchName || "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل"}${branchSpecsText}`,
+		`• *الفرع المنفذ:* ${params.branchName || "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل - الجيزة"}${branchSpecsText}`,
 		`• *العنوان:* ${params.address || "مسجل لدى فريق الزيارات"}${params.deliveryNotes ? ` (${params.deliveryNotes})` : ""}`,
 		`• *أخصائي الزيارة:* *${homeVisitSpecialist}*`
 	].join("\n") : [
 		"• *نوع الخدمة:* استقبال بالفرع بدون انتظار 🏥",
-		`• *الفرع:* *${params.branchName || "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل"}*${branchSpecsText}`,
+		`• *الفرع:* *${params.branchName || "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل - الجيزة"}*${branchSpecsText}`,
 		`• *العنوان:* ${branchAddr}`,
 		`• *الموقع على الخريطة:* ${mapsLink}`,
 		`• *مسؤول الاستقبال:* *${branchRep}*`
@@ -33180,7 +33255,7 @@ ${precautions.map((tip) => `• ${tip}`).join("\n")}
 function formatAppointmentScheduleWhatsAppMessage(params) {
 	const labTitle = (params.labNameAr || "معامل آر تي للتحاليل الطبية").replace(/\bRT\b/gi, "آر تي");
 	const typeText = params.visitType === "home_visit" ? "زيارة منزلية لسحب العينات" : "حضور للفرع الرئيسي";
-	const locationLine = params.visitType === "home_visit" ? `• *العنوان:* ${params.address || "سيتم التأكيد عند التواصل"}` : `• *المكان:* ${params.branchName || "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل"}`;
+	const locationLine = params.visitType === "home_visit" ? `• *العنوان:* ${params.address || "سيتم التأكيد عند التواصل"}` : `• *المكان:* ${params.branchName || "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل - الجيزة"}`;
 	return `🏥 *${labTitle}*
 أهلاً بحضرتك أ/ *${params.patientName.trim()}*
 
@@ -33199,16 +33274,17 @@ ${params.requestedTests ? `• *التحاليل المطلوبة:* ${params.req
 }
 /** Professional Results Notification Message */
 function formatWhatsAppMessage(report, customLabInfo) {
+	var _report$staff, _report$staff2;
 	const p = report.patient;
 	const profilesList = report.profiles.map((pr) => `  • ${pr.titleEn} (${pr.titleAr})`).join("\n");
 	const dateFormatted = p.sampleDate ? new Date(p.sampleDate).toLocaleDateString("en-GB") : (/* @__PURE__ */ new Date()).toLocaleDateString("en-GB");
 	const referringDr = p.referringDoctorTitle === "Herself" || p.referringDoctorTitle === "Himself" ? "طلب فحص ذاتي (Self-Request)" : `${p.referringDoctorTitle} ${p.referringDoctorName}`.trim();
-	const phoneDisplay = [customLabInfo?.hotline || "01100874444", customLabInfo?.phone || "01013242777"].filter(Boolean).join(" / ");
-	const waDisplay = customLabInfo?.whatsapp || "01100046841";
-	const addressDisplay = customLabInfo?.mainAddress || "ميدان المساحة شارع الملك فيصل";
-	const labTitle = customLabInfo?.labNameAr || "معامل RT للتحاليل الطبية والتشخيصية";
+	const phoneDisplay = [(customLabInfo === null || customLabInfo === void 0 ? void 0 : customLabInfo.hotline) || "01100874444", (customLabInfo === null || customLabInfo === void 0 ? void 0 : customLabInfo.phone) || "01013242777"].filter(Boolean).join(" / ");
+	const waDisplay = (customLabInfo === null || customLabInfo === void 0 ? void 0 : customLabInfo.whatsapp) || "01100046841";
+	const addressDisplay = (customLabInfo === null || customLabInfo === void 0 ? void 0 : customLabInfo.mainAddress) || "ميدان المساحة شارع الملك فيصل - الجيزة";
+	const labTitle = (customLabInfo === null || customLabInfo === void 0 ? void 0 : customLabInfo.labNameAr) || "معامل RT للتحاليل الطبية والتشخيصية";
 	return `🔬 *${labTitle}*
-*${customLabInfo?.supervisionAr || "أطباء واستشاريو كلية طب قصر العيني"}*
+*${(customLabInfo === null || customLabInfo === void 0 ? void 0 : customLabInfo.supervisionAr) || "أطباء واستشاريو كلية طب قصر العيني"}*
 ━━━━━━━━━━━━━━━━━━━━━
 السيد/ة الفاضل/ة: *${p.fullName}* 🌸
 يسعدنا إبلاغكم بجاهزية نتائج تحاليلكم الطبية واعتمادها رسمياً ✅
@@ -33222,8 +33298,8 @@ function formatWhatsAppMessage(report, customLabInfo) {
 ${profilesList}
 
 🩺 *حالة التقرير:* معتمد ومدقق رسمياً
-• إشراف: *${report.staff?.pathologist || "أ.د. رامي مختار"}*
-• تدقيق الجودة: ${report.staff?.verifiedBy || "د. مصطفى العوضي"}
+• إشراف: *${((_report$staff = report.staff) === null || _report$staff === void 0 ? void 0 : _report$staff.pathologist) || "أ.د. رامي مختار"}*
+• تدقيق الجودة: ${((_report$staff2 = report.staff) === null || _report$staff2 === void 0 ? void 0 : _report$staff2.verifiedBy) || "د. مصطفى العوضي"}
 
 📎 *استلام التقرير:*
 يمكنكم استلام النسخة الورقية المعتمدة والمختومة من فرع المعمل، أو طلب إرسال النسخة الرقمية الرسمية (PDF) المعتمدة مباشرة عبر هذه المحادثة.
@@ -33245,12 +33321,12 @@ function formatLoyaltyCardWhatsAppMessage(params) {
 	const discountPct = tierDiscountRate(tier, config);
 	const cashInfo = pointsCashValue(profile.totalPoints || 0, config);
 	const progress = nextTierProgress(profile, config);
-	const labName = labInfo?.labNameAr || "معامل RT للتحاليل الطبية والتشخيصية";
-	const supervision = labInfo?.supervisionAr || "أطباء واستشاريو كلية طب قصر العيني";
-	const hotline = labInfo?.hotline || "01100874444";
-	const phone = labInfo?.phone || "01013242777";
-	const whatsapp = labInfo?.whatsapp || "01100046841";
-	const address = labInfo?.mainAddress || "ميدان المساحة شارع الملك فيصل";
+	const labName = (labInfo === null || labInfo === void 0 ? void 0 : labInfo.labNameAr) || "معامل RT للتحاليل الطبية والتشخيصية";
+	const supervision = (labInfo === null || labInfo === void 0 ? void 0 : labInfo.supervisionAr) || "أطباء واستشاريو كلية طب قصر العيني";
+	const hotline = (labInfo === null || labInfo === void 0 ? void 0 : labInfo.hotline) || "01100874444";
+	const phone = (labInfo === null || labInfo === void 0 ? void 0 : labInfo.phone) || "01013242777";
+	const whatsapp = (labInfo === null || labInfo === void 0 ? void 0 : labInfo.whatsapp) || "01100046841";
+	const address = (labInfo === null || labInfo === void 0 ? void 0 : labInfo.mainAddress) || "ميدان المساحة شارع الملك فيصل - الجيزة";
 	const ruleLine = redemptionSummaryText(config);
 	const upgradeLine = progress.nextTier ? `• متبقي *${progress.pointsNeeded.toLocaleString()} نقطة* للترقية التلقائية إلى *${TIER_NAMES_AR[progress.nextTier]}* (خصم *%${tierDiscountRate(progress.nextTier, config)}* دائماً).` : "• تهانينا! وصلتم إلى أعلى فئة عضوية (*نخبة الماس VIP*) بأقصى خصم ومميزات.";
 	return `💳 *${labName}*
@@ -33284,15 +33360,16 @@ ${upgradeLine}
 }
 /** رسالة فاتورة شاملة وتفاصيل كارت الولاء والرصيد للواتساب */
 function formatInvoiceWhatsAppMessage(params) {
+	var _params$groupedTitleA;
 	const { labInfo, loyaltyProfile, loyaltyConfig } = params;
-	const labName = labInfo?.labNameAr || "معامل RT للتحاليل الطبية والتشخيصية";
-	const supervision = labInfo?.supervisionAr || "أطباء واستشاريو كلية طب قصر العيني";
-	const hotline = labInfo?.hotline || "01100874444";
-	const phone = labInfo?.phone || "01013242777";
-	const whatsapp = labInfo?.whatsapp || "01100046841";
-	const address = labInfo?.mainAddress || "ميدان المساحة شارع الملك فيصل";
-	const instapay = labInfo?.instapay || "01100874444 @instapay";
-	const vodafoneCash = labInfo?.vodafoneCash || "01124485444";
+	const labName = (labInfo === null || labInfo === void 0 ? void 0 : labInfo.labNameAr) || "معامل RT للتحاليل الطبية والتشخيصية";
+	const supervision = (labInfo === null || labInfo === void 0 ? void 0 : labInfo.supervisionAr) || "أطباء واستشاريو كلية طب قصر العيني";
+	const hotline = (labInfo === null || labInfo === void 0 ? void 0 : labInfo.hotline) || "01100874444";
+	const phone = (labInfo === null || labInfo === void 0 ? void 0 : labInfo.phone) || "01013242777";
+	const whatsapp = (labInfo === null || labInfo === void 0 ? void 0 : labInfo.whatsapp) || "01100046841";
+	const address = (labInfo === null || labInfo === void 0 ? void 0 : labInfo.mainAddress) || "ميدان المساحة شارع الملك فيصل - الجيزة";
+	const instapay = (labInfo === null || labInfo === void 0 ? void 0 : labInfo.instapay) || "01100874444 @instapay";
+	const vodafoneCash = (labInfo === null || labInfo === void 0 ? void 0 : labInfo.vodafoneCash) || "01124485444";
 	let loyaltySection = "";
 	if (loyaltyProfile && loyaltyConfig) {
 		const tier = resolveProfileTier(loyaltyProfile, loyaltyConfig);
@@ -33304,7 +33381,7 @@ function formatInvoiceWhatsAppMessage(params) {
 • رصيدك الحالي: *${Number(loyaltyProfile.totalPoints || 0).toLocaleString()} نقطة* (= *${cash.exactEGP} ج.م*)
 • نظام الاستبدال: كل 100 نقطة = ${cash.egpPer100} ج.م خصم`;
 	}
-	const testsTextBlock = params.displayMode === "grouped" ? `• *${params.groupedTitleAr?.trim() || `مجموعة الفحوصات الطبية (${params.items.length} تحاليل)`}* — *${params.testsSubtotal.toFixed(0)} ج.م*\n_(${params.items.map((it) => it.titleAr).join(" · ")})_` : params.items.map((it, idx) => `${idx + 1}. ${it.titleAr}${it.titleEn ? ` (${it.titleEn})` : ""} — *${Number(it.price).toFixed(0)} ج.م*`).join("\n");
+	const testsTextBlock = params.displayMode === "grouped" ? `• *${((_params$groupedTitleA = params.groupedTitleAr) === null || _params$groupedTitleA === void 0 ? void 0 : _params$groupedTitleA.trim()) || `مجموعة الفحوصات الطبية (${params.items.length} تحاليل)`}* — *${params.testsSubtotal.toFixed(0)} ج.م*\n_(${params.items.map((it) => it.titleAr).join(" · ")})_` : params.items.map((it, idx) => `${idx + 1}. ${it.titleAr}${it.titleEn ? ` (${it.titleEn})` : ""} — *${Number(it.price).toFixed(0)} ج.م*`).join("\n");
 	return `🧾 *${labName}*
 _${supervision}_
 ━━━━━━━━━━━━━━━━━━━━━━
@@ -33363,6 +33440,7 @@ function saveWhatsAppAlertConfig(config) {
 	} catch {}
 }
 function formatApprovedReportAlert(report) {
+	var _report$staff;
 	const patient = report.patient;
 	const tests = (report.profiles || []).map((profile) => `• ${profile.titleAr || profile.titleEn}`);
 	const now = /* @__PURE__ */ new Date();
@@ -33377,7 +33455,7 @@ function formatApprovedReportAlert(report) {
 		`🧪 عدد الفحوصات: ${(report.profiles || []).length}`,
 		tests.join("\n"),
 		`🕒 وقت الاعتماد: ${approvedAt}`,
-		`👨‍⚕️ بواسطة: ${report.staff?.verifiedBy || "فريق المعمل"}`,
+		`👨‍⚕️ بواسطة: ${((_report$staff = report.staff) === null || _report$staff === void 0 ? void 0 : _report$staff.verifiedBy) || "فريق المعمل"}`,
 		"— نظام RT Lab"
 	].filter(Boolean).join("\n");
 }
@@ -33498,18 +33576,27 @@ var STAFF_OPTIONS_KEY = `${STORAGE_PREFIX}staff_options_v3`;
 var STAFF_MEMBERS_KEY = `${STORAGE_PREFIX}staff_members_v3`;
 var FACILITIES_KEY = `${STORAGE_PREFIX}facilities_v1`;
 function mergeTwoReports(localRep, remoteRep) {
+	var _localRep$profiles, _remoteRep$profiles, _ref, _remoteRep$patient$is, _remoteRep$patient, _localRep$patient, _remoteRep$patient2, _localRep$patient2, _remoteRep$patient3, _localRep$patient3, _ref2, _remoteRep$patient$vi, _remoteRep$patient4, _localRep$patient4, _remoteRep$patient5, _localRep$patient5, _remoteRep$patient6, _localRep$patient6, _remoteRep$patient7, _localRep$patient7, _remoteRep$patient8, _localRep$patient8, _remoteRep$patient9, _localRep$patient9, _remoteRep$patient10, _localRep$patient10, _remoteRep$patient11, _localRep$patient11, _remoteRep$patient12, _localRep$patient12, _remoteRep$patient$to, _remoteRep$patient13, _localRep$patient13, _remoteRep$patient$pa, _remoteRep$patient14, _localRep$patient14, _remoteRep$patient$re, _remoteRep$patient15, _localRep$patient15, _remoteRep$patient$di, _remoteRep$patient16, _localRep$patient16, _remoteRep$patient17, _localRep$patient17;
 	const localTime = new Date(localRep.updatedAt || localRep.createdAt || 0).getTime();
 	const remoteTime = new Date(remoteRep.updatedAt || remoteRep.createdAt || 0).getTime();
-	const localResultCount = localRep.profiles?.reduce((acc, prof) => acc + (prof.parameters?.filter((p) => p.result && p.result.trim() !== "").length || 0), 0) || 0;
-	const remoteResultCount = remoteRep.profiles?.reduce((acc, prof) => acc + (prof.parameters?.filter((p) => p.result && p.result.trim() !== "").length || 0), 0) || 0;
+	const localResultCount = ((_localRep$profiles = localRep.profiles) === null || _localRep$profiles === void 0 ? void 0 : _localRep$profiles.reduce((acc, prof) => {
+		var _prof$parameters;
+		return acc + (((_prof$parameters = prof.parameters) === null || _prof$parameters === void 0 ? void 0 : _prof$parameters.filter((p) => p.result && p.result.trim() !== "").length) || 0);
+	}, 0)) || 0;
+	const remoteResultCount = ((_remoteRep$profiles = remoteRep.profiles) === null || _remoteRep$profiles === void 0 ? void 0 : _remoteRep$profiles.reduce((acc, prof) => {
+		var _prof$parameters2;
+		return acc + (((_prof$parameters2 = prof.parameters) === null || _prof$parameters2 === void 0 ? void 0 : _prof$parameters2.filter((p) => p.result && p.result.trim() !== "").length) || 0);
+	}, 0)) || 0;
 	let chosenProfiles = remoteRep.profiles || localRep.profiles || [];
 	if (localResultCount > 0 && remoteResultCount === 0) chosenProfiles = localRep.profiles;
 	else if (remoteResultCount > 0 && localResultCount === 0) chosenProfiles = remoteRep.profiles;
 	else if (localResultCount > 0 && remoteResultCount > 0) chosenProfiles = (remoteRep.profiles || []).map((remoteProf) => {
-		const localProf = localRep.profiles?.find((lp) => lp.profileCode === remoteProf.profileCode || lp.titleEn === remoteProf.titleEn || lp.titleAr === remoteProf.titleAr);
+		var _localRep$profiles2;
+		const localProf = (_localRep$profiles2 = localRep.profiles) === null || _localRep$profiles2 === void 0 ? void 0 : _localRep$profiles2.find((lp) => lp.profileCode === remoteProf.profileCode || lp.titleEn === remoteProf.titleEn || lp.titleAr === remoteProf.titleAr);
 		if (!localProf) return remoteProf;
 		const mergedParams = remoteProf.parameters.map((remParam) => {
-			const locParam = localProf.parameters?.find((lp) => lp.name === remParam.name || lp.id === remParam.id);
+			var _localProf$parameters;
+			const locParam = (_localProf$parameters = localProf.parameters) === null || _localProf$parameters === void 0 ? void 0 : _localProf$parameters.find((lp) => lp.name === remParam.name || lp.id === remParam.id);
 			if (locParam && locParam.result && (!remParam.result || localTime > remoteTime)) return {
 				...remParam,
 				result: locParam.result,
@@ -33523,10 +33610,10 @@ function mergeTwoReports(localRep, remoteRep) {
 		};
 	});
 	else if (localTime > remoteTime) chosenProfiles = localRep.profiles || remoteRep.profiles;
-	const isHome = remoteRep.patient?.isHomeVisit ?? localRep.patient?.isHomeVisit ?? (remoteRep.patient?.bookingType === "home_visit" || localRep.patient?.bookingType === "home_visit");
-	const bType = remoteRep.patient?.bookingType || localRep.patient?.bookingType || (isHome ? "home_visit" : "branch");
-	const vFee = remoteRep.patient?.visitFee ?? localRep.patient?.visitFee ?? 0;
-	const hAddr = remoteRep.patient?.homeAddress || localRep.patient?.homeAddress || remoteRep.patient?.visitAddress || localRep.patient?.visitAddress;
+	const isHome = (_ref = (_remoteRep$patient$is = (_remoteRep$patient = remoteRep.patient) === null || _remoteRep$patient === void 0 ? void 0 : _remoteRep$patient.isHomeVisit) !== null && _remoteRep$patient$is !== void 0 ? _remoteRep$patient$is : (_localRep$patient = localRep.patient) === null || _localRep$patient === void 0 ? void 0 : _localRep$patient.isHomeVisit) !== null && _ref !== void 0 ? _ref : ((_remoteRep$patient2 = remoteRep.patient) === null || _remoteRep$patient2 === void 0 ? void 0 : _remoteRep$patient2.bookingType) === "home_visit" || ((_localRep$patient2 = localRep.patient) === null || _localRep$patient2 === void 0 ? void 0 : _localRep$patient2.bookingType) === "home_visit";
+	const bType = ((_remoteRep$patient3 = remoteRep.patient) === null || _remoteRep$patient3 === void 0 ? void 0 : _remoteRep$patient3.bookingType) || ((_localRep$patient3 = localRep.patient) === null || _localRep$patient3 === void 0 ? void 0 : _localRep$patient3.bookingType) || (isHome ? "home_visit" : "branch");
+	const vFee = (_ref2 = (_remoteRep$patient$vi = (_remoteRep$patient4 = remoteRep.patient) === null || _remoteRep$patient4 === void 0 ? void 0 : _remoteRep$patient4.visitFee) !== null && _remoteRep$patient$vi !== void 0 ? _remoteRep$patient$vi : (_localRep$patient4 = localRep.patient) === null || _localRep$patient4 === void 0 ? void 0 : _localRep$patient4.visitFee) !== null && _ref2 !== void 0 ? _ref2 : 0;
+	const hAddr = ((_remoteRep$patient5 = remoteRep.patient) === null || _remoteRep$patient5 === void 0 ? void 0 : _remoteRep$patient5.homeAddress) || ((_localRep$patient5 = localRep.patient) === null || _localRep$patient5 === void 0 ? void 0 : _localRep$patient5.homeAddress) || ((_remoteRep$patient6 = remoteRep.patient) === null || _remoteRep$patient6 === void 0 ? void 0 : _remoteRep$patient6.visitAddress) || ((_localRep$patient6 = localRep.patient) === null || _localRep$patient6 === void 0 ? void 0 : _localRep$patient6.visitAddress);
 	const mergedPatient = {
 		...localRep.patient,
 		...remoteRep.patient,
@@ -33534,17 +33621,17 @@ function mergeTwoReports(localRep, remoteRep) {
 		isHomeVisit: Boolean(isHome),
 		visitFee: vFee,
 		homeAddress: hAddr,
-		deliveryNotes: remoteRep.patient?.deliveryNotes || localRep.patient?.deliveryNotes,
-		visitSpecialist: remoteRep.patient?.visitSpecialist || localRep.patient?.visitSpecialist,
-		branchRepresentative: remoteRep.patient?.branchRepresentative || localRep.patient?.branchRepresentative,
-		branchId: remoteRep.patient?.branchId || localRep.patient?.branchId,
-		branchName: remoteRep.patient?.branchName || localRep.patient?.branchName,
-		phone: remoteRep.patient?.phone || localRep.patient?.phone,
-		totalCost: remoteRep.patient?.totalCost ?? localRep.patient?.totalCost,
-		paidAmount: remoteRep.patient?.paidAmount ?? localRep.patient?.paidAmount,
-		remainingAmount: remoteRep.patient?.remainingAmount ?? localRep.patient?.remainingAmount,
-		discountApplied: remoteRep.patient?.discountApplied ?? localRep.patient?.discountApplied,
-		paymentStatus: remoteRep.patient?.paymentStatus || localRep.patient?.paymentStatus
+		deliveryNotes: ((_remoteRep$patient7 = remoteRep.patient) === null || _remoteRep$patient7 === void 0 ? void 0 : _remoteRep$patient7.deliveryNotes) || ((_localRep$patient7 = localRep.patient) === null || _localRep$patient7 === void 0 ? void 0 : _localRep$patient7.deliveryNotes),
+		visitSpecialist: ((_remoteRep$patient8 = remoteRep.patient) === null || _remoteRep$patient8 === void 0 ? void 0 : _remoteRep$patient8.visitSpecialist) || ((_localRep$patient8 = localRep.patient) === null || _localRep$patient8 === void 0 ? void 0 : _localRep$patient8.visitSpecialist),
+		branchRepresentative: ((_remoteRep$patient9 = remoteRep.patient) === null || _remoteRep$patient9 === void 0 ? void 0 : _remoteRep$patient9.branchRepresentative) || ((_localRep$patient9 = localRep.patient) === null || _localRep$patient9 === void 0 ? void 0 : _localRep$patient9.branchRepresentative),
+		branchId: ((_remoteRep$patient10 = remoteRep.patient) === null || _remoteRep$patient10 === void 0 ? void 0 : _remoteRep$patient10.branchId) || ((_localRep$patient10 = localRep.patient) === null || _localRep$patient10 === void 0 ? void 0 : _localRep$patient10.branchId),
+		branchName: ((_remoteRep$patient11 = remoteRep.patient) === null || _remoteRep$patient11 === void 0 ? void 0 : _remoteRep$patient11.branchName) || ((_localRep$patient11 = localRep.patient) === null || _localRep$patient11 === void 0 ? void 0 : _localRep$patient11.branchName),
+		phone: ((_remoteRep$patient12 = remoteRep.patient) === null || _remoteRep$patient12 === void 0 ? void 0 : _remoteRep$patient12.phone) || ((_localRep$patient12 = localRep.patient) === null || _localRep$patient12 === void 0 ? void 0 : _localRep$patient12.phone),
+		totalCost: (_remoteRep$patient$to = (_remoteRep$patient13 = remoteRep.patient) === null || _remoteRep$patient13 === void 0 ? void 0 : _remoteRep$patient13.totalCost) !== null && _remoteRep$patient$to !== void 0 ? _remoteRep$patient$to : (_localRep$patient13 = localRep.patient) === null || _localRep$patient13 === void 0 ? void 0 : _localRep$patient13.totalCost,
+		paidAmount: (_remoteRep$patient$pa = (_remoteRep$patient14 = remoteRep.patient) === null || _remoteRep$patient14 === void 0 ? void 0 : _remoteRep$patient14.paidAmount) !== null && _remoteRep$patient$pa !== void 0 ? _remoteRep$patient$pa : (_localRep$patient14 = localRep.patient) === null || _localRep$patient14 === void 0 ? void 0 : _localRep$patient14.paidAmount,
+		remainingAmount: (_remoteRep$patient$re = (_remoteRep$patient15 = remoteRep.patient) === null || _remoteRep$patient15 === void 0 ? void 0 : _remoteRep$patient15.remainingAmount) !== null && _remoteRep$patient$re !== void 0 ? _remoteRep$patient$re : (_localRep$patient15 = localRep.patient) === null || _localRep$patient15 === void 0 ? void 0 : _localRep$patient15.remainingAmount,
+		discountApplied: (_remoteRep$patient$di = (_remoteRep$patient16 = remoteRep.patient) === null || _remoteRep$patient16 === void 0 ? void 0 : _remoteRep$patient16.discountApplied) !== null && _remoteRep$patient$di !== void 0 ? _remoteRep$patient$di : (_localRep$patient16 = localRep.patient) === null || _localRep$patient16 === void 0 ? void 0 : _localRep$patient16.discountApplied,
+		paymentStatus: ((_remoteRep$patient17 = remoteRep.patient) === null || _remoteRep$patient17 === void 0 ? void 0 : _remoteRep$patient17.paymentStatus) || ((_localRep$patient17 = localRep.patient) === null || _localRep$patient17 === void 0 ? void 0 : _localRep$patient17.paymentStatus)
 	};
 	const status = remoteRep.status === "verified" || localRep.status === "verified" ? "verified" : remoteRep.status || localRep.status || "draft";
 	const maxTime = Math.max(localTime || 0, remoteTime || 0);
@@ -33568,11 +33655,12 @@ function mergeTwoReports(localRep, remoteRep) {
 	};
 }
 function mergeTwoInvoices(localInv, remoteInv) {
+	var _ref3, _remoteInv$isHomeVisi, _ref4, _remoteInv$visitFee, _remoteInv$testsSubto, _remoteInv$discount, _remoteInv$subtotal, _remoteInv$netAmount, _remoteInv$paidAmount, _remoteInv$remainingA;
 	const localTime = new Date(localInv.updatedAt || localInv.createdAt || 0).getTime();
 	const remoteTime = new Date(remoteInv.updatedAt || remoteInv.createdAt || 0).getTime();
-	const isHome = remoteInv.isHomeVisit ?? localInv.isHomeVisit ?? (remoteInv.bookingType === "home_visit" || localInv.bookingType === "home_visit");
+	const isHome = (_ref3 = (_remoteInv$isHomeVisi = remoteInv.isHomeVisit) !== null && _remoteInv$isHomeVisi !== void 0 ? _remoteInv$isHomeVisi : localInv.isHomeVisit) !== null && _ref3 !== void 0 ? _ref3 : remoteInv.bookingType === "home_visit" || localInv.bookingType === "home_visit";
 	const bType = remoteInv.bookingType || localInv.bookingType || (isHome ? "home_visit" : "branch");
-	const vFee = remoteInv.visitFee ?? localInv.visitFee ?? 0;
+	const vFee = (_ref4 = (_remoteInv$visitFee = remoteInv.visitFee) !== null && _remoteInv$visitFee !== void 0 ? _remoteInv$visitFee : localInv.visitFee) !== null && _ref4 !== void 0 ? _ref4 : 0;
 	const vAddr = remoteInv.visitAddress || localInv.visitAddress;
 	const maxTime = Math.max(localTime || 0, remoteTime || 0);
 	return {
@@ -33589,17 +33677,18 @@ function mergeTwoInvoices(localInv, remoteInv) {
 		branch: remoteInv.branch || localInv.branch,
 		patientPhone: remoteInv.patientPhone || localInv.patientPhone,
 		tests: remoteInv.tests && remoteInv.tests.length > 0 ? remoteInv.tests : localInv.tests,
-		testsSubtotal: remoteInv.testsSubtotal ?? localInv.testsSubtotal,
-		discount: remoteInv.discount ?? localInv.discount,
-		subtotal: remoteInv.subtotal ?? localInv.subtotal,
-		netAmount: remoteInv.netAmount ?? localInv.netAmount,
-		paidAmount: remoteInv.paidAmount ?? localInv.paidAmount,
-		remainingAmount: remoteInv.remainingAmount ?? localInv.remainingAmount,
+		testsSubtotal: (_remoteInv$testsSubto = remoteInv.testsSubtotal) !== null && _remoteInv$testsSubto !== void 0 ? _remoteInv$testsSubto : localInv.testsSubtotal,
+		discount: (_remoteInv$discount = remoteInv.discount) !== null && _remoteInv$discount !== void 0 ? _remoteInv$discount : localInv.discount,
+		subtotal: (_remoteInv$subtotal = remoteInv.subtotal) !== null && _remoteInv$subtotal !== void 0 ? _remoteInv$subtotal : localInv.subtotal,
+		netAmount: (_remoteInv$netAmount = remoteInv.netAmount) !== null && _remoteInv$netAmount !== void 0 ? _remoteInv$netAmount : localInv.netAmount,
+		paidAmount: (_remoteInv$paidAmount = remoteInv.paidAmount) !== null && _remoteInv$paidAmount !== void 0 ? _remoteInv$paidAmount : localInv.paidAmount,
+		remainingAmount: (_remoteInv$remainingA = remoteInv.remainingAmount) !== null && _remoteInv$remainingA !== void 0 ? _remoteInv$remainingA : localInv.remainingAmount,
 		paymentStatus: remoteInv.paymentStatus === "paid" || localInv.paymentStatus === "paid" ? "paid" : remoteInv.paymentStatus || localInv.paymentStatus,
 		updatedAt: maxTime > 0 ? new Date(maxTime).toISOString() : remoteInv.updatedAt || localInv.updatedAt || remoteInv.createdAt || localInv.createdAt || ""
 	};
 }
 function buildInvoiceFromOrphanReport(rep) {
+	var _ref5, _pat$totalCost, _pat$testsSubtotal, _pat$paidAmount, _pat$remainingAmount;
 	const nowIso = rep.createdAt || (/* @__PURE__ */ new Date()).toISOString();
 	const pat = rep.patient || {};
 	const labNum = rep.reportNumber || pat.labNumber || "";
@@ -33608,12 +33697,12 @@ function buildInvoiceFromOrphanReport(rep) {
 	const visitFee = Number(pat.visitFee || 0);
 	const discount = Number(pat.discountApplied || 0);
 	const repAny = rep;
-	const rawNet = Number(pat.totalCost ?? repAny.totalCost ?? 0);
-	const testsSubtotal = Number(pat.testsSubtotal ?? Math.max(0, rawNet - visitFee + discount));
+	const rawNet = Number((_ref5 = (_pat$totalCost = pat.totalCost) !== null && _pat$totalCost !== void 0 ? _pat$totalCost : repAny.totalCost) !== null && _ref5 !== void 0 ? _ref5 : 0);
+	const testsSubtotal = Number((_pat$testsSubtotal = pat.testsSubtotal) !== null && _pat$testsSubtotal !== void 0 ? _pat$testsSubtotal : Math.max(0, rawNet - visitFee + discount));
 	const subtotal = testsSubtotal + visitFee;
 	const netAmount = rawNet > 0 ? rawNet : Math.max(0, subtotal - discount);
-	const paidAmount = Number(pat.paidAmount ?? (pat.paymentStatus === "paid" || repAny.paymentStatus === "paid" ? netAmount : 0));
-	const remainingAmount = Number(pat.remainingAmount ?? Math.max(0, netAmount - paidAmount));
+	const paidAmount = Number((_pat$paidAmount = pat.paidAmount) !== null && _pat$paidAmount !== void 0 ? _pat$paidAmount : pat.paymentStatus === "paid" || repAny.paymentStatus === "paid" ? netAmount : 0);
+	const remainingAmount = Number((_pat$remainingAmount = pat.remainingAmount) !== null && _pat$remainingAmount !== void 0 ? _pat$remainingAmount : Math.max(0, netAmount - paidAmount));
 	const paymentStatus = pat.paymentStatus || repAny.paymentStatus || (paidAmount >= netAmount && netAmount > 0 ? "paid" : paidAmount > 0 ? "partial" : "pending");
 	const derivedTests = (rep.profiles || []).map((prof, idx) => ({
 		id: `tst-rec-${idx}-${rep.id}`,
@@ -33659,7 +33748,7 @@ function buildInvoiceFromOrphanReport(rep) {
 		paymentMethod: pat.paymentMethod || "cash",
 		paymentStatus,
 		cashierName: "استرجاع تلقائي",
-		branch: pat.branchName || "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل",
+		branch: pat.branchName || "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل - الجيزة",
 		syncStatus: "synced",
 		createdAt: nowIso,
 		updatedAt: rep.updatedAt || nowIso
@@ -33668,12 +33757,24 @@ function buildInvoiceFromOrphanReport(rep) {
 var AppContext = import_react$1.createContext(void 0);
 var AppProvider = ({ children }) => {
 	const [language, setLanguage] = import_react$1.useState("ar");
-	const [users] = import_react$1.useState(INITIAL_USERS);
+	const USERS_STORAGE_KEY = `${STORAGE_PREFIX}users_v1`;
+	const [users, setUsers] = import_react$1.useState(() => {
+		try {
+			const saved = localStorage.getItem(USERS_STORAGE_KEY);
+			if (saved) {
+				const parsed = JSON.parse(saved);
+				if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+			}
+		} catch {}
+		return INITIAL_USERS;
+	});
 	const AUTH_SESSION_KEY = `${STORAGE_PREFIX}auth_user_v1`;
 	const [isAuthenticated, setIsAuthenticated] = import_react$1.useState(() => {
 		try {
 			const savedId = localStorage.getItem(AUTH_SESSION_KEY);
-			return Boolean(savedId && INITIAL_USERS.some((u) => u.id === savedId));
+			const savedUsersRaw = localStorage.getItem(USERS_STORAGE_KEY);
+			const availableUsers = savedUsersRaw ? JSON.parse(savedUsersRaw) || INITIAL_USERS : INITIAL_USERS;
+			return Boolean(savedId && Array.isArray(availableUsers) && availableUsers.some((u) => u.id === savedId));
 		} catch {
 			return false;
 		}
@@ -33681,12 +33782,20 @@ var AppProvider = ({ children }) => {
 	const [currentUser, setCurrentUser] = import_react$1.useState(() => {
 		try {
 			const savedId = localStorage.getItem(AUTH_SESSION_KEY);
-			const found = INITIAL_USERS.find((u) => u.id === savedId);
+			const savedUsersRaw = localStorage.getItem(USERS_STORAGE_KEY);
+			const availableUsers = savedUsersRaw ? JSON.parse(savedUsersRaw) || INITIAL_USERS : INITIAL_USERS;
+			const found = Array.isArray(availableUsers) ? availableUsers.find((u) => u.id === savedId) : void 0;
 			if (found) return found;
+			if (Array.isArray(availableUsers) && availableUsers.length > 0) return availableUsers[0];
 		} catch {}
 		return INITIAL_USERS[0];
 	});
 	const [loginModalOpen, setLoginModalOpen] = import_react$1.useState(false);
+	import_react$1.useEffect(() => {
+		try {
+			localStorage.setItem(USERS_STORAGE_KEY, JSON.stringify(users));
+		} catch {}
+	}, [users, USERS_STORAGE_KEY]);
 	const resolveInitialRoute = () => {
 		if (typeof window === "undefined") return {
 			tab: "dashboard",
@@ -33790,7 +33899,8 @@ var AppProvider = ({ children }) => {
 		}
 	});
 	const [selectedReportId, setSelectedReportId] = import_react$1.useState(() => {
-		return reports[0]?.id || null;
+		var _reports$;
+		return ((_reports$ = reports[0]) === null || _reports$ === void 0 ? void 0 : _reports$.id) || null;
 	});
 	const [incomeRecords, setIncomeRecords] = useStampedCollection(() => {
 		try {
@@ -33886,7 +33996,7 @@ var AppProvider = ({ children }) => {
 				const parsed = JSON.parse(saved);
 				if (Array.isArray(parsed) && parsed.length > 0) return parsed;
 			}
-			return Array.isArray(rt_database_sync_default?.inventory) && rt_database_sync_default.inventory.length > 0 ? rt_database_sync_default.inventory : INITIAL_INVENTORY;
+			return Array.isArray(rt_database_sync_default === null || rt_database_sync_default === void 0 ? void 0 : rt_database_sync_default.inventory) && rt_database_sync_default.inventory.length > 0 ? rt_database_sync_default.inventory : INITIAL_INVENTORY;
 		} catch {
 			return INITIAL_INVENTORY;
 		}
@@ -34004,7 +34114,7 @@ var AppProvider = ({ children }) => {
 		}
 	});
 	const [staffSignatures, setStaffSignatures] = import_react$1.useState(() => {
-		const seedSigs = rt_database_sync_default?.staffSignatures || DEFAULT_STAFF;
+		const seedSigs = (rt_database_sync_default === null || rt_database_sync_default === void 0 ? void 0 : rt_database_sync_default.staffSignatures) || DEFAULT_STAFF;
 		try {
 			const saved = localStorage.getItem(STAFF_SIGNATURES_KEY);
 			if (saved) {
@@ -34020,7 +34130,7 @@ var AppProvider = ({ children }) => {
 		}
 	});
 	const [staffSignatureOptions, setStaffSignatureOptions] = import_react$1.useState(() => {
-		const seedOpts = rt_database_sync_default?.staffSignatureOptions || INITIAL_STAFF_SIGNATURE_OPTIONS;
+		const seedOpts = (rt_database_sync_default === null || rt_database_sync_default === void 0 ? void 0 : rt_database_sync_default.staffSignatureOptions) || INITIAL_STAFF_SIGNATURE_OPTIONS;
 		try {
 			const saved = localStorage.getItem(STAFF_OPTIONS_KEY);
 			if (saved) {
@@ -34410,6 +34520,7 @@ var AppProvider = ({ children }) => {
 						const queueReports = [];
 						const queueInvoices = [];
 						queue.forEach((c) => {
+							var _c$paidAmount, _c$paidAmount2;
 							if (!c || !c.fullName && !c.patientName) return;
 							const invObj = {
 								id: String(c.id || `inv-q-${Date.now()}`).replace(/^diag-/, ""),
@@ -34438,12 +34549,12 @@ var AppProvider = ({ children }) => {
 								bookingType: c.bookingType || (c.isHomeVisit ? "home_visit" : "branch"),
 								visitAddress: c.visitAddress || "",
 								netAmount: c.totalCost || 0,
-								paidAmount: c.paidAmount ?? (c.totalCost || 0),
-								remainingAmount: Math.max(0, (c.totalCost || 0) - (c.paidAmount ?? (c.totalCost || 0))),
+								paidAmount: (_c$paidAmount = c.paidAmount) !== null && _c$paidAmount !== void 0 ? _c$paidAmount : c.totalCost || 0,
+								remainingAmount: Math.max(0, (c.totalCost || 0) - ((_c$paidAmount2 = c.paidAmount) !== null && _c$paidAmount2 !== void 0 ? _c$paidAmount2 : c.totalCost || 0)),
 								paymentMethod: c.paymentMethod || "cash",
 								paymentStatus: c.paymentStatus || "paid",
 								cashierName: "استرجاع محلي",
-								branch: "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل",
+								branch: "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل - الجيزة",
 								syncStatus: "pending",
 								createdAt: c.sampleDate || (/* @__PURE__ */ new Date()).toISOString(),
 								updatedAt: c.sampleDate || (/* @__PURE__ */ new Date()).toISOString()
@@ -34605,6 +34716,7 @@ var AppProvider = ({ children }) => {
 			else if (msg.action === "UPDATE_PACKAGES" && Array.isArray(msg.payload)) setPackages((prev) => mergePackagesWithDefaults(msg.payload, prev));
 			else if (msg.action === "UPDATE_PROFILES" && Array.isArray(msg.payload)) setDiagnosticProfiles((prev) => mergeProfilesWithDefaults(msg.payload, prev));
 			else if (msg.action === "ADMIT_PATIENT" && msg.payload) {
+				var _msg$payload$report;
 				if (msg.payload.report) {
 					const rep = msg.payload.report;
 					setReports((prev) => {
@@ -34621,7 +34733,7 @@ var AppProvider = ({ children }) => {
 				}
 				addNotification({
 					title: "⚡ تسجيل حالة جديدة من فرع آخر",
-					message: `تم تسجيل مريض من ${msg.senderDeviceName || "فرع آخر"}: ${msg.payload.report?.patient?.fullName || msg.payload.name || ""}`,
+					message: `تم تسجيل مريض من ${msg.senderDeviceName || "فرع آخر"}: ${((_msg$payload$report = msg.payload.report) === null || _msg$payload$report === void 0 || (_msg$payload$report = _msg$payload$report.patient) === null || _msg$payload$report === void 0 ? void 0 : _msg$payload$report.fullName) || msg.payload.name || ""}`,
 					type: "info"
 				});
 			} else if (msg.action === "UPDATE_TEST_RESULT" && msg.payload) {
@@ -34701,6 +34813,7 @@ var AppProvider = ({ children }) => {
 				if (Array.isArray(res.data.diagnosticProfiles) && res.data.diagnosticProfiles.length > 0) setDiagnosticProfiles((prev) => mergeProfilesWithDefaults(res.data.diagnosticProfiles, prev));
 			} else pullFullStoreFromGitHub(githubConfig, { force: true }).then((ghRes) => {
 				if (ghRes.success && ghRes.data) {
+					var _ghRes$data$reports, _ghRes$data$incomeRec;
 					importDeletionTombstones(ghRes.data.deletedReports, ghRes.data.deletedInvoices);
 					if (Array.isArray(ghRes.data.reports) && ghRes.data.reports.length > 0) {
 						const upgradedGhReports = ghRes.data.reports.map(upgradeSingleReport);
@@ -34728,11 +34841,12 @@ var AppProvider = ({ children }) => {
 							const candidateReports = [];
 							const candidateInvoices = [];
 							casesRes.cases.forEach((c) => {
+								var _c$isHomeVisit, _c$id;
 								const safeCaseLab = c.labNumber || c.reportNumber || (c.barcode ? `RT-${String(c.barcode).replace("RT-", "")}` : `RT-${Date.now()}`);
 								const invNumber = c.invoiceNumber || `INV-${String(safeCaseLab).replace("RT-", "")}`;
 								const net = c.totalCost || 200;
 								const paid = c.paidAmount !== void 0 ? c.paidAmount : c.paymentStatus === "paid" ? net : 0;
-								const isHome = c.isHomeVisit ?? (c.bookingType === "home_visit" || c.visitFee && c.visitFee > 0);
+								const isHome = (_c$isHomeVisit = c.isHomeVisit) !== null && _c$isHomeVisit !== void 0 ? _c$isHomeVisit : c.bookingType === "home_visit" || c.visitFee && c.visitFee > 0;
 								const vFee = c.visitFee || 0;
 								const vAddr = c.visitAddress || c.homeAddress || "";
 								const bType = c.bookingType || (isHome ? "home_visit" : "branch");
@@ -34748,7 +34862,7 @@ var AppProvider = ({ children }) => {
 									cost: 30
 								}));
 								const invObj = {
-									id: c.id?.startsWith("inv-") ? c.id : `inv-${c.id || safeCaseLab}`,
+									id: ((_c$id = c.id) === null || _c$id === void 0 ? void 0 : _c$id.startsWith("inv-")) ? c.id : `inv-${c.id || safeCaseLab}`,
 									invoiceNumber: invNumber,
 									patientName: c.fullName,
 									patientPhone: c.phone || "",
@@ -34773,7 +34887,7 @@ var AppProvider = ({ children }) => {
 									paymentMethod: c.paymentMethod || "cash",
 									paymentStatus: c.paymentStatus || (paid >= net ? "paid" : "pending"),
 									cashierName: "مزامنة سحابية",
-									branch: "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل",
+									branch: "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل - الجيزة",
 									syncStatus: "synced",
 									createdAt: c.sampleDate || (/* @__PURE__ */ new Date()).toISOString(),
 									updatedAt: c.sampleDate || (/* @__PURE__ */ new Date()).toISOString()
@@ -34799,7 +34913,7 @@ var AppProvider = ({ children }) => {
 					}).catch(() => {});
 					addNotification({
 						title: "⚡ المزامنة السحابية الموحدة مفعّلة",
-						message: `تم جلب ومزامنة كافة السجلات بنجاح (${ghRes.data.reports?.length || 0} تقرير / ${ghRes.data.incomeRecords?.length || 0} فاتورة).`,
+						message: `تم جلب ومزامنة كافة السجلات بنجاح (${((_ghRes$data$reports = ghRes.data.reports) === null || _ghRes$data$reports === void 0 ? void 0 : _ghRes$data$reports.length) || 0} تقرير / ${((_ghRes$data$incomeRec = ghRes.data.incomeRecords) === null || _ghRes$data$incomeRec === void 0 ? void 0 : _ghRes$data$incomeRec.length) || 0} فاتورة).`,
 						type: "success"
 					});
 				}
@@ -34827,11 +34941,12 @@ var AppProvider = ({ children }) => {
 						setReports((prev) => {
 							const { merged, newlyAdded, changed } = mergeReportCollections(prev, upgradedCloudReports, mergeTwoReports);
 							if (newlyAdded.length > 0) {
+								var _latest$patient;
 								playSyncChime();
 								const latest = newlyAdded[0];
 								addNotification({
 									title: "⚡ حجز حالة جديدة وصل من السحابة",
-									message: `وصلت حالة ${latest.patient?.fullName || ""} (${latest.reportNumber || ""}) بنجاح — جاهزة لإدخال النتائج الطبية.`,
+									message: `وصلت حالة ${((_latest$patient = latest.patient) === null || _latest$patient === void 0 ? void 0 : _latest$patient.fullName) || ""} (${latest.reportNumber || ""}) بنجاح — جاهزة لإدخال النتائج الطبية.`,
 									type: "success"
 								});
 							}
@@ -34969,6 +35084,86 @@ var AppProvider = ({ children }) => {
 			localStorage.removeItem(AUTH_SESSION_KEY);
 		} catch {}
 	}, [currentUser, logAction]);
+	const addUser = import_react$1.useCallback((newUserData) => {
+		const cleanUsername = newUserData.username.trim().toLowerCase();
+		if (!cleanUsername) return {
+			success: false,
+			error: "اسم المستخدم مطلوب."
+		};
+		if (users.some((u) => u.username.toLowerCase() === cleanUsername)) return {
+			success: false,
+			error: "اسم المستخدم مسجل بالفعل لحساب آخر."
+		};
+		const created = {
+			...newUserData,
+			id: `user-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+			username: cleanUsername,
+			pin: newUserData.pin.trim()
+		};
+		setUsers((prev) => [...prev, created]);
+		logAction("CREATE", "SECURITY", `إنشاء حساب مستخدم جديد: ${created.nameAr} (@${created.username})`);
+		return { success: true };
+	}, [users, logAction]);
+	const updateUser = import_react$1.useCallback((id, updates) => {
+		const existing = users.find((u) => u.id === id);
+		if (!existing) return {
+			success: false,
+			error: "الحساب غير موجود."
+		};
+		if (updates.username) {
+			const cleanUsername = updates.username.trim().toLowerCase();
+			if (users.some((u) => u.id !== id && u.username.toLowerCase() === cleanUsername)) return {
+				success: false,
+				error: "اسم المستخدم مستخدم بالفعل لحساب آخر."
+			};
+			updates = {
+				...updates,
+				username: cleanUsername
+			};
+		}
+		if (updates.role && updates.role !== "admin_ceo" && existing.role === "admin_ceo") {
+			if (users.filter((u) => u.role === "admin_ceo").length <= 1) return {
+				success: false,
+				error: "يجب الإبقاء على حساب إدارة عليا واحد على الأقل."
+			};
+		}
+		const updatedUser = {
+			...existing,
+			...updates
+		};
+		setUsers((prev) => prev.map((u) => u.id === id ? updatedUser : u));
+		if (currentUser.id === id) setCurrentUser(updatedUser);
+		logAction("UPDATE", "SECURITY", `تحديث بيانات / الرقم السري للحساب: ${updatedUser.nameAr} (@${updatedUser.username})`);
+		return { success: true };
+	}, [
+		users,
+		currentUser.id,
+		logAction
+	]);
+	const deleteUser = import_react$1.useCallback((id) => {
+		const target = users.find((u) => u.id === id);
+		if (!target) return {
+			success: false,
+			error: "الحساب غير موجود."
+		};
+		if (id === currentUser.id) return {
+			success: false,
+			error: "لا يمكنك حذف حسابك الحالي أثناء تسجيل الدخول."
+		};
+		if (target.role === "admin_ceo") {
+			if (users.filter((u) => u.role === "admin_ceo").length <= 1) return {
+				success: false,
+				error: "لا يمكن حذف آخر حساب إدارة عليا في النظام."
+			};
+		}
+		setUsers((prev) => prev.filter((u) => u.id !== id));
+		logAction("DELETE", "SECURITY", `حذف حساب المستخدم: ${target.nameAr} (@${target.username})`);
+		return { success: true };
+	}, [
+		users,
+		currentUser.id,
+		logAction
+	]);
 	const hasPermission = import_react$1.useCallback((module) => {
 		if (currentUser.role === "admin_ceo") return true;
 		if (currentUser.role === "accountant") return [
@@ -35067,8 +35262,9 @@ var AppProvider = ({ children }) => {
 					let filledParams = 0;
 					(merged.profiles || []).forEach((prof) => {
 						(prof.parameters || []).forEach((param) => {
+							var _param$result;
 							totalParams++;
-							if (String(param.result ?? "").trim() !== "") filledParams++;
+							if (String((_param$result = param.result) !== null && _param$result !== void 0 ? _param$result : "").trim() !== "") filledParams++;
 						});
 					});
 					if (filledParams > 0 && filledParams < totalParams && merged.status !== "verified" && merged.status !== "released") merged.status = "medical_review";
@@ -35079,7 +35275,7 @@ var AppProvider = ({ children }) => {
 			const target = updatedList.find((r) => r.id === id);
 			if (target) {
 				realtimeSyncManager.broadcastAction("UPDATE_REPORT", target);
-				if (target.status === "verified" && previousReport?.status !== "verified") notifyReportApproved(target);
+				if (target.status === "verified" && (previousReport === null || previousReport === void 0 ? void 0 : previousReport.status) !== "verified") notifyReportApproved(target);
 			}
 			triggerAutoCloudPush(updatedList);
 			return updatedList;
@@ -35096,7 +35292,7 @@ var AppProvider = ({ children }) => {
 		});
 		realtimeSyncManager.broadcastAction("DELETE_REPORT", id);
 		if (selectedReportId === id) setSelectedReportId(null);
-		logAction("DELETE", "DIAGNOSTIC", `حذف التقرير الطبي للمريض ${reportToDelete?.patient.fullName || id}`);
+		logAction("DELETE", "DIAGNOSTIC", `حذف التقرير الطبي للمريض ${(reportToDelete === null || reportToDelete === void 0 ? void 0 : reportToDelete.patient.fullName) || id}`);
 	}, [
 		reports,
 		selectedReportId,
@@ -35104,16 +35300,20 @@ var AppProvider = ({ children }) => {
 		triggerAutoCloudPush
 	]);
 	const deletePatientCompletely = import_react$1.useCallback((reportId) => {
+		var _targetReport$patient, _targetReport$patient2, _targetReport$patient4;
 		const targetReport = reports.find((r) => r.id === reportId);
 		if (!targetReport) return;
-		const labNum = targetReport.reportNumber || targetReport.patient?.labNumber;
-		const barcode = targetReport.patient?.barcode;
+		const labNum = targetReport.reportNumber || ((_targetReport$patient = targetReport.patient) === null || _targetReport$patient === void 0 ? void 0 : _targetReport$patient.labNumber);
+		const barcode = (_targetReport$patient2 = targetReport.patient) === null || _targetReport$patient2 === void 0 ? void 0 : _targetReport$patient2.barcode;
 		const invId = targetReport.invoiceId;
 		registerReportDeletion(targetReport);
 		const nextReports = reports.filter((r) => r.id !== reportId);
 		setReports(nextReports);
 		realtimeSyncManager.broadcastAction("DELETE_REPORT", reportId);
-		if (selectedReportId === reportId) setSelectedReportId(nextReports[0]?.id || null);
+		if (selectedReportId === reportId) {
+			var _nextReports$;
+			setSelectedReportId(((_nextReports$ = nextReports[0]) === null || _nextReports$ === void 0 ? void 0 : _nextReports$.id) || null);
+		}
 		const linkedInvoices = incomeRecords.filter((inv) => invId && (inv.id === invId || inv.invoiceNumber === invId) || labNum && inv.labNumber === labNum || barcode && inv.barcode === barcode);
 		linkedInvoices.forEach((inv) => {
 			registerInvoiceDeletion(inv);
@@ -35124,7 +35324,8 @@ var AppProvider = ({ children }) => {
 		setIncomeRecords(nextInvoices);
 		const linkedInvNums = new Set(linkedInvoices.map((i) => i.invoiceNumber).filter(Boolean));
 		setLoyaltyProfiles((prev) => prev.flatMap((prof) => {
-			if (!(barcode && prof.barcode === barcode || targetReport.patient?.phone && prof.phone === targetReport.patient.phone)) return [prof];
+			var _targetReport$patient3;
+			if (!(barcode && prof.barcode === barcode || ((_targetReport$patient3 = targetReport.patient) === null || _targetReport$patient3 === void 0 ? void 0 : _targetReport$patient3.phone) && prof.phone === targetReport.patient.phone)) return [prof];
 			const remainingTx = (prof.transactions || []).filter((tx) => !tx.invoiceNumber || !linkedInvNums.has(tx.invoiceNumber));
 			if (remainingTx.length === 0 && prof.transactions.length > 0) {
 				markDeleted("loyaltyProfiles", prof.patientId);
@@ -35139,7 +35340,7 @@ var AppProvider = ({ children }) => {
 			}];
 		}));
 		triggerAutoCloudPush(nextReports, nextInvoices);
-		logAction("DELETE", "DIAGNOSTIC", `حذف كامل لملف المريض (${targetReport.patient?.fullName || reportId}) شامل التقرير والفواتير المرتبطة`);
+		logAction("DELETE", "DIAGNOSTIC", `حذف كامل لملف المريض (${((_targetReport$patient4 = targetReport.patient) === null || _targetReport$patient4 === void 0 ? void 0 : _targetReport$patient4.fullName) || reportId}) شامل التقرير والفواتير المرتبطة`);
 	}, [
 		reports,
 		incomeRecords,
@@ -35271,7 +35472,7 @@ var AppProvider = ({ children }) => {
 			return next;
 		});
 		realtimeSyncManager.broadcastAction("DELETE_INVOICE", id);
-		logAction("DELETE", "INCOME", `حذف الفاتورة رقم ${inv?.invoiceNumber || id} للمريض ${inv?.patientName}`);
+		logAction("DELETE", "INCOME", `حذف الفاتورة رقم ${(inv === null || inv === void 0 ? void 0 : inv.invoiceNumber) || id} للمريض ${inv === null || inv === void 0 ? void 0 : inv.patientName}`);
 	}, [
 		incomeRecords,
 		logAction,
@@ -35307,7 +35508,8 @@ var AppProvider = ({ children }) => {
 				const nextProfiles = rep.profiles.map((prof) => {
 					let profModified = false;
 					const nextParams = prof.parameters.map((param) => {
-						if (param.id?.toLowerCase().includes(code.toLowerCase()) || param.name?.toLowerCase().includes(code.toLowerCase()) || updates.nameEn && param.name?.toLowerCase().includes(updates.nameEn.toLowerCase()) || updates.nameAr && param.name?.includes(updates.nameAr)) {
+						var _param$id, _param$name, _param$name2, _param$name3;
+						if (((_param$id = param.id) === null || _param$id === void 0 ? void 0 : _param$id.toLowerCase().includes(code.toLowerCase())) || ((_param$name = param.name) === null || _param$name === void 0 ? void 0 : _param$name.toLowerCase().includes(code.toLowerCase())) || updates.nameEn && ((_param$name2 = param.name) === null || _param$name2 === void 0 ? void 0 : _param$name2.toLowerCase().includes(updates.nameEn.toLowerCase())) || updates.nameAr && ((_param$name3 = param.name) === null || _param$name3 === void 0 ? void 0 : _param$name3.includes(updates.nameAr))) {
 							profModified = true;
 							reportModified = true;
 							anyReportModified = true;
@@ -35342,7 +35544,8 @@ var AppProvider = ({ children }) => {
 			const nextProfiles = prevProfiles.map((prof) => {
 				let profChanged = false;
 				const nextParams = prof.parameters.map((param) => {
-					if (param.id?.toLowerCase().includes(code.toLowerCase()) || param.name?.toLowerCase().includes(code.toLowerCase()) || updates.nameEn && param.name?.toLowerCase().includes(updates.nameEn.toLowerCase()) || updates.nameAr && param.name?.includes(updates.nameAr)) {
+					var _param$id2, _param$name4, _param$name5, _param$name6;
+					if (((_param$id2 = param.id) === null || _param$id2 === void 0 ? void 0 : _param$id2.toLowerCase().includes(code.toLowerCase())) || ((_param$name4 = param.name) === null || _param$name4 === void 0 ? void 0 : _param$name4.toLowerCase().includes(code.toLowerCase())) || updates.nameEn && ((_param$name5 = param.name) === null || _param$name5 === void 0 ? void 0 : _param$name5.toLowerCase().includes(updates.nameEn.toLowerCase())) || updates.nameAr && ((_param$name6 = param.name) === null || _param$name6 === void 0 ? void 0 : _param$name6.includes(updates.nameAr))) {
 						profChanged = true;
 						anyProfChanged = true;
 						return {
@@ -35405,7 +35608,7 @@ var AppProvider = ({ children }) => {
 		markDeleted("testCatalog", code);
 		setTestCatalog((prev) => {
 			const target = prev.find((t) => t.code === code);
-			if (target?.id) markDeleted("testCatalog", target.id);
+			if (target === null || target === void 0 ? void 0 : target.id) markDeleted("testCatalog", target.id);
 			const next = prev.filter((t) => t.code !== code);
 			realtimeSyncManager.broadcastAction("UPDATE_CATALOG", next);
 			return next;
@@ -35484,7 +35687,7 @@ var AppProvider = ({ children }) => {
 		const nowIso = (/* @__PURE__ */ new Date()).toISOString();
 		setPackages((prev) => {
 			const targetOld = prev.find((p) => p.id === id);
-			if (targetOld?.code && updates.code && targetOld.code.toUpperCase().trim() !== updates.code.toUpperCase().trim()) markDeleted("packages", targetOld.code);
+			if ((targetOld === null || targetOld === void 0 ? void 0 : targetOld.code) && updates.code && targetOld.code.toUpperCase().trim() !== updates.code.toUpperCase().trim()) markDeleted("packages", targetOld.code);
 			const next = prev.map((p) => p.id === id ? {
 				...p,
 				...updates,
@@ -35511,7 +35714,7 @@ var AppProvider = ({ children }) => {
 		markDeleted("packages", id);
 		setPackages((prev) => {
 			const target = prev.find((p) => p.id === id);
-			if (target?.code) markDeleted("packages", target.code);
+			if (target === null || target === void 0 ? void 0 : target.code) markDeleted("packages", target.code);
 			const next = prev.filter((p) => p.id !== id);
 			safeSetLocalStorage(PACKAGES_KEY, JSON.stringify(next));
 			latestStateRef.current.packages = next;
@@ -35949,7 +36152,7 @@ var AppProvider = ({ children }) => {
 				loyaltyCardNumber: patient.loyaltyCardNumber || (() => {
 					const pKey = normalizePhoneKey(patient.phone);
 					const matchedProf = pKey ? latestStateRef.current.loyaltyProfiles.find((lp) => normalizePhoneKey(lp.phone) === pKey) : void 0;
-					return matchedProf?.cardNumber || generateSmartCardNumber(matchedProf?.tier || "Silver", patient.barcode || patient.labNumber);
+					return (matchedProf === null || matchedProf === void 0 ? void 0 : matchedProf.cardNumber) || generateSmartCardNumber((matchedProf === null || matchedProf === void 0 ? void 0 : matchedProf.tier) || "Silver", patient.barcode || patient.labNumber);
 				})()
 			},
 			packageApplied: packageApplied ? {
@@ -36003,7 +36206,7 @@ var AppProvider = ({ children }) => {
 			visitSpecialist: patient.visitSpecialist || "",
 			branchRepresentative: patient.branchRepresentative || "",
 			receptionistName: patient.receptionistName || patient.branchRepresentative || "",
-			responsibleDoctor: patient.responsibleDoctor || staffSignatures?.pathologist || "",
+			responsibleDoctor: patient.responsibleDoctor || (staffSignatures === null || staffSignatures === void 0 ? void 0 : staffSignatures.pathologist) || "",
 			branchId: patient.branchId || "branch-behteem",
 			branchName: patient.branchName || "",
 			netAmount: net,
@@ -36011,8 +36214,8 @@ var AppProvider = ({ children }) => {
 			remainingAmount: remaining,
 			paymentMethod: patient.paymentMethod || "cash",
 			paymentStatus: pStatus,
-			cashierName: patient.receptionistName || patient.branchRepresentative || currentUser?.nameAr || "المسؤول",
-			branch: patient.branchName || patient.branchAddress || "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل",
+			cashierName: patient.receptionistName || patient.branchRepresentative || (currentUser === null || currentUser === void 0 ? void 0 : currentUser.nameAr) || "المسؤول",
+			branch: patient.branchName || patient.branchAddress || "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل - الجيزة",
 			syncStatus: "synced",
 			createdAt: (/* @__PURE__ */ new Date()).toISOString(),
 			updatedAt: (/* @__PURE__ */ new Date()).toISOString()
@@ -36053,7 +36256,7 @@ var AppProvider = ({ children }) => {
 			realtimeSyncManager.pushMasterSnapshot(instantSyncPayload).catch((err) => {
 				console.warn("Instant Firestore push error:", err);
 			});
-			if (githubConfig?.token && githubConfig?.autoSync) pushFullStoreToGitHub(githubConfig, instantSyncPayload).then((res) => {
+			if ((githubConfig === null || githubConfig === void 0 ? void 0 : githubConfig.token) && (githubConfig === null || githubConfig === void 0 ? void 0 : githubConfig.autoSync)) pushFullStoreToGitHub(githubConfig, instantSyncPayload).then((res) => {
 				if (res.success) setPendingCloudPush(false);
 				else {
 					setPendingCloudPush(true);
@@ -36170,7 +36373,7 @@ var AppProvider = ({ children }) => {
 						date: (/* @__PURE__ */ new Date()).toISOString().split("T")[0],
 						type: "earn",
 						points: deltaPoints,
-						description: alreadyCreditedPts > 0 ? `استكمال نقاط سداد فاتورة (${invoiceNumber}) - فرق سداد تحاليل: ${deltaPaid} ج.م` : `اكتساب نقاط حجز تحاليل (فاتورة: ${invoiceNumber}) - مبلغ التحاليل: ${deltaPaid} ج.م ${options?.visitFee ? `(مستبعد رسوم الزيارة ${options.visitFee} ج.م)` : ""}`,
+						description: alreadyCreditedPts > 0 ? `استكمال نقاط سداد فاتورة (${invoiceNumber}) - فرق سداد تحاليل: ${deltaPaid} ج.م` : `اكتساب نقاط حجز تحاليل (فاتورة: ${invoiceNumber}) - مبلغ التحاليل: ${deltaPaid} ج.م ${(options === null || options === void 0 ? void 0 : options.visitFee) ? `(مستبعد رسوم الزيارة ${options.visitFee} ج.م)` : ""}`,
 						invoiceNumber,
 						amountEGP: deltaPaid
 					}, ...existing.transactions || []]
@@ -36219,7 +36422,8 @@ var AppProvider = ({ children }) => {
 			if (!cleanInvPhone && !cleanInvName || expectedPts <= 0) return;
 			const seenSig = `${normRef}:${expectedPts}`;
 			if (loyaltyAutoEarnSeenRef.current.has(seenSig)) return;
-			const existingPtsForInv = (loyaltyProfiles.find((p) => cleanInvPhone && normalizePhoneKey(p.phone) === cleanInvPhone || !cleanInvPhone && cleanInvName && normalizePatientNameKey(p.patientName) === cleanInvName)?.transactions || []).filter((t) => t.type === "earn" && t.points > 0 && (t.invoiceNumber === invNo || t.invoiceNumber && normalizeInvoiceRef(t.invoiceNumber) === normRef || t.description && normalizeInvoiceRef(t.description).includes(normRef))).reduce((s, t) => s + (Number(t.points) || 0), 0);
+			const profile = loyaltyProfiles.find((p) => cleanInvPhone && normalizePhoneKey(p.phone) === cleanInvPhone || !cleanInvPhone && cleanInvName && normalizePatientNameKey(p.patientName) === cleanInvName);
+			const existingPtsForInv = ((profile === null || profile === void 0 ? void 0 : profile.transactions) || []).filter((t) => t.type === "earn" && t.points > 0 && (t.invoiceNumber === invNo || t.invoiceNumber && normalizeInvoiceRef(t.invoiceNumber) === normRef || t.description && normalizeInvoiceRef(t.description).includes(normRef))).reduce((s, t) => s + (Number(t.points) || 0), 0);
 			loyaltyAutoEarnSeenRef.current.add(seenSig);
 			if (existingPtsForInv >= expectedPts) return;
 			earnLoyaltyPoints(inv.patientPhone, testsOnlyPaid, invNo, inv.patientName, inv.barcode, {
@@ -36331,7 +36535,7 @@ var AppProvider = ({ children }) => {
 				let profileTotalTestsPaid = 0;
 				let profileTotalPoints = 0;
 				const newTransactions = [];
-				const retainedTxRaw = (existing?.transactions || []).filter((t) => t.type !== "earn");
+				const retainedTxRaw = ((existing === null || existing === void 0 ? void 0 : existing.transactions) || []).filter((t) => t.type !== "earn");
 				const seenTxIds = /* @__PURE__ */ new Set();
 				const retainedTx = [];
 				retainedTxRaw.forEach((t) => {
@@ -36370,7 +36574,7 @@ var AppProvider = ({ children }) => {
 				const calculatedFinalPoints = Math.max(0, profileTotalPoints + retainedPoints + welcomeBonus);
 				totalPointsCalculated += calculatedFinalPoints;
 				const autoTier = computeLoyaltyTier(calculatedFinalPoints, activeConfig);
-				const keepManual = Boolean(existing?.manualTierOverride && existing?.tier);
+				const keepManual = Boolean((existing === null || existing === void 0 ? void 0 : existing.manualTierOverride) && (existing === null || existing === void 0 ? void 0 : existing.tier));
 				const calculatedTier = keepManual ? existing.tier : autoTier;
 				if (existing) {
 					updatedProfilesCount++;
@@ -36833,8 +37037,9 @@ var AppProvider = ({ children }) => {
 				let filledParams = 0;
 				updatedProfiles.forEach((pr) => {
 					(pr.parameters || []).forEach((pm) => {
+						var _pm$result;
 						totalParams++;
-						if (String(pm.result ?? "").trim() !== "") filledParams++;
+						if (String((_pm$result = pm.result) !== null && _pm$result !== void 0 ? _pm$result : "").trim() !== "") filledParams++;
 					});
 				});
 				const nextStatus = filledParams > 0 && filledParams < totalParams && rep.status !== "verified" && rep.status !== "released" ? "medical_review" : filledParams === totalParams && totalParams > 0 && (rep.status === "draft" || rep.status === "medical_review") ? "in_progress" : rep.status;
@@ -36987,8 +37192,8 @@ var AppProvider = ({ children }) => {
 			const computedDeduction = Math.round(absentDays * dailyRate + shortageHours * hourlyRate + lateDays * hourlyRate);
 			const manualDeduction = prev ? Math.max(0, (prev.deductionAmount || 0) - (prev.computedDeduction || 0)) : 0;
 			const deductionAmount = Math.round(manualDeduction + computedDeduction);
-			const bonusAmount = prev?.bonusAmount || 0;
-			const advancePayment = prev?.advancePayment || 0;
+			const bonusAmount = (prev === null || prev === void 0 ? void 0 : prev.bonusAmount) || 0;
+			const advancePayment = (prev === null || prev === void 0 ? void 0 : prev.advancePayment) || 0;
 			const overtimePay = Math.round(overtimeHours * hourlyRate * 1.5);
 			const total = emp.basicSalary + bonusAmount + overtimePay - deductionAmount - advancePayment;
 			return {
@@ -37004,9 +37209,9 @@ var AppProvider = ({ children }) => {
 				computedDeduction,
 				attendanceSummary: `${absentDays} غياب · ${lateDays} تأخير · ${Math.round(overtimeHours * 100) / 100} ساعة إضافي`,
 				netSalary: Math.round(total * 100) / 100,
-				paymentStatus: prev?.paymentStatus || "draft",
-				paymentDate: prev?.paymentDate,
-				notes: prev?.notes
+				paymentStatus: (prev === null || prev === void 0 ? void 0 : prev.paymentStatus) || "draft",
+				paymentDate: prev === null || prev === void 0 ? void 0 : prev.paymentDate,
+				notes: prev === null || prev === void 0 ? void 0 : prev.notes
 			};
 		});
 		setPayroll(newPayroll);
@@ -37038,7 +37243,7 @@ var AppProvider = ({ children }) => {
 					...a,
 					checkOutTime: outTime,
 					hoursWorked: worked,
-					overtimeHours: calculateOvertimeHours(emp?.shiftHours || 8, worked)
+					overtimeHours: calculateOvertimeHours((emp === null || emp === void 0 ? void 0 : emp.shiftHours) || 8, worked)
 				};
 			}
 			return a;
@@ -37783,11 +37988,12 @@ var AppProvider = ({ children }) => {
 				const candidateReports = [];
 				const candidateInvoices = [];
 				diagCasesRes.cases.forEach((c) => {
+					var _c$isHomeVisit2;
 					const safeCaseLab = c.labNumber || c.reportNumber || (c.barcode ? `RT-${String(c.barcode).replace("RT-", "")}` : `RT-${Date.now()}`);
 					const invNum = c.invoiceNumber || `INV-${String(safeCaseLab).replace("RT-", "")}`;
 					const net = c.totalCost || 0;
 					const paid = c.paidAmount !== void 0 ? c.paidAmount : c.paymentStatus === "paid" ? net : 0;
-					const isHome = c.isHomeVisit ?? (c.bookingType === "home_visit" || c.visitFee && c.visitFee > 0);
+					const isHome = (_c$isHomeVisit2 = c.isHomeVisit) !== null && _c$isHomeVisit2 !== void 0 ? _c$isHomeVisit2 : c.bookingType === "home_visit" || c.visitFee && c.visitFee > 0;
 					const vFee = c.visitFee || 0;
 					const vAddr = c.visitAddress || c.homeAddress || "";
 					const bType = c.bookingType || (isHome ? "home_visit" : "branch");
@@ -37802,7 +38008,10 @@ var AppProvider = ({ children }) => {
 						price: 150,
 						cost: 30
 					}));
-					const alreadyRegisteredRep = mergedReports.some((r) => c.id && r.id === c.id || (c.barcode && r.patient?.barcode === c.barcode || safeCaseLab && (r.reportNumber === safeCaseLab || r.patient?.labNumber === safeCaseLab)) && namesCompatibleForIdentity(r.patient?.fullName, c.fullName));
+					const alreadyRegisteredRep = mergedReports.some((r) => {
+						var _r$patient, _r$patient2, _r$patient3;
+						return c.id && r.id === c.id || (c.barcode && ((_r$patient = r.patient) === null || _r$patient === void 0 ? void 0 : _r$patient.barcode) === c.barcode || safeCaseLab && (r.reportNumber === safeCaseLab || ((_r$patient2 = r.patient) === null || _r$patient2 === void 0 ? void 0 : _r$patient2.labNumber) === safeCaseLab)) && namesCompatibleForIdentity((_r$patient3 = r.patient) === null || _r$patient3 === void 0 ? void 0 : _r$patient3.fullName, c.fullName);
+					});
 					const invObj = {
 						id: String(c.id || `inv-${safeCaseLab}`).startsWith("inv-") ? String(c.id) : `inv-${c.id || safeCaseLab}`,
 						invoiceNumber: invNum,
@@ -37829,7 +38038,7 @@ var AppProvider = ({ children }) => {
 						paymentMethod: c.paymentMethod || "cash",
 						paymentStatus: c.paymentStatus || (paid >= net ? "paid" : "pending"),
 						cashierName: "مزامنة سحابية",
-						branch: "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل",
+						branch: "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل - الجيزة",
 						syncStatus: "synced",
 						createdAt: c.sampleDate || (/* @__PURE__ */ new Date()).toISOString(),
 						updatedAt: c.sampleDate || (/* @__PURE__ */ new Date()).toISOString()
@@ -37927,14 +38136,15 @@ var AppProvider = ({ children }) => {
 				"منار"
 			];
 			const targetReps = INITIAL_REPORTS.filter((r) => {
-				const name = r.patient?.fullName || "";
+				var _r$patient4;
+				const name = ((_r$patient4 = r.patient) === null || _r$patient4 === void 0 ? void 0 : _r$patient4.fullName) || "";
 				return requiredNames.some((rn) => name.includes(rn));
 			});
 			const targetInvs = INITIAL_INCOME_RECORDS.filter((i) => {
 				return requiredNames.some((rn) => (i.patientName || "").includes(rn));
 			});
-			let workingReps = mergeReportCollections(latestStateRef.current.reports, [...targetReps, ...idbSnap?.reports || []], mergeTwoReports).merged;
-			let workingInvs = mergeInvoiceCollections(latestStateRef.current.incomeRecords, [...targetInvs, ...idbSnap?.incomeRecords || []], mergeTwoInvoices).merged;
+			let workingReps = mergeReportCollections(latestStateRef.current.reports, [...targetReps, ...(idbSnap === null || idbSnap === void 0 ? void 0 : idbSnap.reports) || []], mergeTwoReports).merged;
+			let workingInvs = mergeInvoiceCollections(latestStateRef.current.incomeRecords, [...targetInvs, ...(idbSnap === null || idbSnap === void 0 ? void 0 : idbSnap.incomeRecords) || []], mergeTwoInvoices).merged;
 			workingReps = filterDeletedReports(workingReps);
 			workingInvs = filterDeletedInvoices(workingInvs);
 			const orphans = findOrphanPairs(workingReps, workingInvs, isReportDeletedByTombstone, isInvoiceDeletedByTombstone);
@@ -37986,10 +38196,14 @@ var AppProvider = ({ children }) => {
 				"منار"
 			];
 			const missingReps = INITIAL_REPORTS.filter((r) => {
-				const name = r.patient?.fullName || "";
+				var _r$patient5;
+				const name = ((_r$patient5 = r.patient) === null || _r$patient5 === void 0 ? void 0 : _r$patient5.fullName) || "";
 				return requiredNames.some((rn) => name.includes(rn));
 			}).filter((seedRep) => {
-				return !reports.some((r) => r.id === seedRep.id || r.reportNumber === seedRep.reportNumber || r.patient?.barcode === seedRep.patient?.barcode || r.patient?.fullName && r.patient.fullName.includes(seedRep.patient?.fullName || ""));
+				return !reports.some((r) => {
+					var _r$patient6, _seedRep$patient, _r$patient7, _seedRep$patient2;
+					return r.id === seedRep.id || r.reportNumber === seedRep.reportNumber || ((_r$patient6 = r.patient) === null || _r$patient6 === void 0 ? void 0 : _r$patient6.barcode) === ((_seedRep$patient = seedRep.patient) === null || _seedRep$patient === void 0 ? void 0 : _seedRep$patient.barcode) || ((_r$patient7 = r.patient) === null || _r$patient7 === void 0 ? void 0 : _r$patient7.fullName) && r.patient.fullName.includes(((_seedRep$patient2 = seedRep.patient) === null || _seedRep$patient2 === void 0 ? void 0 : _seedRep$patient2.fullName) || "");
+				});
 			});
 			if (missingReps.length > 0) setReports((prev) => unionReports(prev, missingReps));
 			const missingInvs = INITIAL_INCOME_RECORDS.filter((i) => {
@@ -38025,6 +38239,9 @@ var AppProvider = ({ children }) => {
 		setLoginModalOpen,
 		loginUser,
 		logout,
+		addUser,
+		updateUser,
+		deleteUser,
 		hasPermission,
 		canEditCatalog,
 		activeTab,
@@ -38420,46 +38637,6 @@ var BookOpen = createLucideIcon("book-open", [["path", {
 	d: "M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z",
 	key: "ruj8y"
 }]]);
-/**
-* @license lucide-react v0.546.0 - ISC
-*
-* This source code is licensed under the ISC license.
-* See the LICENSE file in the root directory of this source tree.
-*/
-var Brain = createLucideIcon("brain", [
-	["path", {
-		d: "M12 18V5",
-		key: "adv99a"
-	}],
-	["path", {
-		d: "M15 13a4.17 4.17 0 0 1-3-4 4.17 4.17 0 0 1-3 4",
-		key: "1e3is1"
-	}],
-	["path", {
-		d: "M17.598 6.5A3 3 0 1 0 12 5a3 3 0 1 0-5.598 1.5",
-		key: "1gqd8o"
-	}],
-	["path", {
-		d: "M17.997 5.125a4 4 0 0 1 2.526 5.77",
-		key: "iwvgf7"
-	}],
-	["path", {
-		d: "M18 18a4 4 0 0 0 2-7.464",
-		key: "efp6ie"
-	}],
-	["path", {
-		d: "M19.967 17.483A4 4 0 1 1 12 18a4 4 0 1 1-7.967-.517",
-		key: "1gq6am"
-	}],
-	["path", {
-		d: "M6 18a4 4 0 0 1-2-7.464",
-		key: "k1g0md"
-	}],
-	["path", {
-		d: "M6.003 5.125a4 4 0 0 0-2.526 5.77",
-		key: "q97ue3"
-	}]
-]);
 /**
 * @license lucide-react v0.546.0 - ISC
 *
@@ -39477,19 +39654,6 @@ var HardDrive = createLucideIcon("hard-drive", [
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
-var HeartPulse = createLucideIcon("heart-pulse", [["path", {
-	d: "M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5",
-	key: "mvr1a0"
-}], ["path", {
-	d: "M3.22 13H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27",
-	key: "auskq0"
-}]]);
-/**
-* @license lucide-react v0.546.0 - ISC
-*
-* This source code is licensed under the ISC license.
-* See the LICENSE file in the root directory of this source tree.
-*/
 var House = createLucideIcon("house", [["path", {
 	d: "M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8",
 	key: "5wwlr5"
@@ -40303,26 +40467,6 @@ var Share2 = createLucideIcon("share-2", [
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
-var ShieldAlert = createLucideIcon("shield-alert", [
-	["path", {
-		d: "M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z",
-		key: "oel41y"
-	}],
-	["path", {
-		d: "M12 8v4",
-		key: "1got3b"
-	}],
-	["path", {
-		d: "M12 16h.01",
-		key: "1drbdi"
-	}]
-]);
-/**
-* @license lucide-react v0.546.0 - ISC
-*
-* This source code is licensed under the ISC license.
-* See the LICENSE file in the root directory of this source tree.
-*/
 var ShieldCheck = createLucideIcon("shield-check", [["path", {
 	d: "M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z",
 	key: "oel41y"
@@ -40880,11 +41024,12 @@ var RTLogo = ({ className = "", size = "md", showSlogan = true, variant = "full"
 	let contextLabName = "معامل رامي مختار";
 	let contextSub = "كلية طب قصر العيني";
 	try {
+		var _app$labInfo, _app$labInfo2;
 		const app = useApp();
-		contextLogo = app.labInfo?.logoDataUrl || "";
-		if (app.labInfo?.supervisionAr) contextSub = app.labInfo.supervisionAr;
+		contextLogo = ((_app$labInfo = app.labInfo) === null || _app$labInfo === void 0 ? void 0 : _app$labInfo.logoDataUrl) || "";
+		if ((_app$labInfo2 = app.labInfo) === null || _app$labInfo2 === void 0 ? void 0 : _app$labInfo2.supervisionAr) contextSub = app.labInfo.supervisionAr;
 	} catch {}
-	const customUploadedLogo = (logoUrl ?? contextLogo).trim();
+	const customUploadedLogo = (logoUrl !== null && logoUrl !== void 0 ? logoUrl : contextLogo).trim();
 	const isLight = theme === "light";
 	const imgSrc = customUploadedLogo || (isLight ? "./assets/aistudio/image_12298761.png" : "./assets/aistudio/image_7ebc8c58.png");
 	const currentSize = {
@@ -40982,7 +41127,8 @@ var RTLogo = ({ className = "", size = "md", showSlogan = true, variant = "full"
 // src/hooks/usePWAInstall.ts
 function usePWAInstall() {
 	const [deferredPrompt, setDeferredPrompt] = import_react$1.useState(() => {
-		return typeof window !== "undefined" ? window.__rtDeferredInstallPrompt ?? null : null;
+		var _window$__rtDeferredI;
+		return typeof window !== "undefined" ? (_window$__rtDeferredI = window.__rtDeferredInstallPrompt) !== null && _window$__rtDeferredI !== void 0 ? _window$__rtDeferredI : null : null;
 	});
 	const [isInstalled, setIsInstalled] = import_react$1.useState(false);
 	const [isIOS, setIsIOS] = import_react$1.useState(false);
@@ -41012,12 +41158,18 @@ function usePWAInstall() {
 			setDeferredPrompt(null);
 			window.__rtDeferredInstallPrompt = null;
 		};
-		const mq = window.matchMedia("(display-mode: standalone)");
-		mq.addEventListener?.("change", checkStandalone);
+		const mq = window.matchMedia ? window.matchMedia("(display-mode: standalone)") : null;
+		if (mq) {
+			if (typeof mq.addEventListener === "function") mq.addEventListener("change", checkStandalone);
+			else if (typeof mq.addListener === "function") mq.addListener(checkStandalone);
+		}
 		window.addEventListener("beforeinstallprompt", handleBeforeInstallPrompt);
 		window.addEventListener("appinstalled", handleAppInstalled);
 		return () => {
-			mq.removeEventListener?.("change", checkStandalone);
+			if (mq) {
+				if (typeof mq.removeEventListener === "function") mq.removeEventListener("change", checkStandalone);
+				else if (typeof mq.removeListener === "function") mq.removeListener(checkStandalone);
+			}
 			window.removeEventListener("beforeinstallprompt", handleBeforeInstallPrompt);
 			window.removeEventListener("appinstalled", handleAppInstalled);
 		};
@@ -41218,21 +41370,33 @@ function renderGuideModal(isIOS, onClose) {
 							className: "bg-slate-800/90 p-4 rounded-2xl border border-slate-700/60 shadow-sm",
 							children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 								className: "flex items-center gap-2 font-black text-sky-300 mb-2.5",
-								children: [/* @__PURE__ */ import_jsx_runtime.jsx(Laptop, { className: "w-4 h-4 text-sky-400" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "على اللابتوب والكمبيوتر (Windows / Mac / Chromebook):" })]
+								children: [/* @__PURE__ */ import_jsx_runtime.jsx(Laptop, { className: "w-4 h-4 text-sky-400" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "على اللابتوب والكمبيوتر (Windows 10 / Windows 7 / Mac):" })]
 							}), /* @__PURE__ */ import_jsx_runtime.jsxs("ol", {
 								className: "list-decimal list-inside space-y-2 text-slate-300 leading-relaxed",
 								children: [
 									/* @__PURE__ */ import_jsx_runtime.jsxs("li", { children: [
-										"في متصفح Google Chrome أو Microsoft Edge، ستجد أيقونة تثبيت صغيرة ",
-										/* @__PURE__ */ import_jsx_runtime.jsx("strong", { children: "(⤓ أو Install)" }),
-										" على أقصى يمين شريط العنوان URL."
-									] }),
-									/* @__PURE__ */ import_jsx_runtime.jsxs("li", { children: [
-										"اضغط عليها ثم اختر ",
+										"في ",
+										/* @__PURE__ */ import_jsx_runtime.jsx("strong", { children: "Windows 10 / 11" }),
+										" (متصفح Chrome أو Edge): اضغط على أيقونة التثبيت ",
+										/* @__PURE__ */ import_jsx_runtime.jsx("strong", { children: "(⤓)" }),
+										" في شريط العنوان ثم اختر ",
 										/* @__PURE__ */ import_jsx_runtime.jsx("strong", { children: "\"تثبيت\" (Install)" }),
 										"."
 									] }),
-									/* @__PURE__ */ import_jsx_runtime.jsx("li", { children: "سيتم فتح البرنامج في نافذة مستقلة أنيقة بدون شريط المتصفح وتظهر أيقونة المعمل على سطح المكتب وشريط المهام." })
+									/* @__PURE__ */ import_jsx_runtime.jsxs("li", { children: [
+										"في ",
+										/* @__PURE__ */ import_jsx_runtime.jsx("strong", { children: "Windows 7" }),
+										" (متصفح Google Chrome 109 أو Edge 109): افتح قائمة الثلاث نقاط ",
+										/* @__PURE__ */ import_jsx_runtime.jsx("strong", { children: "(⋮)" }),
+										" ← ",
+										/* @__PURE__ */ import_jsx_runtime.jsx("strong", { children: "\"المزيد من الأدوات\" (More tools)" }),
+										" ← ",
+										/* @__PURE__ */ import_jsx_runtime.jsx("strong", { children: "\"إنشاء اختصار\" (Create shortcut)" }),
+										" ← فعّل خيار ",
+										/* @__PURE__ */ import_jsx_runtime.jsx("strong", { children: "\"الفتح كنافذة\" (Open as window)" }),
+										" ثم اضغط Create."
+									] }),
+									/* @__PURE__ */ import_jsx_runtime.jsx("li", { children: "سيتم وضع أيقونة معامل RT على سطح المكتب وشريط المهام وفتح البرنامج مباشرة كبرنامج مستقل بدون أشرطة المتصفح." })
 								]
 							})]
 						}),
@@ -42053,6 +42217,7 @@ function extractCBCData(parameters) {
 * Price-Jones distribution curve with patient peak vs healthy reference envelope.
 */
 function generateCbcRbcSvgChart(data, width = 340, height = 180) {
+	var _data$mcv, _data$rdw;
 	const padLeft = 38;
 	const padRight = 16;
 	const padTop = 22;
@@ -42064,8 +42229,8 @@ function generateCbcRbcSvgChart(data, width = 340, height = 180) {
 	const spanFL = 200;
 	const toX = (fl) => padLeft + (fl - minFL) / spanFL * plotWidth;
 	const toY = (normY) => padTop + (1 - normY) * plotHeight;
-	const patientMCV = data.mcv ?? 90;
-	const patientRDW = data.rdw ?? 13;
+	const patientMCV = (_data$mcv = data.mcv) !== null && _data$mcv !== void 0 ? _data$mcv : 90;
+	const patientRDW = (_data$rdw = data.rdw) !== null && _data$rdw !== void 0 ? _data$rdw : 13;
 	const patientSD = Math.max(7, Math.min(26, patientRDW * patientMCV / 100));
 	const refMCV = 90;
 	const refSD = 11.5;
@@ -42177,6 +42342,7 @@ function generateCbcRbcSvgChart(data, width = 340, height = 180) {
 * Evaluates platelet volume from 2 to 30 fL.
 */
 function generateCbcPltSvgChart(data, width = 340, height = 180) {
+	var _data$mpv, _data$plt;
 	const padLeft = 38;
 	const padRight = 16;
 	const padTop = 22;
@@ -42188,8 +42354,8 @@ function generateCbcPltSvgChart(data, width = 340, height = 180) {
 	const spanFL = 26;
 	const toX = (fl) => padLeft + (fl - minFL) / spanFL * plotWidth;
 	const toY = (normY) => padTop + (1 - normY) * plotHeight;
-	const patientMPV = data.mpv ?? 9.2;
-	const patientPLT = data.plt ?? 250;
+	const patientMPV = (_data$mpv = data.mpv) !== null && _data$mpv !== void 0 ? _data$mpv : 9.2;
+	const patientPLT = (_data$plt = data.plt) !== null && _data$plt !== void 0 ? _data$plt : 250;
 	const patientSD = 2.4;
 	const refMPV = 9;
 	const refSD = 2.2;
@@ -42274,16 +42440,17 @@ function generateCbcPltSvgChart(data, width = 340, height = 180) {
 * Generate WBC 5-Part Differential Scatter / Proportional Distribution SVG
 */
 function generateCbcWbcSvgChart(data, width = 680, height = 75) {
+	var _data$neutrophils, _data$bandCells, _data$lymphocytes, _data$monocytes, _data$eosinophils, _data$basophils;
 	const padLeft = 40;
 	const barWidth = width - padLeft - 30;
 	const barHeight = 22;
 	const barY = 28;
-	const neut = data.neutrophils ?? 60;
-	const band = data.bandCells ?? 0;
-	const lymph = data.lymphocytes ?? 30;
-	const mono = data.monocytes ?? 6;
-	const eos = data.eosinophils ?? 3;
-	const baso = data.basophils ?? 1;
+	const neut = (_data$neutrophils = data.neutrophils) !== null && _data$neutrophils !== void 0 ? _data$neutrophils : 60;
+	const band = (_data$bandCells = data.bandCells) !== null && _data$bandCells !== void 0 ? _data$bandCells : 0;
+	const lymph = (_data$lymphocytes = data.lymphocytes) !== null && _data$lymphocytes !== void 0 ? _data$lymphocytes : 30;
+	const mono = (_data$monocytes = data.monocytes) !== null && _data$monocytes !== void 0 ? _data$monocytes : 6;
+	const eos = (_data$eosinophils = data.eosinophils) !== null && _data$eosinophils !== void 0 ? _data$eosinophils : 3;
+	const baso = (_data$basophils = data.basophils) !== null && _data$basophils !== void 0 ? _data$basophils : 1;
 	const total = neut + band + lymph + mono + eos + baso || 100;
 	const pNeut = neut / total * barWidth;
 	const pBand = band / total * barWidth;
@@ -42345,22 +42512,28 @@ function generateCbcWbcSvgChart(data, width = 680, height = 75) {
 * SPDX-License-Identifier: Apache-2.0
 */
 // src/assets/signatureImages.ts
-var REHAB_ALI_SIGNATURE_DATA_URI = "data:image/png;base64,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";
-var RAMI_MOKHTAR_SIGNATURE_DATA_URI = "data:image/png;base64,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";
+var REHAB_ALI_SIGNATURE_DATA_URI = "data:image/png;base64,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";
+var RAMI_MOKHTAR_SIGNATURE_DATA_URI = "data:image/png;base64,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";
+var AHMED_ZAYTOUN_SIGNATURE_DATA_URI = "data:image/png;base64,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";
 var HANDWRITTEN_SIGNATURE_OPTIONS = [
 	{
 		key: "auto",
 		label: "تلقائي حسب الاسم"
 	},
 	{
+		key: "rami",
+		label: "توقيع د. رامي مختار (Rami Mokhtar)",
+		previewSrc: RAMI_MOKHTAR_SIGNATURE_DATA_URI
+	},
+	{
 		key: "rehab",
-		label: "توقيع رحاب علي (Rehab Ali)",
+		label: "توقيع أ. رحاب علي (رحاب علي)",
 		previewSrc: REHAB_ALI_SIGNATURE_DATA_URI
 	},
 	{
-		key: "rami",
-		label: "توقيع رامي مختار (Rami Mokhtar)",
-		previewSrc: RAMI_MOKHTAR_SIGNATURE_DATA_URI
+		key: "ahmed",
+		label: "توقيع أ. أحمد زيتون (Ahmed Zaytoun)",
+		previewSrc: AHMED_ZAYTOUN_SIGNATURE_DATA_URI
 	},
 	{
 		key: "none",
@@ -42368,16 +42541,18 @@ var HANDWRITTEN_SIGNATURE_OPTIONS = [
 	}
 ];
 function normalizeSignatureMatchText(value) {
-	return (value || "").toLowerCase().replace(/[ً-ٰٟ]/g, "").replace(/[أإآ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه").replace(/[.،,/\_-]+/g, " ").replace(/\s+/g, " ").trim();
+	return (value || "").toLowerCase().replace(/[\u064B-\u065F\u0670]/g, "").replace(/[أإآ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه").replace(/[.،,/\\_-]+/g, " ").replace(/\s+/g, " ").trim();
 }
 function resolveHandwrittenSignatureSrc(name, explicitKey) {
 	if (explicitKey === "none") return null;
 	if (explicitKey === "rehab") return REHAB_ALI_SIGNATURE_DATA_URI;
 	if (explicitKey === "rami") return RAMI_MOKHTAR_SIGNATURE_DATA_URI;
+	if (explicitKey === "ahmed") return AHMED_ZAYTOUN_SIGNATURE_DATA_URI;
 	if (explicitKey && explicitKey.startsWith("data:image/")) return explicitKey;
 	const norm = normalizeSignatureMatchText(name);
 	if (!norm) return null;
 	if (norm.includes("rehab") || norm.includes("رحاب")) return REHAB_ALI_SIGNATURE_DATA_URI;
+	if (norm.includes("ahmed zaytoun") || norm.includes("ahmad zaytoun") || norm.includes("zaytoun") || norm.includes("zaitoun") || norm.includes("زيتون") || norm.includes("احمد") && norm.includes("زيت")) return AHMED_ZAYTOUN_SIGNATURE_DATA_URI;
 	if (norm.includes("rami") || norm.includes("ramy") || norm.includes("mokhtar") || norm.includes("رامي") || norm.includes("مختار")) return RAMI_MOKHTAR_SIGNATURE_DATA_URI;
 	return null;
 }
@@ -42593,7 +42768,8 @@ async function copyDataUrlToClipboard(dataUrl) {
 }
 async function generateAndDownloadLoyaltyCard(params) {
 	try {
-		if (typeof document !== "undefined" && document.fonts?.ready) await document.fonts.ready;
+		var _document$fonts;
+		if (typeof document !== "undefined" && ((_document$fonts = document.fonts) === null || _document$fonts === void 0 ? void 0 : _document$fonts.ready)) await document.fonts.ready;
 	} catch {}
 	let loadedLogoImg = null;
 	try {
@@ -42609,6 +42785,7 @@ async function generateAndDownloadLoyaltyCard(params) {
 		loadedLogoImg = null;
 	}
 	return new Promise((resolve) => {
+		var _params$fields$showHe, _params$fields, _params$fields$showTi, _params$fields2, _params$fields$showCh, _params$fields3, _params$fields$showPo, _params$fields4, _params$fields$showCa, _params$fields5, _params$fields$showCa2, _params$fields6, _params$fields$showPa, _params$fields7, _params$fields$showPa2, _params$fields8, _params$fields$showBl, _params$fields9, _params$fields$showDa, _params$fields10, _params$fields$showUs, _params$fields11, _params$fields$showFo, _params$fields12, _params$fields$showHo, _params$fields13, _params$fields$showAd, _params$fields14;
 		const canvas = document.createElement("canvas");
 		canvas.width = 1080;
 		canvas.height = 680;
@@ -42618,20 +42795,20 @@ async function generateAndDownloadLoyaltyCard(params) {
 			return;
 		}
 		const fields = {
-			showHeader: params.fields?.showHeader ?? true,
-			showTierBadge: params.fields?.showTierBadge ?? true,
-			showChip: params.fields?.showChip ?? true,
-			showPoints: params.fields?.showPoints ?? true,
-			showCashValue: params.fields?.showCashValue ?? true,
-			showCardCode: params.fields?.showCardCode ?? true,
-			showPatientName: params.fields?.showPatientName ?? true,
-			showPatientPhone: params.fields?.showPatientPhone ?? true,
-			showBloodGroup: params.fields?.showBloodGroup ?? true,
-			showDates: params.fields?.showDates ?? true,
-			showUsageNote: params.fields?.showUsageNote ?? true,
-			showFooter: params.fields?.showFooter ?? true,
-			showHotline: params.fields?.showHotline ?? true,
-			showAddress: params.fields?.showAddress ?? true
+			showHeader: (_params$fields$showHe = (_params$fields = params.fields) === null || _params$fields === void 0 ? void 0 : _params$fields.showHeader) !== null && _params$fields$showHe !== void 0 ? _params$fields$showHe : true,
+			showTierBadge: (_params$fields$showTi = (_params$fields2 = params.fields) === null || _params$fields2 === void 0 ? void 0 : _params$fields2.showTierBadge) !== null && _params$fields$showTi !== void 0 ? _params$fields$showTi : true,
+			showChip: (_params$fields$showCh = (_params$fields3 = params.fields) === null || _params$fields3 === void 0 ? void 0 : _params$fields3.showChip) !== null && _params$fields$showCh !== void 0 ? _params$fields$showCh : true,
+			showPoints: (_params$fields$showPo = (_params$fields4 = params.fields) === null || _params$fields4 === void 0 ? void 0 : _params$fields4.showPoints) !== null && _params$fields$showPo !== void 0 ? _params$fields$showPo : true,
+			showCashValue: (_params$fields$showCa = (_params$fields5 = params.fields) === null || _params$fields5 === void 0 ? void 0 : _params$fields5.showCashValue) !== null && _params$fields$showCa !== void 0 ? _params$fields$showCa : true,
+			showCardCode: (_params$fields$showCa2 = (_params$fields6 = params.fields) === null || _params$fields6 === void 0 ? void 0 : _params$fields6.showCardCode) !== null && _params$fields$showCa2 !== void 0 ? _params$fields$showCa2 : true,
+			showPatientName: (_params$fields$showPa = (_params$fields7 = params.fields) === null || _params$fields7 === void 0 ? void 0 : _params$fields7.showPatientName) !== null && _params$fields$showPa !== void 0 ? _params$fields$showPa : true,
+			showPatientPhone: (_params$fields$showPa2 = (_params$fields8 = params.fields) === null || _params$fields8 === void 0 ? void 0 : _params$fields8.showPatientPhone) !== null && _params$fields$showPa2 !== void 0 ? _params$fields$showPa2 : true,
+			showBloodGroup: (_params$fields$showBl = (_params$fields9 = params.fields) === null || _params$fields9 === void 0 ? void 0 : _params$fields9.showBloodGroup) !== null && _params$fields$showBl !== void 0 ? _params$fields$showBl : true,
+			showDates: (_params$fields$showDa = (_params$fields10 = params.fields) === null || _params$fields10 === void 0 ? void 0 : _params$fields10.showDates) !== null && _params$fields$showDa !== void 0 ? _params$fields$showDa : true,
+			showUsageNote: (_params$fields$showUs = (_params$fields11 = params.fields) === null || _params$fields11 === void 0 ? void 0 : _params$fields11.showUsageNote) !== null && _params$fields$showUs !== void 0 ? _params$fields$showUs : true,
+			showFooter: (_params$fields$showFo = (_params$fields12 = params.fields) === null || _params$fields12 === void 0 ? void 0 : _params$fields12.showFooter) !== null && _params$fields$showFo !== void 0 ? _params$fields$showFo : true,
+			showHotline: (_params$fields$showHo = (_params$fields13 = params.fields) === null || _params$fields13 === void 0 ? void 0 : _params$fields13.showHotline) !== null && _params$fields$showHo !== void 0 ? _params$fields$showHo : true,
+			showAddress: (_params$fields$showAd = (_params$fields14 = params.fields) === null || _params$fields14 === void 0 ? void 0 : _params$fields14.showAddress) !== null && _params$fields$showAd !== void 0 ? _params$fields$showAd : true
 		};
 		const palette = getTierPalette(resolveTierKey(params.tier, params.tierKey));
 		const blood = params.bloodGroup || "O+";
@@ -43040,9 +43217,10 @@ async function generateAndDownloadLoyaltyCard(params) {
 }
 // src/utils/invoiceExporter.ts
 function escapeHtml(val) {
-	return String(val ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+	return String(val !== null && val !== void 0 ? val : "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 }
 function buildInvoiceMarkup(payload) {
+	var _payload$groupedTitle;
 	const lab = payload.labInfo || {};
 	const labNameAr = lab.labNameAr || "معامل RT للتحاليل الطبية والتشخيصية";
 	const labNameEn = lab.labNameEn || "RT Diagnostic Laboratories";
@@ -43100,7 +43278,7 @@ function buildInvoiceMarkup(payload) {
     `;
 	}
 	const isGrouped = payload.displayMode === "grouped";
-	const groupedTitle = payload.groupedTitleAr?.trim() || `مجموعة الفحوصات والتحاليل الطبية (${payload.items.length})`;
+	const groupedTitle = ((_payload$groupedTitle = payload.groupedTitleAr) === null || _payload$groupedTitle === void 0 ? void 0 : _payload$groupedTitle.trim()) || `مجموعة الفحوصات والتحاليل الطبية (${payload.items.length})`;
 	const groupedItemsSummary = payload.items.map((it) => escapeHtml(it.titleAr)).filter(Boolean).join(" • ");
 	const rowsHtml = isGrouped ? `
       <tr style="border-bottom: 1px solid #e2e8f0; background: #ffffff;">
@@ -43170,7 +43348,7 @@ function buildInvoiceMarkup(payload) {
         <div><span style="color: #64748b;">تاريخ السحب: </span><span style="font-family: monospace;">${escapeHtml(payload.sampleDateFormatted)}</span></div>
         <div><span style="color: #64748b;">موعد الاستلام: </span><strong style="color: #7f1d1d; font-family: monospace;">${escapeHtml(payload.reportingDateFormatted || "خلال 24 ساعة")}</strong></div>
         <div><span style="color: #64748b;">الطبيب المعالج: </span><strong>${escapeHtml(payload.referringDoctor || "طلب فحص ذاتي")}</strong></div>
-        <div><span style="color: #64748b;">الفرع: </span><strong>${escapeHtml(payload.branchName || "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل")}</strong></div>
+        <div><span style="color: #64748b;">الفرع: </span><strong>${escapeHtml(payload.branchName || "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل - الجيزة")}</strong></div>
         ${payload.representativeName ? `<div style="grid-column: span 2;"><span style="color: #64748b;">${escapeHtml(payload.representativeLabel || "المسؤول")}: </span><strong>${escapeHtml(payload.representativeName)}</strong></div>` : ""}
       </div>
       <div style="text-align: center; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 6px 8px;">
@@ -43257,7 +43435,7 @@ function buildInvoiceMarkup(payload) {
         <div>
           <div style="font-weight: 700; color: #64748b;">مسؤول الاستقبال والخزينة</div>
           <div style="font-weight: 800; color: #0f172a; padding: 4px 0;">${escapeHtml(payload.cashierName || "الاستقبال والخزينة")}</div>
-          <div style="font-size: 9px; color: #64748b;">${escapeHtml(payload.branchName || "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل")}</div>
+          <div style="font-size: 9px; color: #64748b;">${escapeHtml(payload.branchName || "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل - الجيزة")}</div>
         </div>
         <div>
           <div style="display: inline-block; border: 2px dashed #7f1d1d; border-radius: 50%; width: 52px; height: 52px; line-height: 48px; color: #7f1d1d; font-size: 9.5px; font-weight: 900;">
@@ -43335,11 +43513,12 @@ function buildInvoicePrintDocumentHTML(payload) {
 }
 async function renderInvoiceCanvas(payload) {
 	const { default: html2canvas } = await __vitePreload(async () => {
-		const { default: html2canvas } = await import("./html2canvas-Dh1WQk4Q.js").then((m) => /* @__PURE__ */ __toESM(m.default, 1));
+		const { default: html2canvas } = await import("./html2canvas-wCLmuRp7.js").then((m) => /* @__PURE__ */ __toESM(m.default, 1));
 		return { default: html2canvas };
 	}, [], import.meta.url);
 	try {
-		if (document.fonts?.ready) await document.fonts.ready;
+		var _document$fonts;
+		if ((_document$fonts = document.fonts) === null || _document$fonts === void 0 ? void 0 : _document$fonts.ready) await document.fonts.ready;
 	} catch {}
 	const host = document.createElement("div");
 	host.style.cssText = "position:fixed;left:-12000px;top:0;background:#ffffff;z-index:-1;";
@@ -43388,7 +43567,7 @@ async function exportInvoiceAsPNG(payload, skipDownload = false) {
 async function exportInvoiceAsPDF(payload) {
 	const canvas = await renderInvoiceCanvas(payload);
 	const { default: jsPDF } = await __vitePreload(async () => {
-		const { default: jsPDF } = await import("./jspdf.es.min-2g2_D3Nm.js");
+		const { default: jsPDF } = await import("./jspdf.es.min-GtOPaD_u.js");
 		return { default: jsPDF };
 	}, [], import.meta.url);
 	const imgData = canvas.toDataURL("image/jpeg", .96);
@@ -43432,17 +43611,17 @@ function readStorageJson(keys) {
 	} catch {}
 }
 function getEffectiveIncomeRecords(options) {
-	if (Array.isArray(options?.incomeRecords)) return options.incomeRecords;
+	if (Array.isArray(options === null || options === void 0 ? void 0 : options.incomeRecords)) return options.incomeRecords;
 	const cached = readStorageJson(["rt_lab_2027_income_v3"]);
 	return Array.isArray(cached) ? cached : [];
 }
 function getEffectiveLoyaltyProfiles(options) {
-	if (Array.isArray(options?.loyaltyProfiles)) return options.loyaltyProfiles;
+	if (Array.isArray(options === null || options === void 0 ? void 0 : options.loyaltyProfiles)) return options.loyaltyProfiles;
 	const cached = readStorageJson(["rt_lab_2027_loyalty_v3"]);
 	return Array.isArray(cached) ? cached : [];
 }
 function getEffectiveLoyaltyConfig(options) {
-	if (options?.loyaltyConfig) return options.loyaltyConfig;
+	if (options === null || options === void 0 ? void 0 : options.loyaltyConfig) return options.loyaltyConfig;
 	const cached = readStorageJson(["rt_lab_2027_loyalty_config"]);
 	if (cached && typeof cached === "object") return {
 		...DEFAULT_LOYALTY_CONFIG,
@@ -43455,6 +43634,7 @@ function getEffectiveLoyaltyConfig(options) {
 	return DEFAULT_LOYALTY_CONFIG;
 }
 function buildReportInvoicePayload(report, lab, options) {
+	var _p$clinicalHistory, _p$labNumber, _report$reportNumber, _ref, _pAny$visitFee, _report$packageApplie, _ref2, _p$discountApplied, _loyaltyProfile$trans, _confirmedTx$points;
 	const cachedLab = lab || readStorageJson(["rt_lab_2027_lab_info_v3"]) || {};
 	const labInfo = {
 		labNameAr: cachedLab.labNameAr || "معامل RT للتحاليل الطبية والتشخيصية",
@@ -43477,7 +43657,7 @@ function buildReportInvoicePayload(report, lab, options) {
 	const loyaltyProfiles = getEffectiveLoyaltyProfiles(options);
 	const loyaltyConfig = getEffectiveLoyaltyConfig(options);
 	const linkedInvoice = incomeRecords.find((i) => report.invoiceId && (i.id === report.invoiceId || i.invoiceNumber === report.invoiceId) || p.labNumber && i.labNumber === p.labNumber || p.barcode && i.barcode === p.barcode);
-	const invoiceNumber = linkedInvoice?.invoiceNumber || p.clinicalHistory?.match(/فاتورة\s*(?:مالية)?\s*رقم\s*([\w\d-]+)/i)?.[1] || `INV-${p.labNumber?.replace(/^RT-/i, "") || report.reportNumber?.replace(/^RT-/i, "") || "2026"}`;
+	const invoiceNumber = (linkedInvoice === null || linkedInvoice === void 0 ? void 0 : linkedInvoice.invoiceNumber) || ((_p$clinicalHistory = p.clinicalHistory) === null || _p$clinicalHistory === void 0 || (_p$clinicalHistory = _p$clinicalHistory.match(/فاتورة\s*(?:مالية)?\s*رقم\s*([\w\d-]+)/i)) === null || _p$clinicalHistory === void 0 ? void 0 : _p$clinicalHistory[1]) || `INV-${((_p$labNumber = p.labNumber) === null || _p$labNumber === void 0 ? void 0 : _p$labNumber.replace(/^RT-/i, "")) || ((_report$reportNumber = report.reportNumber) === null || _report$reportNumber === void 0 ? void 0 : _report$reportNumber.replace(/^RT-/i, "")) || "2026"}`;
 	const normPhone = normalizePhoneKey(p.phone);
 	const loyaltyProfile = loyaltyProfiles.find((prof) => normPhone && normalizePhoneKey(prof.phone) === normPhone || p.loyaltyCardNumber && (prof.cardNumber === p.loyaltyCardNumber || prof.barcode === p.loyaltyCardNumber) || p.barcode && prof.barcode === p.barcode);
 	const items = Array.isArray(report.customInvoiceItems) ? report.customInvoiceItems.map((t) => ({
@@ -43488,7 +43668,7 @@ function buildReportInvoicePayload(report, lab, options) {
 		sampleType: t.sampleType || "Serum",
 		parametersCount: 1,
 		price: Number(t.price) || 0
-	})) : linkedInvoice?.tests && linkedInvoice.tests.length > 0 ? linkedInvoice.tests.map((t) => ({
+	})) : (linkedInvoice === null || linkedInvoice === void 0 ? void 0 : linkedInvoice.tests) && linkedInvoice.tests.length > 0 ? linkedInvoice.tests.map((t) => ({
 		titleAr: t.nameAr || t.nameEn || "تحليل مخبري",
 		titleEn: t.nameEn || t.code || "Lab Test",
 		code: t.code,
@@ -43498,8 +43678,8 @@ function buildReportInvoicePayload(report, lab, options) {
 		price: Number(t.price) || 0
 	})) : report.profiles.map((prof) => {
 		const catMatch = LAB_CATALOG.find((c) => c.code.toUpperCase() === (prof.profileCode || "").toUpperCase());
-		let price = catMatch?.profilePrice || 200;
-		if (!catMatch?.profilePrice) {
+		let price = (catMatch === null || catMatch === void 0 ? void 0 : catMatch.profilePrice) || 200;
+		if (!(catMatch === null || catMatch === void 0 ? void 0 : catMatch.profilePrice)) {
 			if (prof.parameters.length > 5) price = 220;
 			else price = Math.max(100, prof.parameters.length * 40);
 		}
@@ -43513,12 +43693,12 @@ function buildReportInvoicePayload(report, lab, options) {
 			price
 		};
 	});
-	const visitFee = Number(pAny.visitFee ?? linkedInvoice?.visitFee ?? 0) || 0;
-	const testsSubtotal = Number(linkedInvoice?.testsSubtotal !== void 0 ? linkedInvoice.testsSubtotal : pAny.testsSubtotal !== void 0 ? pAny.testsSubtotal : report.packageApplied?.packagePrice !== void 0 ? report.packageApplied.packagePrice : p.totalCost !== void 0 ? Math.max(0, p.totalCost + (p.discountApplied || 0) - visitFee) : items.reduce((sum, item) => sum + item.price, 0)) || 0;
+	const visitFee = Number((_ref = (_pAny$visitFee = pAny.visitFee) !== null && _pAny$visitFee !== void 0 ? _pAny$visitFee : linkedInvoice === null || linkedInvoice === void 0 ? void 0 : linkedInvoice.visitFee) !== null && _ref !== void 0 ? _ref : 0) || 0;
+	const testsSubtotal = Number((linkedInvoice === null || linkedInvoice === void 0 ? void 0 : linkedInvoice.testsSubtotal) !== void 0 ? linkedInvoice.testsSubtotal : pAny.testsSubtotal !== void 0 ? pAny.testsSubtotal : ((_report$packageApplie = report.packageApplied) === null || _report$packageApplie === void 0 ? void 0 : _report$packageApplie.packagePrice) !== void 0 ? report.packageApplied.packagePrice : p.totalCost !== void 0 ? Math.max(0, p.totalCost + (p.discountApplied || 0) - visitFee) : items.reduce((sum, item) => sum + item.price, 0)) || 0;
 	const subtotal = testsSubtotal + visitFee;
-	const discount = Number(p.discountApplied ?? linkedInvoice?.discount ?? 0) || 0;
+	const discount = Number((_ref2 = (_p$discountApplied = p.discountApplied) !== null && _p$discountApplied !== void 0 ? _p$discountApplied : linkedInvoice === null || linkedInvoice === void 0 ? void 0 : linkedInvoice.discount) !== null && _ref2 !== void 0 ? _ref2 : 0) || 0;
 	const netTotal = Math.max(0, subtotal - discount);
-	const paidAmount = pAny.paidAmount !== void 0 ? Math.min(netTotal, Number(pAny.paidAmount) || 0) : linkedInvoice?.paidAmount !== void 0 ? Math.min(netTotal, Number(linkedInvoice.paidAmount) || 0) : netTotal;
+	const paidAmount = pAny.paidAmount !== void 0 ? Math.min(netTotal, Number(pAny.paidAmount) || 0) : (linkedInvoice === null || linkedInvoice === void 0 ? void 0 : linkedInvoice.paidAmount) !== void 0 ? Math.min(netTotal, Number(linkedInvoice.paidAmount) || 0) : netTotal;
 	const remainingAmount = Math.max(0, netTotal - paidAmount);
 	const sampleDateFormatted = p.sampleDate ? new Date(p.sampleDate).toLocaleDateString("en-GB", {
 		year: "numeric",
@@ -43534,7 +43714,7 @@ function buildReportInvoicePayload(report, lab, options) {
 	}) : "خلال 24 ساعة";
 	const invNorm = normalizeInvoiceRef(invoiceNumber);
 	const labNorm = normalizeInvoiceRef(p.labNumber);
-	const confirmedTx = loyaltyProfile?.transactions?.find((t) => t.type === "earn" && t.points > 0 && (t.invoiceNumber && (normalizeInvoiceRef(t.invoiceNumber) === invNorm || normalizeInvoiceRef(t.invoiceNumber) === labNorm) || t.reportNumber && normalizeInvoiceRef(t.reportNumber) === labNorm));
+	const confirmedTx = loyaltyProfile === null || loyaltyProfile === void 0 || (_loyaltyProfile$trans = loyaltyProfile.transactions) === null || _loyaltyProfile$trans === void 0 ? void 0 : _loyaltyProfile$trans.find((t) => t.type === "earn" && t.points > 0 && (t.invoiceNumber && (normalizeInvoiceRef(t.invoiceNumber) === invNorm || normalizeInvoiceRef(t.invoiceNumber) === labNorm) || t.reportNumber && normalizeInvoiceRef(t.reportNumber) === labNorm));
 	const paidTestsOnly = calculateTestsOnlyPaidAmount({
 		testsSubtotal,
 		visitFee,
@@ -43542,14 +43722,14 @@ function buildReportInvoicePayload(report, lab, options) {
 		netAmount: netTotal,
 		paidAmount
 	}, loyaltyConfig);
-	const invoiceEarnedPoints = confirmedTx?.points ?? pointsForAmount(paidTestsOnly, loyaltyConfig);
-	const paymentMethodLabel = PAYMENT_METHOD_AR$2[linkedInvoice?.paymentMethod || p.paymentMethod || "cash"] || "نقدي";
+	const invoiceEarnedPoints = (_confirmedTx$points = confirmedTx === null || confirmedTx === void 0 ? void 0 : confirmedTx.points) !== null && _confirmedTx$points !== void 0 ? _confirmedTx$points : pointsForAmount(paidTestsOnly, loyaltyConfig);
+	const paymentMethodLabel = PAYMENT_METHOD_AR$2[(linkedInvoice === null || linkedInvoice === void 0 ? void 0 : linkedInvoice.paymentMethod) || p.paymentMethod || "cash"] || "نقدي";
 	const isHomeVisitFlag = p.bookingType === "home_visit" || Boolean(pAny.isHomeVisit);
-	const repName = isHomeVisitFlag ? p.visitSpecialist || linkedInvoice?.visitSpecialist : p.branchRepresentative || linkedInvoice?.branchRepresentative;
+	const repName = isHomeVisitFlag ? p.visitSpecialist || (linkedInvoice === null || linkedInvoice === void 0 ? void 0 : linkedInvoice.visitSpecialist) : p.branchRepresentative || (linkedInvoice === null || linkedInvoice === void 0 ? void 0 : linkedInvoice.branchRepresentative);
 	const referringDoctorDisplay = p.referringDoctorTitle === "Herself" || p.referringDoctorTitle === "Himself" ? "طلب فحص ذاتي (Self-Request)" : `${p.referringDoctorTitle || ""} ${p.referringDoctorName || ""}`.trim() || "طلب فحص ذاتي (Self-Request)";
-	const displayMode = report.invoiceDisplayMode || linkedInvoice?.invoiceDisplayMode || "detailed";
-	const groupedTitleAr = report.invoiceGroupedTitleAr || linkedInvoice?.invoiceGroupedTitleAr;
-	const groupedTitleEn = report.invoiceGroupedTitleEn || linkedInvoice?.invoiceGroupedTitleEn;
+	const displayMode = report.invoiceDisplayMode || (linkedInvoice === null || linkedInvoice === void 0 ? void 0 : linkedInvoice.invoiceDisplayMode) || "detailed";
+	const groupedTitleAr = report.invoiceGroupedTitleAr || (linkedInvoice === null || linkedInvoice === void 0 ? void 0 : linkedInvoice.invoiceGroupedTitleAr);
+	const groupedTitleEn = report.invoiceGroupedTitleEn || (linkedInvoice === null || linkedInvoice === void 0 ? void 0 : linkedInvoice.invoiceGroupedTitleEn);
 	return {
 		invoiceNumber,
 		labNumber: p.labNumber || report.reportNumber,
@@ -43561,7 +43741,7 @@ function buildReportInvoicePayload(report, lab, options) {
 		referringDoctor: referringDoctorDisplay,
 		sampleDateFormatted,
 		reportingDateFormatted,
-		branchName: p.branchName || linkedInvoice?.branchName || linkedInvoice?.branch || "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل",
+		branchName: p.branchName || (linkedInvoice === null || linkedInvoice === void 0 ? void 0 : linkedInvoice.branchName) || (linkedInvoice === null || linkedInvoice === void 0 ? void 0 : linkedInvoice.branch) || "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل - الجيزة",
 		representativeLabel: isHomeVisitFlag ? "مندوب الزيارة المنزلية" : "مندوب استقبال الفرع",
 		representativeName: repName,
 		items,
@@ -43572,7 +43752,7 @@ function buildReportInvoicePayload(report, lab, options) {
 		paidAmount,
 		remainingAmount,
 		paymentMethodLabel,
-		cashierName: linkedInvoice?.cashierName || "الاستقبال والخزينة",
+		cashierName: (linkedInvoice === null || linkedInvoice === void 0 ? void 0 : linkedInvoice.cashierName) || "الاستقبال والخزينة",
 		labInfo,
 		loyaltyProfile,
 		loyaltyConfig,
@@ -43764,7 +43944,7 @@ function latin(input, fallback = "") {
 	if (lines.length === 0) return formatStaffName(trimmedSingle, trimmedSingle) || fallback;
 	return lines.join("\n") || fallback;
 }
-var esc$1 = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+var esc$1 = (s) => String(s !== null && s !== void 0 ? s : "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 /**
 * Official RT Diagnostic Laboratories vector logo
 * High resolution, clinical shield with microscope and RT monogram
@@ -44750,8 +44930,9 @@ function getPersistedGlobalStaffSignatures() {
 	}
 }
 function resolveActiveSignatureBlocks(report, lab) {
+	var _ref, _labStaff$labChemist, _ref2, _labStaff$verifiedBy, _ref3, _labStaff$pathologist;
 	const persistedGlobal = getPersistedGlobalStaffSignatures();
-	const labStaff = lab?.staffSignatures || {};
+	const labStaff = (lab === null || lab === void 0 ? void 0 : lab.staffSignatures) || {};
 	const repStaff = report.staff || {};
 	const s = {
 		...DEFAULT_STAFF,
@@ -44759,9 +44940,9 @@ function resolveActiveSignatureBlocks(report, lab) {
 		...labStaff,
 		...repStaff
 	};
-	if (s.hideSignatures === true || report?.hideSignatures === true) return [];
+	if (s.hideSignatures === true || (report === null || report === void 0 ? void 0 : report.hideSignatures) === true) return [];
 	const blocks = [];
-	const rawChemist = repStaff.labChemist !== void 0 ? repStaff.labChemist : labStaff.labChemist ?? persistedGlobal.labChemist ?? DEFAULT_STAFF.labChemist;
+	const rawChemist = repStaff.labChemist !== void 0 ? repStaff.labChemist : (_ref = (_labStaff$labChemist = labStaff.labChemist) !== null && _labStaff$labChemist !== void 0 ? _labStaff$labChemist : persistedGlobal.labChemist) !== null && _ref !== void 0 ? _ref : DEFAULT_STAFF.labChemist;
 	if (String(rawChemist || "").trim() && s.showChemist !== false) blocks.push({
 		role: "الكيميائي المختص",
 		name: String(rawChemist).trim(),
@@ -44769,7 +44950,7 @@ function resolveActiveSignatureBlocks(report, lab) {
 		license: s.chemistLicense || DEFAULT_STAFF.chemistLicense,
 		signatureKey: s.chemistSignatureKey || "auto"
 	});
-	const rawVerifier = repStaff.verifiedBy !== void 0 ? repStaff.verifiedBy : labStaff.verifiedBy ?? persistedGlobal.verifiedBy ?? DEFAULT_STAFF.verifiedBy;
+	const rawVerifier = repStaff.verifiedBy !== void 0 ? repStaff.verifiedBy : (_ref2 = (_labStaff$verifiedBy = labStaff.verifiedBy) !== null && _labStaff$verifiedBy !== void 0 ? _labStaff$verifiedBy : persistedGlobal.verifiedBy) !== null && _ref2 !== void 0 ? _ref2 : DEFAULT_STAFF.verifiedBy;
 	if (String(rawVerifier || "").trim() && s.showVerifier !== false) blocks.push({
 		role: "المدير الطبي للفرع",
 		name: String(rawVerifier).trim(),
@@ -44777,7 +44958,7 @@ function resolveActiveSignatureBlocks(report, lab) {
 		license: s.verifierLicense || DEFAULT_STAFF.verifierLicense,
 		signatureKey: s.verifierSignatureKey || "auto"
 	});
-	const rawPathologist = repStaff.pathologist !== void 0 ? repStaff.pathologist : labStaff.pathologist ?? persistedGlobal.pathologist ?? DEFAULT_STAFF.pathologist;
+	const rawPathologist = repStaff.pathologist !== void 0 ? repStaff.pathologist : (_ref3 = (_labStaff$pathologist = labStaff.pathologist) !== null && _labStaff$pathologist !== void 0 ? _labStaff$pathologist : persistedGlobal.pathologist) !== null && _ref3 !== void 0 ? _ref3 : DEFAULT_STAFF.pathologist;
 	if (String(rawPathologist || "").trim() && s.showPathologist !== false) blocks.push({
 		role: "استشاري الباثولوجيا الإكلينيكية",
 		name: String(rawPathologist).trim(),
@@ -44971,6 +45152,7 @@ function isVitaminProfile(profile) {
 	return code === "VITAMINS_MINERALS" || code === "VITAMINS" || tEn.includes("vitamin") || tAr.includes("فيتامين");
 }
 function renderCbcVisualsHtml(params) {
+	var _cbcData$neutrophils, _cbcData$bandCells, _cbcData$lymphocytes, _cbcData$monocytes, _cbcData$eosinophils, _cbcData$basophils;
 	const cbcData = extractCBCData(params);
 	const rbcSvg = generateCbcRbcSvgChart(cbcData, 320, 145);
 	const pltSvg = generateCbcPltSvgChart(cbcData, 320, 145);
@@ -44979,12 +45161,12 @@ function renderCbcVisualsHtml(params) {
 	const mcv = cbcData.mcv;
 	const plt = cbcData.plt;
 	const wbc = cbcData.wbc;
-	const neu = cbcData.neutrophils ?? 60;
-	const band = cbcData.bandCells ?? 0;
-	const lym = cbcData.lymphocytes ?? 30;
-	const mono = cbcData.monocytes ?? 5;
-	const eos = cbcData.eosinophils ?? 3;
-	const baso = cbcData.basophils ?? 1;
+	const neu = (_cbcData$neutrophils = cbcData.neutrophils) !== null && _cbcData$neutrophils !== void 0 ? _cbcData$neutrophils : 60;
+	const band = (_cbcData$bandCells = cbcData.bandCells) !== null && _cbcData$bandCells !== void 0 ? _cbcData$bandCells : 0;
+	const lym = (_cbcData$lymphocytes = cbcData.lymphocytes) !== null && _cbcData$lymphocytes !== void 0 ? _cbcData$lymphocytes : 30;
+	const mono = (_cbcData$monocytes = cbcData.monocytes) !== null && _cbcData$monocytes !== void 0 ? _cbcData$monocytes : 5;
+	const eos = (_cbcData$eosinophils = cbcData.eosinophils) !== null && _cbcData$eosinophils !== void 0 ? _cbcData$eosinophils : 3;
+	const baso = (_cbcData$basophils = cbcData.basophils) !== null && _cbcData$basophils !== void 0 ? _cbcData$basophils : 1;
 	const diffTotal = neu + band + lym + mono + eos + baso || 100;
 	const pNeu = (neu / diffTotal * 100).toFixed(1);
 	const pBand = (band / diffTotal * 100).toFixed(1);
@@ -45106,11 +45288,12 @@ function renderLiverVisualsHtml(params) {
 	const ast = getNum(params, ["ast", "sgot"]);
 	const tb = getNum(params, ["total bilirubin", "t. bili"]);
 	const alb = getNum(params, ["albumin"]);
+	const deRitis = alt && ast ? +(ast / alt).toFixed(2) : null;
 	return `
   <div class="rt-diag-panel">
     <h3>
       <span>📊 Hepatic Biomarkers & Hepatocellular Integrity Evaluation (LFTs)</span>
-      <span class="rt-diag-badge info">De Ritis Ratio (AST/ALT): <strong>${(alt && ast ? +(ast / alt).toFixed(2) : null) ?? "—"}</strong></span>
+      <span class="rt-diag-badge info">De Ritis Ratio (AST/ALT): <strong>${deRitis !== null && deRitis !== void 0 ? deRitis : "—"}</strong></span>
     </h3>
     <div class="rt-diag-grid-4">
       <div class="rt-diag-card">
@@ -45142,7 +45325,7 @@ function renderKidneyVisualsHtml(params, patient) {
 	const bun = getNum(params, ["bun"]);
 	const ua = getNum(params, ["uric acid"]);
 	let egfr = null;
-	if (cr && patient?.age) {
+	if (cr && (patient === null || patient === void 0 ? void 0 : patient.age)) {
 		const age = patient.age;
 		const factor = (patient.gender || "").toLowerCase().includes("f") || (patient.gender || "").includes("أنثى") ? .85 : 1;
 		egfr = Math.round((140 - age) * 72 / (72 * cr) * factor);
@@ -45484,9 +45667,10 @@ function renderGenericProfileDistributionChart(profile) {
     </h3>
     <div style="display: flex; flex-direction: column; gap: 3px; margin-top: 1.5mm;">
       ${numericParams.slice(0, 10).map((p) => {
+		var _p$minNormal, _p$maxNormal;
 		const n = parseFloat(String(p.result).replace(/[^0-9.-]/g, ""));
-		const min = p.minNormal ?? n * .5;
-		const max = p.maxNormal ?? n * 1.5;
+		const min = (_p$minNormal = p.minNormal) !== null && _p$minNormal !== void 0 ? _p$minNormal : n * .5;
+		const max = (_p$maxNormal = p.maxNormal) !== null && _p$maxNormal !== void 0 ? _p$maxNormal : n * 1.5;
 		const pos = calcPos(n, min, max);
 		const col = calcColor(n, min, max);
 		const k = flagKind(p);
@@ -45548,10 +45732,10 @@ function rowHtml(p, showVisualChart = true) {
 }
 function pageHtml(report, profile, idx, total, lab, showVisualChart = true) {
 	const p = report.patient;
-	const labName = latin(lab?.labNameEn, "RT Diagnostic Laboratories");
-	const supervision = latin(lab?.supervisionEn, "Kasr Al Ainy Faculty of Medicine Consultants");
-	const address = resolveLockedMainAddress(lab?.mainAddress);
-	const phone = [lab?.phone, lab?.hotline].filter(Boolean).join("  |  ");
+	const labName = latin(lab === null || lab === void 0 ? void 0 : lab.labNameEn, "RT Diagnostic Laboratories");
+	const supervision = latin(lab === null || lab === void 0 ? void 0 : lab.supervisionEn, "Kasr Al Ainy Faculty of Medicine Consultants");
+	const address = resolveLockedMainAddress(lab === null || lab === void 0 ? void 0 : lab.mainAddress);
+	const phone = [lab === null || lab === void 0 ? void 0 : lab.phone, lab === null || lab === void 0 ? void 0 : lab.hotline].filter(Boolean).join("  |  ");
 	const doctor = p.referringDoctorTitle === "Herself" || p.referringDoctorTitle === "Himself" ? "Self request" : latin(`${p.referringDoctorTitle || ""} ${p.referringDoctorName || ""}`, "Self request");
 	const diagnosis = latin(p.clinicalDiagnosis || p.clinicalHistory || "");
 	const allInterpretations = [];
@@ -45566,7 +45750,6 @@ function pageHtml(report, profile, idx, total, lab, showVisualChart = true) {
 	});
 	const general = idx === total - 1 ? latin(report.generalComment) : "";
 	const bf = profile.bloodFilmFindings;
-	const illustration = profile.attachedIllustration || (profile.selectedIllustrationId ? DISEASE_ILLUSTRATIONS.find((d) => d.id === profile.selectedIllustrationId) : void 0);
 	const recommendedTests = (profile.recommendedTests || []).filter((t) => Boolean(t && t.trim()));
 	const film = bf ? `<div class="rt-film">
         ${bf.rbcMorphology ? `<div><b>RBC Morphology:</b> ${esc$1(latin(bf.rbcMorphology))}</div>` : ""}
@@ -45589,16 +45772,7 @@ function pageHtml(report, profile, idx, total, lab, showVisualChart = true) {
         <p>${esc$1(latin(comm))}</p>
       </div>
     `).join("");
-	const atlasHtml = illustration ? `<div class="rt-atlas">
-        <div class="rt-atlas-img">
-          <img src="${illustration.imageUrl || ""}" alt="${esc$1(illustration.titleEn)}" />
-        </div>
-        <div class="rt-atlas-content">
-          <div class="rt-atlas-title">${esc$1(illustration.titleEn)}</div>
-          <div class="rt-atlas-desc">${esc$1(illustration.pathologySummaryEn)}</div>
-          ${illustration.keyDiagnosticPoints && illustration.keyDiagnosticPoints.length > 0 ? `<div class="rt-atlas-points">• ${esc$1(illustration.keyDiagnosticPoints.slice(0, 2).join(" • "))}</div>` : ""}
-        </div>
-      </div>` : "";
+	const atlasHtml = "";
 	const recommendationsHtml = recommendedTests.length > 0 ? `<div class="rt-rec">
         <h4>Recommended Follow-up Investigations</h4>
         <div class="rt-rec-tags">
@@ -45680,14 +45854,14 @@ function pageHtml(report, profile, idx, total, lab, showVisualChart = true) {
 	const effectiveLoad = profile.parameters.reduce((sum, param) => {
 		const refLines = Math.max(1, formatReferenceDisplay(param).split("\n").length);
 		return sum + Math.max(1, Math.ceil(refLines * .65));
-	}, 0) + ((profileDashboardHtml ? 4 : 0) + (film ? 2 : 0) + (ogttBlockHtml ? 5 : 0) + (dfiBlockHtml ? 7 : 0) + (atlasHtml ? 3 : 0) + (recommendationsHtml ? 2 : 0) + (allInterpretations.length + allComments.length) * 2 + (general ? 2 : 0));
+	}, 0) + ((profileDashboardHtml ? 4 : 0) + (film ? 2 : 0) + (ogttBlockHtml ? 5 : 0) + (dfiBlockHtml ? 7 : 0) + 0 + (recommendationsHtml ? 2 : 0) + (allInterpretations.length + allComments.length) * 2 + (general ? 2 : 0));
 	return `
   <section class="rt-page report-page-container ${effectiveLoad > 20 ? "rt-dense-2" : effectiveLoad > 11 ? "rt-dense-1" : ""}">
     <div class="rt-topbar"></div>
     <div class="rt-page-inner">
     <header class="rt-head">
       <div class="rt-brand">
-        ${rtLogoSvg(56, lab?.logoDataUrl)}
+        ${rtLogoSvg(56, lab === null || lab === void 0 ? void 0 : lab.logoDataUrl)}
         <div>
           <h1>${esc$1(labName)}</h1>
           <div class="sub">${esc$1(supervision)}</div>
@@ -45710,7 +45884,7 @@ function pageHtml(report, profile, idx, total, lab, showVisualChart = true) {
       <div class="f wide"><label>Referred By</label><span class="v" dir="auto">${esc$1(doctor)}</span></div>
       ${(() => {
 		const persistedS = getPersistedGlobalStaffSignatures();
-		const labS = lab?.staffSignatures || {};
+		const labS = (lab === null || lab === void 0 ? void 0 : lab.staffSignatures) || {};
 		const repS = report.staff || {};
 		const phlebVal = String(p.phlebotomist || repS.phlebotomist || labS.phlebotomist || persistedS.phlebotomist || DEFAULT_STAFF.phlebotomist || "").trim();
 		const secretaryVal = String(p.receptionistName || p.branchRepresentative || p.visitSpecialist || repS.visitCoordinator || labS.visitCoordinator || persistedS.visitCoordinator || DEFAULT_STAFF.visitCoordinator || "").trim();
@@ -45901,31 +46075,33 @@ function renderProfileSectionBlock(profile, report, showVisualChart) {
   `;
 }
 function estimateProfileLoad(profile, showVisualChart) {
+	var _profile$interpretati;
 	const paramCount = (profile.parameters || []).reduce((sum, param) => {
 		const refLines = Math.max(1, formatReferenceDisplay(param).split("\n").length);
 		return sum + Math.max(1, Math.ceil(refLines * .6));
 	}, 0);
-	const noteUnits = Math.max(profile.interpretation?.trim() ? 1 : 0, (profile.interpretations || []).filter((t) => t && t.trim()).length) * 1.8 + (profile.comment ? 1.5 : 0);
+	const noteUnits = Math.max(((_profile$interpretati = profile.interpretation) === null || _profile$interpretati === void 0 ? void 0 : _profile$interpretati.trim()) ? 1 : 0, (profile.interpretations || []).filter((t) => t && t.trim()).length) * 1.8 + (profile.comment ? 1.5 : 0);
 	const chartUnits = showVisualChart ? 2.5 : 0;
 	return paramCount + noteUnits + chartUnits + 2.5;
 }
 function buildCombinedPackagePageHtml(report, groupProfiles, idx, total, lab, showVisualChart, isLastClinical) {
+	var _report$packageApplie;
 	const p = report.patient;
-	const labName = latin(lab?.labNameEn, "RT DIAGNOSTIC LABORATORIES");
-	const supervision = latin(lab?.supervisionEn, "Kasr Al Ainy Faculty of Medicine Consultants");
-	const address = resolveLockedMainAddress(lab?.mainAddress);
-	const phone = lab?.hotline || lab?.phone || "";
+	const labName = latin(lab === null || lab === void 0 ? void 0 : lab.labNameEn, "RT DIAGNOSTIC LABORATORIES");
+	const supervision = latin(lab === null || lab === void 0 ? void 0 : lab.supervisionEn, "Kasr Al Ainy Faculty of Medicine Consultants");
+	const address = resolveLockedMainAddress(lab === null || lab === void 0 ? void 0 : lab.mainAddress);
+	const phone = (lab === null || lab === void 0 ? void 0 : lab.hotline) || (lab === null || lab === void 0 ? void 0 : lab.phone) || "";
 	const doctor = p.referringDoctorTitle === "Herself" || p.referringDoctorTitle === "Himself" ? "Self-Request" : latin(`${p.referringDoctorTitle || ""} ${p.referringDoctorName || ""}`.trim(), "General Request");
 	const diagnosis = latin(p.clinicalDiagnosis, "");
 	const general = isLastClinical ? latin(report.generalComment, "") : "";
 	const persistedS = getPersistedGlobalStaffSignatures();
-	const labS = lab?.staffSignatures || {};
+	const labS = (lab === null || lab === void 0 ? void 0 : lab.staffSignatures) || {};
 	const repS = report.staff || {};
 	const phlebVal = String(p.phlebotomist || repS.phlebotomist || labS.phlebotomist || persistedS.phlebotomist || DEFAULT_STAFF.phlebotomist || "").trim();
 	const secretaryVal = String(p.receptionistName || p.branchRepresentative || p.visitSpecialist || repS.visitCoordinator || labS.visitCoordinator || persistedS.visitCoordinator || DEFAULT_STAFF.visitCoordinator || "").trim();
 	const totalLoad = groupProfiles.reduce((s, pr) => s + estimateProfileLoad(pr, showVisualChart), 0);
 	const densityClass = totalLoad > 20 ? "rt-dense-2" : totalLoad > 12 ? "rt-dense-1" : "";
-	const pkgBanner = report.packageApplied?.titleAr ? `<div style="margin: 0 0 2.5mm; padding: 1.5mm 3mm; background: #fff1f2; border: 1px solid #fecdd3; border-radius: 5px; font-size: 10px; font-weight: 800; color: #881337; direction: rtl; text-align: right;">
+	const pkgBanner = ((_report$packageApplie = report.packageApplied) === null || _report$packageApplie === void 0 ? void 0 : _report$packageApplie.titleAr) ? `<div style="margin: 0 0 2.5mm; padding: 1.5mm 3mm; background: #fff1f2; border: 1px solid #fecdd3; border-radius: 5px; font-size: 10px; font-weight: 800; color: #881337; direction: rtl; text-align: right;">
         باقة التحاليل الشاملة: ${esc$1(report.packageApplied.titleAr)}
       </div>` : "";
 	return `
@@ -45934,7 +46110,7 @@ function buildCombinedPackagePageHtml(report, groupProfiles, idx, total, lab, sh
     <div class="rt-page-inner">
       <header class="rt-head">
         <div class="rt-brand">
-          ${rtLogoSvg(54, lab?.logoDataUrl)}
+          ${rtLogoSvg(54, lab === null || lab === void 0 ? void 0 : lab.logoDataUrl)}
           <div>
             <h1>${esc$1(labName)}</h1>
             <div class="sub">${esc$1(supervision)}</div>
@@ -45984,7 +46160,8 @@ function buildCombinedPackagePageHtml(report, groupProfiles, idx, total, lab, sh
 }
 /** The report pages only (for embedding in the in-app preview). Wrap in <div class="rt-root">. */
 function buildReportPages(report, lab, showVisualChart = true, options) {
-	const shouldIncludeInvoice = options?.includeInvoice ?? report.attachInvoiceToReport !== false;
+	var _options$includeInvoi;
+	const shouldIncludeInvoice = (_options$includeInvoi = options === null || options === void 0 ? void 0 : options.includeInvoice) !== null && _options$includeInvoi !== void 0 ? _options$includeInvoi : report.attachInvoiceToReport !== false;
 	const profiles = report.profiles || [];
 	const hasSpecialProtocol = (pr) => isOgttProfile(pr) || isDfiProfile(pr);
 	if ((Boolean(report.packageApplied) || profiles.length > 1 && profiles.every((pr) => !hasSpecialProtocol(pr))) && profiles.length > 0) {
@@ -46020,8 +46197,9 @@ function buildReportPages(report, lab, showVisualChart = true, options) {
 var REPORT_FONT_LINK = "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600;700&family=Cairo:wght@500;600;700;800&display=swap";
 /** Clean case name for PDF filename & print document title (supports Arabic and English). */
 function reportCaseFileTitle(report) {
-	const raw = String(report.patient?.fullName || "").trim().replace(/[\\/:*?"<>|\u0000-\u001F]+/g, " ").replace(/\s+/g, " ").trim().replace(/^\.+|\.+$/g, "");
-	const fallback = String(report.patient?.labNumber || report.reportNumber || "Patient").trim().replace(/[\\/:*?"<>|\u0000-\u001F]+/g, " ").replace(/\s+/g, " ").trim().replace(/^\.+|\.+$/g, "");
+	var _report$patient, _report$patient2;
+	const raw = String(((_report$patient = report.patient) === null || _report$patient === void 0 ? void 0 : _report$patient.fullName) || "").trim().replace(/[\\/:*?"<>|\u0000-\u001F]+/g, " ").replace(/\s+/g, " ").trim().replace(/^\.+|\.+$/g, "");
+	const fallback = String(((_report$patient2 = report.patient) === null || _report$patient2 === void 0 ? void 0 : _report$patient2.labNumber) || report.reportNumber || "Patient").trim().replace(/[\\/:*?"<>|\u0000-\u001F]+/g, " ").replace(/\s+/g, " ").trim().replace(/^\.+|\.+$/g, "");
 	return raw || fallback || "Patient";
 }
 /** Full standalone HTML document (print window, PDF render, email attachment). */
@@ -46093,18 +46271,19 @@ window.onload = function() {
 // src/utils/printReportWindow.ts
 /** Opens the unified English-only report in a print-ready window (A4). */
 function openPrintReportWindow(report, labInfo, showVisualChart = true, renderOptions) {
+	var _report$patient, _report$patient2;
 	const nowIso = (/* @__PURE__ */ new Date()).toISOString();
 	const safeReport = {
 		...report,
 		patient: {
 			...report.patient,
-			sampleDate: report.patient?.sampleDate || report.createdAt || nowIso,
-			reportingDate: report.patient?.reportingDate || nowIso
+			sampleDate: ((_report$patient = report.patient) === null || _report$patient === void 0 ? void 0 : _report$patient.sampleDate) || report.createdAt || nowIso,
+			reportingDate: ((_report$patient2 = report.patient) === null || _report$patient2 === void 0 ? void 0 : _report$patient2.reportingDate) || nowIso
 		},
 		staff: {
 			...DEFAULT_STAFF,
 			...getPersistedGlobalStaffSignatures(),
-			...labInfo?.staffSignatures,
+			...labInfo === null || labInfo === void 0 ? void 0 : labInfo.staffSignatures,
 			...report.staff
 		}
 	};
@@ -46112,6 +46291,7 @@ function openPrintReportWindow(report, labInfo, showVisualChart = true, renderOp
 	const html = buildReportDocument(safeReport, labInfo, true, showVisualChart, renderOptions);
 	const w = window.open("", "_blank", "width=950,height=1000");
 	if (!w) {
+		var _iframe$contentDocume, _iframe$contentDocume2, _iframe$contentDocume3, _iframe$contentWindow;
 		const iframe = document.createElement("iframe");
 		iframe.style.position = "fixed";
 		iframe.style.right = "0";
@@ -46120,11 +46300,12 @@ function openPrintReportWindow(report, labInfo, showVisualChart = true, renderOp
 		iframe.style.height = "0";
 		iframe.style.border = "0";
 		document.body.appendChild(iframe);
-		iframe.contentDocument?.open();
-		iframe.contentDocument?.write(html);
-		iframe.contentDocument?.close();
-		iframe.contentWindow?.focus();
+		(_iframe$contentDocume = iframe.contentDocument) === null || _iframe$contentDocume === void 0 || _iframe$contentDocume.open();
+		(_iframe$contentDocume2 = iframe.contentDocument) === null || _iframe$contentDocume2 === void 0 || _iframe$contentDocume2.write(html);
+		(_iframe$contentDocume3 = iframe.contentDocument) === null || _iframe$contentDocume3 === void 0 || _iframe$contentDocume3.close();
+		(_iframe$contentWindow = iframe.contentWindow) === null || _iframe$contentWindow === void 0 || _iframe$contentWindow.focus();
 		setTimeout(() => {
+			var _iframe$contentWindow2;
 			const prevTitle = document.title;
 			document.title = caseTitle;
 			const restoreTitle = () => {
@@ -46132,7 +46313,7 @@ function openPrintReportWindow(report, labInfo, showVisualChart = true, renderOp
 				window.removeEventListener("afterprint", restoreTitle);
 			};
 			window.addEventListener("afterprint", restoreTitle);
-			iframe.contentWindow?.print();
+			(_iframe$contentWindow2 = iframe.contentWindow) === null || _iframe$contentWindow2 === void 0 || _iframe$contentWindow2.print();
 			setTimeout(() => {
 				restoreTitle();
 				iframe.remove();
@@ -46167,9 +46348,10 @@ function resolvePrimaryBranch(facilities) {
 	return facilities.find((f) => f.isMainBranch && f.isActive !== false) || facilities[0];
 }
 function matchesRecordBranch(branch, record) {
-	const recBranchId = (record.branchId || record.patient?.branchId || "").trim();
+	var _record$patient, _record$patient2;
+	const recBranchId = (record.branchId || ((_record$patient = record.patient) === null || _record$patient === void 0 ? void 0 : _record$patient.branchId) || "").trim();
 	if (recBranchId && recBranchId === branch.id) return true;
-	const recBranchName = (record.branchName || record.branch || record.patient?.branchName || "").trim();
+	const recBranchName = (record.branchName || record.branch || ((_record$patient2 = record.patient) === null || _record$patient2 === void 0 ? void 0 : _record$patient2.branchName) || "").trim();
 	if (!recBranchId && recBranchName) {
 		const normalizedRec = recBranchName.toLowerCase();
 		const normalizedAr = (branch.nameAr || "").trim().toLowerCase();
@@ -46180,12 +46362,13 @@ function matchesRecordBranch(branch, record) {
 	return false;
 }
 function matchesBranchFilter(branchFilter, facilities, record) {
+	var _record$patient3, _record$patient4;
 	if (!branchFilter || branchFilter === "all") return true;
 	if (branchFilter === "unassigned") return !facilities.some((b) => matchesRecordBranch(b, record));
 	const branch = facilities.find((f) => f.id === branchFilter);
 	if (!branch) return true;
 	if (matchesRecordBranch(branch, record)) return true;
-	if (!Boolean((record.branchId || record.patient?.branchId || "").trim() || (record.branchName || record.branch || record.patient?.branchName || "").trim()) && branch.isMainBranch) return true;
+	if (!Boolean((record.branchId || ((_record$patient3 = record.patient) === null || _record$patient3 === void 0 ? void 0 : _record$patient3.branchId) || "").trim() || (record.branchName || record.branch || ((_record$patient4 = record.patient) === null || _record$patient4 === void 0 ? void 0 : _record$patient4.branchName) || "").trim()) && branch.isMainBranch) return true;
 	return false;
 }
 function computeBranchFinancialSummaries(facilities, reports, incomeRecords, expenses) {
@@ -46391,19 +46574,21 @@ var DashboardModule = () => {
 	const displayedPatients = import_react$1.useMemo(() => {
 		const term = searchTerm.trim().toLowerCase();
 		return reports.filter((rep) => {
+			var _rep$patient, _rep$patient2, _rep$patient3, _rep$patient4;
 			if (!matchesBranchFilter(branchFilter, facilities, rep)) return false;
-			const name = (rep.patient?.fullName || "").toLowerCase();
-			const num = (rep.reportNumber || rep.patient?.labNumber || "").toLowerCase();
-			const phone = rep.patient?.phone || "";
-			const barcode = (rep.patient?.barcode || "").toLowerCase();
+			const name = (((_rep$patient = rep.patient) === null || _rep$patient === void 0 ? void 0 : _rep$patient.fullName) || "").toLowerCase();
+			const num = (rep.reportNumber || ((_rep$patient2 = rep.patient) === null || _rep$patient2 === void 0 ? void 0 : _rep$patient2.labNumber) || "").toLowerCase();
+			const phone = ((_rep$patient3 = rep.patient) === null || _rep$patient3 === void 0 ? void 0 : _rep$patient3.phone) || "";
+			const barcode = (((_rep$patient4 = rep.patient) === null || _rep$patient4 === void 0 ? void 0 : _rep$patient4.barcode) || "").toLowerCase();
 			if (!(!term || name.includes(term) || num.includes(term) || phone.includes(term) || barcode.includes(term))) return false;
 			if (casesFilter === "today") return (rep.createdAt || "").startsWith(todayStr);
 			if (casesFilter === "pending") return rep.status === "draft" || rep.status === "in_progress" || rep.status === "medical_review";
 			if (casesFilter === "verified") return rep.status === "verified" || rep.status === "released";
 			return true;
 		}).sort((a, b) => {
-			const nameA = (a.patient?.fullName || "").trim();
-			const nameB = (b.patient?.fullName || "").trim();
+			var _a$patient, _b$patient;
+			const nameA = (((_a$patient = a.patient) === null || _a$patient === void 0 ? void 0 : _a$patient.fullName) || "").trim();
+			const nameB = (((_b$patient = b.patient) === null || _b$patient === void 0 ? void 0 : _b$patient.fullName) || "").trim();
 			const comp = nameA.localeCompare(nameB, "ar", { sensitivity: "base" });
 			if (comp !== 0) return comp;
 			const timeA = new Date(a.updatedAt || a.createdAt || 0).getTime();
@@ -47220,12 +47405,12 @@ var SmartTestSearch = ({ packages, profiles, individualTests, selectedItemCodes,
 			const sampleTypes = Array.isArray(pkg.sampleTypes) ? pkg.sampleTypes : [];
 			const profNames = incProfiles.map((pCode) => {
 				if (!pCode) return "";
-				const found = (profiles || []).find((p) => p?.code && String(p.code).toLowerCase() === String(pCode).toLowerCase());
+				const found = (profiles || []).find((p) => (p === null || p === void 0 ? void 0 : p.code) && String(p.code).toLowerCase() === String(pCode).toLowerCase());
 				return found ? `${found.titleAr || found.titleEn || found.code} (${found.code})` : String(pCode);
 			}).filter(Boolean);
 			const indNames = incIndividual.map((tCode) => {
 				if (!tCode) return "";
-				const found = (individualTests || []).find((t) => t?.code && String(t.code).toLowerCase() === String(tCode).toLowerCase());
+				const found = (individualTests || []).find((t) => (t === null || t === void 0 ? void 0 : t.code) && String(t.code).toLowerCase() === String(tCode).toLowerCase());
 				return found ? `${found.nameAr || found.nameEn || found.code} (${found.code})` : String(tCode);
 			}).filter(Boolean);
 			list.push({
@@ -47252,7 +47437,7 @@ var SmartTestSearch = ({ packages, profiles, individualTests, selectedItemCodes,
 		(profiles || []).forEach((prof) => {
 			if (!prof) return;
 			const params = Array.isArray(prof.parameters) ? prof.parameters : [];
-			const paramNames = params.map((p) => p?.name || "").filter(Boolean).join(", ");
+			const paramNames = params.map((p) => (p === null || p === void 0 ? void 0 : p.name) || "").filter(Boolean).join(", ");
 			const pCode = String(prof.code || "").trim();
 			list.push({
 				id: `prof-${pCode || Math.random().toString(36).substring(2, 7)}`,
@@ -47267,7 +47452,7 @@ var SmartTestSearch = ({ packages, profiles, individualTests, selectedItemCodes,
 				fastingInstructions: pCode.toUpperCase() === "GLYCEMIC" || pCode.toUpperCase() === "LIPID" ? "صيام 10-12 ساعة" : "لا يشترط صيام",
 				includedProfilesCount: 1,
 				includedIndividualCount: params.length,
-				includedIndividualNames: params.map((p) => `${p?.name || "فحص"} (${p?.unit || ""})`),
+				includedIndividualNames: params.map((p) => `${(p === null || p === void 0 ? void 0 : p.name) || "فحص"} (${(p === null || p === void 0 ? void 0 : p.unit) || ""})`),
 				textReference: params.length > 0 ? `يشمل ${params.length} تحليلاً ومعاملاً مخبرياً متكاملاً (${paramNames.slice(0, 80)}...)` : "بروفايل مخبري معتمد",
 				rawProfile: prof
 			});
@@ -47452,7 +47637,8 @@ var SmartTestSearch = ({ packages, profiles, individualTests, selectedItemCodes,
 						})
 					]
 				}) : filteredItems.map((item) => {
-					const isSelected = item.kind === "package" ? Boolean(selectedPackageId && item.rawPackage?.id === selectedPackageId) : item.kind === "profile" && selectedProfileCodes ? selectedProfileCodes.some((c) => c.toLowerCase() === item.code.toLowerCase()) : selectedItemCodes.some((c) => c.toLowerCase() === item.code.toLowerCase());
+					var _item$rawPackage;
+					const isSelected = item.kind === "package" ? Boolean(selectedPackageId && ((_item$rawPackage = item.rawPackage) === null || _item$rawPackage === void 0 ? void 0 : _item$rawPackage.id) === selectedPackageId) : item.kind === "profile" && selectedProfileCodes ? selectedProfileCodes.some((c) => c.toLowerCase() === item.code.toLowerCase()) : selectedItemCodes.some((c) => c.toLowerCase() === item.code.toLowerCase());
 					const isExpanded = expandedPackageId === item.id || expandedProfileCode === item.code;
 					return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 						className: `p-3 transition-colors ${isSelected ? "bg-rose-50/75 ring-1 ring-inset ring-rose-300" : "hover:bg-slate-50"}`,
@@ -47637,6 +47823,7 @@ var SmartTestSearch = ({ packages, profiles, individualTests, selectedItemCodes,
 };
 // src/components/WhatsAppBookingModal.tsx
 var WhatsAppBookingModal = ({ isOpen, onClose, bookingData }) => {
+	var _facilities$;
 	const { labInfo, staffMembers, facilities } = useApp();
 	const homeVisitTeam = import_react$1.useMemo(() => (staffMembers || []).filter((s) => s.isActive && (s.role === "phlebotomist" || s.role === "chemist")), [staffMembers]);
 	const branchReceptionTeam = import_react$1.useMemo(() => (staffMembers || []).filter((s) => s.isActive && (s.role === "receptionist" || s.role === "admin" || s.role === "accountant")), [staffMembers]);
@@ -47644,29 +47831,33 @@ var WhatsAppBookingModal = ({ isOpen, onClose, bookingData }) => {
 	const [fastingHours, setFastingHours] = import_react$1.useState(bookingData.fastingHours || 0);
 	const [visitSpecialist, setVisitSpecialist] = import_react$1.useState(bookingData.visitSpecialist || "");
 	const [branchRepresentative, setBranchRepresentative] = import_react$1.useState(bookingData.branchRepresentative || "");
-	const [selectedBranchName, setSelectedBranchName] = import_react$1.useState(bookingData.branchName || facilities?.[0]?.nameAr || "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل");
+	const [selectedBranchName, setSelectedBranchName] = import_react$1.useState(bookingData.branchName || (facilities === null || facilities === void 0 || (_facilities$ = facilities[0]) === null || _facilities$ === void 0 ? void 0 : _facilities$.nameAr) || "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل - الجيزة");
 	const [isEditingMessage, setIsEditingMessage] = import_react$1.useState(false);
 	const [copied, setCopied] = import_react$1.useState(false);
 	const [errorMsg, setErrorMsg] = import_react$1.useState(null);
 	const [message, setMessage] = import_react$1.useState("");
 	const buildPreviewMessage = (opts) => {
-		const activeBranch = (facilities || []).find((f) => f.nameAr === (opts?.branchTitle ?? selectedBranchName));
+		var _ref, _opts$targetPhone, _opts$homeRep, _opts$branchRep, _opts$branchTitle2, _activeBranch$phones, _opts$fasting;
+		const activeBranch = (facilities || []).find((f) => {
+			var _opts$branchTitle;
+			return f.nameAr === ((_opts$branchTitle = opts === null || opts === void 0 ? void 0 : opts.branchTitle) !== null && _opts$branchTitle !== void 0 ? _opts$branchTitle : selectedBranchName);
+		});
 		return formatBookingConfirmationWhatsAppMessage({
 			patientName: bookingData.patientName,
 			labNumber: bookingData.labNumber,
 			barcode: bookingData.barcode,
-			phone: opts?.targetPhone ?? phone ?? bookingData.phone,
+			phone: (_ref = (_opts$targetPhone = opts === null || opts === void 0 ? void 0 : opts.targetPhone) !== null && _opts$targetPhone !== void 0 ? _opts$targetPhone : phone) !== null && _ref !== void 0 ? _ref : bookingData.phone,
 			date: bookingData.date,
 			time: bookingData.time,
 			isHomeVisit: bookingData.isHomeVisit,
 			address: bookingData.address,
 			deliveryNotes: bookingData.deliveryNotes,
-			visitSpecialist: opts?.homeRep ?? visitSpecialist,
-			branchRepresentative: opts?.branchRep ?? branchRepresentative,
-			branchName: opts?.branchTitle ?? selectedBranchName,
+			visitSpecialist: (_opts$homeRep = opts === null || opts === void 0 ? void 0 : opts.homeRep) !== null && _opts$homeRep !== void 0 ? _opts$homeRep : visitSpecialist,
+			branchRepresentative: (_opts$branchRep = opts === null || opts === void 0 ? void 0 : opts.branchRep) !== null && _opts$branchRep !== void 0 ? _opts$branchRep : branchRepresentative,
+			branchName: (_opts$branchTitle2 = opts === null || opts === void 0 ? void 0 : opts.branchTitle) !== null && _opts$branchTitle2 !== void 0 ? _opts$branchTitle2 : selectedBranchName,
 			branchSpecialties: activeBranch ? getBranchDisplaySpecialties(activeBranch) : bookingData.branchSpecialties,
-			branchAddress: activeBranch?.address || bookingData.branchAddress || labInfo?.mainAddress || "ميدان المساحة شارع الملك فيصل",
-			branchPhone: activeBranch?.phones?.join(" / ") || bookingData.branchPhone || labInfo?.phone || "01100874444",
+			branchAddress: (activeBranch === null || activeBranch === void 0 ? void 0 : activeBranch.address) || bookingData.branchAddress || (labInfo === null || labInfo === void 0 ? void 0 : labInfo.mainAddress) || "ميدان المساحة شارع الملك فيصل - الجيزة",
+			branchPhone: (activeBranch === null || activeBranch === void 0 || (_activeBranch$phones = activeBranch.phones) === null || _activeBranch$phones === void 0 ? void 0 : _activeBranch$phones.join(" / ")) || bookingData.branchPhone || (labInfo === null || labInfo === void 0 ? void 0 : labInfo.phone) || "01100874444",
 			testsDetails: bookingData.testsDetails,
 			testsList: bookingData.testsList || "",
 			packageName: bookingData.packageName,
@@ -47683,16 +47874,17 @@ var WhatsAppBookingModal = ({ isOpen, onClose, bookingData }) => {
 			paidAmount: bookingData.paidAmount,
 			remainingAmount: bookingData.remainingAmount,
 			paymentMethod: bookingData.paymentMethod,
-			fastingHours: opts?.fasting ?? fastingHours,
+			fastingHours: (_opts$fasting = opts === null || opts === void 0 ? void 0 : opts.fasting) !== null && _opts$fasting !== void 0 ? _opts$fasting : fastingHours,
 			customLabInfo: labInfo
 		});
 	};
 	import_react$1.useEffect(() => {
+		var _homeVisitTeam$, _branchReceptionTeam$, _facilities$2, _matchedBranch$phones;
 		if (!isOpen) return;
-		const defaultHomeRep = bookingData.visitSpecialist || homeVisitTeam[0]?.name || "أ/ يوسف طارق المنشاوي";
-		const defaultBranchRep = bookingData.branchRepresentative || branchReceptionTeam[0]?.name || "أ/ هدى السيد رضوان";
-		const defaultBranch = bookingData.branchName || facilities?.[0]?.nameAr || "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل";
-		const matchedBranch = (facilities || []).find((f) => f.nameAr === defaultBranch) || facilities?.[0];
+		const defaultHomeRep = bookingData.visitSpecialist || ((_homeVisitTeam$ = homeVisitTeam[0]) === null || _homeVisitTeam$ === void 0 ? void 0 : _homeVisitTeam$.name) || "أ/ يوسف طارق المنشاوي";
+		const defaultBranchRep = bookingData.branchRepresentative || ((_branchReceptionTeam$ = branchReceptionTeam[0]) === null || _branchReceptionTeam$ === void 0 ? void 0 : _branchReceptionTeam$.name) || "أ/ هدى السيد رضوان";
+		const defaultBranch = bookingData.branchName || (facilities === null || facilities === void 0 || (_facilities$2 = facilities[0]) === null || _facilities$2 === void 0 ? void 0 : _facilities$2.nameAr) || "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل - الجيزة";
+		const matchedBranch = (facilities || []).find((f) => f.nameAr === defaultBranch) || (facilities === null || facilities === void 0 ? void 0 : facilities[0]);
 		setPhone(bookingData.phone || "");
 		setFastingHours(bookingData.fastingHours || 0);
 		setVisitSpecialist(defaultHomeRep);
@@ -47715,8 +47907,8 @@ var WhatsAppBookingModal = ({ isOpen, onClose, bookingData }) => {
 			branchRepresentative: defaultBranchRep,
 			branchName: defaultBranch,
 			branchSpecialties: matchedBranch ? getBranchDisplaySpecialties(matchedBranch) : bookingData.branchSpecialties,
-			branchAddress: matchedBranch?.address || bookingData.branchAddress || labInfo?.mainAddress || "ميدان المساحة شارع الملك فيصل",
-			branchPhone: matchedBranch?.phones?.join(" / ") || bookingData.branchPhone || labInfo?.phone || "01100874444",
+			branchAddress: (matchedBranch === null || matchedBranch === void 0 ? void 0 : matchedBranch.address) || bookingData.branchAddress || (labInfo === null || labInfo === void 0 ? void 0 : labInfo.mainAddress) || "ميدان المساحة شارع الملك فيصل - الجيزة",
+			branchPhone: (matchedBranch === null || matchedBranch === void 0 || (_matchedBranch$phones = matchedBranch.phones) === null || _matchedBranch$phones === void 0 ? void 0 : _matchedBranch$phones.join(" / ")) || bookingData.branchPhone || (labInfo === null || labInfo === void 0 ? void 0 : labInfo.phone) || "01100874444",
 			testsDetails: bookingData.testsDetails,
 			testsList: bookingData.testsList || "",
 			packageName: bookingData.packageName,
@@ -47816,7 +48008,7 @@ var WhatsAppBookingModal = ({ isOpen, onClose, bookingData }) => {
 								" ",
 								/* @__PURE__ */ import_jsx_runtime.jsx("strong", {
 									className: "text-white",
-									children: labInfo?.labNameAr || "معامل RT للتحاليل الطبية والتشخيصية"
+									children: (labInfo === null || labInfo === void 0 ? void 0 : labInfo.labNameAr) || "معامل RT للتحاليل الطبية والتشخيصية"
 								})
 							]
 						})] })]
@@ -48080,6 +48272,7 @@ var DEFAULT_CBC_PROFILE_ITEM = {
 	textReference: "Hb: Male 13.0-17.5 g/dL, Female 12.0-15.5 | WBC: 4.0-11.0 10^3/uL"
 };
 var AdmissionModule = ({ onSuccess, isModal = false, onOpenInvoice }) => {
+	var _facilities$, _homeVisitTeam$, _branchReceptionTeam$, _homeVisitTeam$2, _staffSignatureOption, _doctorsTeam$, _selectedBranch$phone2;
 	const { labInfo, createReportFromAdmission, earnLoyaltyPoints, redeemLoyaltyPoints, getLoyaltyByPhone, loyaltyConfig, currentUser, reports, setActiveTab, setSelectedReportId, packages, testCatalog, diagnosticProfiles, forceSyncCatalog, facilities, staffMembers, addStaffMember, deleteStaffMember, addFacility, staffSignatureOptions, openPatientSheet } = useApp();
 	const today = import_react$1.useMemo(() => {
 		try {
@@ -48115,11 +48308,11 @@ var AdmissionModule = ({ onSuccess, isModal = false, onOpenInvoice }) => {
 	const homeVisitTeam = import_react$1.useMemo(() => (staffMembers || []).filter((s) => s.isActive && (s.role === "phlebotomist" || s.role === "chemist" || s.role === "visit_coordinator")), [staffMembers]);
 	const branchReceptionTeam = import_react$1.useMemo(() => (staffMembers || []).filter((s) => s.isActive && (s.role === "receptionist" || s.role === "admin" || s.role === "accountant")), [staffMembers]);
 	const doctorsTeam = import_react$1.useMemo(() => (staffMembers || []).filter((s) => s.isActive && (s.role === "pathologist" || s.role === "verifier")), [staffMembers]);
-	const [selectedBranchId, setSelectedBranchId] = import_react$1.useState(facilities?.[0]?.id || "branch-behteem");
-	const [visitSpecialist, setVisitSpecialist] = import_react$1.useState(homeVisitTeam[0]?.name || "أ/ يوسف طارق المنشاوي");
-	const [branchRepresentative, setBranchRepresentative] = import_react$1.useState(branchReceptionTeam[0]?.name || currentUser?.nameAr || "أ/ هدى السيد رضوان");
-	const [phlebotomist, setPhlebotomist] = import_react$1.useState(homeVisitTeam[0]?.name || "أ/ يوسف طارق المنشاوي");
-	const [responsibleDoctor, setResponsibleDoctor] = import_react$1.useState(staffSignatureOptions?.consultants?.[0]?.name || doctorsTeam[0]?.name || labInfo?.directorAr || "أ.د. رامي مختار");
+	const [selectedBranchId, setSelectedBranchId] = import_react$1.useState((facilities === null || facilities === void 0 || (_facilities$ = facilities[0]) === null || _facilities$ === void 0 ? void 0 : _facilities$.id) || "branch-behteem");
+	const [visitSpecialist, setVisitSpecialist] = import_react$1.useState(((_homeVisitTeam$ = homeVisitTeam[0]) === null || _homeVisitTeam$ === void 0 ? void 0 : _homeVisitTeam$.name) || "أ/ يوسف طارق المنشاوي");
+	const [branchRepresentative, setBranchRepresentative] = import_react$1.useState(((_branchReceptionTeam$ = branchReceptionTeam[0]) === null || _branchReceptionTeam$ === void 0 ? void 0 : _branchReceptionTeam$.name) || (currentUser === null || currentUser === void 0 ? void 0 : currentUser.nameAr) || "أ/ هدى السيد رضوان");
+	const [phlebotomist, setPhlebotomist] = import_react$1.useState(((_homeVisitTeam$2 = homeVisitTeam[0]) === null || _homeVisitTeam$2 === void 0 ? void 0 : _homeVisitTeam$2.name) || "أ/ يوسف طارق المنشاوي");
+	const [responsibleDoctor, setResponsibleDoctor] = import_react$1.useState((staffSignatureOptions === null || staffSignatureOptions === void 0 || (_staffSignatureOption = staffSignatureOptions.consultants) === null || _staffSignatureOption === void 0 || (_staffSignatureOption = _staffSignatureOption[0]) === null || _staffSignatureOption === void 0 ? void 0 : _staffSignatureOption.name) || ((_doctorsTeam$ = doctorsTeam[0]) === null || _doctorsTeam$ === void 0 ? void 0 : _doctorsTeam$.name) || (labInfo === null || labInfo === void 0 ? void 0 : labInfo.directorAr) || "أ.د. رامي مختار");
 	const [addingRole, setAddingRole] = import_react$1.useState(null);
 	const [newStaffName, setNewStaffName] = import_react$1.useState("");
 	const [newStaffTitle, setNewStaffTitle] = import_react$1.useState("");
@@ -48179,8 +48372,9 @@ var AdmissionModule = ({ onSuccess, isModal = false, onOpenInvoice }) => {
 			setFlatDiscount(0);
 			setRedeemPoints(false);
 			if (loyaltyProfile) {
+				var _loyaltyConfig$tiers;
 				const dynamicTier = computeLoyaltyTier(loyaltyProfile.totalPoints || 0, loyaltyConfig);
-				const tierDiscount = loyaltyConfig?.tiers?.[dynamicTier]?.discountRate || 0;
+				const tierDiscount = (loyaltyConfig === null || loyaltyConfig === void 0 || (_loyaltyConfig$tiers = loyaltyConfig.tiers) === null || _loyaltyConfig$tiers === void 0 || (_loyaltyConfig$tiers = _loyaltyConfig$tiers[dynamicTier]) === null || _loyaltyConfig$tiers === void 0 ? void 0 : _loyaltyConfig$tiers.discountRate) || 0;
 				setDiscountPercent(tierDiscount);
 			} else setDiscountPercent(0);
 		}
@@ -48198,8 +48392,10 @@ var AdmissionModule = ({ onSuccess, isModal = false, onOpenInvoice }) => {
 		}
 		if (!selectedPackage && autoLoyaltyAppliedForPhone.current !== cleanPhone) {
 			if (loyaltyProfile) {
+				var _loyaltyConfig$tiers2;
 				const dynamicTier = computeLoyaltyTier(loyaltyProfile.totalPoints || 0, loyaltyConfig);
-				const tierDiscount = (loyaltyConfig?.tiers?.[dynamicTier])?.discountRate || 0;
+				const tierConfig = loyaltyConfig === null || loyaltyConfig === void 0 || (_loyaltyConfig$tiers2 = loyaltyConfig.tiers) === null || _loyaltyConfig$tiers2 === void 0 ? void 0 : _loyaltyConfig$tiers2[dynamicTier];
+				const tierDiscount = (tierConfig === null || tierConfig === void 0 ? void 0 : tierConfig.discountRate) || 0;
 				autoLoyaltyAppliedForPhone.current = cleanPhone;
 				if (benefitMode === "none" || benefitMode === "loyalty_card") {
 					setBenefitMode("loyalty_card");
@@ -48230,11 +48426,11 @@ var AdmissionModule = ({ onSuccess, isModal = false, onOpenInvoice }) => {
 			id: newId,
 			nameAr: newBranchName.trim(),
 			nameEn: newBranchName.trim(),
-			branchCode: `RT-BR-0${(facilities?.length || 0) + 1}`,
-			address: newBranchAddr.trim() || labInfo?.mainAddress || "ميدان المساحة شارع الملك فيصل",
+			branchCode: `RT-BR-0${((facilities === null || facilities === void 0 ? void 0 : facilities.length) || 0) + 1}`,
+			address: newBranchAddr.trim() || (labInfo === null || labInfo === void 0 ? void 0 : labInfo.mainAddress) || "ميدان المساحة شارع الملك فيصل - الجيزة",
 			city: "القاهرة",
-			phones: [labInfo?.hotline || "01100874444"],
-			whatsapp: labInfo?.whatsapp || "01100874444",
+			phones: [(labInfo === null || labInfo === void 0 ? void 0 : labInfo.hotline) || "01100874444"],
+			whatsapp: (labInfo === null || labInfo === void 0 ? void 0 : labInfo.whatsapp) || "01100874444",
 			managerName: responsibleDoctor || "أ.د. رامي مختار",
 			operatingHours: "يومياً من 8:00 ص إلى 11:00 م",
 			specialties: parsedSpecs.length > 0 ? parsedSpecs : void 0,
@@ -48261,7 +48457,7 @@ var AdmissionModule = ({ onSuccess, isModal = false, onOpenInvoice }) => {
 			specialty: addingRole === "pathologist" ? "Clinical Pathology" : "Laboratory Team",
 			licenseNumber: `EGY-${Math.floor(1e4 + Math.random() * 9e4)}`,
 			phone: "",
-			branchId: selectedBranch?.id || "branch-behteem",
+			branchId: (selectedBranch === null || selectedBranch === void 0 ? void 0 : selectedBranch.id) || "branch-behteem",
 			signatureLabel: trimmedName,
 			isActive: true
 		});
@@ -48288,16 +48484,16 @@ var AdmissionModule = ({ onSuccess, isModal = false, onOpenInvoice }) => {
 		const remaining = (staffMembers || []).filter((s) => s.id !== staffToDelete.id && s.isActive);
 		if (staffToDelete.role === "receptionist") {
 			const next = remaining.find((s) => s.role === "receptionist" || s.role === "admin" || s.role === "accountant");
-			setBranchRepresentative(next?.name || "");
+			setBranchRepresentative((next === null || next === void 0 ? void 0 : next.name) || "");
 		} else if (staffToDelete.role === "phlebotomist") {
 			const next = remaining.find((s) => s.role === "phlebotomist" || s.role === "chemist");
-			setPhlebotomist(next?.name || "");
+			setPhlebotomist((next === null || next === void 0 ? void 0 : next.name) || "");
 		} else if (staffToDelete.role === "visit_coordinator") {
 			const next = remaining.find((s) => s.role === "phlebotomist" || s.role === "visit_coordinator" || s.role === "chemist");
-			setVisitSpecialist(next?.name || "");
+			setVisitSpecialist((next === null || next === void 0 ? void 0 : next.name) || "");
 		} else if (staffToDelete.role === "pathologist") {
 			const next = remaining.find((s) => s.role === "pathologist" || s.role === "verifier");
-			setResponsibleDoctor(next?.name || labInfo?.directorAr || "أ.د. رامي مختار");
+			setResponsibleDoctor((next === null || next === void 0 ? void 0 : next.name) || (labInfo === null || labInfo === void 0 ? void 0 : labInfo.directorAr) || "أ.د. رامي مختار");
 		}
 		setStaffToDelete(null);
 	};
@@ -48322,17 +48518,17 @@ var AdmissionModule = ({ onSuccess, isModal = false, onOpenInvoice }) => {
 		};
 		const packageCodes = /* @__PURE__ */ new Set([...(selectedPackage.includedProfiles || []).map((c) => String(c || "").toUpperCase()), ...(selectedPackage.includedIndividualTestCodes || []).map((c) => String(c || "").toUpperCase())]);
 		return {
-			packageItems: (selectedTests || []).filter((t) => t?.code && packageCodes.has(String(t.code).toUpperCase())),
-			extraItems: (selectedTests || []).filter((t) => t?.code && !packageCodes.has(String(t.code).toUpperCase()))
+			packageItems: (selectedTests || []).filter((t) => (t === null || t === void 0 ? void 0 : t.code) && packageCodes.has(String(t.code).toUpperCase())),
+			extraItems: (selectedTests || []).filter((t) => (t === null || t === void 0 ? void 0 : t.code) && !packageCodes.has(String(t.code).toUpperCase()))
 		};
 	}, [selectedPackage, selectedTests]);
 	const extraTestsCost = import_react$1.useMemo(() => {
 		if (!selectedPackage) return 0;
-		return (extraItems || []).reduce((sum, t) => sum + (Number(t?.price) || 0), 0);
+		return (extraItems || []).reduce((sum, t) => sum + (Number(t === null || t === void 0 ? void 0 : t.price) || 0), 0);
 	}, [selectedPackage, extraItems]);
 	const testsSubtotal = import_react$1.useMemo(() => {
 		if (selectedPackage) return (Number(selectedPackage.packagePrice) || 0) + extraTestsCost;
-		return (selectedTests || []).reduce((sum, t) => sum + (Number(t?.price) || 0), 0);
+		return (selectedTests || []).reduce((sum, t) => sum + (Number(t === null || t === void 0 ? void 0 : t.price) || 0), 0);
 	}, [
 		selectedPackage,
 		selectedTests,
@@ -48367,6 +48563,7 @@ var AdmissionModule = ({ onSuccess, isModal = false, onOpenInvoice }) => {
 	}, [netTotal, paymentMethod]);
 	const remainingAmount = Math.max(0, netTotal - paidAmount);
 	const bookingModalData = import_react$1.useMemo(() => {
+		var _selectedBranch$phone;
 		const discountLabel = selectedPackage ? `باقة: ${selectedPackage.titleAr}` : discountPercent > 0 ? `${discountPercent}%${loyaltyProfile ? " (خصم كارت الولاء)" : ""}` : totalDiscount > 0 ? "خصم مطبق" : "لا يوجد";
 		const safeTests = (selectedTests || []).filter(Boolean);
 		const safeExtras = (extraItems || []).filter(Boolean);
@@ -48382,19 +48579,22 @@ var AdmissionModule = ({ onSuccess, isModal = false, onOpenInvoice }) => {
 			deliveryNotes,
 			visitSpecialist: visitSpecialist.trim(),
 			branchRepresentative: branchRepresentative.trim(),
-			branchName: selectedBranch?.nameAr || "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل",
-			branchAddress: selectedBranch?.address || labInfo?.mainAddress,
-			branchPhone: selectedBranch?.phones?.join(" / ") || labInfo?.phone,
-			testsDetails: safeTests.map((t) => ({
-				nameAr: t.nameAr || t.nameEn || t.code || "تحليل معملي",
-				nameEn: t.nameEn || t.nameAr || t.code || "Lab Test",
-				code: t.code || "TEST",
-				price: Number(t.price) || 0,
-				fastingInstructions: getTestDetails(t.code)?.fastingInstructions
-			})),
-			packageName: selectedPackage?.titleAr,
-			packagePrice: selectedPackage?.packagePrice,
-			packageOriginalPrice: selectedPackage?.originalPrice,
+			branchName: (selectedBranch === null || selectedBranch === void 0 ? void 0 : selectedBranch.nameAr) || "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل - الجيزة",
+			branchAddress: (selectedBranch === null || selectedBranch === void 0 ? void 0 : selectedBranch.address) || (labInfo === null || labInfo === void 0 ? void 0 : labInfo.mainAddress),
+			branchPhone: (selectedBranch === null || selectedBranch === void 0 || (_selectedBranch$phone = selectedBranch.phones) === null || _selectedBranch$phone === void 0 ? void 0 : _selectedBranch$phone.join(" / ")) || (labInfo === null || labInfo === void 0 ? void 0 : labInfo.phone),
+			testsDetails: safeTests.map((t) => {
+				var _getTestDetails;
+				return {
+					nameAr: t.nameAr || t.nameEn || t.code || "تحليل معملي",
+					nameEn: t.nameEn || t.nameAr || t.code || "Lab Test",
+					code: t.code || "TEST",
+					price: Number(t.price) || 0,
+					fastingInstructions: (_getTestDetails = getTestDetails(t.code)) === null || _getTestDetails === void 0 ? void 0 : _getTestDetails.fastingInstructions
+				};
+			}),
+			packageName: selectedPackage === null || selectedPackage === void 0 ? void 0 : selectedPackage.titleAr,
+			packagePrice: selectedPackage === null || selectedPackage === void 0 ? void 0 : selectedPackage.packagePrice,
+			packageOriginalPrice: selectedPackage === null || selectedPackage === void 0 ? void 0 : selectedPackage.originalPrice,
 			extraTestsDetails: selectedPackage ? safeExtras.map((t) => ({
 				nameAr: t.nameAr || t.nameEn || t.code || "تحليل إضافي",
 				nameEn: t.nameEn || t.nameAr || t.code || "Extra Test",
@@ -48448,7 +48648,7 @@ var AdmissionModule = ({ onSuccess, isModal = false, onOpenInvoice }) => {
 	const handleToggleTest = (test) => {
 		if (!test || !test.code) return;
 		const testCode = String(test.code).toUpperCase();
-		if (selectedTests.some((t) => !isProfileTestItem(t) && t?.code && String(t.code).toUpperCase() === testCode)) setSelectedTests((prev) => prev.filter((t) => !(!isProfileTestItem(t) && t?.code && String(t.code).toUpperCase() === testCode)));
+		if (selectedTests.some((t) => !isProfileTestItem(t) && (t === null || t === void 0 ? void 0 : t.code) && String(t.code).toUpperCase() === testCode)) setSelectedTests((prev) => prev.filter((t) => !(!isProfileTestItem(t) && (t === null || t === void 0 ? void 0 : t.code) && String(t.code).toUpperCase() === testCode)));
 		else setSelectedTests((prev) => [...prev, {
 			...test,
 			itemKind: "individual"
@@ -48457,7 +48657,7 @@ var AdmissionModule = ({ onSuccess, isModal = false, onOpenInvoice }) => {
 	const handleToggleProfile = (profile) => {
 		if (!profile || !profile.code) return;
 		const profCode = String(profile.code).toUpperCase();
-		if (selectedTests.some((t) => isProfileTestItem(t) && t?.code && String(t.code).toUpperCase() === profCode)) setSelectedTests((prev) => prev.filter((t) => !(isProfileTestItem(t) && t?.code && String(t.code).toUpperCase() === profCode)));
+		if (selectedTests.some((t) => isProfileTestItem(t) && (t === null || t === void 0 ? void 0 : t.code) && String(t.code).toUpperCase() === profCode)) setSelectedTests((prev) => prev.filter((t) => !(isProfileTestItem(t) && (t === null || t === void 0 ? void 0 : t.code) && String(t.code).toUpperCase() === profCode)));
 		else setSelectedTests((prev) => [...prev, {
 			id: `prof-${profile.code}`,
 			code: profile.code,
@@ -48471,34 +48671,34 @@ var AdmissionModule = ({ onSuccess, isModal = false, onOpenInvoice }) => {
 	};
 	const handleRemoveTest = (code, itemId) => {
 		if (itemId) {
-			setSelectedTests((prev) => prev.filter((t) => t?.id !== itemId));
+			setSelectedTests((prev) => prev.filter((t) => (t === null || t === void 0 ? void 0 : t.id) !== itemId));
 			return;
 		}
 		if (!code) return;
 		const target = String(code).toUpperCase();
-		setSelectedTests((prev) => prev.filter((t) => t?.code && String(t.code).toUpperCase() !== target));
+		setSelectedTests((prev) => prev.filter((t) => (t === null || t === void 0 ? void 0 : t.code) && String(t.code).toUpperCase() !== target));
 	};
 	const handleSelectPackage = (pkgId) => {
 		if (selectedPackageId === pkgId) {
-			const currentPkg = (packages || []).find((p) => p?.id === pkgId);
-			const pkgCodes = /* @__PURE__ */ new Set([...(currentPkg?.includedProfiles || []).map((c) => String(c || "").toUpperCase()), ...(currentPkg?.includedIndividualTestCodes || []).map((c) => String(c || "").toUpperCase())]);
+			const currentPkg = (packages || []).find((p) => (p === null || p === void 0 ? void 0 : p.id) === pkgId);
+			const pkgCodes = /* @__PURE__ */ new Set([...((currentPkg === null || currentPkg === void 0 ? void 0 : currentPkg.includedProfiles) || []).map((c) => String(c || "").toUpperCase()), ...((currentPkg === null || currentPkg === void 0 ? void 0 : currentPkg.includedIndividualTestCodes) || []).map((c) => String(c || "").toUpperCase())]);
 			setSelectedPackageId("");
-			setSelectedTests((prev) => prev.filter((t) => t?.code && !pkgCodes.has(String(t.code).toUpperCase())));
+			setSelectedTests((prev) => prev.filter((t) => (t === null || t === void 0 ? void 0 : t.code) && !pkgCodes.has(String(t.code).toUpperCase())));
 			setDiscountPercent(0);
 			setFlatDiscount(0);
 			return;
 		}
-		const pkg = (packages || []).find((p) => p?.id === pkgId);
+		const pkg = (packages || []).find((p) => (p === null || p === void 0 ? void 0 : p.id) === pkgId);
 		if (!pkg) return;
-		const prevPkg = selectedPackageId ? (packages || []).find((p) => p?.id === selectedPackageId) : null;
-		const prevPkgCodes = /* @__PURE__ */ new Set([...(prevPkg?.includedProfiles || []).map((c) => String(c || "").toUpperCase()), ...(prevPkg?.includedIndividualTestCodes || []).map((c) => String(c || "").toUpperCase())]);
+		const prevPkg = selectedPackageId ? (packages || []).find((p) => (p === null || p === void 0 ? void 0 : p.id) === selectedPackageId) : null;
+		const prevPkgCodes = /* @__PURE__ */ new Set([...((prevPkg === null || prevPkg === void 0 ? void 0 : prevPkg.includedProfiles) || []).map((c) => String(c || "").toUpperCase()), ...((prevPkg === null || prevPkg === void 0 ? void 0 : prevPkg.includedIndividualTestCodes) || []).map((c) => String(c || "").toUpperCase())]);
 		setSelectedPackageId(pkg.id);
 		const newPkgCodes = /* @__PURE__ */ new Set([...(pkg.includedProfiles || []).map((c) => String(c || "").toUpperCase()), ...(pkg.includedIndividualTestCodes || []).map((c) => String(c || "").toUpperCase())]);
 		const pkgTests = [];
 		(pkg.includedProfiles || []).forEach((code) => {
 			if (!code) return;
 			const targetCode = String(code).toUpperCase();
-			const foundProfile = availableProfiles.find((p) => p?.code && String(p.code).toUpperCase() === targetCode);
+			const foundProfile = availableProfiles.find((p) => (p === null || p === void 0 ? void 0 : p.code) && String(p.code).toUpperCase() === targetCode);
 			if (foundProfile) pkgTests.push({
 				id: `prof-${foundProfile.code}`,
 				code: foundProfile.code,
@@ -48513,14 +48713,14 @@ var AdmissionModule = ({ onSuccess, isModal = false, onOpenInvoice }) => {
 		(pkg.includedIndividualTestCodes || []).forEach((code) => {
 			if (!code) return;
 			const targetCode = String(code).toUpperCase();
-			const found = INITIAL_INDIVIDUAL_TESTS.find((t) => t?.code && String(t.code).toUpperCase() === targetCode) || (testCatalog || []).find((t) => t?.code && String(t.code).toUpperCase() === targetCode);
-			if (found && !pkgTests.some((t) => t?.code && String(t.code).toUpperCase() === targetCode)) pkgTests.push({
+			const found = INITIAL_INDIVIDUAL_TESTS.find((t) => (t === null || t === void 0 ? void 0 : t.code) && String(t.code).toUpperCase() === targetCode) || (testCatalog || []).find((t) => (t === null || t === void 0 ? void 0 : t.code) && String(t.code).toUpperCase() === targetCode);
+			if (found && !pkgTests.some((t) => (t === null || t === void 0 ? void 0 : t.code) && String(t.code).toUpperCase() === targetCode)) pkgTests.push({
 				...found,
 				itemKind: "individual"
 			});
 		});
 		const keptExtras = (selectedTests || []).filter((t) => {
-			if (!t?.code) return false;
+			if (!(t === null || t === void 0 ? void 0 : t.code)) return false;
 			const c = String(t.code).toUpperCase();
 			return !prevPkgCodes.has(c) && !newPkgCodes.has(c);
 		});
@@ -48569,8 +48769,8 @@ var AdmissionModule = ({ onSuccess, isModal = false, onOpenInvoice }) => {
 				fastingHours: Number(fastingHours) || 0,
 				bookingType,
 				isHomeVisit: bookingType === "home_visit",
-				branchId: selectedBranch?.id,
-				branchName: selectedBranch?.nameAr || "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل",
+				branchId: selectedBranch === null || selectedBranch === void 0 ? void 0 : selectedBranch.id,
+				branchName: (selectedBranch === null || selectedBranch === void 0 ? void 0 : selectedBranch.nameAr) || "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل - الجيزة",
 				visitSpecialist: bookingType === "home_visit" ? visitSpecialist.trim() : void 0,
 				branchRepresentative: branchRepresentative.trim() || void 0,
 				receptionistName: branchRepresentative.trim() || void 0,
@@ -48590,7 +48790,7 @@ var AdmissionModule = ({ onSuccess, isModal = false, onOpenInvoice }) => {
 				paymentStatus: paidAmount >= netTotal ? "paid" : paidAmount > 0 ? "partial" : "pending",
 				paymentMethod: paymentMethod || "cash",
 				loyaltyCardIssued: true,
-				loyaltyCardNumber: loyaltyProfile?.cardNumber
+				loyaltyCardNumber: loyaltyProfile === null || loyaltyProfile === void 0 ? void 0 : loyaltyProfile.cardNumber
 			};
 			const createdReport = createReportFromAdmission(patientRecord, selectedTests, selectedPackage || void 0);
 			if (phone.trim() && createdReport) try {
@@ -48619,233 +48819,236 @@ var AdmissionModule = ({ onSuccess, isModal = false, onOpenInvoice }) => {
 			setIsSubmitted(true);
 		} catch (err) {
 			console.error("Admission submission error:", err);
-			setFormError(`حدث خطأ أثناء حفظ وتسجيل المريض: ${err?.message || "يرجى مراجعة البيانات"}`);
+			setFormError(`حدث خطأ أثناء حفظ وتسجيل المريض: ${(err === null || err === void 0 ? void 0 : err.message) || "يرجى مراجعة البيانات"}`);
 		}
 	};
-	if (isSubmitted) return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-		className: "bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-xl text-center space-y-6 max-w-2xl mx-auto my-4 animate-in zoom-in-95",
-		children: [
-			/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-				className: "w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto shadow-inner",
-				children: /* @__PURE__ */ import_jsx_runtime.jsx(CircleCheck, { className: "w-10 h-10" })
-			}),
-			/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-				className: "space-y-1.5",
-				children: [
-					/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-						className: "inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 text-xs font-bold border border-emerald-200",
-						children: [/* @__PURE__ */ import_jsx_runtime.jsx(Check, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "تم التسجيل والفوترة وتأكيد الحجز" })]
-					}),
-					/* @__PURE__ */ import_jsx_runtime.jsx("h2", {
-						className: "text-2xl font-black text-slate-900",
-						children: "تم تسجيل المريض وحجز التحاليل بنجاح!"
-					}),
-					/* @__PURE__ */ import_jsx_runtime.jsxs("p", {
-						className: "text-slate-500 text-xs sm:text-sm",
-						children: ["تم إصدار الفاتورة وإدراج العينة في قائمة عمل المعمل برقم كود: ", /* @__PURE__ */ import_jsx_runtime.jsx("strong", {
-							className: "text-rose-900 font-mono text-base",
-							children: createdLabNum
-						})]
-					})
-				]
-			}),
-			/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-				className: "p-4 bg-slate-50 rounded-2xl border border-slate-200 text-xs text-right space-y-2.5 font-medium",
-				children: [
-					/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-						className: "flex justify-between items-center border-b border-slate-200/60 pb-2",
-						children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-							className: "text-slate-500",
-							children: "اسم المريض:"
-						}), /* @__PURE__ */ import_jsx_runtime.jsx("strong", {
-							className: "text-slate-900 text-sm",
-							children: fullName
-						})]
-					}),
-					/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-						className: "flex justify-between items-center border-b border-slate-200/60 pb-2",
-						children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-							className: "text-slate-500",
-							children: "رقم التحليل بالمختبر (Lab No):"
-						}), /* @__PURE__ */ import_jsx_runtime.jsx("strong", {
-							className: "font-mono text-rose-900 font-black text-sm",
-							children: createdLabNum
-						})]
-					}),
-					/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-						className: "flex justify-between items-center border-b border-slate-200/60 pb-2",
-						children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-							className: "text-slate-500",
-							children: "باركود العينة:"
-						}), /* @__PURE__ */ import_jsx_runtime.jsx("strong", {
-							className: "font-mono text-slate-800 font-bold",
-							children: nextBarcode
-						})]
-					}),
-					/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-						className: "flex justify-between items-center border-b border-slate-200/60 pb-2",
-						children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-							className: "text-slate-500",
-							children: "التحاليل والصفحات بالتقرير:"
-						}), /* @__PURE__ */ import_jsx_runtime.jsxs("strong", {
-							className: "text-slate-800",
-							children: [
-								selectedTests.length,
-								" فحص (",
-								createdReportObj?.profiles?.length || estimatedReportPages,
-								" صفحة A4 مستقلة)",
-								selectedPackage ? ` — باقة: ${selectedPackage.titleAr}` : ""
-							]
-						})]
-					}),
-					/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-						className: "flex justify-between items-center border-b border-slate-200/60 pb-2",
-						children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-							className: "text-slate-500",
-							children: bookingType === "home_visit" ? "مندوب الزيارة المنزلية:" : "مندوب استقبال الفرع:"
-						}), /* @__PURE__ */ import_jsx_runtime.jsx("strong", {
-							className: "text-slate-800",
-							children: bookingType === "home_visit" ? visitSpecialist : `${branchRepresentative} (${selectedBranch?.nameAr || "الفرع الرئيسي"})`
-						})]
-					}),
-					/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-						className: "flex justify-between items-center border-b border-slate-200/60 pb-2",
-						children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-							className: "text-slate-500",
-							children: "الحساب المالي:"
-						}), /* @__PURE__ */ import_jsx_runtime.jsxs("strong", {
-							className: "font-mono text-emerald-700",
-							children: [
-								"المطلوب: ",
-								netTotal,
-								" ج.م | المدفوع: ",
-								paidAmount,
-								" ج.م | المتبقي: ",
-								remainingAmount,
-								" ج.م"
-							]
-						})]
-					}),
-					phone.trim() && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-						className: "flex flex-col gap-1 border-t border-slate-200/60 pt-2 text-right",
-						children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-							className: "flex justify-between items-center",
+	if (isSubmitted) {
+		var _createdReportObj$pro;
+		return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+			className: "bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-xl text-center space-y-6 max-w-2xl mx-auto my-4 animate-in zoom-in-95",
+			children: [
+				/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+					className: "w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto shadow-inner",
+					children: /* @__PURE__ */ import_jsx_runtime.jsx(CircleCheck, { className: "w-10 h-10" })
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+					className: "space-y-1.5",
+					children: [
+						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 text-xs font-bold border border-emerald-200",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx(Check, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "تم التسجيل والفوترة وتأكيد الحجز" })]
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx("h2", {
+							className: "text-2xl font-black text-slate-900",
+							children: "تم تسجيل المريض وحجز التحاليل بنجاح!"
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsxs("p", {
+							className: "text-slate-500 text-xs sm:text-sm",
+							children: ["تم إصدار الفاتورة وإدراج العينة في قائمة عمل المعمل برقم كود: ", /* @__PURE__ */ import_jsx_runtime.jsx("strong", {
+								className: "text-rose-900 font-mono text-base",
+								children: createdLabNum
+							})]
+						})
+					]
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+					className: "p-4 bg-slate-50 rounded-2xl border border-slate-200 text-xs text-right space-y-2.5 font-medium",
+					children: [
+						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "flex justify-between items-center border-b border-slate-200/60 pb-2",
 							children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-								className: "text-slate-500 font-bold",
-								children: "كارت ونقاط الولاء التلقائية:"
-							}), /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-								className: "inline-flex items-center gap-1 font-mono text-amber-700 font-bold bg-amber-50 px-2.5 py-0.5 rounded-full border border-amber-200",
+								className: "text-slate-500",
+								children: "اسم المريض:"
+							}), /* @__PURE__ */ import_jsx_runtime.jsx("strong", {
+								className: "text-slate-900 text-sm",
+								children: fullName
+							})]
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "flex justify-between items-center border-b border-slate-200/60 pb-2",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+								className: "text-slate-500",
+								children: "رقم التحليل بالمختبر (Lab No):"
+							}), /* @__PURE__ */ import_jsx_runtime.jsx("strong", {
+								className: "font-mono text-rose-900 font-black text-sm",
+								children: createdLabNum
+							})]
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "flex justify-between items-center border-b border-slate-200/60 pb-2",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+								className: "text-slate-500",
+								children: "باركود العينة:"
+							}), /* @__PURE__ */ import_jsx_runtime.jsx("strong", {
+								className: "font-mono text-slate-800 font-bold",
+								children: nextBarcode
+							})]
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "flex justify-between items-center border-b border-slate-200/60 pb-2",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+								className: "text-slate-500",
+								children: "التحاليل والصفحات بالتقرير:"
+							}), /* @__PURE__ */ import_jsx_runtime.jsxs("strong", {
+								className: "text-slate-800",
 								children: [
-									/* @__PURE__ */ import_jsx_runtime.jsx(Gift, { className: "w-3.5 h-3.5 text-amber-600" }),
-									"+",
-									pointsForAmount(calculateTestsOnlyPaidAmount({
+									selectedTests.length,
+									" فحص (",
+									(createdReportObj === null || createdReportObj === void 0 || (_createdReportObj$pro = createdReportObj.profiles) === null || _createdReportObj$pro === void 0 ? void 0 : _createdReportObj$pro.length) || estimatedReportPages,
+									" صفحة A4 مستقلة)",
+									selectedPackage ? ` — باقة: ${selectedPackage.titleAr}` : ""
+								]
+							})]
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "flex justify-between items-center border-b border-slate-200/60 pb-2",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+								className: "text-slate-500",
+								children: bookingType === "home_visit" ? "مندوب الزيارة المنزلية:" : "مندوب استقبال الفرع:"
+							}), /* @__PURE__ */ import_jsx_runtime.jsx("strong", {
+								className: "text-slate-800",
+								children: bookingType === "home_visit" ? visitSpecialist : `${branchRepresentative} (${(selectedBranch === null || selectedBranch === void 0 ? void 0 : selectedBranch.nameAr) || "الفرع الرئيسي"})`
+							})]
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "flex justify-between items-center border-b border-slate-200/60 pb-2",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+								className: "text-slate-500",
+								children: "الحساب المالي:"
+							}), /* @__PURE__ */ import_jsx_runtime.jsxs("strong", {
+								className: "font-mono text-emerald-700",
+								children: [
+									"المطلوب: ",
+									netTotal,
+									" ج.م | المدفوع: ",
+									paidAmount,
+									" ج.م | المتبقي: ",
+									remainingAmount,
+									" ج.م"
+								]
+							})]
+						}),
+						phone.trim() && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "flex flex-col gap-1 border-t border-slate-200/60 pt-2 text-right",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+								className: "flex justify-between items-center",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+									className: "text-slate-500 font-bold",
+									children: "كارت ونقاط الولاء التلقائية:"
+								}), /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+									className: "inline-flex items-center gap-1 font-mono text-amber-700 font-bold bg-amber-50 px-2.5 py-0.5 rounded-full border border-amber-200",
+									children: [
+										/* @__PURE__ */ import_jsx_runtime.jsx(Gift, { className: "w-3.5 h-3.5 text-amber-600" }),
+										"+",
+										pointsForAmount(calculateTestsOnlyPaidAmount({
+											paidAmount,
+											visitFee: effectiveVisitFee,
+											testsSubtotal,
+											netAmount: netTotal
+										}, loyaltyConfig), loyaltyConfig),
+										" نقطة"
+									]
+								})]
+							}), /* @__PURE__ */ import_jsx_runtime.jsxs("p", {
+								className: "text-[10px] text-slate-500",
+								children: [
+									"تم احتساب النقاط بناءً على المبلغ المدفوع للتحاليل فقط (",
+									calculateTestsOnlyPaidAmount({
 										paidAmount,
 										visitFee: effectiveVisitFee,
 										testsSubtotal,
 										netAmount: netTotal
-									}, loyaltyConfig), loyaltyConfig),
-									" نقطة"
+									}, loyaltyConfig),
+									" ج.م) ",
+									effectiveVisitFee > 0 ? `(مع استبعاد رسوم الزيارة ${effectiveVisitFee} ج.م)` : "",
+									"، وتم إنشاء/تحديث كارت الولاء الذكي للمريض تلقائياً."
 								]
 							})]
-						}), /* @__PURE__ */ import_jsx_runtime.jsxs("p", {
-							className: "text-[10px] text-slate-500",
-							children: [
-								"تم احتساب النقاط بناءً على المبلغ المدفوع للتحاليل فقط (",
-								calculateTestsOnlyPaidAmount({
-									paidAmount,
-									visitFee: effectiveVisitFee,
-									testsSubtotal,
-									netAmount: netTotal
-								}, loyaltyConfig),
-								" ج.م) ",
-								effectiveVisitFee > 0 ? `(مع استبعاد رسوم الزيارة ${effectiveVisitFee} ج.م)` : "",
-								"، وتم إنشاء/تحديث كارت الولاء الذكي للمريض تلقائياً."
-							]
-						})]
-					})
-				]
-			}),
-			/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-				className: "grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2",
-				children: [
-					/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
-						type: "button",
-						onClick: () => setIsWhatsAppModalOpen(true),
-						className: "w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-700 hover:from-emerald-700 hover:to-teal-800 text-white font-black text-xs shadow-md shadow-emerald-950/20 transition-all cursor-pointer active:scale-98",
-						children: [/* @__PURE__ */ import_jsx_runtime.jsx(MessageCircle, { className: "w-4 h-4 text-emerald-200" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "إرسال رسالة الحجز عبر واتساب" })]
-					}),
-					/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
-						type: "button",
-						onClick: () => {
-							if (createdReportObj) setSelectedReportId(createdReportObj.id);
-							setActiveTab("diagnostic_editor");
-							if (isModal && onSuccess) onSuccess();
-						},
-						className: "w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-rose-900 hover:bg-rose-800 text-white font-black text-xs shadow-md transition-colors cursor-pointer",
-						children: [/* @__PURE__ */ import_jsx_runtime.jsx(FlaskConical, { className: "w-4 h-4" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "الانتقال لإدخال نتائج التحاليل" })]
-					}),
-					/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
-						type: "button",
-						onClick: () => {
-							if (createdReportObj) openPatientSheet(createdReportObj);
-						},
-						className: "w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-black text-xs transition-colors cursor-pointer shadow-sm",
-						children: [/* @__PURE__ */ import_jsx_runtime.jsx(ClipboardList, { className: "w-4 h-4 text-rose-300" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "طباعة Patient Sheet للمعمل (A4)" })]
-					}),
-					/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
-						type: "button",
-						onClick: () => {
-							if (createdReportObj && onOpenInvoice) {
+						})
+					]
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+					className: "grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2",
+					children: [
+						/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+							type: "button",
+							onClick: () => setIsWhatsAppModalOpen(true),
+							className: "w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-700 hover:from-emerald-700 hover:to-teal-800 text-white font-black text-xs shadow-md shadow-emerald-950/20 transition-all cursor-pointer active:scale-98",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx(MessageCircle, { className: "w-4 h-4 text-emerald-200" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "إرسال رسالة الحجز عبر واتساب" })]
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+							type: "button",
+							onClick: () => {
+								if (createdReportObj) setSelectedReportId(createdReportObj.id);
+								setActiveTab("diagnostic_editor");
 								if (isModal && onSuccess) onSuccess();
-								onOpenInvoice(createdReportObj);
-							}
-						},
-						className: "w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs transition-colors cursor-pointer",
-						children: [/* @__PURE__ */ import_jsx_runtime.jsx(Printer, { className: "w-4 h-4 text-slate-300" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "طباعة الفاتورة والإيصال" })]
-					}),
-					/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+							},
+							className: "w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-rose-900 hover:bg-rose-800 text-white font-black text-xs shadow-md transition-colors cursor-pointer",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx(FlaskConical, { className: "w-4 h-4" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "الانتقال لإدخال نتائج التحاليل" })]
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+							type: "button",
+							onClick: () => {
+								if (createdReportObj) openPatientSheet(createdReportObj);
+							},
+							className: "w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-black text-xs transition-colors cursor-pointer shadow-sm",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx(ClipboardList, { className: "w-4 h-4 text-rose-300" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "طباعة Patient Sheet للمعمل (A4)" })]
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+							type: "button",
+							onClick: () => {
+								if (createdReportObj && onOpenInvoice) {
+									if (isModal && onSuccess) onSuccess();
+									onOpenInvoice(createdReportObj);
+								}
+							},
+							className: "w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs transition-colors cursor-pointer",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx(Printer, { className: "w-4 h-4 text-slate-300" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "طباعة الفاتورة والإيصال" })]
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+							type: "button",
+							onClick: () => {
+								setIsSubmitted(false);
+								setFullName("");
+								setPhone("");
+								setClinicalHistory("");
+								setSelectedPackageId("");
+								setBenefitMode("none");
+								setDiscountPercent(0);
+								setFlatDiscount(0);
+								setRedeemPoints(false);
+								setHomeAddress("");
+								setDeliveryNotes("");
+								autoLoyaltyAppliedForPhone.current = "";
+								setSelectedTests([DEFAULT_CBC_PROFILE_ITEM]);
+								setCustomLabNumber("");
+								setCustomBarcode("");
+								setCreatedReportObj(null);
+							},
+							className: "w-full sm:col-span-2 inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs border border-slate-300 transition-colors cursor-pointer",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx(Plus, { className: "w-4 h-4" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "تسجيل حالة جديدة أخرى" })]
+						})
+					]
+				}),
+				isModal && /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+					className: "pt-2",
+					children: /* @__PURE__ */ import_jsx_runtime.jsx("button", {
 						type: "button",
 						onClick: () => {
-							setIsSubmitted(false);
-							setFullName("");
-							setPhone("");
-							setClinicalHistory("");
-							setSelectedPackageId("");
-							setBenefitMode("none");
-							setDiscountPercent(0);
-							setFlatDiscount(0);
-							setRedeemPoints(false);
-							setHomeAddress("");
-							setDeliveryNotes("");
-							autoLoyaltyAppliedForPhone.current = "";
-							setSelectedTests([DEFAULT_CBC_PROFILE_ITEM]);
-							setCustomLabNumber("");
-							setCustomBarcode("");
-							setCreatedReportObj(null);
+							if (onSuccess) onSuccess();
 						},
-						className: "w-full sm:col-span-2 inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs border border-slate-300 transition-colors cursor-pointer",
-						children: [/* @__PURE__ */ import_jsx_runtime.jsx(Plus, { className: "w-4 h-4" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "تسجيل حالة جديدة أخرى" })]
+						className: "px-4 py-2 text-xs text-slate-400 hover:text-slate-600 font-bold cursor-pointer",
+						children: "إغلاق النافذة"
 					})
-				]
-			}),
-			isModal && /* @__PURE__ */ import_jsx_runtime.jsx("div", {
-				className: "pt-2",
-				children: /* @__PURE__ */ import_jsx_runtime.jsx("button", {
-					type: "button",
-					onClick: () => {
-						if (onSuccess) onSuccess();
-					},
-					className: "px-4 py-2 text-xs text-slate-400 hover:text-slate-600 font-bold cursor-pointer",
-					children: "إغلاق النافذة"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx(WhatsAppBookingModal, {
+					isOpen: isWhatsAppModalOpen,
+					onClose: () => setIsWhatsAppModalOpen(false),
+					bookingData: bookingModalData
 				})
-			}),
-			/* @__PURE__ */ import_jsx_runtime.jsx(WhatsAppBookingModal, {
-				isOpen: isWhatsAppModalOpen,
-				onClose: () => setIsWhatsAppModalOpen(false),
-				bookingData: bookingModalData
-			})
-		]
-	});
+			]
+		});
+	}
 	return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 		className: `space-y-6 ${isModal ? "p-1" : ""}`,
 		children: [
@@ -49433,6 +49636,7 @@ var AdmissionModule = ({ onSuccess, isModal = false, onOpenInvoice }) => {
 													if (!q) return true;
 													return (pkg.titleAr || "").toLowerCase().includes(q) || (pkg.titleEn || "").toLowerCase().includes(q) || (pkg.code || "").toLowerCase().includes(q);
 												}).map((pkg) => {
+													var _pkg$includedProfiles, _pkg$includedIndividu;
 													const isActive = selectedPackageId === pkg.id;
 													return /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 														type: "button",
@@ -49449,7 +49653,7 @@ var AdmissionModule = ({ onSuccess, isModal = false, onOpenInvoice }) => {
 															}), /* @__PURE__ */ import_jsx_runtime.jsxs("p", {
 																className: `text-[10px] truncate ${isActive ? "text-amber-100" : "text-slate-500"}`,
 																children: [
-																	(pkg.includedProfiles?.length || 0) + (pkg.includedIndividualTestCodes?.length || 0),
+																	(((_pkg$includedProfiles = pkg.includedProfiles) === null || _pkg$includedProfiles === void 0 ? void 0 : _pkg$includedProfiles.length) || 0) + (((_pkg$includedIndividu = pkg.includedIndividualTestCodes) === null || _pkg$includedIndividu === void 0 ? void 0 : _pkg$includedIndividu.length) || 0),
 																	" فحص وبروفايل · خصم ",
 																	pkg.discountPercentage,
 																	"%"
@@ -49548,7 +49752,7 @@ var AdmissionModule = ({ onSuccess, isModal = false, onOpenInvoice }) => {
 											packages,
 											profiles: availableProfiles,
 											individualTests: availableIndividualTests,
-											selectedItemCodes: (selectedTests || []).filter((t) => !isProfileTestItem(t)).map((t) => t?.code || "").filter(Boolean),
+											selectedItemCodes: (selectedTests || []).filter((t) => !isProfileTestItem(t)).map((t) => (t === null || t === void 0 ? void 0 : t.code) || "").filter(Boolean),
 											selectedProfileCodes,
 											selectedPackageId,
 											onToggleTest: handleToggleTest,
@@ -49605,9 +49809,9 @@ var AdmissionModule = ({ onSuccess, isModal = false, onOpenInvoice }) => {
 												className: "space-y-1.5 max-h-48 overflow-y-auto pr-1",
 												children: packageItems.map((test) => {
 													const details = getTestDetails(test.code);
-													const normalDisplay = details?.textReference || (details?.minNormal !== void 0 && details?.maxNormal !== void 0 ? `${details.minNormal} - ${details.maxNormal} ${details.unit || ""}`.trim() : "معتمد طبياً");
-													const unitDisplay = details?.unit || test.unit || "Score / Units";
-													const sampleDisplay = details?.sampleType || test.sampleType || "Serum";
+													const normalDisplay = (details === null || details === void 0 ? void 0 : details.textReference) || ((details === null || details === void 0 ? void 0 : details.minNormal) !== void 0 && (details === null || details === void 0 ? void 0 : details.maxNormal) !== void 0 ? `${details.minNormal} - ${details.maxNormal} ${details.unit || ""}`.trim() : "معتمد طبياً");
+													const unitDisplay = (details === null || details === void 0 ? void 0 : details.unit) || test.unit || "Score / Units";
+													const sampleDisplay = (details === null || details === void 0 ? void 0 : details.sampleType) || test.sampleType || "Serum";
 													return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 														className: "p-2 rounded-xl bg-white border border-amber-100 text-xs flex items-center justify-between hover:border-amber-300 transition-colors",
 														children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
@@ -49691,9 +49895,9 @@ var AdmissionModule = ({ onSuccess, isModal = false, onOpenInvoice }) => {
 												className: "space-y-1.5 max-h-48 overflow-y-auto pr-1",
 												children: extraItems.map((test) => {
 													const details = getTestDetails(test.code);
-													const normalDisplay = details?.textReference || (details?.minNormal !== void 0 && details?.maxNormal !== void 0 ? `${details.minNormal} - ${details.maxNormal} ${details.unit || ""}`.trim() : "معتمد طبياً");
-													const unitDisplay = details?.unit || test.unit || "Score / Units";
-													const sampleDisplay = details?.sampleType || test.sampleType || "Serum";
+													const normalDisplay = (details === null || details === void 0 ? void 0 : details.textReference) || ((details === null || details === void 0 ? void 0 : details.minNormal) !== void 0 && (details === null || details === void 0 ? void 0 : details.maxNormal) !== void 0 ? `${details.minNormal} - ${details.maxNormal} ${details.unit || ""}`.trim() : "معتمد طبياً");
+													const unitDisplay = (details === null || details === void 0 ? void 0 : details.unit) || test.unit || "Score / Units";
+													const sampleDisplay = (details === null || details === void 0 ? void 0 : details.sampleType) || test.sampleType || "Serum";
 													return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 														className: "p-2.5 rounded-xl bg-white border border-slate-200 text-xs flex items-center justify-between hover:border-slate-300 transition-colors",
 														children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
@@ -49773,9 +49977,9 @@ var AdmissionModule = ({ onSuccess, isModal = false, onOpenInvoice }) => {
 										children: selectedTests.map((test) => {
 											const details = getTestDetails(test.code);
 											const isProf = isProfileTestItem(test);
-											const normalDisplay = details?.textReference || (details?.minNormal !== void 0 && details?.maxNormal !== void 0 ? `${details.minNormal} - ${details.maxNormal} ${details.unit || ""}`.trim() : isProf ? "جداول البروفايل الكاملة (صفحة مستقلة)" : "معتمد طبياً");
-											const unitDisplay = details?.unit || test.unit || "Multi-parameter";
-											const sampleDisplay = details?.sampleType || test.sampleType || "Serum";
+											const normalDisplay = (details === null || details === void 0 ? void 0 : details.textReference) || ((details === null || details === void 0 ? void 0 : details.minNormal) !== void 0 && (details === null || details === void 0 ? void 0 : details.maxNormal) !== void 0 ? `${details.minNormal} - ${details.maxNormal} ${details.unit || ""}`.trim() : isProf ? "جداول البروفايل الكاملة (صفحة مستقلة)" : "معتمد طبياً");
+											const unitDisplay = (details === null || details === void 0 ? void 0 : details.unit) || test.unit || "Multi-parameter";
+											const sampleDisplay = (details === null || details === void 0 ? void 0 : details.sampleType) || test.sampleType || "Serum";
 											return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 												className: `p-2.5 rounded-xl border text-xs flex items-center justify-between transition-colors shadow-2xs ${isProf ? "border-indigo-200 bg-indigo-50/30 hover:border-indigo-300" : "border-slate-200 bg-white hover:border-slate-300"}`,
 												children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
@@ -49929,7 +50133,7 @@ var AdmissionModule = ({ onSuccess, isModal = false, onOpenInvoice }) => {
 															})]
 														}),
 														/* @__PURE__ */ import_jsx_runtime.jsx("select", {
-															value: selectedBranch?.id || "",
+															value: (selectedBranch === null || selectedBranch === void 0 ? void 0 : selectedBranch.id) || "",
 															onChange: (e) => setSelectedBranchId(e.target.value),
 															className: "w-full bg-white border border-emerald-300 rounded-lg p-2 text-xs font-black text-slate-900",
 															children: activeBranches.map((b) => /* @__PURE__ */ import_jsx_runtime.jsxs("option", {
@@ -49944,7 +50148,7 @@ var AdmissionModule = ({ onSuccess, isModal = false, onOpenInvoice }) => {
 																children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
 																	className: "truncate",
 																	children: selectedBranch.address
-																}), selectedBranch.phones?.[0] && /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+																}), ((_selectedBranch$phone2 = selectedBranch.phones) === null || _selectedBranch$phone2 === void 0 ? void 0 : _selectedBranch$phone2[0]) && /* @__PURE__ */ import_jsx_runtime.jsx("span", {
 																	className: "font-mono font-bold text-emerald-800 shrink-0",
 																	children: selectedBranch.phones[0]
 																})]
@@ -50124,7 +50328,7 @@ var AdmissionModule = ({ onSuccess, isModal = false, onOpenInvoice }) => {
 																	m.title
 																]
 															}, m.id)),
-															(staffSignatureOptions?.consultants || []).filter((p) => !doctorsTeam.some((d) => d.name === p.name)).map((p) => /* @__PURE__ */ import_jsx_runtime.jsxs("option", {
+															((staffSignatureOptions === null || staffSignatureOptions === void 0 ? void 0 : staffSignatureOptions.consultants) || []).filter((p) => !doctorsTeam.some((d) => d.name === p.name)).map((p) => /* @__PURE__ */ import_jsx_runtime.jsxs("option", {
 																value: p.name,
 																children: [
 																	p.name,
@@ -50278,6 +50482,7 @@ var AdmissionModule = ({ onSuccess, isModal = false, onOpenInvoice }) => {
 								/* @__PURE__ */ import_jsx_runtime.jsx("div", {
 									className: "p-4 bg-gradient-to-br from-amber-500/10 via-amber-500/5 to-transparent border border-amber-300 rounded-2xl space-y-3",
 									children: (() => {
+										var _loyaltyConfig$tiers3;
 										const activeTier = loyaltyProfile ? computeLoyaltyTier(loyaltyProfile.totalPoints || 0, loyaltyConfig) : "Silver";
 										const tierPalette = getTierPalette(activeTier);
 										const cashVal = loyaltyProfile ? pointsCashValue(loyaltyProfile.totalPoints || 0, loyaltyConfig) : null;
@@ -50287,7 +50492,7 @@ var AdmissionModule = ({ onSuccess, isModal = false, onOpenInvoice }) => {
 											testsSubtotal,
 											netAmount: netTotal
 										}, loyaltyConfig), loyaltyConfig);
-										const tierDiscRate = loyaltyConfig?.tiers?.[activeTier]?.discountRate || 0;
+										const tierDiscRate = (loyaltyConfig === null || loyaltyConfig === void 0 || (_loyaltyConfig$tiers3 = loyaltyConfig.tiers) === null || _loyaltyConfig$tiers3 === void 0 || (_loyaltyConfig$tiers3 = _loyaltyConfig$tiers3[activeTier]) === null || _loyaltyConfig$tiers3 === void 0 ? void 0 : _loyaltyConfig$tiers3.discountRate) || 0;
 										return /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [
 											/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 												className: "flex items-center justify-between gap-2",
@@ -50706,18 +50911,20 @@ var WorklistModule = () => {
 	const filteredReports = import_react$1.useMemo(() => {
 		const term = searchTerm.trim().toLowerCase();
 		return reports.filter((r) => {
-			const fullName = (r.patient?.fullName || "").toLowerCase();
-			const reportNum = (r.reportNumber || r.patient?.labNumber || "").toLowerCase();
-			const barcode = (r.patient?.barcode || "").toLowerCase();
-			const phone = r.patient?.phone || "";
+			var _r$patient, _r$patient2, _r$patient3, _r$patient4;
+			const fullName = (((_r$patient = r.patient) === null || _r$patient === void 0 ? void 0 : _r$patient.fullName) || "").toLowerCase();
+			const reportNum = (r.reportNumber || ((_r$patient2 = r.patient) === null || _r$patient2 === void 0 ? void 0 : _r$patient2.labNumber) || "").toLowerCase();
+			const barcode = (((_r$patient3 = r.patient) === null || _r$patient3 === void 0 ? void 0 : _r$patient3.barcode) || "").toLowerCase();
+			const phone = ((_r$patient4 = r.patient) === null || _r$patient4 === void 0 ? void 0 : _r$patient4.phone) || "";
 			const matchesSearch = !term || fullName.includes(term) || reportNum.includes(term) || barcode.includes(term) || phone.includes(term);
 			const matchesStatus = statusFilter === "all" ? true : statusFilter === "pending" ? r.status === "draft" || r.status === "in_progress" || r.status === "medical_review" : r.status === "verified" || r.status === "released";
 			const matchesCategory = categoryFilter === "all" ? true : Array.isArray(r.profiles) && r.profiles.some((p) => (p.category || "").toLowerCase().includes(categoryFilter.toLowerCase()));
 			const matchesBranch = matchesBranchFilter(branchFilter, facilities || [], r);
 			return matchesSearch && matchesStatus && matchesCategory && matchesBranch;
 		}).sort((a, b) => {
-			const nameA = (a.patient?.fullName || "").trim();
-			const nameB = (b.patient?.fullName || "").trim();
+			var _a$patient, _b$patient;
+			const nameA = (((_a$patient = a.patient) === null || _a$patient === void 0 ? void 0 : _a$patient.fullName) || "").trim();
+			const nameB = (((_b$patient = b.patient) === null || _b$patient === void 0 ? void 0 : _b$patient.fullName) || "").trim();
 			const comp = nameA.localeCompare(nameB, "ar", { sensitivity: "base" });
 			if (comp !== 0) return comp;
 			const timeA = new Date(a.updatedAt || a.createdAt || 0).getTime();
@@ -50898,6 +51105,7 @@ var WorklistModule = () => {
 						})
 					]
 				}) : filteredReports.map((rep) => {
+					var _facilities$;
 					const isVerified = rep.status === "verified";
 					const totalParams = rep.profiles.reduce((sum, p) => sum + p.parameters.length, 0);
 					const filledParams = rep.profiles.reduce((sum, p) => sum + p.parameters.filter((param) => param.result && param.result.trim() !== "").length, 0);
@@ -50929,7 +51137,7 @@ var WorklistModule = () => {
 										}),
 										/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
 											className: "inline-flex items-center gap-1 text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 border border-slate-200",
-											children: [/* @__PURE__ */ import_jsx_runtime.jsx(Building2, { className: "w-3 h-3 text-rose-700" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: rep.patient.branchName || facilities?.[0]?.nameAr || "الفرع الرئيسي" })]
+											children: [/* @__PURE__ */ import_jsx_runtime.jsx(Building2, { className: "w-3 h-3 text-rose-700" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: rep.patient.branchName || (facilities === null || facilities === void 0 || (_facilities$ = facilities[0]) === null || _facilities$ === void 0 ? void 0 : _facilities$.nameAr) || "الفرع الرئيسي" })]
 										}),
 										hasPanic && /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
 											className: "text-[10px] font-black px-2.5 py-0.5 rounded-md bg-red-600 text-white border border-red-700 inline-flex items-center gap-1",
@@ -51060,17 +51268,18 @@ var WorklistModule = () => {
 				})
 			}),
 			whatsAppReport && (() => {
+				var _ref, _whatsAppReport$patie, _ref2, _linkedInv$testsSubto, _ref3, _ref4, _linkedInv$discount, _whatsAppReport$packa, _whatsAppReport$packa2, _ref5, _linkedInv$netAmount, _facilities$2, _whatsAppReport$packa3, _whatsAppReport$packa4, _whatsAppReport$packa5;
 				const linkedInv = incomeRecords.find((inv) => whatsAppReport.invoiceId && (inv.id === whatsAppReport.invoiceId || inv.invoiceNumber === whatsAppReport.invoiceId) || inv.labNumber === whatsAppReport.reportNumber || whatsAppReport.patient.barcode && inv.barcode === whatsAppReport.patient.barcode);
 				const isHome = Boolean(whatsAppReport.patient.bookingType === "home_visit" || whatsAppReport.patient.isHomeVisit || whatsAppReport.patient.homeAddress);
-				const visitFee = isHome ? Number(whatsAppReport.patient.visitFee ?? linkedInv?.visitFee ?? 0) : 0;
-				const testsDetails = linkedInv?.tests && linkedInv.tests.length > 0 ? linkedInv.tests.map((t) => {
+				const visitFee = isHome ? Number((_ref = (_whatsAppReport$patie = whatsAppReport.patient.visitFee) !== null && _whatsAppReport$patie !== void 0 ? _whatsAppReport$patie : linkedInv === null || linkedInv === void 0 ? void 0 : linkedInv.visitFee) !== null && _ref !== void 0 ? _ref : 0) : 0;
+				const testsDetails = (linkedInv === null || linkedInv === void 0 ? void 0 : linkedInv.tests) && linkedInv.tests.length > 0 ? linkedInv.tests.map((t) => {
 					const indMatch = INITIAL_INDIVIDUAL_TESTS.find((ind) => ind.code.toUpperCase() === (t.code || "").toUpperCase() || ind.nameEn.toUpperCase() === (t.nameEn || "").toUpperCase() || ind.nameAr === t.nameAr);
 					return {
 						nameAr: t.nameAr || t.nameEn || t.code || "تحليل مخبري",
 						nameEn: t.nameEn || t.nameAr || t.code || "Lab Test",
 						code: t.code || "TEST",
 						price: Number(t.price) || 0,
-						fastingInstructions: indMatch?.fastingInstructions
+						fastingInstructions: indMatch === null || indMatch === void 0 ? void 0 : indMatch.fastingInstructions
 					};
 				}) : whatsAppReport.profiles.map((pr) => {
 					const catMatch = LAB_CATALOG.find((c) => c.code.toUpperCase() === (pr.profileCode || "").toUpperCase());
@@ -51079,17 +51288,17 @@ var WorklistModule = () => {
 						nameAr: pr.titleAr || pr.titleEn,
 						nameEn: pr.titleEn || pr.titleAr,
 						code: pr.profileCode,
-						price: Number(pr.price || catMatch?.profilePrice) || 250,
-						fastingInstructions: indMatch?.fastingInstructions
+						price: Number(pr.price || (catMatch === null || catMatch === void 0 ? void 0 : catMatch.profilePrice)) || 250,
+						fastingInstructions: indMatch === null || indMatch === void 0 ? void 0 : indMatch.fastingInstructions
 					};
 				});
-				const testsSub = linkedInv?.testsSubtotal ?? whatsAppReport.patient.testsSubtotal ?? testsDetails.reduce((s, t) => s + t.price, 0);
-				const discountAmt = linkedInv?.discount ?? linkedInv?.discountApplied ?? whatsAppReport.patient.discountApplied ?? 0;
-				const pkgOrig = Number(whatsAppReport.packageApplied?.originalPrice || 0);
-				const pkgPrice = Number(whatsAppReport.packageApplied?.packagePrice || 0);
+				const testsSub = (_ref2 = (_linkedInv$testsSubto = linkedInv === null || linkedInv === void 0 ? void 0 : linkedInv.testsSubtotal) !== null && _linkedInv$testsSubto !== void 0 ? _linkedInv$testsSubto : whatsAppReport.patient.testsSubtotal) !== null && _ref2 !== void 0 ? _ref2 : testsDetails.reduce((s, t) => s + t.price, 0);
+				const discountAmt = (_ref3 = (_ref4 = (_linkedInv$discount = linkedInv === null || linkedInv === void 0 ? void 0 : linkedInv.discount) !== null && _linkedInv$discount !== void 0 ? _linkedInv$discount : linkedInv === null || linkedInv === void 0 ? void 0 : linkedInv.discountApplied) !== null && _ref4 !== void 0 ? _ref4 : whatsAppReport.patient.discountApplied) !== null && _ref3 !== void 0 ? _ref3 : 0;
+				const pkgOrig = Number(((_whatsAppReport$packa = whatsAppReport.packageApplied) === null || _whatsAppReport$packa === void 0 ? void 0 : _whatsAppReport$packa.originalPrice) || 0);
+				const pkgPrice = Number(((_whatsAppReport$packa2 = whatsAppReport.packageApplied) === null || _whatsAppReport$packa2 === void 0 ? void 0 : _whatsAppReport$packa2.packagePrice) || 0);
 				const grossTotal = whatsAppReport.packageApplied && pkgOrig > pkgPrice ? pkgOrig + visitFee : testsSub + visitFee;
-				const netAmt = linkedInv?.netAmount ?? whatsAppReport.patient.totalCost ?? Math.max(0, testsSub + visitFee - discountAmt);
-				const branchName = whatsAppReport.patient.branchName || linkedInv?.branchName || linkedInv?.branch || facilities?.[0]?.nameAr || "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل";
+				const netAmt = (_ref5 = (_linkedInv$netAmount = linkedInv === null || linkedInv === void 0 ? void 0 : linkedInv.netAmount) !== null && _linkedInv$netAmount !== void 0 ? _linkedInv$netAmount : whatsAppReport.patient.totalCost) !== null && _ref5 !== void 0 ? _ref5 : Math.max(0, testsSub + visitFee - discountAmt);
+				const branchName = whatsAppReport.patient.branchName || (linkedInv === null || linkedInv === void 0 ? void 0 : linkedInv.branchName) || (linkedInv === null || linkedInv === void 0 ? void 0 : linkedInv.branch) || (facilities === null || facilities === void 0 || (_facilities$2 = facilities[0]) === null || _facilities$2 === void 0 ? void 0 : _facilities$2.nameAr) || "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل - الجيزة";
 				return /* @__PURE__ */ import_jsx_runtime.jsx(WhatsAppBookingModal, {
 					isOpen: !!whatsAppReport,
 					onClose: () => setWhatsAppReport(null),
@@ -51103,13 +51312,13 @@ var WorklistModule = () => {
 						isHomeVisit: isHome,
 						address: whatsAppReport.patient.homeAddress,
 						deliveryNotes: whatsAppReport.patient.deliveryNotes,
-						visitSpecialist: whatsAppReport.patient.visitSpecialist || linkedInv?.visitSpecialist,
-						branchRepresentative: whatsAppReport.patient.branchRepresentative || linkedInv?.branchRepresentative,
+						visitSpecialist: whatsAppReport.patient.visitSpecialist || (linkedInv === null || linkedInv === void 0 ? void 0 : linkedInv.visitSpecialist),
+						branchRepresentative: whatsAppReport.patient.branchRepresentative || (linkedInv === null || linkedInv === void 0 ? void 0 : linkedInv.branchRepresentative),
 						branchName,
 						testsDetails,
-						packageName: whatsAppReport.packageApplied?.titleAr,
-						packagePrice: whatsAppReport.packageApplied?.packagePrice,
-						packageOriginalPrice: whatsAppReport.packageApplied?.originalPrice,
+						packageName: (_whatsAppReport$packa3 = whatsAppReport.packageApplied) === null || _whatsAppReport$packa3 === void 0 ? void 0 : _whatsAppReport$packa3.titleAr,
+						packagePrice: (_whatsAppReport$packa4 = whatsAppReport.packageApplied) === null || _whatsAppReport$packa4 === void 0 ? void 0 : _whatsAppReport$packa4.packagePrice,
+						packageOriginalPrice: (_whatsAppReport$packa5 = whatsAppReport.packageApplied) === null || _whatsAppReport$packa5 === void 0 ? void 0 : _whatsAppReport$packa5.originalPrice,
 						subtotal: grossTotal,
 						testsSubtotal: testsSub,
 						grossTotal,
@@ -51118,7 +51327,7 @@ var WorklistModule = () => {
 						discountLabel: whatsAppReport.packageApplied ? `باقة: ${whatsAppReport.packageApplied.titleAr}` : discountAmt > 0 ? "خصم مطبق" : "لا يوجد",
 						netAmount: netAmt,
 						fastingHours: whatsAppReport.patient.fastingHours || 0,
-						paymentMethod: whatsAppReport.patient.paymentMethod || linkedInv?.paymentMethod || "نقداً / فيزا"
+						paymentMethod: whatsAppReport.patient.paymentMethod || (linkedInv === null || linkedInv === void 0 ? void 0 : linkedInv.paymentMethod) || "نقداً / فيزا"
 					}
 				});
 			})(),
@@ -51172,6 +51381,696 @@ var WorklistModule = () => {
 		]
 	});
 };
+// src/data/clinicalSymptoms.ts
+var CLINICAL_DIAGNOSIS_CATEGORIES = [
+	{
+		id: "hematology",
+		labelAr: "أمراض الدم والأنيميا",
+		labelEn: "Hematology & Anemia",
+		items: [
+			{
+				en: "Iron Deficiency Anemia (IDA)",
+				ar: "أنيميا نقص الحديد"
+			},
+			{
+				en: "Microcytic Hypochromic Anemia",
+				ar: "أنيميا صغيرة الخلايا ناقصة الصبغة"
+			},
+			{
+				en: "Macrocytic / Megaloblastic Anemia",
+				ar: "أنيميا كبيرة الخلايا / نقص B12 أو الفوليك"
+			},
+			{
+				en: "Normocytic Normochromic Anemia",
+				ar: "أنيميا طبيعية الحجم والصبغة"
+			},
+			{
+				en: "Beta Thalassemia Trait",
+				ar: "سمة ثلاسيميا بيتا (أنيميا البحر المتوسط)"
+			},
+			{
+				en: "Sickle Cell Anemia Follow-up",
+				ar: "متابعة أنيميا الخلايا المنجلية"
+			},
+			{
+				en: "Hemolytic Anemia",
+				ar: "أنيميا تكسيرية"
+			},
+			{
+				en: "Anemia of Chronic Disease",
+				ar: "أنيميا الأمراض المزمنة"
+			},
+			{
+				en: "Polycythemia / Erythrocytosis",
+				ar: "زيادة كرات الدم الحمراء / لزوجة الدم"
+			},
+			{
+				en: "Leukocytosis",
+				ar: "ارتفاع كرات الدم البيضاء"
+			},
+			{
+				en: "Leukopenia / Neutropenia",
+				ar: "انخفاض كرات الدم البيضاء / النيوتروفيل"
+			},
+			{
+				en: "Thrombocytopenia",
+				ar: "نقص الصفائح الدموية"
+			},
+			{
+				en: "Thrombocytosis",
+				ar: "زيادة الصفائح الدموية"
+			},
+			{
+				en: "Pancytopenia Evaluation",
+				ar: "تقييم نقص جميع خلايا الدم"
+			},
+			{
+				en: "Eosinophilia / Allergic Reaction",
+				ar: "ارتفاع الإيزينوفيل / حساسية أو طفيليات"
+			},
+			{
+				en: "Recurrent Epistaxis / Easy Bruising",
+				ar: "نزيف أنف متكرر / كدمات سهله"
+			},
+			{
+				en: "Fatigue, Pallor & Dizziness",
+				ar: "إجهاد وشحوب ودوخة"
+			},
+			{
+				en: "DVT / Coagulopathy Screening",
+				ar: "فحص تجلط الدم / جلطة وريدية"
+			},
+			{
+				en: "Anticoagulant Therapy Monitoring (INR)",
+				ar: "متابعة أدوية السيولة (INR)"
+			},
+			{
+				en: "Pre-operative Coagulation Profile",
+				ar: "تحاليل سيولة قبل العمليات الجراحية"
+			}
+		]
+	},
+	{
+		id: "endocrine",
+		labelAr: "السكر والغدد الصماء",
+		labelEn: "Diabetes & Endocrine",
+		items: [
+			{
+				en: "Type 1 Diabetes Mellitus (T1DM)",
+				ar: "السكري من النوع الأول"
+			},
+			{
+				en: "Type 2 Diabetes Mellitus (T2DM)",
+				ar: "السكري من النوع الثاني"
+			},
+			{
+				en: "Pre-diabetes / Impaired Fasting Glucose",
+				ar: "ما قبل السكري / اضطراب سكر الصائم"
+			},
+			{
+				en: "Insulin Resistance (HOMA-IR)",
+				ar: "مقاومة الإنسولين"
+			},
+			{
+				en: "Gestational Diabetes Mellitus (GDM)",
+				ar: "سكري الحمل"
+			},
+			{
+				en: "Hypoglycemia Episodes",
+				ar: "نوبات هبوط السكر"
+			},
+			{
+				en: "Polyuria & Polydipsia",
+				ar: "كثرة التبول والعطش الشديد"
+			},
+			{
+				en: "Diabetic Ketoacidosis (DKA) Rule-out",
+				ar: "استبعاد حموضة الدم الكيتونية"
+			},
+			{
+				en: "Hypothyroidism",
+				ar: "قصور / خمول الغدة الدرقية"
+			},
+			{
+				en: "Hyperthyroidism / Thyrotoxicosis",
+				ar: "نشاط / فرط الغدة الدرقية"
+			},
+			{
+				en: "Subclinical Hypothyroidism",
+				ar: "خمول الغدة الدرقية تحت الإكلينيكي"
+			},
+			{
+				en: "Hashimoto Thyroiditis",
+				ar: "التهاب هاشيموتو المناعي للغدة الدرقية"
+			},
+			{
+				en: "Graves Disease",
+				ar: "مرض جريفز للغدة الدرقية"
+			},
+			{
+				en: "Thyroid Nodule / Goiter Evaluation",
+				ar: "تقييم تضخم أو عقيدات الغدة الدرقية"
+			},
+			{
+				en: "Unexplained Weight Gain / Loss",
+				ar: "زيادة أو نقص غير مبرر في الوزن"
+			},
+			{
+				en: "Hyperparathyroidism / Hypoparathyroidism",
+				ar: "اضطراب الغدة الجار درقية"
+			},
+			{
+				en: "Hyperprolactinemia / Galactorrhea",
+				ar: "ارتفاع هرمون الحليب (البرولاكتين)"
+			},
+			{
+				en: "Adrenal Insufficiency / Cortisol Check",
+				ar: "فحص الغدة الكظرية والكورتيزول"
+			},
+			{
+				en: "Cushing Syndrome Rule-out",
+				ar: "استبعاد متلازمة كوشينج"
+			},
+			{
+				en: "Growth Hormone / Short Stature",
+				ar: "هرمون النمو / قصر القامة"
+			}
+		]
+	},
+	{
+		id: "liver_gi",
+		labelAr: "الكبد والجهاز الهضمي",
+		labelEn: "Liver & GI",
+		items: [
+			{
+				en: "Acute / Chronic Hepatitis Evaluation",
+				ar: "تقييم التهاب الكبد الحاد أو المزمن"
+			},
+			{
+				en: "Fatty Liver Disease (NAFLD / MAFLD)",
+				ar: "الكبد الدهني"
+			},
+			{
+				en: "Elevated Liver Enzymes (AST/ALT)",
+				ar: "ارتفاع إنزيمات الكبد"
+			},
+			{
+				en: "Jaundice / Hyperbilirubinemia",
+				ar: "صفراء / ارتفاع البيليروبين"
+			},
+			{
+				en: "Liver Cirrhosis Follow-up",
+				ar: "متابعة تليف الكبد"
+			},
+			{
+				en: "Cholecystitis / Biliary Obstruction",
+				ar: "التهاب المرارة / انسداد القنوات المرارية"
+			},
+			{
+				en: "Acute Pancreatitis (Amylase/Lipase)",
+				ar: "التهاب البنكرياس الحاد"
+			},
+			{
+				en: "Hepatitis B / C Screening",
+				ar: "فحص فيروسات الكبد B و C"
+			},
+			{
+				en: "H. pylori Infection / Gastritis",
+				ar: "جرثومة المعدة / التهاب المعدة"
+			},
+			{
+				en: "Peptic Ulcer Disease / Epigastric Pain",
+				ar: "قرحة المعدة / ألم فم المعدة"
+			},
+			{
+				en: "Acute Gastroenteritis / Diarrhea",
+				ar: "نزلة معوية / إسهال حاد"
+			},
+			{
+				en: "Chronic Diarrhea / Malabsorption",
+				ar: "إسهال مزمن / سوء امتصاص"
+			},
+			{
+				en: "Irritable Bowel Syndrome (IBS)",
+				ar: "القولون العصبي"
+			},
+			{
+				en: "Inflammatory Bowel Disease (IBD)",
+				ar: "التهاب الأمعاء المناعي / كرونز"
+			},
+			{
+				en: "Celiac Disease Screening",
+				ar: "فحص حساسية القمح (السيلياك)"
+			},
+			{
+				en: "Abdominal Pain, Bloating & Nausea",
+				ar: "ألم بالبطن وانتفاخ وغثيان"
+			},
+			{
+				en: "GI Bleeding / Fecal Occult Blood",
+				ar: "نزيف هضمي / دم خفي بالبراز"
+			},
+			{
+				en: "Parasitic / Amoebic Infestation",
+				ar: "طفيليات أو أميبا أو ديدان معوية"
+			},
+			{
+				en: "Drug-Induced Hepatotoxicity Follow-up",
+				ar: "متابعة وظائف الكبد مع الأدوية"
+			}
+		]
+	},
+	{
+		id: "renal",
+		labelAr: "الكلى والمسالك البولية",
+		labelEn: "Renal & Urology",
+		items: [
+			{
+				en: "Urinary Tract Infection (UTI)",
+				ar: "التهاب المسالك البولية"
+			},
+			{
+				en: "Recurrent UTI / Pyelonephritis",
+				ar: "التهاب مجرى البول المتكرر / الكلى"
+			},
+			{
+				en: "Acute Kidney Injury (AKI) Rule-out",
+				ar: "استبعاد قصور الكلى الحاد"
+			},
+			{
+				en: "Chronic Kidney Disease (CKD) Follow-up",
+				ar: "متابعة القصور الكلوي المزمن"
+			},
+			{
+				en: "Nephrotic Syndrome / Proteinuria",
+				ar: "المتلازمة الكلوية / زلال بالبول"
+			},
+			{
+				en: "Hematuria (Blood in Urine)",
+				ar: "دم في البول"
+			},
+			{
+				en: "Renal Calculi / Renal Colic",
+				ar: "حصوات الكلى / مغص كلوي"
+			},
+			{
+				en: "Dysuria & Frequency",
+				ar: "حرقان وكثرة التبول"
+			},
+			{
+				en: "Diabetic Nephropathy Screening (ACR)",
+				ar: "فحص اعتلال الكلى السكري (ميكروألبومين)"
+			},
+			{
+				en: "Edema / Lower Limb Swelling",
+				ar: "تورم الأطراف أو الوجه"
+			},
+			{
+				en: "Prostatitis / BPH Evaluation (PSA)",
+				ar: "التهاب أو تضخم البروستاتا"
+			},
+			{
+				en: "Electrolyte Imbalance (Na/K/Cl)",
+				ar: "اضطراب أملاح الدم"
+			},
+			{
+				en: "Hyperuricemia / Gouty Arthritis",
+				ar: "ارتفاع اليوريك أسيد / النقرس"
+			},
+			{
+				en: "Dehydration Assessment",
+				ar: "تقييم الجفاف ونقص السوائل"
+			}
+		]
+	},
+	{
+		id: "cardiology",
+		labelAr: "القلب والدهون والأوعية",
+		labelEn: "Cardiology & Lipids",
+		items: [
+			{
+				en: "Dyslipidemia & Atherosclerosis Risk",
+				ar: "اضطراب الدهون ومخاطر تصلب الشرايين"
+			},
+			{
+				en: "Hypercholesterolemia Follow-up",
+				ar: "متابعة ارتفاع الكوليسترول"
+			},
+			{
+				en: "Hypertriglyceridemia",
+				ar: "ارتفاع الدهون الثلاثية"
+			},
+			{
+				en: "Hypertension (HTN) Workup",
+				ar: "فحوصات ارتفاع ضغط الدم"
+			},
+			{
+				en: "Chest Pain / Acute Coronary Syndrome Rule-out",
+				ar: "ألم بالصدر / استبعاد أزمة قلبية"
+			},
+			{
+				en: "Shortness of Breath / Dyspnea",
+				ar: "ضيق في التنفس / نهجان"
+			},
+			{
+				en: "Heart Failure Evaluation (BNP/NT-proBNP)",
+				ar: "تقييم قصور عضلة القلب"
+			},
+			{
+				en: "Palpitations / Arrhythmia Workup",
+				ar: "خفقان القلب / اضطراب ضربات القلب"
+			},
+			{
+				en: "Metabolic Syndrome",
+				ar: "المتلازمة الأيضية"
+			},
+			{
+				en: "Obesity / Weight Management Workup",
+				ar: "فحوصات السمنة والتحكم بالوزن"
+			},
+			{
+				en: "Statins Therapy Follow-up",
+				ar: "متابعة أدوية الكوليسترول"
+			},
+			{
+				en: "Cardiovascular Risk Assessment",
+				ar: "تقييم مخاطر أمراض القلب والأوعية"
+			}
+		]
+	},
+	{
+		id: "infection",
+		labelAr: "العدوى والحمى والالتهابات",
+		labelEn: "Infections & Fever",
+		items: [
+			{
+				en: "Fever of Unknown Origin (FUO)",
+				ar: "حمى مجهولة السبب"
+			},
+			{
+				en: "Acute Febrile Illness",
+				ar: "ارتفاع حاد في درجة الحرارة"
+			},
+			{
+				en: "Suspected Bacterial Sepsis",
+				ar: "اشتباه عدوى بكتيرية / تسمم دم"
+			},
+			{
+				en: "Viral Infection / Influenza-like Illness",
+				ar: "عدوى فيروسية / أعراض إنفلونزا"
+			},
+			{
+				en: "Upper Respiratory Tract Infection (URTI)",
+				ar: "التهاب الجهاز التنفسي العلوي / الزور"
+			},
+			{
+				en: "Lower Respiratory Infection / Pneumonia",
+				ar: "التهاب رئوي / صدر وكحة مزمنة"
+			},
+			{
+				en: "Persistent Cough & Sore Throat",
+				ar: "كحة مستمرة واحتقان بالحلق"
+			},
+			{
+				en: "Tonsillitis / ASOT Evaluation",
+				ar: "التهاب اللوزتين المتكرر (ASOT)"
+			},
+			{
+				en: "Typhoid / Brucella Fever Rule-out",
+				ar: "استبعاد حمى التيفود أو البروسيلا"
+			},
+			{
+				en: "Tuberculosis (TB) Screening",
+				ar: "فحص الدرن / السل"
+			},
+			{
+				en: "Wound / Post-operative Infection",
+				ar: "التهاب جرح / عدوى بعد العملية"
+			},
+			{
+				en: "COVID-19 / Post-Viral Syndrome",
+				ar: "فحص كورونا / ما بعد الفيروسات"
+			},
+			{
+				en: "STD / TORCH Screening",
+				ar: "فحوصات العدوى المنقولة / التورش"
+			},
+			{
+				en: "Acute / Chronic Sinusitis",
+				ar: "التهاب الجيوب الأنفية"
+			},
+			{
+				en: "Persistent Headache & Neck Stiffness",
+				ar: "صداع شديد أو مستمر"
+			}
+		]
+	},
+	{
+		id: "rheum_autoimmune",
+		labelAr: "المفاصل والمناعة والعظام",
+		labelEn: "Rheumatology & Autoimmune",
+		items: [
+			{
+				en: "Rheumatoid Arthritis (RA) Evaluation",
+				ar: "تقييم التهاب المفاصل الروماتويدي"
+			},
+			{
+				en: "Polyarthralgia / Joint Pain & Swelling",
+				ar: "آلام وتورم بالمفاصل المتعددة"
+			},
+			{
+				en: "Systemic Lupus Erythematosus (SLE) Rule-out",
+				ar: "استبعاد الذئبة الحمراء (ANA/Anti-dsDNA)"
+			},
+			{
+				en: "Gout / Acute Joint Inflammation",
+				ar: "النقرس والتهاب المفاصل الحاد"
+			},
+			{
+				en: "Osteoporosis / Bone Density Workup",
+				ar: "هشاشة العظام / الكالسيوم وفيتامين د"
+			},
+			{
+				en: "Chronic Low Back Pain / Muscle Aches",
+				ar: "آلام أسفل الظهر والعضلات المزمنة"
+			},
+			{
+				en: "Autoimmune Vasculitis Screening",
+				ar: "فحص التهاب الأوعية المناعي"
+			},
+			{
+				en: "Familial Mediterranean Fever (FMF)",
+				ar: "حمى البحر المتوسط العائلية"
+			},
+			{
+				en: "Sjogren / Connective Tissue Disease",
+				ar: "أمراض النسيج الضام وجفاف العين"
+			},
+			{
+				en: "Allergy & Atopic Dermatitis / Urticaria",
+				ar: "حساسية جلدية / أرتيكاريا / إكزيما"
+			},
+			{
+				en: "Asthma / Chronic Allergic Rhinitis",
+				ar: "حساسية صدرية أو أنفية مزمنة"
+			}
+		]
+	},
+	{
+		id: "vitamins_nutrition",
+		labelAr: "الفيتامينات والمعادن والتغذية",
+		labelEn: "Vitamins & Minerals",
+		items: [
+			{
+				en: "Vitamin D Deficiency",
+				ar: "نقص فيتامين د"
+			},
+			{
+				en: "Vitamin B12 Deficiency",
+				ar: "نقص فيتامين B12"
+			},
+			{
+				en: "Folic Acid Deficiency",
+				ar: "نقص حمض الفوليك"
+			},
+			{
+				en: "Hair Loss / Alopecia Workup",
+				ar: "فحوصات تساقط الشعر وضعف الأظافر"
+			},
+			{
+				en: "Hypocalcemia / Muscle Cramps",
+				ar: "نقص الكالسيوم / شد عضلي متكرر"
+			},
+			{
+				en: "Hypomagnesemia / Neuromuscular Fatigue",
+				ar: "نقص المغنيسيوم / إجهاد عضلي"
+			},
+			{
+				en: "Zinc / Trace Elements Deficiency",
+				ar: "نقص الزنك والمعادن النادرة"
+			},
+			{
+				en: "Iron Overload / Hemochromatosis",
+				ar: "زيادة مخزون الحديد"
+			},
+			{
+				en: "General Weakness & Poor Appetite",
+				ar: "ضعف عام وقلة شهية"
+			},
+			{
+				en: "Nutritional Deficiency / Malnutrition",
+				ar: "سوء تغذية ونقص فيتامينات"
+			},
+			{
+				en: "Sleep Disturbance & Chronic Fatigue",
+				ar: "اضطراب النوم وإرهاق مزمن"
+			},
+			{
+				en: "Memory Loss / Brain Fog / Numbness",
+				ar: "تنميل الأطراف / ضعف التركيز والذاكرة"
+			}
+		]
+	},
+	{
+		id: "obgyn_fertility",
+		labelAr: "النساء والخصوبة والذكورة",
+		labelEn: "OB/GYN, Fertility & Andrology",
+		items: [
+			{
+				en: "Antenatal / Routine Pregnancy Profile",
+				ar: "متابعة الحمل الروتينية"
+			},
+			{
+				en: "Pregnancy Confirmation (Beta-hCG)",
+				ar: "تأكيد الحمل ومتابعة الهرمون الرقمي"
+			},
+			{
+				en: "Recurrent Pregnancy Loss Workup",
+				ar: "فحوصات الإجهاض المتكرر"
+			},
+			{
+				en: "Pre-eclampsia / Gestational HTN Screening",
+				ar: "فحص تسمم الحمل وارتفاع الضغط"
+			},
+			{
+				en: "Polycystic Ovary Syndrome (PCOS)",
+				ar: "تكيس المبايض"
+			},
+			{
+				en: "Menstrual Irregularity / Amenorrhea",
+				ar: "اضطراب أو انقطاع الدورة الشهرية"
+			},
+			{
+				en: "Menorrhagia / Heavy Menstrual Bleeding",
+				ar: "غزارة الدورة الشهرية"
+			},
+			{
+				en: "Female Infertility / Ovarian Reserve (AMH)",
+				ar: "تأخر الإنجاب / مخزون المبيض (AMH)"
+			},
+			{
+				en: "Perimenopause / Menopause Evaluation",
+				ar: "تقييم مرحلة انقطاع الطمث"
+			},
+			{
+				en: "Hirsutism / Hyperandrogenism",
+				ar: "زيادة الشعرانية / هرمونات الذكورة"
+			},
+			{
+				en: "Male Infertility / Semen Analysis",
+				ar: "تأخر الإنجاب عند الرجال / سائل منوي"
+			},
+			{
+				en: "Sperm DNA Fragmentation (DFI)",
+				ar: "تحليل تكسير المادة الوراثية للحيوان المنوي"
+			},
+			{
+				en: "Hypogonadism / Low Testosterone",
+				ar: "نقص هرمون التستوستيرون والذكورة"
+			},
+			{
+				en: "Pre-marital Medical Screening",
+				ar: "فحوصات ما قبل الزواج"
+			}
+		]
+	},
+	{
+		id: "oncology_general",
+		labelAr: "الأورام والفحوصات الدورية",
+		labelEn: "Oncology & General Screening",
+		items: [
+			{
+				en: "Routine Comprehensive Health Checkup",
+				ar: "فحص طبي شامل دوري"
+			},
+			{
+				en: "Pre-employment Medical Examination",
+				ar: "فحص طبي للتوظيف والعمل"
+			},
+			{
+				en: "Pre-operative Medical Assessment",
+				ar: "تقييم طبي كامل قبل العمليات"
+			},
+			{
+				en: "Post-operative Follow-up",
+				ar: "متابعة ما بعد العمليات الجراحية"
+			},
+			{
+				en: "Tumor Markers Screening / Follow-up",
+				ar: "دلالات الأورام / فحص ومتابعة"
+			},
+			{
+				en: "Breast / Ovarian Mass Follow-up (CA-125/15-3)",
+				ar: "متابعة أورام الثدي أو المبيض"
+			},
+			{
+				en: "Colorectal / GI Mass Follow-up (CEA/CA19-9)",
+				ar: "متابعة أورام القولون أو الجهاز الهضمي"
+			},
+			{
+				en: "Prostate Cancer Screening (PSA)",
+				ar: "فحص أورام البروستاتا"
+			},
+			{
+				en: "Chemotherapy / Oncology Monitoring",
+				ar: "متابعة العلاج الكيماوي والأورام"
+			},
+			{
+				en: "Unexplained Weight Loss & Night Sweats",
+				ar: "نقص وزن غير مبرر وتعرق ليلي"
+			},
+			{
+				en: "Lymphadenopathy Evaluation",
+				ar: "تقييم تضخم الغدد الليمفاوية"
+			},
+			{
+				en: "Pediatric Growth & Wellness Check",
+				ar: "فحص نمو وصحة الأطفال الدوري"
+			},
+			{
+				en: "Elderly Comprehensive Geriatric Panel",
+				ar: "فحص شامل لكبار السن"
+			},
+			{
+				en: "Athlete / Fitness Performance Panel",
+				ar: "فحص شامل للرياضيين واللياقة"
+			},
+			{
+				en: "Medication Toxicity / TDM Monitoring",
+				ar: "متابعة مستوى الأدوية وتأثيرها"
+			},
+			{
+				en: "Travel / Immigration Health Clearance",
+				ar: "شهادة وفحوصات السفر والهجرة"
+			}
+		]
+	}
+];
+var ALL_CLINICAL_DIAGNOSIS_ITEMS = CLINICAL_DIAGNOSIS_CATEGORIES.flatMap((cat) => cat.items.map((item) => ({
+	...item,
+	categoryId: cat.id,
+	categoryAr: cat.labelAr
+})));
 // src/components/ColouredRangeChart.tsx
 var ColouredRangeChart = ({ resultStr, minNormal, maxNormal, flag, textReference }) => {
 	if (minNormal === void 0 || maxNormal === void 0) {
@@ -51357,16 +52256,16 @@ function matchesPlainNumericRef(text, min, max, unit) {
 	return clean === candidate || clean === candidateNoUnit;
 }
 var ParameterEditModal = ({ isOpen, onClose, parameter, onSave }) => {
-	const [name, setName] = import_react$1.useState(parameter?.name || "");
-	const [unit, setUnit] = import_react$1.useState(parameter?.unit || "");
-	const [minNormal, setMinNormal] = import_react$1.useState(parameter?.minNormal !== void 0 ? String(parameter.minNormal) : "");
-	const [maxNormal, setMaxNormal] = import_react$1.useState(parameter?.maxNormal !== void 0 ? String(parameter.maxNormal) : "");
-	const [panicLow, setPanicLow] = import_react$1.useState(parameter?.panicLow !== void 0 ? String(parameter.panicLow) : "");
-	const [panicHigh, setPanicHigh] = import_react$1.useState(parameter?.panicHigh !== void 0 ? String(parameter.panicHigh) : "");
-	const [textReference, setTextReference] = import_react$1.useState(parameter?.textReference || "");
+	const [name, setName] = import_react$1.useState((parameter === null || parameter === void 0 ? void 0 : parameter.name) || "");
+	const [unit, setUnit] = import_react$1.useState((parameter === null || parameter === void 0 ? void 0 : parameter.unit) || "");
+	const [minNormal, setMinNormal] = import_react$1.useState((parameter === null || parameter === void 0 ? void 0 : parameter.minNormal) !== void 0 ? String(parameter.minNormal) : "");
+	const [maxNormal, setMaxNormal] = import_react$1.useState((parameter === null || parameter === void 0 ? void 0 : parameter.maxNormal) !== void 0 ? String(parameter.maxNormal) : "");
+	const [panicLow, setPanicLow] = import_react$1.useState((parameter === null || parameter === void 0 ? void 0 : parameter.panicLow) !== void 0 ? String(parameter.panicLow) : "");
+	const [panicHigh, setPanicHigh] = import_react$1.useState((parameter === null || parameter === void 0 ? void 0 : parameter.panicHigh) !== void 0 ? String(parameter.panicHigh) : "");
+	const [textReference, setTextReference] = import_react$1.useState((parameter === null || parameter === void 0 ? void 0 : parameter.textReference) || "");
 	const [textRefManuallyEdited, setTextRefManuallyEdited] = import_react$1.useState(false);
-	const [method, setMethod] = import_react$1.useState(parameter?.method || "");
-	const [notes, setNotes] = import_react$1.useState(parameter?.notes || "");
+	const [method, setMethod] = import_react$1.useState((parameter === null || parameter === void 0 ? void 0 : parameter.method) || "");
+	const [notes, setNotes] = import_react$1.useState((parameter === null || parameter === void 0 ? void 0 : parameter.notes) || "");
 	const [savePermanently, setSavePermanently] = import_react$1.useState(true);
 	import_react$1.useEffect(() => {
 		if (parameter) {
@@ -51791,7 +52690,7 @@ var ROLE_META = {
 };
 var StaffSignaturesPicker = ({ signatures: rawSignatures, onChange }) => {
 	const { currentUser, staffSignatures: globalStaffSignatures, staffSignatureOptions, addStaffSignatureOption, updateStaffSignatureOption, deleteStaffSignatureOption, updateStaffSignatures } = useApp();
-	const isAdmin = currentUser?.role === "admin_ceo";
+	const isAdmin = (currentUser === null || currentUser === void 0 ? void 0 : currentUser.role) === "admin_ceo";
 	const signatures = {
 		...DEFAULT_STAFF,
 		...globalStaffSignatures || {},
@@ -51929,34 +52828,34 @@ var StaffSignaturesPicker = ({ signatures: rawSignatures, onChange }) => {
 		const fallback = getRoleOptions(role).filter((o) => o.id !== item.id)[0];
 		const updatedSigs = { ...signatures };
 		if (role === "chemist" && signatures.labChemist === item.name) {
-			updatedSigs.labChemist = fallback?.name || "";
-			updatedSigs.chemistTitle = fallback?.title || "";
-			updatedSigs.chemistLicense = fallback?.license || "";
-			updatedSigs.chemistSignatureKey = fallback?.signatureKey || "auto";
+			updatedSigs.labChemist = (fallback === null || fallback === void 0 ? void 0 : fallback.name) || "";
+			updatedSigs.chemistTitle = (fallback === null || fallback === void 0 ? void 0 : fallback.title) || "";
+			updatedSigs.chemistLicense = (fallback === null || fallback === void 0 ? void 0 : fallback.license) || "";
+			updatedSigs.chemistSignatureKey = (fallback === null || fallback === void 0 ? void 0 : fallback.signatureKey) || "auto";
 			if (!fallback) updatedSigs.showChemist = false;
 		} else if (role === "verifier" && signatures.verifiedBy === item.name) {
-			updatedSigs.verifiedBy = fallback?.name || "";
-			updatedSigs.verifierTitle = fallback?.title || "";
-			updatedSigs.verifierLicense = fallback?.license || "";
-			updatedSigs.verifierSignatureKey = fallback?.signatureKey || "auto";
+			updatedSigs.verifiedBy = (fallback === null || fallback === void 0 ? void 0 : fallback.name) || "";
+			updatedSigs.verifierTitle = (fallback === null || fallback === void 0 ? void 0 : fallback.title) || "";
+			updatedSigs.verifierLicense = (fallback === null || fallback === void 0 ? void 0 : fallback.license) || "";
+			updatedSigs.verifierSignatureKey = (fallback === null || fallback === void 0 ? void 0 : fallback.signatureKey) || "auto";
 			if (!fallback) updatedSigs.showVerifier = false;
 		} else if (role === "consultant" && signatures.pathologist === item.name) {
-			updatedSigs.pathologist = fallback?.name || "";
-			updatedSigs.pathologistTitle = fallback?.title || "";
-			updatedSigs.pathologistLicense = fallback?.license || "";
-			updatedSigs.pathologistSignatureKey = fallback?.signatureKey || "auto";
+			updatedSigs.pathologist = (fallback === null || fallback === void 0 ? void 0 : fallback.name) || "";
+			updatedSigs.pathologistTitle = (fallback === null || fallback === void 0 ? void 0 : fallback.title) || "";
+			updatedSigs.pathologistLicense = (fallback === null || fallback === void 0 ? void 0 : fallback.license) || "";
+			updatedSigs.pathologistSignatureKey = (fallback === null || fallback === void 0 ? void 0 : fallback.signatureKey) || "auto";
 			if (!fallback) updatedSigs.showPathologist = false;
 		} else if (role === "phlebotomist" && signatures.phlebotomist === item.name) {
-			updatedSigs.phlebotomist = fallback?.name || "";
-			updatedSigs.phlebotomistTitle = fallback?.title || "";
-			updatedSigs.phlebotomistLicense = fallback?.license || "";
-			updatedSigs.phlebotomistSignatureKey = fallback?.signatureKey || "auto";
+			updatedSigs.phlebotomist = (fallback === null || fallback === void 0 ? void 0 : fallback.name) || "";
+			updatedSigs.phlebotomistTitle = (fallback === null || fallback === void 0 ? void 0 : fallback.title) || "";
+			updatedSigs.phlebotomistLicense = (fallback === null || fallback === void 0 ? void 0 : fallback.license) || "";
+			updatedSigs.phlebotomistSignatureKey = (fallback === null || fallback === void 0 ? void 0 : fallback.signatureKey) || "auto";
 			if (!fallback) updatedSigs.showPhlebotomist = false;
 		} else if (role === "visit_coordinator" && signatures.visitCoordinator === item.name) {
-			updatedSigs.visitCoordinator = fallback?.name || "";
-			updatedSigs.visitCoordinatorTitle = fallback?.title || "";
-			updatedSigs.visitCoordinatorLicense = fallback?.license || "";
-			updatedSigs.visitCoordinatorSignatureKey = fallback?.signatureKey || "auto";
+			updatedSigs.visitCoordinator = (fallback === null || fallback === void 0 ? void 0 : fallback.name) || "";
+			updatedSigs.visitCoordinatorTitle = (fallback === null || fallback === void 0 ? void 0 : fallback.title) || "";
+			updatedSigs.visitCoordinatorLicense = (fallback === null || fallback === void 0 ? void 0 : fallback.license) || "";
+			updatedSigs.visitCoordinatorSignatureKey = (fallback === null || fallback === void 0 ? void 0 : fallback.signatureKey) || "auto";
 			if (!fallback) updatedSigs.showVisitCoordinator = false;
 		}
 		onChange(updatedSigs);
@@ -52642,7 +53541,7 @@ var StaffSignaturesPicker = ({ signatures: rawSignatures, onChange }) => {
 						onSubmit: handleSaveModal,
 						className: "space-y-3.5",
 						children: [
-							(addingRole === "custom" || editingItem?.role === "custom") && /* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsxs("label", {
+							(addingRole === "custom" || (editingItem === null || editingItem === void 0 ? void 0 : editingItem.role) === "custom") && /* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsxs("label", {
 								className: "block text-xs font-bold text-slate-700 mb-1",
 								children: ["المسمى / الدور في التقرير: ", /* @__PURE__ */ import_jsx_runtime.jsx("span", {
 									className: "text-rose-600",
@@ -52739,270 +53638,6 @@ var StaffSignaturesPicker = ({ signatures: rawSignatures, onChange }) => {
 				})
 			})
 		]
-	});
-};
-// src/components/DiseaseIllustrationsModal.tsx
-var DiseaseIllustrationsModal = ({ isOpen, onClose, selectedIllustrationId, onSelectIllustration, suggestedCode }) => {
-	const [activeTab, setActiveTab] = import_react$1.useState("all");
-	const [searchQuery, setSearchQuery] = import_react$1.useState("");
-	const [previewItem, setPreviewItem] = import_react$1.useState(DISEASE_ILLUSTRATIONS.find((d) => d.id === selectedIllustrationId) || DISEASE_ILLUSTRATIONS[0]);
-	if (!isOpen) return null;
-	const filtered = DISEASE_ILLUSTRATIONS.filter((item) => {
-		const matchesTab = activeTab === "all" || item.category === activeTab;
-		const q = searchQuery.toLowerCase();
-		const matchesSearch = item.titleAr.toLowerCase().includes(q) || item.titleEn.toLowerCase().includes(q) || item.pathologySummaryAr.toLowerCase().includes(q) || item.keyDiagnosticPoints.some((p) => p.toLowerCase().includes(q));
-		return matchesTab && matchesSearch;
-	});
-	return /* @__PURE__ */ import_jsx_runtime.jsx("div", {
-		className: "fixed inset-0 z-50 flex items-center justify-center p-3 bg-slate-950/80 backdrop-blur-sm animate-in fade-in duration-200",
-		children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-			className: "bg-slate-900 border border-slate-700 w-full max-w-5xl rounded-2xl shadow-2xl flex flex-col max-h-[92vh] overflow-hidden text-slate-100",
-			children: [
-				/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-					className: "p-4 bg-gradient-to-r from-rose-950 via-slate-900 to-slate-900 border-b border-rose-900/40 flex items-center justify-between",
-					children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-						className: "flex items-center gap-3",
-						children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-							className: "p-2.5 bg-rose-600/20 text-rose-400 rounded-xl border border-rose-500/30",
-							children: /* @__PURE__ */ import_jsx_runtime.jsx(Microscope, { className: "w-6 h-6" })
-						}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsxs("h2", {
-							className: "text-lg font-black text-white flex items-center gap-2",
-							children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "أطلس الرسومات التوضيحية والشرائح المرضية للتحاليل" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-								className: "text-xs bg-rose-900/60 text-rose-300 px-2 py-0.5 rounded-full border border-rose-700/50",
-								children: "RT Pathological Atlas"
-							})]
-						}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
-							className: "text-xs text-slate-400",
-							children: "رسومات مجهرية ملونة وإنفوجرامات تفصيلية لأمراض الدم وصورة الدم (CBC) وكافة التحاليل الطبية"
-						})] })]
-					}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
-						onClick: onClose,
-						className: "p-2 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800 transition",
-						children: /* @__PURE__ */ import_jsx_runtime.jsx(X, { className: "w-5 h-5" })
-					})]
-				}),
-				/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-					className: "p-3 bg-slate-950/60 border-b border-slate-800 flex flex-wrap items-center justify-between gap-3",
-					children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-						className: "flex items-center gap-1.5 overflow-x-auto text-xs",
-						children: [
-							/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
-								onClick: () => setActiveTab("all"),
-								className: `px-3 py-1.5 rounded-lg font-bold transition flex items-center gap-1.5 ${activeTab === "all" ? "bg-rose-700 text-white shadow-md" : "bg-slate-800/80 text-slate-300 hover:bg-slate-700"}`,
-								children: [/* @__PURE__ */ import_jsx_runtime.jsx(Layers, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ import_jsx_runtime.jsxs("span", { children: [
-									"الكل (",
-									DISEASE_ILLUSTRATIONS.length,
-									")"
-								] })]
-							}),
-							/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
-								onClick: () => setActiveTab("hematology"),
-								className: `px-3 py-1.5 rounded-lg font-bold transition flex items-center gap-1.5 ${activeTab === "hematology" ? "bg-rose-700 text-white shadow-md" : "bg-slate-800/80 text-slate-300 hover:bg-slate-700"}`,
-								children: [/* @__PURE__ */ import_jsx_runtime.jsx(Microscope, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ import_jsx_runtime.jsxs("span", { children: [
-									"أمراض الدم وCBC (",
-									DISEASE_ILLUSTRATIONS.filter((i) => i.category === "hematology").length,
-									")"
-								] })]
-							}),
-							/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
-								onClick: () => setActiveTab("biochemistry"),
-								className: `px-3 py-1.5 rounded-lg font-bold transition flex items-center gap-1.5 ${activeTab === "biochemistry" ? "bg-rose-700 text-white shadow-md" : "bg-slate-800/80 text-slate-300 hover:bg-slate-700"}`,
-								children: [/* @__PURE__ */ import_jsx_runtime.jsx(Activity, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "الكيمياء الحيوية والوظائف" })]
-							}),
-							/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
-								onClick: () => setActiveTab("microscopy"),
-								className: `px-3 py-1.5 rounded-lg font-bold transition flex items-center gap-1.5 ${activeTab === "microscopy" ? "bg-rose-700 text-white shadow-md" : "bg-slate-800/80 text-slate-300 hover:bg-slate-700"}`,
-								children: [/* @__PURE__ */ import_jsx_runtime.jsx(BookOpen, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "البول والبراز المجهري" })]
-							}),
-							/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
-								onClick: () => setActiveTab("cardiac"),
-								className: `px-3 py-1.5 rounded-lg font-bold transition flex items-center gap-1.5 ${activeTab === "cardiac" ? "bg-rose-700 text-white shadow-md" : "bg-slate-800/80 text-slate-300 hover:bg-slate-700"}`,
-								children: [/* @__PURE__ */ import_jsx_runtime.jsx(HeartPulse, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "القلب والسيولة" })]
-							})
-						]
-					}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-						className: "relative min-w-[240px]",
-						children: [/* @__PURE__ */ import_jsx_runtime.jsx(Search, { className: "w-4 h-4 text-slate-400 absolute right-3 top-1/2 -translate-y-1/2" }), /* @__PURE__ */ import_jsx_runtime.jsx("input", {
-							type: "text",
-							placeholder: "بحث باسم المرض أو التشخيص...",
-							value: searchQuery,
-							onChange: (e) => setSearchQuery(e.target.value),
-							className: "w-full bg-slate-900 border border-slate-700 rounded-lg pr-9 pl-3 py-1.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-rose-500"
-						})]
-					})]
-				}),
-				/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-					className: "flex-1 grid grid-cols-1 md:grid-cols-12 overflow-hidden",
-					children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-						className: "md:col-span-5 border-l border-slate-800 overflow-y-auto p-3 space-y-2 max-h-[60vh] md:max-h-[68vh]",
-						children: filtered.map((item) => {
-							const isSelected = selectedIllustrationId === item.id || selectedIllustrationId === item.code;
-							const isPreview = previewItem?.id === item.id;
-							const isSuggested = suggestedCode && item.code.toLowerCase().includes(suggestedCode.toLowerCase());
-							return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-								onClick: () => setPreviewItem(item),
-								className: `p-3 rounded-xl border cursor-pointer transition relative text-right ${isPreview ? "bg-rose-950/40 border-rose-500/80 ring-1 ring-rose-500/50" : "bg-slate-800/50 border-slate-700/60 hover:bg-slate-800 hover:border-slate-600"}`,
-								children: [
-									/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-										className: "flex items-start justify-between gap-2 mb-1",
-										children: [
-											/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-												className: "text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-slate-700/80 text-rose-300",
-												children: item.code
-											}),
-											isSuggested && /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-												className: "text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30 flex items-center gap-1",
-												children: [/* @__PURE__ */ import_jsx_runtime.jsx(Sparkles, { className: "w-2.5 h-2.5" }), " مقترح من التحليل"]
-											}),
-											isSelected && /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-												className: "text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 flex items-center gap-1",
-												children: [/* @__PURE__ */ import_jsx_runtime.jsx(Check, { className: "w-2.5 h-2.5" }), " مضاف للتقرير"]
-											})
-										]
-									}),
-									/* @__PURE__ */ import_jsx_runtime.jsx("h4", {
-										className: "font-bold text-sm text-white mb-0.5",
-										children: item.titleAr
-									}),
-									/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-										className: "text-xs text-slate-400 font-sans",
-										dir: "ltr",
-										children: item.titleEn
-									}),
-									/* @__PURE__ */ import_jsx_runtime.jsx("p", {
-										className: "text-[11px] text-slate-400 line-clamp-2 mt-1.5 leading-relaxed",
-										children: item.pathologySummaryAr
-									})
-								]
-							}, item.id);
-						})
-					}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-						className: "md:col-span-7 p-5 overflow-y-auto max-h-[60vh] md:max-h-[68vh] flex flex-col justify-between bg-slate-900/60",
-						children: [previewItem ? /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-							className: "space-y-4",
-							children: [
-								/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-									className: "p-4 rounded-xl bg-gradient-to-br from-slate-950 via-rose-950/30 to-slate-950 border border-rose-900/40 relative overflow-hidden",
-									children: [
-										/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-											className: "flex items-center justify-between mb-3",
-											children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-												className: "flex items-center gap-2",
-												children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", { className: "w-3 h-3 rounded-full bg-rose-500 animate-pulse" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-													className: "text-xs font-mono font-bold text-rose-400",
-													children: "HIGH RESOLUTION PATHOLOGICAL INFOGRAM"
-												})]
-											}), /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-												className: "text-xs bg-slate-800 text-slate-300 px-2.5 py-1 rounded-md border border-slate-700 font-mono",
-												children: ["Category: ", previewItem.category.toUpperCase()]
-											})]
-										}),
-										/* @__PURE__ */ import_jsx_runtime.jsx("h3", {
-											className: "text-lg font-black text-white",
-											children: previewItem.titleAr
-										}),
-										/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-											className: "text-sm font-semibold text-rose-300 mb-3",
-											dir: "ltr",
-											children: previewItem.titleEn
-										}),
-										previewItem.imageUrl && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-											className: "w-full h-48 rounded-xl overflow-hidden border-2 border-rose-800/60 bg-slate-950 flex items-center justify-center my-3 shadow-lg group relative",
-											children: [/* @__PURE__ */ import_jsx_runtime.jsx("img", {
-												src: previewItem.imageUrl,
-												alt: previewItem.titleEn,
-												className: "w-full h-full object-contain"
-											}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-												className: "absolute top-2 left-2 bg-black/70 text-rose-300 text-[10px] font-mono px-2 py-0.5 rounded border border-rose-500/30",
-												children: "RT Optical Zoom Atlas"
-											})]
-										}),
-										/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-											className: "my-3 p-3.5 rounded-lg bg-slate-900/90 border border-rose-800/30 flex items-center gap-3",
-											children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-												className: "w-12 h-12 rounded-full bg-rose-900/40 border-2 border-rose-500/60 flex flex-col items-center justify-center text-center p-1 text-rose-200 shrink-0",
-												children: [/* @__PURE__ */ import_jsx_runtime.jsx(Microscope, { className: "w-5 h-5 text-rose-400" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-													className: "text-[7.5px] font-bold",
-													children: "1000X"
-												})]
-											}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-												className: "text-xs text-slate-300 leading-relaxed",
-												children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-													className: "font-bold text-rose-200 mb-0.5",
-													children: "المظهر المجهري والباثولوجي الدقيق:"
-												}), previewItem.pathologySummaryAr]
-											})]
-										}),
-										/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-											className: "text-xs text-slate-400 font-mono",
-											dir: "ltr",
-											children: previewItem.pathologySummaryEn
-										})
-									]
-								}),
-								/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-									className: "bg-slate-800/40 border border-slate-700/60 rounded-xl p-3.5 space-y-2",
-									children: [/* @__PURE__ */ import_jsx_runtime.jsxs("h4", {
-										className: "text-xs font-bold text-slate-300 flex items-center gap-1.5",
-										children: [/* @__PURE__ */ import_jsx_runtime.jsx(ShieldCheck, { className: "w-4 h-4 text-emerald-400" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "المعايير التشخيصية المخبرية الدقيقة (Diagnostic Criteria):" })]
-									}), /* @__PURE__ */ import_jsx_runtime.jsx("ul", {
-										className: "space-y-1.5 text-xs text-slate-300",
-										children: previewItem.keyDiagnosticPoints.map((pt, idx) => /* @__PURE__ */ import_jsx_runtime.jsxs("li", {
-											className: "flex items-start gap-2 bg-slate-900/50 p-2 rounded-lg border border-slate-800",
-											children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-												className: "w-4 h-4 rounded-full bg-rose-900/50 text-rose-300 flex items-center justify-center text-[10px] shrink-0 font-bold",
-												children: idx + 1
-											}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-												className: "font-mono text-[11.5px]",
-												children: pt
-											})]
-										}, idx))
-									})]
-								}),
-								/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-									className: "grid grid-cols-1 md:grid-cols-2 gap-3 text-xs",
-									children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-										className: "bg-slate-800/40 border border-slate-700/50 rounded-xl p-3",
-										children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-											className: "font-bold text-slate-400 block mb-1",
-											children: "الحالات الإكلينيكية المصاحبة:"
-										}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
-											className: "flex flex-wrap gap-1",
-											children: previewItem.associatedConditions.map((cond, i) => /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-												className: "bg-slate-900 px-2 py-0.5 rounded text-[11px] text-slate-300 border border-slate-700",
-												children: cond
-											}, i))
-										})]
-									}), previewItem.differentialDiagnosis && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-										className: "bg-slate-800/40 border border-slate-700/50 rounded-xl p-3",
-										children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-											className: "font-bold text-amber-400 block mb-1",
-											children: "التشخيص التفريقي المخبري:"
-										}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
-											className: "text-[11px] text-slate-300 leading-snug",
-											children: previewItem.differentialDiagnosis
-										})]
-									})]
-								})
-							]
-						}) : null, /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-							className: "pt-4 border-t border-slate-800 flex items-center justify-between mt-4",
-							children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-								className: "text-xs text-slate-400",
-								children: "يمكن إرفاق هذا الإنفوجرام وطباعته مباشرة ضمن تقرير المريض الرسمي (A4)."
-							}), /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
-								onClick: () => {
-									onSelectIllustration(previewItem);
-									onClose();
-								},
-								className: "px-5 py-2.5 bg-rose-700 hover:bg-rose-600 text-white font-bold text-xs rounded-xl shadow-lg transition flex items-center gap-2",
-								children: [/* @__PURE__ */ import_jsx_runtime.jsx(Check, { className: "w-4 h-4" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "إرفاق هذا الرسم بالتقرير الحالي" })]
-							})]
-						})]
-					})]
-				})
-			]
-		})
 	});
 };
 // src/components/OGTTEditorSection.tsx
@@ -56915,7 +57550,7 @@ function evaluateCbcSuggestions(params, patient) {
 		"pct",
 		"p-lcr"
 	]);
-	const sev = evaluateAnemiaSeverity(params, patient?.gender);
+	const sev = evaluateAnemiaSeverity(params, patient === null || patient === void 0 ? void 0 : patient.gender);
 	const suggestions = [];
 	const byId = (id) => MEDICAL_INTERPRETATION_LIBRARY.find((e) => e.id === id);
 	if (sev.hasAnemia && wbc !== null && wbc < 4 && plt !== null && plt < 140) {
@@ -56947,7 +57582,7 @@ function evaluateCbcSuggestions(params, patient) {
 		} else {
 			const ida = byId("anemia-ida-2-1");
 			if (ida) {
-				const reasonsAr = [`انخفاض MCV (${mcv ?? "—"} fL)${rdw && rdw > 15 ? ` وارتفاع RDW (${rdw}%)` : ""}`];
+				const reasonsAr = [`انخفاض MCV (${mcv !== null && mcv !== void 0 ? mcv : "—"} fL)${rdw && rdw > 15 ? ` وارتفاع RDW (${rdw}%)` : ""}`];
 				const reasonsEn = [`Microcytosis${rdw && rdw > 15 ? ` with elevated RDW (${rdw}%)` : ""}`];
 				suggestions.push({
 					entry: ida,
@@ -57105,8 +57740,8 @@ function formatMultipleLibraryApplications(entries, existingProfile, mode = "app
 		comments: newComments,
 		recommendedTests: newRecs
 	};
-	const prevInterps = (existingProfile?.interpretations && existingProfile.interpretations.length > 0 ? existingProfile.interpretations : existingProfile?.interpretation ? [existingProfile.interpretation] : []).map((t) => (t || "").trim()).filter(Boolean);
-	const prevComms = (existingProfile?.comments && existingProfile.comments.length > 0 ? existingProfile.comments : existingProfile?.comment ? [existingProfile.comment] : []).map((t) => (t || "").trim()).filter(Boolean);
+	const prevInterps = ((existingProfile === null || existingProfile === void 0 ? void 0 : existingProfile.interpretations) && existingProfile.interpretations.length > 0 ? existingProfile.interpretations : (existingProfile === null || existingProfile === void 0 ? void 0 : existingProfile.interpretation) ? [existingProfile.interpretation] : []).map((t) => (t || "").trim()).filter(Boolean);
+	const prevComms = ((existingProfile === null || existingProfile === void 0 ? void 0 : existingProfile.comments) && existingProfile.comments.length > 0 ? existingProfile.comments : (existingProfile === null || existingProfile === void 0 ? void 0 : existingProfile.comment) ? [existingProfile.comment] : []).map((t) => (t || "").trim()).filter(Boolean);
 	const mergedInterps = [...prevInterps];
 	for (const item of newInterpretations) {
 		const trimmed = item.trim();
@@ -57117,7 +57752,7 @@ function formatMultipleLibraryApplications(entries, existingProfile, mode = "app
 		const trimmed = item.trim();
 		if (trimmed && !mergedComms.some((existing) => existing.includes(trimmed.slice(0, 48)))) mergedComms.push(trimmed);
 	}
-	const mergedRecs = Array.from(/* @__PURE__ */ new Set([...existingProfile?.recommendedTests || [], ...newRecs]));
+	const mergedRecs = Array.from(/* @__PURE__ */ new Set([...(existingProfile === null || existingProfile === void 0 ? void 0 : existingProfile.recommendedTests) || [], ...newRecs]));
 	return {
 		interpretation: mergedInterps[0] || "",
 		interpretations: mergedInterps,
@@ -57148,10 +57783,10 @@ var MedicalLibraryPicker = ({ profile, patient, onApply, variant = "light" }) =>
 		profile.parameters,
 		patient
 	]);
-	const anemiaEval = import_react$1.useMemo(() => isCbc ? evaluateAnemiaSeverity(profile.parameters || [], patient?.gender) : null, [
+	const anemiaEval = import_react$1.useMemo(() => isCbc ? evaluateAnemiaSeverity(profile.parameters || [], patient === null || patient === void 0 ? void 0 : patient.gender) : null, [
 		isCbc,
 		profile.parameters,
-		patient?.gender
+		patient === null || patient === void 0 ? void 0 : patient.gender
 	]);
 	const filteredEntries = import_react$1.useMemo(() => {
 		let base = MEDICAL_INTERPRETATION_LIBRARY;
@@ -57211,8 +57846,8 @@ var MedicalLibraryPicker = ({ profile, patient, onApply, variant = "light" }) =>
 				};
 				updates.bloodFilmFindings = {
 					...existingFilm,
-					rbcMorphology: rbcFilmEntry?.bloodFilmSuggestion || existingFilm.rbcMorphology,
-					wbcMorphology: wbcFilmEntry?.bloodFilmSuggestion || existingFilm.wbcMorphology
+					rbcMorphology: (rbcFilmEntry === null || rbcFilmEntry === void 0 ? void 0 : rbcFilmEntry.bloodFilmSuggestion) || existingFilm.rbcMorphology,
+					wbcMorphology: (wbcFilmEntry === null || wbcFilmEntry === void 0 ? void 0 : wbcFilmEntry.bloodFilmSuggestion) || existingFilm.wbcMorphology
 				};
 			}
 		}
@@ -57486,7 +58121,7 @@ var MedicalLibraryPicker = ({ profile, patient, onApply, variant = "light" }) =>
 					className: `grid grid-cols-1 md:grid-cols-2 gap-2 max-h-64 overflow-y-auto p-1 rounded-lg border ${isDark ? "bg-slate-950/50 border-slate-800" : "bg-white border-slate-200"}`,
 					children: filteredEntries.length > 0 ? filteredEntries.map((entry) => {
 						const isChecked = selectedIds.includes(entry.id);
-						const isPreview = activeEntry?.id === entry.id;
+						const isPreview = (activeEntry === null || activeEntry === void 0 ? void 0 : activeEntry.id) === entry.id;
 						return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 							onClick: () => toggleSelect(entry.id),
 							className: `p-2.5 rounded-lg border text-right cursor-pointer transition-colors flex items-start gap-2.5 ${isChecked ? isDark ? "bg-sky-950/60 border-sky-500 text-white" : "bg-sky-50 border-[#003b71] text-slate-900" : isPreview ? isDark ? "bg-slate-800 border-slate-600" : "bg-slate-50 border-slate-300" : isDark ? "bg-slate-900 border-slate-800 hover:bg-slate-800/80" : "bg-white border-slate-200 hover:bg-slate-50"}`,
@@ -58209,7 +58844,8 @@ var CBCEditorSection = ({ profile, patient, onUpdateProfile, onUpdateParameters 
 								ar: "أجسام هاول جولي"
 							}
 						].map((tag) => {
-							const isSelected = (profile.bloodFilmFindings?.rbcMorphology || "").includes(tag.en);
+							var _profile$bloodFilmFin;
+							const isSelected = (((_profile$bloodFilmFin = profile.bloodFilmFindings) === null || _profile$bloodFilmFin === void 0 ? void 0 : _profile$bloodFilmFin.rbcMorphology) || "").includes(tag.en);
 							return /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 								type: "button",
 								onClick: () => handleToggleShapeTag(tag.en, tag.ar),
@@ -58246,6 +58882,7 @@ var CBCEditorSection = ({ profile, patient, onUpdateProfile, onUpdateParameters 
 * SPDX-License-Identifier: Apache-2.0
 */
 var DFIEditorSection = ({ profile, onUpdateProfile, onUpdateParameters }) => {
+	var _profile$dfiMeta$clin, _profile$dfiMeta, _profile$dfiMeta$sper, _profile$dfiMeta2, _profile$dfiMeta$sper2, _profile$dfiMeta3;
 	const dfiEval = import_react$1.useMemo(() => extractDfiData(profile), [profile]);
 	const chartSvg = import_react$1.useMemo(() => generateDfiSvgChart(dfiEval, 680, 266), [dfiEval]);
 	const convertBuiltToTestParams = (methodType, referenceLab, preserveExisting = true) => {
@@ -58529,7 +59166,8 @@ var DFIEditorSection = ({ profile, onUpdateProfile, onUpdateParameters }) => {
 		} });
 	};
 	const handleSlideImageUpload = (e) => {
-		const file = e.target.files?.[0];
+		var _e$target$files;
+		const file = (_e$target$files = e.target.files) === null || _e$target$files === void 0 ? void 0 : _e$target$files[0];
 		if (!file) return;
 		const reader = new FileReader();
 		reader.onload = () => {
@@ -58656,7 +59294,7 @@ var DFIEditorSection = ({ profile, onUpdateProfile, onUpdateParameters }) => {
 									children: "Clinical Indication (داعي الفحص)"
 								}), /* @__PURE__ */ import_jsx_runtime.jsx("input", {
 									type: "text",
-									value: profile.dfiMeta?.clinicalIndication ?? dfiEval.clinicalIndication,
+									value: (_profile$dfiMeta$clin = (_profile$dfiMeta = profile.dfiMeta) === null || _profile$dfiMeta === void 0 ? void 0 : _profile$dfiMeta.clinicalIndication) !== null && _profile$dfiMeta$clin !== void 0 ? _profile$dfiMeta$clin : dfiEval.clinicalIndication,
 									onChange: (e) => updateMetaField({ clinicalIndication: e.target.value }),
 									className: "w-full text-xs bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 text-slate-800 focus:ring-2 focus:ring-indigo-500 focus:outline-none",
 									dir: "ltr"
@@ -58690,7 +59328,7 @@ var DFIEditorSection = ({ profile, onUpdateProfile, onUpdateParameters }) => {
 							}), /* @__PURE__ */ import_jsx_runtime.jsx("input", {
 								type: "text",
 								placeholder: "e.g. 42",
-								value: profile.dfiMeta?.spermConcentration ?? "",
+								value: (_profile$dfiMeta$sper = (_profile$dfiMeta2 = profile.dfiMeta) === null || _profile$dfiMeta2 === void 0 ? void 0 : _profile$dfiMeta2.spermConcentration) !== null && _profile$dfiMeta$sper !== void 0 ? _profile$dfiMeta$sper : "",
 								onChange: (e) => updateMetaField({ spermConcentration: e.target.value }),
 								className: "w-full text-xs bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 text-slate-800 font-mono focus:ring-2 focus:ring-indigo-500 focus:outline-none",
 								dir: "ltr"
@@ -58703,7 +59341,7 @@ var DFIEditorSection = ({ profile, onUpdateProfile, onUpdateParameters }) => {
 								}), /* @__PURE__ */ import_jsx_runtime.jsx("input", {
 									type: "text",
 									placeholder: "e.g. 68",
-									value: profile.dfiMeta?.spermViability ?? "",
+									value: (_profile$dfiMeta$sper2 = (_profile$dfiMeta3 = profile.dfiMeta) === null || _profile$dfiMeta3 === void 0 ? void 0 : _profile$dfiMeta3.spermViability) !== null && _profile$dfiMeta$sper2 !== void 0 ? _profile$dfiMeta$sper2 : "",
 									onChange: (e) => updateMetaField({ spermViability: e.target.value }),
 									className: "w-full text-xs bg-white border border-slate-200 rounded-lg px-2 py-1.5 text-slate-800 font-mono focus:ring-2 focus:ring-indigo-500 focus:outline-none",
 									dir: "ltr"
@@ -58827,11 +59465,12 @@ var DFIEditorSection = ({ profile, onUpdateProfile, onUpdateParameters }) => {
 	});
 };
 // src/components/ReportEditor.tsx
-var ReportEditor = ({ report, onUpdateReport, onSaveToArchive, onPrintPreview, onSendWhatsApp, onExportPDF, onExportPPTX, onOpenCatalog, onOpenManualTest, onOpenInvoice, onOpenIllustrationsModal, onOpenSmartReport }) => {
+var ReportEditor = ({ report, onUpdateReport, onSaveToArchive, onPrintPreview, onSendWhatsApp, onExportPDF, onExportPPTX, onOpenCatalog, onOpenManualTest, onOpenInvoice }) => {
+	var _report$profiles$, _report$staff, _report$staff2, _report$staff3, _report$staff4, _report$staff5, _report$staff6, _report$patient$fasti, _report$staff7, _ref, _report$patient$phleb, _report$staff8, _report$staff9, _ref2, _report$patient$visit, _report$staff10, _report$staff11;
 	const { packages, applyPackageToReport, reports, setSelectedReportId, syncAllDevicesNow, saveParameterNormalPermanently, openPatientSheet, staffSignatureOptions, staffMembers } = useApp();
 	const [isManualSyncing, setIsManualSyncing] = import_react$1.useState(false);
 	const [syncMessage, setSyncMessage] = import_react$1.useState(null);
-	const [activeProfileTab, setActiveProfileTab] = import_react$1.useState(report.profiles[0]?.id || "");
+	const [activeProfileTab, setActiveProfileTab] = import_react$1.useState(((_report$profiles$ = report.profiles[0]) === null || _report$profiles$ === void 0 ? void 0 : _report$profiles$.id) || "");
 	const [modalParamToEdit, setModalParamToEdit] = import_react$1.useState(null);
 	const [modalParamProfileId, setModalParamProfileId] = import_react$1.useState("");
 	const [isAddParamModalOpen, setIsAddParamModalOpen] = import_react$1.useState(false);
@@ -58843,8 +59482,9 @@ var ReportEditor = ({ report, onUpdateReport, onSaveToArchive, onPrintPreview, o
 	const [activationSuccessAlert, setActivationSuccessAlert] = import_react$1.useState(null);
 	const [editorFeedback, setEditorFeedback] = import_react$1.useState(null);
 	const [showMoreTools, setShowMoreTools] = import_react$1.useState(false);
-	const [isIllustrationsModalOpen, setIsIllustrationsModalOpen] = import_react$1.useState(false);
-	const [profileForIllustration, setProfileForIllustration] = import_react$1.useState("");
+	const [diagSearch, setDiagSearch] = import_react$1.useState("");
+	const [diagCategory, setDiagCategory] = import_react$1.useState("all");
+	const [showDiagPicker, setShowDiagPicker] = import_react$1.useState(true);
 	const [manualRecommendInput, setManualRecommendInput] = import_react$1.useState("");
 	const [investigationFilter, setInvestigationFilter] = import_react$1.useState("");
 	const showEditorFeedback = (type, message) => {
@@ -58853,7 +59493,7 @@ var ReportEditor = ({ report, onUpdateReport, onSaveToArchive, onPrintPreview, o
 			message
 		});
 		setTimeout(() => {
-			setEditorFeedback((prev) => prev?.message === message ? null : prev);
+			setEditorFeedback((prev) => (prev === null || prev === void 0 ? void 0 : prev.message) === message ? null : prev);
 		}, 5500);
 	};
 	const RECOMMENDED_INVESTIGATIONS_CATALOG = [
@@ -59298,7 +59938,10 @@ var ReportEditor = ({ report, onUpdateReport, onSaveToArchive, onPrintPreview, o
 			profiles: filtered,
 			updatedAt: (/* @__PURE__ */ new Date()).toISOString()
 		});
-		if (activeProfileTab === profileId) setActiveProfileTab(filtered[0]?.id || "");
+		if (activeProfileTab === profileId) {
+			var _filtered$;
+			setActiveProfileTab(((_filtered$ = filtered[0]) === null || _filtered$ === void 0 ? void 0 : _filtered$.id) || "");
+		}
 	};
 	const handleRunAutoCalc = (profileId) => {
 		const currentProf = report.profiles.find((p) => p.id === profileId);
@@ -59456,7 +60099,7 @@ var ReportEditor = ({ report, onUpdateReport, onSaveToArchive, onPrintPreview, o
 		});
 	};
 	const currentProfile = report.profiles.find((p) => p.id === activeProfileTab) || report.profiles[0];
-	report.profiles.findIndex((p) => p.id === (currentProfile?.id || ""));
+	report.profiles.findIndex((p) => p.id === ((currentProfile === null || currentProfile === void 0 ? void 0 : currentProfile.id) || ""));
 	const profilesToRender = viewMode === "all" ? report.profiles : currentProfile ? [currentProfile] : [];
 	return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 		className: "space-y-6",
@@ -59485,18 +60128,24 @@ var ReportEditor = ({ report, onUpdateReport, onSaveToArchive, onPrintPreview, o
 							},
 							className: "text-xs font-bold bg-slate-800 text-white border border-slate-700 rounded-lg px-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-rose-500 max-w-[320px] truncate cursor-pointer",
 							title: "اختيار مريض مباشرة للانتقال لتقريره وإدخال النتائج دون الحاجة للخروج من الشاشة",
-							children: [...reports].sort((a, b) => (a.patient?.fullName || "").localeCompare(b.patient?.fullName || "", "ar", { sensitivity: "base" })).map((r) => /* @__PURE__ */ import_jsx_runtime.jsxs("option", {
-								value: r.id,
-								className: "bg-slate-900 text-white",
-								children: [
-									r.patient.fullName,
-									" — [",
-									r.patient.labNumber || r.patient.barcode || r.reportNumber,
-									"] (",
-									r.profiles?.map((p) => p.titleAr || p.titleEn).filter(Boolean).join(", ") || "فحوصات",
-									")"
-								]
-							}, r.id))
+							children: [...reports].sort((a, b) => {
+								var _a$patient, _b$patient;
+								return (((_a$patient = a.patient) === null || _a$patient === void 0 ? void 0 : _a$patient.fullName) || "").localeCompare(((_b$patient = b.patient) === null || _b$patient === void 0 ? void 0 : _b$patient.fullName) || "", "ar", { sensitivity: "base" });
+							}).map((r) => {
+								var _r$profiles;
+								return /* @__PURE__ */ import_jsx_runtime.jsxs("option", {
+									value: r.id,
+									className: "bg-slate-900 text-white",
+									children: [
+										r.patient.fullName,
+										" — [",
+										r.patient.labNumber || r.patient.barcode || r.reportNumber,
+										"] (",
+										((_r$profiles = r.profiles) === null || _r$profiles === void 0 ? void 0 : _r$profiles.map((p) => p.titleAr || p.titleEn).filter(Boolean).join(", ")) || "فحوصات",
+										")"
+									]
+								}, r.id);
+							})
 						}),
 						/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
 							className: "text-xs font-mono bg-rose-900/50 text-rose-200 px-2.5 py-1 rounded-md border border-rose-700/50",
@@ -59759,13 +60408,13 @@ var ReportEditor = ({ report, onUpdateReport, onSaveToArchive, onPrintPreview, o
 									className: "font-mono text-slate-700",
 									children: report.patient.phone
 								})] }),
-								report.staff?.showPhlebotomist !== false && (report.staff?.phlebotomist || report.patient.phlebotomist) && /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "•" }), /* @__PURE__ */ import_jsx_runtime.jsxs("span", { children: ["القائم بالسحب: ", /* @__PURE__ */ import_jsx_runtime.jsx("strong", {
+								((_report$staff = report.staff) === null || _report$staff === void 0 ? void 0 : _report$staff.showPhlebotomist) !== false && (((_report$staff2 = report.staff) === null || _report$staff2 === void 0 ? void 0 : _report$staff2.phlebotomist) || report.patient.phlebotomist) && /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "•" }), /* @__PURE__ */ import_jsx_runtime.jsxs("span", { children: ["القائم بالسحب: ", /* @__PURE__ */ import_jsx_runtime.jsx("strong", {
 									className: "text-slate-700",
-									children: report.staff?.phlebotomist || report.patient.phlebotomist
+									children: ((_report$staff3 = report.staff) === null || _report$staff3 === void 0 ? void 0 : _report$staff3.phlebotomist) || report.patient.phlebotomist
 								})] })] }),
-								report.staff?.showVisitCoordinator !== false && (report.staff?.visitCoordinator || report.patient.visitSpecialist) && /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "•" }), /* @__PURE__ */ import_jsx_runtime.jsxs("span", { children: ["مسؤول الزيارة: ", /* @__PURE__ */ import_jsx_runtime.jsx("strong", {
+								((_report$staff4 = report.staff) === null || _report$staff4 === void 0 ? void 0 : _report$staff4.showVisitCoordinator) !== false && (((_report$staff5 = report.staff) === null || _report$staff5 === void 0 ? void 0 : _report$staff5.visitCoordinator) || report.patient.visitSpecialist) && /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "•" }), /* @__PURE__ */ import_jsx_runtime.jsxs("span", { children: ["مسؤول الزيارة: ", /* @__PURE__ */ import_jsx_runtime.jsx("strong", {
 									className: "text-slate-700",
-									children: report.staff?.visitCoordinator || report.patient.visitSpecialist
+									children: ((_report$staff6 = report.staff) === null || _report$staff6 === void 0 ? void 0 : _report$staff6.visitCoordinator) || report.patient.visitSpecialist
 								})] })] }),
 								(report.patient.clinicalDiagnosis || report.patient.clinicalHistory) && /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "•" }), /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
 									className: "bg-rose-50 text-rose-900 border border-rose-200 px-2 py-0.5 rounded font-bold",
@@ -60003,7 +60652,7 @@ var ReportEditor = ({ report, onUpdateReport, onSaveToArchive, onPrintPreview, o
 									type: "number",
 									min: "0",
 									placeholder: "عدد ساعات الصيام (اختياري)",
-									value: report.patient.fastingHours ?? "",
+									value: (_report$patient$fasti = report.patient.fastingHours) !== null && _report$patient$fasti !== void 0 ? _report$patient$fasti : "",
 									onChange: (e) => handleUpdatePatient({ fastingHours: e.target.value ? Number(e.target.value) : void 0 }),
 									className: "w-full px-3 py-1.5 rounded-lg border border-slate-300 focus:border-rose-600 focus:outline-none font-mono"
 								})]
@@ -60016,7 +60665,7 @@ var ReportEditor = ({ report, onUpdateReport, onSaveToArchive, onPrintPreview, o
 										children: [/* @__PURE__ */ import_jsx_runtime.jsx("label", {
 											className: "font-bold text-slate-700 flex items-center gap-1.5",
 											children: /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "مسؤول السحب (بيانات المريض فقط):" })
-										}), (report.staff?.phlebotomist || report.patient.phlebotomist) && /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+										}), (((_report$staff7 = report.staff) === null || _report$staff7 === void 0 ? void 0 : _report$staff7.phlebotomist) || report.patient.phlebotomist) && /* @__PURE__ */ import_jsx_runtime.jsx("button", {
 											type: "button",
 											onClick: () => handleUpdatePatient({ phlebotomist: "" }),
 											className: "text-[11px] text-red-600 hover:text-red-800 font-bold cursor-pointer",
@@ -60027,7 +60676,7 @@ var ReportEditor = ({ report, onUpdateReport, onSaveToArchive, onPrintPreview, o
 										type: "text",
 										list: "rt-phlebotomist-options",
 										placeholder: "اسم مسؤول السحب...",
-										value: report.patient.phlebotomist ?? report.staff?.phlebotomist ?? "",
+										value: (_ref = (_report$patient$phleb = report.patient.phlebotomist) !== null && _report$patient$phleb !== void 0 ? _report$patient$phleb : (_report$staff8 = report.staff) === null || _report$staff8 === void 0 ? void 0 : _report$staff8.phlebotomist) !== null && _ref !== void 0 ? _ref : "",
 										onChange: (e) => handleUpdatePatient({ phlebotomist: e.target.value }),
 										className: "w-full px-3 py-1.5 rounded-lg border border-slate-300 focus:border-teal-600 focus:outline-none font-bold"
 									}),
@@ -60045,7 +60694,7 @@ var ReportEditor = ({ report, onUpdateReport, onSaveToArchive, onPrintPreview, o
 										children: [/* @__PURE__ */ import_jsx_runtime.jsx("label", {
 											className: "font-bold text-slate-700 flex items-center gap-1.5",
 											children: /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "السكرتارية الطبية / الاستقبال (بيانات المريض فقط):" })
-										}), (report.staff?.visitCoordinator || report.patient.visitSpecialist) && /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+										}), (((_report$staff9 = report.staff) === null || _report$staff9 === void 0 ? void 0 : _report$staff9.visitCoordinator) || report.patient.visitSpecialist) && /* @__PURE__ */ import_jsx_runtime.jsx("button", {
 											type: "button",
 											onClick: () => handleUpdatePatient({ visitSpecialist: "" }),
 											className: "text-[11px] text-red-600 hover:text-red-800 font-bold cursor-pointer",
@@ -60056,7 +60705,7 @@ var ReportEditor = ({ report, onUpdateReport, onSaveToArchive, onPrintPreview, o
 										type: "text",
 										list: "rt-visit-coordinator-options",
 										placeholder: "اسم السكرتارية الطبية أو مسؤول الزيارة...",
-										value: report.patient.visitSpecialist ?? report.staff?.visitCoordinator ?? "",
+										value: (_ref2 = (_report$patient$visit = report.patient.visitSpecialist) !== null && _report$patient$visit !== void 0 ? _report$patient$visit : (_report$staff10 = report.staff) === null || _report$staff10 === void 0 ? void 0 : _report$staff10.visitCoordinator) !== null && _ref2 !== void 0 ? _ref2 : "",
 										onChange: (e) => handleUpdatePatient({ visitSpecialist: e.target.value }),
 										className: "w-full px-3 py-1.5 rounded-lg border border-slate-300 focus:border-amber-600 focus:outline-none font-bold"
 									}),
@@ -60098,7 +60747,7 @@ var ReportEditor = ({ report, onUpdateReport, onSaveToArchive, onPrintPreview, o
 										type: "text",
 										list: "rt-responsible-doctor-options",
 										placeholder: "الطبيب المسؤول...",
-										value: report.patient.responsibleDoctor || report.staff?.pathologist || "",
+										value: report.patient.responsibleDoctor || ((_report$staff11 = report.staff) === null || _report$staff11 === void 0 ? void 0 : _report$staff11.pathologist) || "",
 										onChange: (e) => handleUpdatePatient({ responsibleDoctor: e.target.value }),
 										className: "w-full px-3 py-1.5 rounded-lg border border-slate-300 focus:border-rose-600 focus:outline-none font-bold"
 									}),
@@ -60109,60 +60758,136 @@ var ReportEditor = ({ report, onUpdateReport, onSaveToArchive, onPrintPreview, o
 								]
 							}),
 							/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-								className: "space-y-1 lg:col-span-4 bg-rose-50/50 p-3 rounded-xl border border-rose-200",
+								className: "space-y-2 lg:col-span-4 bg-rose-50/50 p-3.5 rounded-xl border border-rose-200",
 								children: [
 									/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-										className: "flex items-center justify-between",
+										className: "flex items-center justify-between flex-wrap gap-2",
 										children: [/* @__PURE__ */ import_jsx_runtime.jsxs("label", {
-											className: "font-bold text-rose-950 flex items-center gap-1.5",
-											children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "التشخيص الإكلينيكي بالتقرير (Clinical Diagnosis / Indication):" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+											className: "font-bold text-rose-950 flex items-center gap-1.5 flex-wrap",
+											children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "التشخيص الإكلينيكي والأعراض بالتقرير (Clinical Diagnosis / Symptoms):" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
 												className: "text-[10px] text-rose-700 font-semibold",
-												children: "(يظهر في هيدر التقرير المطبوع)"
+												children: "(يظهر في هيدر التقرير المطبوع · يدعم الاختيار المتعدد)"
 											})]
-										}), (report.patient.clinicalDiagnosis || report.patient.clinicalHistory) && /* @__PURE__ */ import_jsx_runtime.jsx("button", {
-											type: "button",
-											onClick: () => handleUpdatePatient({
-												clinicalDiagnosis: "",
-												clinicalHistory: ""
-											}),
-											className: "text-[11px] text-red-600 hover:text-red-800 font-bold cursor-pointer",
-											children: "حذف التشخيص"
+										}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+											className: "flex items-center gap-2",
+											children: [/* @__PURE__ */ import_jsx_runtime.jsx("button", {
+												type: "button",
+												onClick: () => setShowDiagPicker((prev) => !prev),
+												className: "text-[11px] bg-white border border-rose-300 text-rose-900 hover:bg-rose-100 px-2.5 py-0.5 rounded-lg font-bold cursor-pointer",
+												children: showDiagPicker ? "إخفاء القائمة" : `عرض جميع الأعراض (${ALL_CLINICAL_DIAGNOSIS_ITEMS.length})`
+											}), (report.patient.clinicalDiagnosis || report.patient.clinicalHistory) && /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+												type: "button",
+												onClick: () => handleUpdatePatient({
+													clinicalDiagnosis: "",
+													clinicalHistory: ""
+												}),
+												className: "text-[11px] text-red-600 hover:text-red-800 font-bold cursor-pointer",
+												children: "مسح الكل"
+											})]
 										})]
 									}),
 									/* @__PURE__ */ import_jsx_runtime.jsx("input", {
 										type: "text",
-										placeholder: "مثال: Microcytic Hypochromic Anemia, Type 2 Diabetes Mellitus, Dyslipidemia, Routine Wellness...",
+										placeholder: "اختر عرضاً أو أكثر من القائمة أدناه أو اكتب التشخيص الإكلينيكي يدوياً...",
 										value: report.patient.clinicalDiagnosis || report.patient.clinicalHistory || "",
 										onChange: (e) => handleUpdatePatient({
 											clinicalDiagnosis: e.target.value,
 											clinicalHistory: e.target.value
 										}),
-										className: "w-full px-3 py-1.5 rounded-lg border border-slate-300 focus:border-rose-600 focus:outline-none font-bold text-slate-900 bg-white"
+										className: "w-full px-3 py-2 rounded-lg border border-slate-300 focus:border-rose-600 focus:outline-none font-bold text-slate-900 bg-white"
 									}),
-									/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-										className: "flex items-center gap-1.5 flex-wrap pt-1",
-										children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-											className: "text-[10px] text-slate-500 font-semibold",
-											children: "اقتراحات سريعة:"
-										}), [
-											"Microcytic Hypochromic Anemia",
-											"Iron Deficiency Anemia (IDA)",
-											"Beta Thalassemia Trait",
-											"Type 2 Diabetes Mellitus (T2DM)",
-											"Dyslipidemia & Atherosclerosis Risk",
-											"Thyroid Dysfunction (Hypo/Hyperthyroidism)",
-											"Suspected Bacterial Sepsis",
-											"Routine Comprehensive Health Checkup"
-										].map((diag) => /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
-											type: "button",
-											onClick: () => handleUpdatePatient({
-												clinicalDiagnosis: diag,
-												clinicalHistory: diag
-											}),
-											className: "text-[10px] bg-white hover:bg-rose-100 text-rose-900 border border-rose-200 px-2 py-0.5 rounded cursor-pointer transition-colors",
-											children: ["+ ", diag]
-										}, diag))]
-									})
+									showDiagPicker && (() => {
+										const currentRaw = (report.patient.clinicalDiagnosis || report.patient.clinicalHistory || "").trim();
+										const selectedParts = currentRaw ? currentRaw.split(/[,،]+/).map((s) => s.trim()).filter(Boolean) : [];
+										const q = diagSearch.trim().toLowerCase();
+										const filtered = ALL_CLINICAL_DIAGNOSIS_ITEMS.filter((item) => {
+											if (!(diagCategory === "all" || item.categoryId === diagCategory)) return false;
+											if (!q) return true;
+											return item.en.toLowerCase().includes(q) || item.ar.toLowerCase().includes(q) || item.categoryAr.toLowerCase().includes(q);
+										});
+										const toggleDiag = (en) => {
+											const nextVal = (selectedParts.some((p) => p.toLowerCase() === en.toLowerCase()) ? selectedParts.filter((p) => p.toLowerCase() !== en.toLowerCase()) : [...selectedParts, en]).join(", ");
+											handleUpdatePatient({
+												clinicalDiagnosis: nextVal,
+												clinicalHistory: nextVal
+											});
+										};
+										return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+											className: "space-y-2 pt-1",
+											children: [
+												/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+													className: "flex flex-col sm:flex-row gap-2",
+													children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+														className: "relative flex-1",
+														children: [/* @__PURE__ */ import_jsx_runtime.jsx(Search, { className: "w-3.5 h-3.5 text-slate-400 absolute right-2.5 top-2 pointer-events-none" }), /* @__PURE__ */ import_jsx_runtime.jsx("input", {
+															type: "text",
+															value: diagSearch,
+															onChange: (e) => setDiagSearch(e.target.value),
+															placeholder: "ابحث في الأعراض بالعربي أو الإنجليزي (مثال: أنيميا، صداع، كحة، سكر، حرقان، دوخة، فيتامين د...)",
+															className: "w-full pr-8 pl-3 py-1.5 text-[11px] rounded-lg border border-rose-200 bg-white focus:border-rose-500 focus:outline-none font-semibold"
+														})]
+													}), /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+														className: "text-[10px] font-bold text-rose-800 bg-white border border-rose-200 rounded-lg px-2.5 py-1.5 flex items-center justify-center shrink-0",
+														children: [filtered.length, " عرض / تشخيص متاح"]
+													})]
+												}),
+												/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+													className: "flex items-center gap-1 flex-wrap",
+													children: [/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+														type: "button",
+														onClick: () => setDiagCategory("all"),
+														className: `text-[10px] font-bold px-2.5 py-1 rounded-lg border cursor-pointer transition-colors ${diagCategory === "all" ? "bg-rose-900 text-white border-rose-900" : "bg-white text-slate-700 border-slate-200 hover:bg-rose-100"}`,
+														children: [
+															"الكل (",
+															ALL_CLINICAL_DIAGNOSIS_ITEMS.length,
+															")"
+														]
+													}), CLINICAL_DIAGNOSIS_CATEGORIES.map((cat) => /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+														type: "button",
+														onClick: () => setDiagCategory(cat.id),
+														className: `text-[10px] font-bold px-2.5 py-1 rounded-lg border cursor-pointer transition-colors ${diagCategory === cat.id ? "bg-rose-900 text-white border-rose-900" : "bg-white text-slate-700 border-slate-200 hover:bg-rose-100"}`,
+														children: [
+															cat.labelAr,
+															" (",
+															cat.items.length,
+															")"
+														]
+													}, cat.id))]
+												}),
+												/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+													className: "max-h-52 overflow-y-auto bg-white rounded-xl border border-rose-200 p-2 flex flex-wrap gap-1.5",
+													children: [filtered.map((item) => {
+														const isSelected = selectedParts.some((p) => p.toLowerCase() === item.en.toLowerCase());
+														return /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+															type: "button",
+															onClick: () => toggleDiag(item.en),
+															title: `${item.ar} — ${item.en}`,
+															className: `text-[10px] px-2.5 py-1 rounded-lg border cursor-pointer transition-all text-right flex items-center gap-1.5 ${isSelected ? "bg-rose-900 text-white border-rose-900 shadow-xs font-bold" : "bg-rose-50/40 hover:bg-rose-100 text-rose-950 border-rose-200 font-semibold"}`,
+															children: [
+																/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: isSelected ? "✓" : "+" }),
+																/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: item.ar }),
+																/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+																	className: `font-mono text-[9px] ${isSelected ? "text-rose-200" : "text-slate-500"}`,
+																	children: [
+																		"(",
+																		item.en,
+																		")"
+																	]
+																})
+															]
+														}, `${item.categoryId}-${item.en}`);
+													}), filtered.length === 0 && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+														className: "w-full text-center py-4 text-[11px] text-slate-500",
+														children: [
+															"لا توجد نتائج مطابقة لـ \"",
+															diagSearch,
+															"\". يمكنك كتابة التشخيص مباشرة في الخانة أعلاه."
+														]
+													})]
+												})
+											]
+										});
+									})()
 								]
 							})
 						]
@@ -60303,7 +61028,7 @@ var ReportEditor = ({ report, onUpdateReport, onSaveToArchive, onPrintPreview, o
 						className: "flex items-center gap-1.5",
 						children: report.profiles.map((profile, idx) => /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 							onClick: () => setActiveProfileTab(profile.id),
-							className: `flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-bold transition-all whitespace-nowrap ${currentProfile?.id === profile.id ? "bg-rose-900 text-white shadow-xs" : "bg-white text-slate-700 hover:bg-slate-100 border border-slate-200"}`,
+							className: `flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-bold transition-all whitespace-nowrap ${(currentProfile === null || currentProfile === void 0 ? void 0 : currentProfile.id) === profile.id ? "bg-rose-900 text-white shadow-xs" : "bg-white text-slate-700 hover:bg-slate-100 border border-slate-200"}`,
 							children: [
 								/* @__PURE__ */ import_jsx_runtime.jsx("span", {
 									className: "w-4 h-4 rounded-full bg-black/20 flex items-center justify-center text-[10px]",
@@ -60334,840 +61059,684 @@ var ReportEditor = ({ report, onUpdateReport, onSaveToArchive, onPrintPreview, o
 							children: [/* @__PURE__ */ import_jsx_runtime.jsx(Plus, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "إضافة بروفايل من الكتالوج" })]
 						})]
 					})]
-				}), profilesToRender.map((currentProfile, currentProfileIdx) => /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-					className: "p-5 space-y-5 border-b border-slate-200 last:border-b-0",
-					children: [
-						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-							className: "flex flex-col md:flex-row md:items-center justify-between gap-3 pb-3 border-b border-slate-100",
-							children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-								className: "space-y-1",
+				}), profilesToRender.map((currentProfile, currentProfileIdx) => {
+					var _currentProfile$blood, _currentProfile$blood2, _currentProfile$blood3, _currentProfile$blood4;
+					return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						className: "p-5 space-y-5 border-b border-slate-200 last:border-b-0",
+						children: [
+							/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+								className: "flex flex-col md:flex-row md:items-center justify-between gap-3 pb-3 border-b border-slate-100",
 								children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-									className: "flex items-center gap-2 flex-wrap",
-									children: [
-										/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-											className: "text-xs px-2 py-0.5 rounded bg-slate-100 text-slate-700 font-mono-numbers font-semibold",
-											children: currentProfile.profileCode || "CUSTOM"
-										}),
-										/* @__PURE__ */ import_jsx_runtime.jsx("input", {
-											type: "text",
-											value: currentProfile.titleEn,
-											onChange: (e) => handleUpdateProfile(currentProfile.id, { titleEn: e.target.value }),
-											className: "text-base font-black text-slate-900 border-b border-dashed border-slate-300 hover:border-rose-600 focus:border-rose-600 focus:outline-none px-1",
-											placeholder: "Profile Name (English)"
-										}),
-										/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-											className: "text-slate-400",
-											children: "/"
-										}),
-										/* @__PURE__ */ import_jsx_runtime.jsx("input", {
-											type: "text",
-											value: currentProfile.titleAr,
-											onChange: (e) => handleUpdateProfile(currentProfile.id, { titleAr: e.target.value }),
-											className: "text-sm font-bold text-slate-700 border-b border-dashed border-slate-300 hover:border-rose-600 focus:border-rose-600 focus:outline-none px-1",
-											placeholder: "اسم البروفايل (عربي)"
-										})
-									]
-								}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-									className: "flex items-center gap-3 text-xs text-slate-500",
-									children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "نوع العينة (Sample):" }), /* @__PURE__ */ import_jsx_runtime.jsx("input", {
-										type: "text",
-										value: currentProfile.sampleType,
-										onChange: (e) => handleUpdateProfile(currentProfile.id, { sampleType: e.target.value }),
-										className: "border-b border-slate-200 text-slate-700 px-1 py-0.5 font-medium",
-										placeholder: "e.g. EDTA Whole Blood, Serum, Urine"
-									})]
-								})]
-							}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-								className: "flex items-center gap-2 flex-wrap text-xs",
-								children: [
-									/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
-										type: "button",
-										onClick: () => handleRunAutoCalc(currentProfile.id),
-										className: "flex items-center gap-1.5 px-3 py-1.5 bg-gradient-to-r from-blue-700 to-indigo-700 hover:from-blue-600 hover:to-indigo-600 text-white rounded-lg font-bold shadow-xs active:scale-95 transition-all",
-										title: "حساب المعادلات تلقائياً (CBC Indices, HOMA-IR, eAG, VLDL, LDL, ACR, Corrected Ca...)",
-										children: [/* @__PURE__ */ import_jsx_runtime.jsx(Calculator, { className: "w-3.5 h-3.5 text-blue-200" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "⚡ حساب المعادلات تلقائياً" })]
-									}),
-									/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
-										type: "button",
-										onClick: () => setIsAddParamModalOpen(true),
-										className: "flex items-center gap-1 px-3 py-1.5 bg-rose-50 hover:bg-rose-100 text-rose-900 border border-rose-200 rounded-lg font-bold transition-all",
-										children: [/* @__PURE__ */ import_jsx_runtime.jsx(Plus, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "إضافة تحليل هنا" })]
-									}),
-									onOpenIllustrationsModal && /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
-										type: "button",
-										onClick: () => onOpenIllustrationsModal(currentProfile.id),
-										className: "flex items-center gap-1.5 px-3 py-1.5 bg-gradient-to-r from-amber-600 to-rose-600 hover:from-amber-500 hover:to-rose-500 text-white rounded-lg font-bold shadow-xs active:scale-95 transition-all",
-										title: "إرفاق رسم توضيحي لأمراض الدم أو إنفوجرام للأعضاء والتحاليل",
-										children: [/* @__PURE__ */ import_jsx_runtime.jsx(Sparkles, { className: "w-3.5 h-3.5 text-amber-200" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "🎨 أطلس الرسومات المرضية" })]
-									}),
-									(currentProfile.profileCode === "CBC" || currentProfile.titleEn.toLowerCase().includes("blood")) && /* @__PURE__ */ import_jsx_runtime.jsx("button", {
-										type: "button",
-										onClick: () => {
-											const { updatedParams } = runAutomaticCalculations(currentProfile.parameters, {
-												age: report.patient.age,
-												gender: report.patient.gender
-											});
-											const suggested = suggestHematologicalIllustration(updatedParams);
-											handleUpdateProfile(currentProfile.id, {
-												attachedIllustration: suggested,
-												parameters: updatedParams
-											});
-											showEditorFeedback("success", `تم اقتراح وربط شريحة مرضية تلقائياً: ${suggested.titleAr} (${suggested.titleEn})`);
-										},
-										className: "flex items-center gap-1.5 px-2.5 py-1.5 bg-emerald-700 hover:bg-emerald-600 text-white rounded-lg font-bold shadow-xs transition-all text-xs cursor-pointer",
-										title: "فحص مؤشرات الدم واقتراح شريحة مجهرية مطابقة لنتائج المريض آلياً",
-										children: /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "💡 اقتراح شريحة آلية" })
-									}),
-									onOpenSmartReport && /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
-										type: "button",
-										onClick: onOpenSmartReport,
-										className: "flex items-center gap-1.5 px-3 py-1.5 bg-gradient-to-r from-amber-600 via-orange-600 to-rose-700 hover:from-amber-500 hover:to-rose-600 text-white rounded-lg font-bold shadow-xs active:scale-95 transition-all text-xs cursor-pointer",
-										title: "فتح التقرير الإكلينيكي الذكي وتحليل مؤشرات الأعضاء والمؤشرات السريرية",
-										children: [/* @__PURE__ */ import_jsx_runtime.jsx(Sparkles, { className: "w-3.5 h-3.5 text-amber-200" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "⚡ التقرير الذكي والاستشاري" })]
-									}),
-									/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-										className: "flex items-center gap-1 bg-slate-100 p-0.5 rounded-lg border border-slate-200",
-										children: [/* @__PURE__ */ import_jsx_runtime.jsx("button", {
-											type: "button",
-											disabled: currentProfileIdx === 0,
-											onClick: () => handleMoveProfile(currentProfileIdx, "up"),
-											className: "p-1 rounded text-slate-600 hover:bg-white disabled:opacity-30 disabled:pointer-events-none",
-											title: "تحريك البروفايل لأعلى",
-											children: /* @__PURE__ */ import_jsx_runtime.jsx(ArrowUp, { className: "w-3.5 h-3.5" })
-										}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
-											type: "button",
-											disabled: currentProfileIdx === report.profiles.length - 1,
-											onClick: () => handleMoveProfile(currentProfileIdx, "down"),
-											className: "p-1 rounded text-slate-600 hover:bg-white disabled:opacity-30 disabled:pointer-events-none",
-											title: "تحريك البروفايل لأسفل",
-											children: /* @__PURE__ */ import_jsx_runtime.jsx(ArrowDown, { className: "w-3.5 h-3.5" })
-										})]
-									}),
-									/* @__PURE__ */ import_jsx_runtime.jsx("button", {
-										type: "button",
-										onClick: () => handleDeleteProfile(currentProfile.id),
-										className: "p-1.5 rounded-lg bg-red-50 hover:bg-red-100 text-red-700 border border-red-200",
-										title: "حذف هذا البروفايل بالكامل",
-										children: /* @__PURE__ */ import_jsx_runtime.jsx(Trash2, { className: "w-3.5 h-3.5" })
-									})
-								]
-							})]
-						}),
-						lastCalculatedInfo.length > 0 && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-							className: "bg-blue-50 border border-blue-200 text-blue-900 px-3.5 py-2 rounded-xl text-xs flex items-center justify-between",
-							children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-								className: "flex items-center gap-2",
-								children: [/* @__PURE__ */ import_jsx_runtime.jsx(Sparkles, { className: "w-4 h-4 text-blue-600" }), /* @__PURE__ */ import_jsx_runtime.jsxs("span", { children: ["تم حساب وتحديث المعادلات بنجاح: ", /* @__PURE__ */ import_jsx_runtime.jsx("strong", { children: lastCalculatedInfo.join("، ") })] })]
-							}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
-								onClick: () => setLastCalculatedInfo([]),
-								className: "text-blue-500 hover:text-blue-800 text-[11px]",
-								children: "✕"
-							})]
-						}),
-						currentProfile.attachedIllustration && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-							className: "bg-amber-50/70 border border-amber-200 rounded-xl p-3 flex items-center justify-between gap-3 text-xs",
-							children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-								className: "flex items-center gap-3",
-								children: [currentProfile.attachedIllustration.imageUrl && /* @__PURE__ */ import_jsx_runtime.jsx("img", {
-									src: currentProfile.attachedIllustration.imageUrl,
-									alt: currentProfile.attachedIllustration.titleEn,
-									className: "w-16 h-12 rounded object-cover border border-amber-300 shadow-2xs"
-								}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-									className: "flex items-center gap-2",
-									children: [
-										/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-											className: "font-bold text-amber-950 text-sm",
-											children: currentProfile.attachedIllustration.titleAr
-										}),
-										/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-											className: "text-slate-500 font-serif italic text-xs",
-											children: [
-												"(",
-												currentProfile.attachedIllustration.titleEn,
-												")"
-											]
-										}),
-										/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-											className: "text-[10px] bg-amber-200 text-amber-900 px-2 py-0.5 rounded-full font-bold",
-											children: currentProfile.attachedIllustration.category
-										})
-									]
-								}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
-									className: "text-[11px] text-slate-700 mt-0.5",
-									children: currentProfile.attachedIllustration.descriptionAr
-								})] })]
-							}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-								className: "flex items-center gap-2",
-								children: [onOpenIllustrationsModal && /* @__PURE__ */ import_jsx_runtime.jsx("button", {
-									type: "button",
-									onClick: () => onOpenIllustrationsModal(currentProfile.id),
-									className: "px-2.5 py-1 bg-white hover:bg-amber-100 text-amber-900 border border-amber-300 rounded-lg text-xs font-bold transition",
-									children: "تغيير الرسم"
-								}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
-									type: "button",
-									onClick: () => handleUpdateProfile(currentProfile.id, { attachedIllustration: void 0 }),
-									className: "p-1 text-red-600 hover:text-red-800 text-xs font-bold",
-									title: "إزالة الرسم من التقرير",
-									children: "✕"
-								})]
-							})]
-						}),
-						isOgttProfile(currentProfile) && /* @__PURE__ */ import_jsx_runtime.jsx(OGTTEditorSection, {
-							profile: currentProfile,
-							onUpdateProfile: (upd) => handleUpdateProfile(currentProfile.id, upd),
-							onUpdateParameters: (params) => handleUpdateProfile(currentProfile.id, { parameters: params })
-						}),
-						isCBCProfile(currentProfile) && /* @__PURE__ */ import_jsx_runtime.jsx(CBCEditorSection, {
-							profile: currentProfile,
-							patient: report.patient,
-							onUpdateProfile: (upd) => handleUpdateProfile(currentProfile.id, upd),
-							onUpdateParameters: (params) => handleUpdateProfile(currentProfile.id, { parameters: params })
-						}),
-						isDfiProfile(currentProfile) && /* @__PURE__ */ import_jsx_runtime.jsx(DFIEditorSection, {
-							profile: currentProfile,
-							onUpdateProfile: (upd) => handleUpdateProfile(currentProfile.id, upd),
-							onUpdateParameters: (params) => handleUpdateProfile(currentProfile.id, { parameters: params })
-						}),
-						(currentProfile.profileCode === "CBC" || currentProfile.titleEn.toLowerCase().includes("blood")) && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-							className: "bg-slate-50 border border-slate-200 rounded-xl p-3.5 space-y-2 text-xs",
-							children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-								className: "flex items-center justify-between pb-1.5 border-b border-slate-200",
-								children: [/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-									className: "font-bold text-slate-800 flex items-center gap-1.5",
-									children: [/* @__PURE__ */ import_jsx_runtime.jsx(Microscope, { className: "w-4 h-4 text-rose-700" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "فحص شريحة وفيلم الدم المجهري (Peripheral Blood Film & Morphology)" })]
-								}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-									className: "flex items-center gap-2",
-									children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-										className: "text-slate-500 text-[11px]",
-										children: "الخلايا الشبكية (Reticulocytes %):"
-									}), /* @__PURE__ */ import_jsx_runtime.jsx("input", {
-										type: "text",
-										value: currentProfile.bloodFilmFindings?.reticulocytesPercent || "",
-										onChange: (e) => {
-											const cur = currentProfile.bloodFilmFindings || {
-												rbcMorphology: "",
-												wbcMorphology: "",
-												plateletMorphology: ""
-											};
-											handleUpdateProfile(currentProfile.id, { bloodFilmFindings: {
-												...cur,
-												reticulocytesPercent: e.target.value
-											} });
-										},
-										placeholder: "e.g. 0.5 - 2.0 %",
-										className: "px-2 py-0.5 text-xs bg-white border border-slate-300 rounded font-semibold w-24 text-center"
-									})]
-								})]
-							}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-								className: "grid grid-cols-1 md:grid-cols-3 gap-3",
-								children: [
-									/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("label", {
-										className: "block text-[11px] font-bold text-slate-700 mb-1",
-										children: "فحص كرات الدم الحمراء (RBCs Morphology):"
-									}), /* @__PURE__ */ import_jsx_runtime.jsx("input", {
-										type: "text",
-										value: currentProfile.bloodFilmFindings?.rbcMorphology || "",
-										onChange: (e) => {
-											const cur = currentProfile.bloodFilmFindings || {
-												rbcMorphology: "",
-												wbcMorphology: "",
-												plateletMorphology: ""
-											};
-											handleUpdateProfile(currentProfile.id, { bloodFilmFindings: {
-												...cur,
-												rbcMorphology: e.target.value
-											} });
-										},
-										placeholder: "Normocytic normochromic, no anisocytosis",
-										className: "w-full px-2.5 py-1.5 bg-white border border-slate-300 rounded-lg text-xs"
-									})] }),
-									/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("label", {
-										className: "block text-[11px] font-bold text-slate-700 mb-1",
-										children: "فحص كرات الدم البيضاء (WBCs Morphology):"
-									}), /* @__PURE__ */ import_jsx_runtime.jsx("input", {
-										type: "text",
-										value: currentProfile.bloodFilmFindings?.wbcMorphology || "",
-										onChange: (e) => {
-											const cur = currentProfile.bloodFilmFindings || {
-												rbcMorphology: "",
-												wbcMorphology: "",
-												plateletMorphology: ""
-											};
-											handleUpdateProfile(currentProfile.id, { bloodFilmFindings: {
-												...cur,
-												wbcMorphology: e.target.value
-											} });
-										},
-										placeholder: "Normal differential, mature cells",
-										className: "w-full px-2.5 py-1.5 bg-white border border-slate-300 rounded-lg text-xs"
-									})] }),
-									/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("label", {
-										className: "block text-[11px] font-bold text-slate-700 mb-1",
-										children: "فحص الصفائح (Platelets Morphology):"
-									}), /* @__PURE__ */ import_jsx_runtime.jsx("input", {
-										type: "text",
-										value: currentProfile.bloodFilmFindings?.plateletMorphology || "",
-										onChange: (e) => {
-											const cur = currentProfile.bloodFilmFindings || {
-												rbcMorphology: "",
-												wbcMorphology: "",
-												plateletMorphology: ""
-											};
-											handleUpdateProfile(currentProfile.id, { bloodFilmFindings: {
-												...cur,
-												plateletMorphology: e.target.value
-											} });
-										},
-										placeholder: "Adequate in number, normal morphology",
-										className: "w-full px-2.5 py-1.5 bg-white border border-slate-300 rounded-lg text-xs"
-									})] })
-								]
-							})]
-						}),
-						/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-							className: "overflow-x-auto rounded-xl border border-slate-200 shadow-2xs",
-							children: /* @__PURE__ */ import_jsx_runtime.jsxs("table", {
-								className: "w-full text-right border-collapse",
-								dir: "ltr",
-								children: [/* @__PURE__ */ import_jsx_runtime.jsx("thead", { children: /* @__PURE__ */ import_jsx_runtime.jsxs("tr", {
-									className: "bg-gradient-to-r from-red-950 via-slate-900 to-slate-900 text-white text-xs font-bold uppercase tracking-wider",
-									children: [
-										/* @__PURE__ */ import_jsx_runtime.jsx("th", {
-											className: "py-2.5 px-3 text-left w-10",
-											children: "#"
-										}),
-										/* @__PURE__ */ import_jsx_runtime.jsx("th", {
-											className: "py-2.5 px-3 text-left",
-											children: "Investigation"
-										}),
-										/* @__PURE__ */ import_jsx_runtime.jsx("th", {
-											className: "py-2.5 px-3 text-center w-44",
-											children: "Result"
-										}),
-										/* @__PURE__ */ import_jsx_runtime.jsx("th", {
-											className: "py-2.5 px-3 text-center w-28",
-											children: "Unit"
-										}),
-										/* @__PURE__ */ import_jsx_runtime.jsx("th", {
-											className: "py-2.5 px-3 text-center w-36",
-											children: "Range Bar (رسم بياني)"
-										}),
-										/* @__PURE__ */ import_jsx_runtime.jsx("th", {
-											className: "py-2.5 px-3 text-center w-28",
-											children: "Flags"
-										}),
-										/* @__PURE__ */ import_jsx_runtime.jsx("th", {
-											className: "py-2.5 px-3 text-left w-52",
-											children: "References"
-										}),
-										/* @__PURE__ */ import_jsx_runtime.jsx("th", {
-											className: "py-2.5 px-2 text-center w-28",
-											children: "Actions"
-										})
-									]
-								}) }), /* @__PURE__ */ import_jsx_runtime.jsx("tbody", {
-									className: "divide-y divide-slate-200 bg-white text-sm",
-									children: currentProfile.parameters.length === 0 ? /* @__PURE__ */ import_jsx_runtime.jsx("tr", { children: /* @__PURE__ */ import_jsx_runtime.jsx("td", {
-										colSpan: 8,
-										className: "text-center py-8 text-slate-400 text-xs",
-										children: "لا توجد تحاليل في هذا البروفايل حالياً. اضغط \"إضافة تحليل هنا\" للبدء."
-									}) }) : currentProfile.parameters.map((param, pIdx) => {
-										const isAbnormal = param.flag && param.flag !== "NORMAL";
-										return /* @__PURE__ */ import_jsx_runtime.jsxs("tr", {
-											className: `hover:bg-rose-50/20 transition-colors ${isAbnormal ? "bg-rose-50/10" : ""}`,
-											children: [
-												/* @__PURE__ */ import_jsx_runtime.jsx("td", {
-													className: "py-2.5 px-3 text-xs text-slate-400 font-mono-numbers text-left",
-													children: pIdx + 1
-												}),
-												/* @__PURE__ */ import_jsx_runtime.jsx("td", {
-													className: "py-2.5 px-3 text-left",
-													children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("input", {
-														type: "text",
-														value: param.name,
-														onChange: (e) => handleUpdateParameter(currentProfile.id, param.id, { name: e.target.value }),
-														className: "w-full font-bold text-slate-900 bg-transparent hover:bg-slate-50 focus:bg-white rounded px-1.5 py-1 focus:outline-none focus:ring-1 focus:ring-rose-500 border border-transparent focus:border-rose-400 text-sm"
-													}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-														className: "flex items-center gap-2 text-[10px] text-slate-400 px-1 font-mono",
-														children: [param.method && /* @__PURE__ */ import_jsx_runtime.jsxs("span", { children: ["Method: ", param.method] }), param.notes && /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-															className: "text-rose-700 font-semibold",
-															children: ["• ", param.notes]
-														})]
-													})] })
-												}),
-												/* @__PURE__ */ import_jsx_runtime.jsx("td", {
-													className: "py-2.5 px-3 text-center",
-													children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-														className: "flex items-center justify-center gap-1.5",
-														children: [/* @__PURE__ */ import_jsx_runtime.jsx(QuickResultPicker, {
-															paramName: param.name,
-															currentValue: param.result,
-															onSelect: (val) => handleUpdateParameter(currentProfile.id, param.id, { result: val })
-														}), /* @__PURE__ */ import_jsx_runtime.jsx("input", {
-															type: "text",
-															placeholder: "النتيجة",
-															value: param.result,
-															onChange: (e) => handleUpdateParameter(currentProfile.id, param.id, { result: e.target.value }),
-															className: `w-28 text-center font-black font-mono-numbers text-sm rounded-md px-2 py-1 border transition-all ${param.flag === "HIGH" || param.flag === "PANIC_HIGH" || param.flag === "ABNORMAL" ? "bg-rose-50 text-rose-900 border-rose-400 font-extrabold" : param.flag === "LOW" || param.flag === "PANIC_LOW" ? "bg-amber-50 text-amber-900 border-amber-400 font-extrabold" : "bg-slate-50 text-slate-900 border-slate-300 focus:bg-white focus:border-rose-600"} focus:outline-none focus:ring-2 focus:ring-rose-500/20`
-														})]
-													})
-												}),
-												/* @__PURE__ */ import_jsx_runtime.jsx("td", {
-													className: "py-2.5 px-2 text-center",
-													children: /* @__PURE__ */ import_jsx_runtime.jsx("input", {
-														type: "text",
-														value: param.unit || "",
-														onChange: (e) => handleUpdateParameter(currentProfile.id, param.id, { unit: e.target.value }),
-														placeholder: "Unit",
-														className: "w-24 text-center font-mono text-xs text-slate-700 bg-slate-50 hover:bg-white border border-slate-200 rounded px-1.5 py-1 focus:bg-white focus:outline-none focus:ring-1 focus:ring-rose-500"
-													})
-												}),
-												/* @__PURE__ */ import_jsx_runtime.jsx("td", {
-													className: "py-2.5 px-2 text-center",
-													children: /* @__PURE__ */ import_jsx_runtime.jsx(ColouredRangeChart, {
-														resultStr: param.result,
-														minNormal: param.minNormal,
-														maxNormal: param.maxNormal,
-														flag: param.flag,
-														textReference: param.textReference
-													})
-												}),
-												/* @__PURE__ */ import_jsx_runtime.jsx("td", {
-													className: "py-2.5 px-3 text-center",
-													children: /* @__PURE__ */ import_jsx_runtime.jsx(FlagBadge, { flag: param.flag })
-												}),
-												/* @__PURE__ */ import_jsx_runtime.jsx("td", {
-													className: "py-2.5 px-3 text-left",
-													children: /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-														className: "text-xs text-slate-700 font-mono-numbers block font-medium whitespace-pre-line leading-snug",
-														children: formatReferenceDisplay$1(param)
-													})
-												}),
-												/* @__PURE__ */ import_jsx_runtime.jsx("td", {
-													className: "py-2 px-2 text-center",
-													children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-														className: "flex items-center justify-center gap-1",
-														children: [
-															/* @__PURE__ */ import_jsx_runtime.jsx("button", {
-																type: "button",
-																onClick: () => {
-																	setModalParamToEdit(param);
-																	setModalParamProfileId(currentProfile.id);
-																},
-																className: "p-1.5 text-slate-500 hover:text-rose-900 hover:bg-rose-50 rounded-md transition-colors",
-																title: "تعديل اسم التحليل والمعدل الطبيعي ووحدة القياس",
-																children: /* @__PURE__ */ import_jsx_runtime.jsx(Pen, { className: "w-3.5 h-3.5" })
-															}),
-															/* @__PURE__ */ import_jsx_runtime.jsx("button", {
-																type: "button",
-																disabled: pIdx === 0,
-																onClick: () => handleMoveParameter(currentProfile.id, pIdx, "up"),
-																className: "p-1 text-slate-400 hover:text-slate-700 disabled:opacity-20",
-																title: "تحريك لأعلى",
-																children: /* @__PURE__ */ import_jsx_runtime.jsx(ArrowUp, { className: "w-3 h-3" })
-															}),
-															/* @__PURE__ */ import_jsx_runtime.jsx("button", {
-																type: "button",
-																disabled: pIdx === currentProfile.parameters.length - 1,
-																onClick: () => handleMoveParameter(currentProfile.id, pIdx, "down"),
-																className: "p-1 text-slate-400 hover:text-slate-700 disabled:opacity-20",
-																title: "تحريك لأسفل",
-																children: /* @__PURE__ */ import_jsx_runtime.jsx(ArrowDown, { className: "w-3 h-3" })
-															}),
-															/* @__PURE__ */ import_jsx_runtime.jsx("button", {
-																type: "button",
-																onClick: () => handleDeleteParameter(currentProfile.id, param.id),
-																className: "p-1.5 text-red-500 hover:text-red-700 hover:bg-red-50 rounded-md transition-colors",
-																title: "حذف هذا التحليل",
-																children: /* @__PURE__ */ import_jsx_runtime.jsx(Trash2, { className: "w-3.5 h-3.5" })
-															})
-														]
-													})
-												})
-											]
-										}, param.id);
-									})
-								})]
-							})
-						}),
-						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-							className: "flex flex-wrap items-center justify-between gap-2 pt-1",
-							children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-								className: "flex items-center gap-2",
-								children: [/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
-									type: "button",
-									onClick: () => handleQuickAddParameter(currentProfile.id),
-									className: "flex items-center gap-1.5 px-4 py-2 bg-rose-900 hover:bg-rose-800 text-white text-xs font-bold rounded-lg shadow-sm transition-all active:scale-95 cursor-pointer",
-									children: [/* @__PURE__ */ import_jsx_runtime.jsx(Plus, { className: "w-4 h-4 text-rose-300" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "+ إضافة سطر تحليل جديد فوراً" })]
-								}), /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
-									type: "button",
-									onClick: () => setIsAddParamModalOpen(true),
-									className: "flex items-center gap-1.5 px-3.5 py-2 bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold rounded-lg border border-slate-300 transition-colors cursor-pointer",
-									children: [/* @__PURE__ */ import_jsx_runtime.jsx(Plus, { className: "w-4 h-4 text-slate-600" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "إضافة تحليل بالمعدلات الطبيعية الكاملة" })]
-								})]
-							}), /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
-								type: "button",
-								onClick: () => handleRunAutoCalc(currentProfile.id),
-								className: "flex items-center gap-1 text-xs font-bold text-blue-700 hover:text-blue-900 cursor-pointer",
-								children: [/* @__PURE__ */ import_jsx_runtime.jsx(Calculator, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "إعادة تشغيل الحسابات الآلية (Auto Calc)" })]
-							})]
-						}),
-						(() => {
-							const currentInterps = currentProfile.interpretations && currentProfile.interpretations.length > 0 ? currentProfile.interpretations : currentProfile.interpretation ? [currentProfile.interpretation] : [""];
-							const currentComms = currentProfile.comments && currentProfile.comments.length > 0 ? currentProfile.comments : currentProfile.comment ? [currentProfile.comment] : [];
-							const attachedAtlas = currentProfile.attachedIllustration || (currentProfile.selectedIllustrationId ? DISEASE_ILLUSTRATIONS.find((d) => d.id === currentProfile.selectedIllustrationId) : void 0);
-							const currentRecs = currentProfile.recommendedTests || [];
-							return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-								className: "space-y-4",
-								children: [
-									/* @__PURE__ */ import_jsx_runtime.jsx(MedicalLibraryPicker, {
-										profile: currentProfile,
-										patient: report.patient,
-										onApply: (upd) => handleUpdateProfile(currentProfile.id, upd)
-									}),
-									/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-										className: "bg-slate-50 rounded-xl p-4 border border-slate-200 space-y-3",
+									className: "space-y-1",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+										className: "flex items-center gap-2 flex-wrap",
 										children: [
-											/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-												className: "flex items-center justify-between",
-												children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-													className: "flex items-center gap-2 text-rose-950 font-bold text-xs",
-													children: [
-														/* @__PURE__ */ import_jsx_runtime.jsx(MessageSquare, { className: "w-4 h-4 text-rose-700" }),
-														/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "التشخيص والتعليقات الإكلينيكية المعتمدة (Clinical Interpretations):" }),
-														/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-															className: "text-[10px] bg-rose-100 text-rose-900 px-2 py-0.5 rounded-full font-bold",
-															children: [currentInterps.filter((t) => Boolean(t.trim())).length, " تعليق"]
-														})
-													]
-												}), /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
-													type: "button",
-													onClick: () => handleAddInterpretation(currentProfile.id),
-													className: "flex items-center gap-1 text-xs font-bold bg-rose-900 hover:bg-rose-800 text-white px-2.5 py-1 rounded-lg transition-colors cursor-pointer",
-													children: [/* @__PURE__ */ import_jsx_runtime.jsx(Plus, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "+ إضافة تفسير تشخيصي إضافي" })]
-												})]
+											/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+												className: "text-xs px-2 py-0.5 rounded bg-slate-100 text-slate-700 font-mono-numbers font-semibold",
+												children: currentProfile.profileCode || "CUSTOM"
 											}),
-											/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-												className: "space-y-3",
-												children: currentInterps.map((text, idx) => /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-													className: "bg-white p-3 rounded-lg border border-slate-200 space-y-1.5 shadow-xs",
-													children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-														className: "flex items-center justify-between",
-														children: [/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-															className: "text-[11px] font-bold text-rose-900",
-															children: [
-																"تفسير تشخيصي #",
-																idx + 1,
-																" (Clinical Interpretation #",
-																idx + 1,
-																"):"
-															]
-														}), currentInterps.length > 1 && /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
-															type: "button",
-															onClick: () => handleDeleteInterpretationIndex(currentProfile.id, idx),
-															className: "text-red-500 hover:text-red-700 text-xs flex items-center gap-1 cursor-pointer",
-															children: [/* @__PURE__ */ import_jsx_runtime.jsx(Trash2, { className: "w-3 h-3" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "حذف هذا التفسير" })]
-														})]
-													}), /* @__PURE__ */ import_jsx_runtime.jsx("textarea", {
-														rows: 2,
-														value: text,
-														onChange: (e) => handleUpdateInterpretationIndex(currentProfile.id, idx, e.target.value),
-														placeholder: "اكتب التفسير التشخيصي للنتائج (يظهر في تقرير المريض المطبوع)...",
-														className: "w-full text-xs p-2.5 rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-rose-500/20 focus:border-rose-600"
-													})]
-												}, idx))
+											/* @__PURE__ */ import_jsx_runtime.jsx("input", {
+												type: "text",
+												value: currentProfile.titleEn,
+												onChange: (e) => handleUpdateProfile(currentProfile.id, { titleEn: e.target.value }),
+												className: "text-base font-black text-slate-900 border-b border-dashed border-slate-300 hover:border-rose-600 focus:border-rose-600 focus:outline-none px-1",
+												placeholder: "Profile Name (English)"
 											}),
-											COMMON_INTERPRETATIONS[currentProfile.profileCode] && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-												className: "space-y-1 pt-1 border-t border-slate-200",
-												children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-													className: "text-[11px] font-semibold text-slate-500",
-													children: "عبارات تشخيصية استرشادية جاهزة للاختيار:"
-												}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
-													className: "flex flex-wrap gap-1.5",
-													children: COMMON_INTERPRETATIONS[currentProfile.profileCode].map((snippet, i) => /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
-														type: "button",
-														onClick: () => {
-															const currentList = currentProfile.interpretations && currentProfile.interpretations.length > 0 ? [...currentProfile.interpretations] : currentProfile.interpretation ? [currentProfile.interpretation] : [];
-															if (currentList.length === 0 || currentList.length === 1 && !currentList[0].trim()) handleUpdateProfile(currentProfile.id, {
-																interpretations: [snippet],
-																interpretation: snippet
-															});
-															else handleUpdateProfile(currentProfile.id, { interpretations: [...currentList, snippet] });
-														},
-														className: "text-[11px] bg-white hover:bg-rose-50 text-slate-700 hover:text-rose-900 border border-slate-200 px-2.5 py-1 rounded-md text-right transition-colors cursor-pointer",
-														children: [
-															"+ ",
-															snippet.slice(0, 55),
-															"..."
-														]
-													}, i))
-												})]
+											/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+												className: "text-slate-400",
+												children: "/"
+											}),
+											/* @__PURE__ */ import_jsx_runtime.jsx("input", {
+												type: "text",
+												value: currentProfile.titleAr,
+												onChange: (e) => handleUpdateProfile(currentProfile.id, { titleAr: e.target.value }),
+												className: "text-sm font-bold text-slate-700 border-b border-dashed border-slate-300 hover:border-rose-600 focus:border-rose-600 focus:outline-none px-1",
+												placeholder: "اسم البروفايل (عربي)"
 											})
 										]
-									}),
-									/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-										className: "bg-slate-50 rounded-xl p-4 border border-slate-200 space-y-3",
-										children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-											className: "flex items-center justify-between",
-											children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-												className: "flex items-center gap-2 text-slate-800 font-bold text-xs",
-												children: [/* @__PURE__ */ import_jsx_runtime.jsx(BookOpen, { className: "w-4 h-4 text-blue-700" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "ملاحظات فنية ومخبرية حول العينة (Technical Notes):" })]
-											}), /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+									}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+										className: "flex items-center gap-3 text-xs text-slate-500",
+										children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "نوع العينة (Sample):" }), /* @__PURE__ */ import_jsx_runtime.jsx("input", {
+											type: "text",
+											value: currentProfile.sampleType,
+											onChange: (e) => handleUpdateProfile(currentProfile.id, { sampleType: e.target.value }),
+											className: "border-b border-slate-200 text-slate-700 px-1 py-0.5 font-medium",
+											placeholder: "e.g. EDTA Whole Blood, Serum, Urine"
+										})]
+									})]
+								}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+									className: "flex items-center gap-2 flex-wrap text-xs",
+									children: [
+										/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+											type: "button",
+											onClick: () => handleRunAutoCalc(currentProfile.id),
+											className: "flex items-center gap-1.5 px-3 py-1.5 bg-gradient-to-r from-blue-700 to-indigo-700 hover:from-blue-600 hover:to-indigo-600 text-white rounded-lg font-bold shadow-xs active:scale-95 transition-all",
+											title: "حساب المعادلات تلقائياً (CBC Indices, HOMA-IR, eAG, VLDL, LDL, ACR, Corrected Ca...)",
+											children: [/* @__PURE__ */ import_jsx_runtime.jsx(Calculator, { className: "w-3.5 h-3.5 text-blue-200" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "⚡ حساب المعادلات تلقائياً" })]
+										}),
+										/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+											type: "button",
+											onClick: () => setIsAddParamModalOpen(true),
+											className: "flex items-center gap-1 px-3 py-1.5 bg-rose-50 hover:bg-rose-100 text-rose-900 border border-rose-200 rounded-lg font-bold transition-all",
+											children: [/* @__PURE__ */ import_jsx_runtime.jsx(Plus, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "إضافة تحليل هنا" })]
+										}),
+										/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+											className: "flex items-center gap-1 bg-slate-100 p-0.5 rounded-lg border border-slate-200",
+											children: [/* @__PURE__ */ import_jsx_runtime.jsx("button", {
 												type: "button",
-												onClick: () => handleAddComment(currentProfile.id),
-												className: "flex items-center gap-1 text-xs font-bold bg-blue-900 hover:bg-blue-800 text-white px-2.5 py-1 rounded-lg transition-colors cursor-pointer",
-												children: [/* @__PURE__ */ import_jsx_runtime.jsx(Plus, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "+ إضافة ملاحظة فنية" })]
+												disabled: currentProfileIdx === 0,
+												onClick: () => handleMoveProfile(currentProfileIdx, "up"),
+												className: "p-1 rounded text-slate-600 hover:bg-white disabled:opacity-30 disabled:pointer-events-none",
+												title: "تحريك البروفايل لأعلى",
+												children: /* @__PURE__ */ import_jsx_runtime.jsx(ArrowUp, { className: "w-3.5 h-3.5" })
+											}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+												type: "button",
+												disabled: currentProfileIdx === report.profiles.length - 1,
+												onClick: () => handleMoveProfile(currentProfileIdx, "down"),
+												className: "p-1 rounded text-slate-600 hover:bg-white disabled:opacity-30 disabled:pointer-events-none",
+												title: "تحريك البروفايل لأسفل",
+												children: /* @__PURE__ */ import_jsx_runtime.jsx(ArrowDown, { className: "w-3.5 h-3.5" })
 											})]
-										}), currentComms.length > 0 ? /* @__PURE__ */ import_jsx_runtime.jsx("div", {
-											className: "space-y-2",
-											children: currentComms.map((text, idx) => /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-												className: "bg-white p-2.5 rounded-lg border border-slate-200 space-y-1 shadow-xs",
-												children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+										}),
+										/* @__PURE__ */ import_jsx_runtime.jsx("button", {
+											type: "button",
+											onClick: () => handleDeleteProfile(currentProfile.id),
+											className: "p-1.5 rounded-lg bg-red-50 hover:bg-red-100 text-red-700 border border-red-200",
+											title: "حذف هذا البروفايل بالكامل",
+											children: /* @__PURE__ */ import_jsx_runtime.jsx(Trash2, { className: "w-3.5 h-3.5" })
+										})
+									]
+								})]
+							}),
+							lastCalculatedInfo.length > 0 && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+								className: "bg-blue-50 border border-blue-200 text-blue-900 px-3.5 py-2 rounded-xl text-xs flex items-center justify-between",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+									className: "flex items-center gap-2",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsx(Sparkles, { className: "w-4 h-4 text-blue-600" }), /* @__PURE__ */ import_jsx_runtime.jsxs("span", { children: ["تم حساب وتحديث المعادلات بنجاح: ", /* @__PURE__ */ import_jsx_runtime.jsx("strong", { children: lastCalculatedInfo.join("، ") })] })]
+								}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+									onClick: () => setLastCalculatedInfo([]),
+									className: "text-blue-500 hover:text-blue-800 text-[11px]",
+									children: "✕"
+								})]
+							}),
+							isOgttProfile(currentProfile) && /* @__PURE__ */ import_jsx_runtime.jsx(OGTTEditorSection, {
+								profile: currentProfile,
+								onUpdateProfile: (upd) => handleUpdateProfile(currentProfile.id, upd),
+								onUpdateParameters: (params) => handleUpdateProfile(currentProfile.id, { parameters: params })
+							}),
+							isCBCProfile(currentProfile) && /* @__PURE__ */ import_jsx_runtime.jsx(CBCEditorSection, {
+								profile: currentProfile,
+								patient: report.patient,
+								onUpdateProfile: (upd) => handleUpdateProfile(currentProfile.id, upd),
+								onUpdateParameters: (params) => handleUpdateProfile(currentProfile.id, { parameters: params })
+							}),
+							isDfiProfile(currentProfile) && /* @__PURE__ */ import_jsx_runtime.jsx(DFIEditorSection, {
+								profile: currentProfile,
+								onUpdateProfile: (upd) => handleUpdateProfile(currentProfile.id, upd),
+								onUpdateParameters: (params) => handleUpdateProfile(currentProfile.id, { parameters: params })
+							}),
+							(currentProfile.profileCode === "CBC" || currentProfile.titleEn.toLowerCase().includes("blood")) && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+								className: "bg-slate-50 border border-slate-200 rounded-xl p-3.5 space-y-2 text-xs",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+									className: "flex items-center justify-between pb-1.5 border-b border-slate-200",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+										className: "font-bold text-slate-800 flex items-center gap-1.5",
+										children: [/* @__PURE__ */ import_jsx_runtime.jsx(Microscope, { className: "w-4 h-4 text-rose-700" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "فحص شريحة وفيلم الدم المجهري (Peripheral Blood Film & Morphology)" })]
+									}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+										className: "flex items-center gap-2",
+										children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+											className: "text-slate-500 text-[11px]",
+											children: "الخلايا الشبكية (Reticulocytes %):"
+										}), /* @__PURE__ */ import_jsx_runtime.jsx("input", {
+											type: "text",
+											value: ((_currentProfile$blood = currentProfile.bloodFilmFindings) === null || _currentProfile$blood === void 0 ? void 0 : _currentProfile$blood.reticulocytesPercent) || "",
+											onChange: (e) => {
+												const cur = currentProfile.bloodFilmFindings || {
+													rbcMorphology: "",
+													wbcMorphology: "",
+													plateletMorphology: ""
+												};
+												handleUpdateProfile(currentProfile.id, { bloodFilmFindings: {
+													...cur,
+													reticulocytesPercent: e.target.value
+												} });
+											},
+											placeholder: "e.g. 0.5 - 2.0 %",
+											className: "px-2 py-0.5 text-xs bg-white border border-slate-300 rounded font-semibold w-24 text-center"
+										})]
+									})]
+								}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+									className: "grid grid-cols-1 md:grid-cols-3 gap-3",
+									children: [
+										/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("label", {
+											className: "block text-[11px] font-bold text-slate-700 mb-1",
+											children: "فحص كرات الدم الحمراء (RBCs Morphology):"
+										}), /* @__PURE__ */ import_jsx_runtime.jsx("input", {
+											type: "text",
+											value: ((_currentProfile$blood2 = currentProfile.bloodFilmFindings) === null || _currentProfile$blood2 === void 0 ? void 0 : _currentProfile$blood2.rbcMorphology) || "",
+											onChange: (e) => {
+												const cur = currentProfile.bloodFilmFindings || {
+													rbcMorphology: "",
+													wbcMorphology: "",
+													plateletMorphology: ""
+												};
+												handleUpdateProfile(currentProfile.id, { bloodFilmFindings: {
+													...cur,
+													rbcMorphology: e.target.value
+												} });
+											},
+											placeholder: "Normocytic normochromic, no anisocytosis",
+											className: "w-full px-2.5 py-1.5 bg-white border border-slate-300 rounded-lg text-xs"
+										})] }),
+										/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("label", {
+											className: "block text-[11px] font-bold text-slate-700 mb-1",
+											children: "فحص كرات الدم البيضاء (WBCs Morphology):"
+										}), /* @__PURE__ */ import_jsx_runtime.jsx("input", {
+											type: "text",
+											value: ((_currentProfile$blood3 = currentProfile.bloodFilmFindings) === null || _currentProfile$blood3 === void 0 ? void 0 : _currentProfile$blood3.wbcMorphology) || "",
+											onChange: (e) => {
+												const cur = currentProfile.bloodFilmFindings || {
+													rbcMorphology: "",
+													wbcMorphology: "",
+													plateletMorphology: ""
+												};
+												handleUpdateProfile(currentProfile.id, { bloodFilmFindings: {
+													...cur,
+													wbcMorphology: e.target.value
+												} });
+											},
+											placeholder: "Normal differential, mature cells",
+											className: "w-full px-2.5 py-1.5 bg-white border border-slate-300 rounded-lg text-xs"
+										})] }),
+										/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("label", {
+											className: "block text-[11px] font-bold text-slate-700 mb-1",
+											children: "فحص الصفائح (Platelets Morphology):"
+										}), /* @__PURE__ */ import_jsx_runtime.jsx("input", {
+											type: "text",
+											value: ((_currentProfile$blood4 = currentProfile.bloodFilmFindings) === null || _currentProfile$blood4 === void 0 ? void 0 : _currentProfile$blood4.plateletMorphology) || "",
+											onChange: (e) => {
+												const cur = currentProfile.bloodFilmFindings || {
+													rbcMorphology: "",
+													wbcMorphology: "",
+													plateletMorphology: ""
+												};
+												handleUpdateProfile(currentProfile.id, { bloodFilmFindings: {
+													...cur,
+													plateletMorphology: e.target.value
+												} });
+											},
+											placeholder: "Adequate in number, normal morphology",
+											className: "w-full px-2.5 py-1.5 bg-white border border-slate-300 rounded-lg text-xs"
+										})] })
+									]
+								})]
+							}),
+							/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+								className: "overflow-x-auto rounded-xl border border-slate-200 shadow-2xs",
+								children: /* @__PURE__ */ import_jsx_runtime.jsxs("table", {
+									className: "w-full text-right border-collapse",
+									dir: "ltr",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsx("thead", { children: /* @__PURE__ */ import_jsx_runtime.jsxs("tr", {
+										className: "bg-gradient-to-r from-red-950 via-slate-900 to-slate-900 text-white text-xs font-bold uppercase tracking-wider",
+										children: [
+											/* @__PURE__ */ import_jsx_runtime.jsx("th", {
+												className: "py-2.5 px-3 text-left w-10",
+												children: "#"
+											}),
+											/* @__PURE__ */ import_jsx_runtime.jsx("th", {
+												className: "py-2.5 px-3 text-left",
+												children: "Investigation"
+											}),
+											/* @__PURE__ */ import_jsx_runtime.jsx("th", {
+												className: "py-2.5 px-3 text-center w-44",
+												children: "Result"
+											}),
+											/* @__PURE__ */ import_jsx_runtime.jsx("th", {
+												className: "py-2.5 px-3 text-center w-28",
+												children: "Unit"
+											}),
+											/* @__PURE__ */ import_jsx_runtime.jsx("th", {
+												className: "py-2.5 px-3 text-center w-36",
+												children: "Range Bar (رسم بياني)"
+											}),
+											/* @__PURE__ */ import_jsx_runtime.jsx("th", {
+												className: "py-2.5 px-3 text-center w-28",
+												children: "Flags"
+											}),
+											/* @__PURE__ */ import_jsx_runtime.jsx("th", {
+												className: "py-2.5 px-3 text-left w-52",
+												children: "References"
+											}),
+											/* @__PURE__ */ import_jsx_runtime.jsx("th", {
+												className: "py-2.5 px-2 text-center w-28",
+												children: "Actions"
+											})
+										]
+									}) }), /* @__PURE__ */ import_jsx_runtime.jsx("tbody", {
+										className: "divide-y divide-slate-200 bg-white text-sm",
+										children: currentProfile.parameters.length === 0 ? /* @__PURE__ */ import_jsx_runtime.jsx("tr", { children: /* @__PURE__ */ import_jsx_runtime.jsx("td", {
+											colSpan: 8,
+											className: "text-center py-8 text-slate-400 text-xs",
+											children: "لا توجد تحاليل في هذا البروفايل حالياً. اضغط \"إضافة تحليل هنا\" للبدء."
+										}) }) : currentProfile.parameters.map((param, pIdx) => {
+											const isAbnormal = param.flag && param.flag !== "NORMAL";
+											return /* @__PURE__ */ import_jsx_runtime.jsxs("tr", {
+												className: `hover:bg-rose-50/20 transition-colors ${isAbnormal ? "bg-rose-50/10" : ""}`,
+												children: [
+													/* @__PURE__ */ import_jsx_runtime.jsx("td", {
+														className: "py-2.5 px-3 text-xs text-slate-400 font-mono-numbers text-left",
+														children: pIdx + 1
+													}),
+													/* @__PURE__ */ import_jsx_runtime.jsx("td", {
+														className: "py-2.5 px-3 text-left",
+														children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("input", {
+															type: "text",
+															value: param.name,
+															onChange: (e) => handleUpdateParameter(currentProfile.id, param.id, { name: e.target.value }),
+															className: "w-full font-bold text-slate-900 bg-transparent hover:bg-slate-50 focus:bg-white rounded px-1.5 py-1 focus:outline-none focus:ring-1 focus:ring-rose-500 border border-transparent focus:border-rose-400 text-sm"
+														}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+															className: "flex items-center gap-2 text-[10px] text-slate-400 px-1 font-mono",
+															children: [param.method && /* @__PURE__ */ import_jsx_runtime.jsxs("span", { children: ["Method: ", param.method] }), param.notes && /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+																className: "text-rose-700 font-semibold",
+																children: ["• ", param.notes]
+															})]
+														})] })
+													}),
+													/* @__PURE__ */ import_jsx_runtime.jsx("td", {
+														className: "py-2.5 px-3 text-center",
+														children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+															className: "flex items-center justify-center gap-1.5",
+															children: [/* @__PURE__ */ import_jsx_runtime.jsx(QuickResultPicker, {
+																paramName: param.name,
+																currentValue: param.result,
+																onSelect: (val) => handleUpdateParameter(currentProfile.id, param.id, { result: val })
+															}), /* @__PURE__ */ import_jsx_runtime.jsx("input", {
+																type: "text",
+																placeholder: "النتيجة",
+																value: param.result,
+																onChange: (e) => handleUpdateParameter(currentProfile.id, param.id, { result: e.target.value }),
+																className: `w-28 text-center font-black font-mono-numbers text-sm rounded-md px-2 py-1 border transition-all ${param.flag === "HIGH" || param.flag === "PANIC_HIGH" || param.flag === "ABNORMAL" ? "bg-rose-50 text-rose-900 border-rose-400 font-extrabold" : param.flag === "LOW" || param.flag === "PANIC_LOW" ? "bg-amber-50 text-amber-900 border-amber-400 font-extrabold" : "bg-slate-50 text-slate-900 border-slate-300 focus:bg-white focus:border-rose-600"} focus:outline-none focus:ring-2 focus:ring-rose-500/20`
+															})]
+														})
+													}),
+													/* @__PURE__ */ import_jsx_runtime.jsx("td", {
+														className: "py-2.5 px-2 text-center",
+														children: /* @__PURE__ */ import_jsx_runtime.jsx("input", {
+															type: "text",
+															value: param.unit || "",
+															onChange: (e) => handleUpdateParameter(currentProfile.id, param.id, { unit: e.target.value }),
+															placeholder: "Unit",
+															className: "w-24 text-center font-mono text-xs text-slate-700 bg-slate-50 hover:bg-white border border-slate-200 rounded px-1.5 py-1 focus:bg-white focus:outline-none focus:ring-1 focus:ring-rose-500"
+														})
+													}),
+													/* @__PURE__ */ import_jsx_runtime.jsx("td", {
+														className: "py-2.5 px-2 text-center",
+														children: /* @__PURE__ */ import_jsx_runtime.jsx(ColouredRangeChart, {
+															resultStr: param.result,
+															minNormal: param.minNormal,
+															maxNormal: param.maxNormal,
+															flag: param.flag,
+															textReference: param.textReference
+														})
+													}),
+													/* @__PURE__ */ import_jsx_runtime.jsx("td", {
+														className: "py-2.5 px-3 text-center",
+														children: /* @__PURE__ */ import_jsx_runtime.jsx(FlagBadge, { flag: param.flag })
+													}),
+													/* @__PURE__ */ import_jsx_runtime.jsx("td", {
+														className: "py-2.5 px-3 text-left",
+														children: /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+															className: "text-xs text-slate-700 font-mono-numbers block font-medium whitespace-pre-line leading-snug",
+															children: formatReferenceDisplay$1(param)
+														})
+													}),
+													/* @__PURE__ */ import_jsx_runtime.jsx("td", {
+														className: "py-2 px-2 text-center",
+														children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+															className: "flex items-center justify-center gap-1",
+															children: [
+																/* @__PURE__ */ import_jsx_runtime.jsx("button", {
+																	type: "button",
+																	onClick: () => {
+																		setModalParamToEdit(param);
+																		setModalParamProfileId(currentProfile.id);
+																	},
+																	className: "p-1.5 text-slate-500 hover:text-rose-900 hover:bg-rose-50 rounded-md transition-colors",
+																	title: "تعديل اسم التحليل والمعدل الطبيعي ووحدة القياس",
+																	children: /* @__PURE__ */ import_jsx_runtime.jsx(Pen, { className: "w-3.5 h-3.5" })
+																}),
+																/* @__PURE__ */ import_jsx_runtime.jsx("button", {
+																	type: "button",
+																	disabled: pIdx === 0,
+																	onClick: () => handleMoveParameter(currentProfile.id, pIdx, "up"),
+																	className: "p-1 text-slate-400 hover:text-slate-700 disabled:opacity-20",
+																	title: "تحريك لأعلى",
+																	children: /* @__PURE__ */ import_jsx_runtime.jsx(ArrowUp, { className: "w-3 h-3" })
+																}),
+																/* @__PURE__ */ import_jsx_runtime.jsx("button", {
+																	type: "button",
+																	disabled: pIdx === currentProfile.parameters.length - 1,
+																	onClick: () => handleMoveParameter(currentProfile.id, pIdx, "down"),
+																	className: "p-1 text-slate-400 hover:text-slate-700 disabled:opacity-20",
+																	title: "تحريك لأسفل",
+																	children: /* @__PURE__ */ import_jsx_runtime.jsx(ArrowDown, { className: "w-3 h-3" })
+																}),
+																/* @__PURE__ */ import_jsx_runtime.jsx("button", {
+																	type: "button",
+																	onClick: () => handleDeleteParameter(currentProfile.id, param.id),
+																	className: "p-1.5 text-red-500 hover:text-red-700 hover:bg-red-50 rounded-md transition-colors",
+																	title: "حذف هذا التحليل",
+																	children: /* @__PURE__ */ import_jsx_runtime.jsx(Trash2, { className: "w-3.5 h-3.5" })
+																})
+															]
+														})
+													})
+												]
+											}, param.id);
+										})
+									})]
+								})
+							}),
+							/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+								className: "flex flex-wrap items-center justify-between gap-2 pt-1",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+									className: "flex items-center gap-2",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+										type: "button",
+										onClick: () => handleQuickAddParameter(currentProfile.id),
+										className: "flex items-center gap-1.5 px-4 py-2 bg-rose-900 hover:bg-rose-800 text-white text-xs font-bold rounded-lg shadow-sm transition-all active:scale-95 cursor-pointer",
+										children: [/* @__PURE__ */ import_jsx_runtime.jsx(Plus, { className: "w-4 h-4 text-rose-300" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "+ إضافة سطر تحليل جديد فوراً" })]
+									}), /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+										type: "button",
+										onClick: () => setIsAddParamModalOpen(true),
+										className: "flex items-center gap-1.5 px-3.5 py-2 bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold rounded-lg border border-slate-300 transition-colors cursor-pointer",
+										children: [/* @__PURE__ */ import_jsx_runtime.jsx(Plus, { className: "w-4 h-4 text-slate-600" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "إضافة تحليل بالمعدلات الطبيعية الكاملة" })]
+									})]
+								}), /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+									type: "button",
+									onClick: () => handleRunAutoCalc(currentProfile.id),
+									className: "flex items-center gap-1 text-xs font-bold text-blue-700 hover:text-blue-900 cursor-pointer",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsx(Calculator, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "إعادة تشغيل الحسابات الآلية (Auto Calc)" })]
+								})]
+							}),
+							(() => {
+								const currentInterps = currentProfile.interpretations && currentProfile.interpretations.length > 0 ? currentProfile.interpretations : currentProfile.interpretation ? [currentProfile.interpretation] : [""];
+								const currentComms = currentProfile.comments && currentProfile.comments.length > 0 ? currentProfile.comments : currentProfile.comment ? [currentProfile.comment] : [];
+								const currentRecs = currentProfile.recommendedTests || [];
+								return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+									className: "space-y-4",
+									children: [
+										/* @__PURE__ */ import_jsx_runtime.jsx(MedicalLibraryPicker, {
+											profile: currentProfile,
+											patient: report.patient,
+											onApply: (upd) => handleUpdateProfile(currentProfile.id, upd)
+										}),
+										/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+											className: "bg-slate-50 rounded-xl p-4 border border-slate-200 space-y-3",
+											children: [
+												/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 													className: "flex items-center justify-between",
-													children: [/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-														className: "text-[11px] font-bold text-blue-900",
+													children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+														className: "flex items-center gap-2 text-rose-950 font-bold text-xs",
 														children: [
-															"ملاحظة فنية #",
-															idx + 1,
-															":"
+															/* @__PURE__ */ import_jsx_runtime.jsx(MessageSquare, { className: "w-4 h-4 text-rose-700" }),
+															/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "التشخيص والتعليقات الإكلينيكية المعتمدة (Clinical Interpretations):" }),
+															/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+																className: "text-[10px] bg-rose-100 text-rose-900 px-2 py-0.5 rounded-full font-bold",
+																children: [currentInterps.filter((t) => Boolean(t.trim())).length, " تعليق"]
+															})
 														]
 													}), /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 														type: "button",
-														onClick: () => handleDeleteCommentIndex(currentProfile.id, idx),
-														className: "text-red-500 hover:text-red-700 text-xs flex items-center gap-1 cursor-pointer",
-														children: [/* @__PURE__ */ import_jsx_runtime.jsx(Trash2, { className: "w-3 h-3" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "حذف" })]
+														onClick: () => handleAddInterpretation(currentProfile.id),
+														className: "flex items-center gap-1 text-xs font-bold bg-rose-900 hover:bg-rose-800 text-white px-2.5 py-1 rounded-lg transition-colors cursor-pointer",
+														children: [/* @__PURE__ */ import_jsx_runtime.jsx(Plus, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "+ إضافة تفسير تشخيصي إضافي" })]
 													})]
-												}), /* @__PURE__ */ import_jsx_runtime.jsx("textarea", {
-													rows: 1,
-													value: text,
-													onChange: (e) => handleUpdateCommentIndex(currentProfile.id, idx, e.target.value),
-													placeholder: "ملاحظات فنية (مثل: تم تأكيد النتيجة بإعادة الفحص، عينة غير مصلوبة، إلخ)...",
-													className: "w-full text-xs p-2 rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-1 focus:ring-blue-500"
-												})]
-											}, idx))
-										}) : /* @__PURE__ */ import_jsx_runtime.jsx("div", {
-											className: "text-[11px] text-slate-400",
-											children: "لا توجد ملاحظات فنية حالياً. اضغط على الزر أعلاه لإضافة أي ملاحظة مخبرية."
-										})]
-									}),
-									/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-										className: "bg-rose-50/60 rounded-xl p-4 border border-rose-200 space-y-3",
-										children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-											className: "flex items-center justify-between",
-											children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-												className: "flex items-center gap-2 text-rose-950 font-bold text-xs",
-												children: [
-													/* @__PURE__ */ import_jsx_runtime.jsx(Microscope, { className: "w-4 h-4 text-rose-700" }),
-													/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "الأطلس الطبي والإنفوجرافيك التشخيصي (Diagnostic Medical Atlas):" }),
-													/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-														className: "text-[10px] text-rose-600 font-semibold",
-														children: "(يظهر كشريحة / رسم توضيحي بالتقرير المطبوع)"
-													})
-												]
-											}), /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
-												type: "button",
-												onClick: () => {
-													setProfileForIllustration(currentProfile.id);
-													setIsIllustrationsModalOpen(true);
-												},
-												className: "flex items-center gap-1.5 px-3 py-1.5 bg-gradient-to-r from-rose-900 to-rose-700 hover:from-rose-800 hover:to-rose-600 text-white rounded-lg text-xs font-bold shadow-xs transition-all cursor-pointer",
-												children: [/* @__PURE__ */ import_jsx_runtime.jsx(Sparkles, { className: "w-3.5 h-3.5 text-amber-300" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: attachedAtlas ? "تغيير رسم الأطلس" : "اختيار رسم / إنفوجرافيك من الأطلس" })]
-											})]
-										}), attachedAtlas ? /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-											className: "bg-white p-3 rounded-xl border border-rose-200 flex items-start gap-4 shadow-xs",
-											children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-												className: "w-32 h-20 rounded-lg overflow-hidden bg-slate-950 shrink-0 border border-slate-300 flex items-center justify-center",
-												children: /* @__PURE__ */ import_jsx_runtime.jsx("img", {
-													src: attachedAtlas.imageUrl || "",
-													alt: attachedAtlas.titleEn,
-													className: "w-full h-full object-cover"
+												}),
+												/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+													className: "space-y-3",
+													children: currentInterps.map((text, idx) => /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+														className: "bg-white p-3 rounded-lg border border-slate-200 space-y-1.5 shadow-xs",
+														children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+															className: "flex items-center justify-between",
+															children: [/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+																className: "text-[11px] font-bold text-rose-900",
+																children: [
+																	"تفسير تشخيصي #",
+																	idx + 1,
+																	" (Clinical Interpretation #",
+																	idx + 1,
+																	"):"
+																]
+															}), currentInterps.length > 1 && /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+																type: "button",
+																onClick: () => handleDeleteInterpretationIndex(currentProfile.id, idx),
+																className: "text-red-500 hover:text-red-700 text-xs flex items-center gap-1 cursor-pointer",
+																children: [/* @__PURE__ */ import_jsx_runtime.jsx(Trash2, { className: "w-3 h-3" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "حذف هذا التفسير" })]
+															})]
+														}), /* @__PURE__ */ import_jsx_runtime.jsx("textarea", {
+															rows: 2,
+															value: text,
+															onChange: (e) => handleUpdateInterpretationIndex(currentProfile.id, idx, e.target.value),
+															placeholder: "اكتب التفسير التشخيصي للنتائج (يظهر في تقرير المريض المطبوع)...",
+															className: "w-full text-xs p-2.5 rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-rose-500/20 focus:border-rose-600"
+														})]
+													}, idx))
+												}),
+												COMMON_INTERPRETATIONS[currentProfile.profileCode] && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+													className: "space-y-1 pt-1 border-t border-slate-200",
+													children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+														className: "text-[11px] font-semibold text-slate-500",
+														children: "عبارات تشخيصية استرشادية جاهزة للاختيار:"
+													}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+														className: "flex flex-wrap gap-1.5",
+														children: COMMON_INTERPRETATIONS[currentProfile.profileCode].map((snippet, i) => /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+															type: "button",
+															onClick: () => {
+																const currentList = currentProfile.interpretations && currentProfile.interpretations.length > 0 ? [...currentProfile.interpretations] : currentProfile.interpretation ? [currentProfile.interpretation] : [];
+																if (currentList.length === 0 || currentList.length === 1 && !currentList[0].trim()) handleUpdateProfile(currentProfile.id, {
+																	interpretations: [snippet],
+																	interpretation: snippet
+																});
+																else handleUpdateProfile(currentProfile.id, { interpretations: [...currentList, snippet] });
+															},
+															className: "text-[11px] bg-white hover:bg-rose-50 text-slate-700 hover:text-rose-900 border border-slate-200 px-2.5 py-1 rounded-md text-right transition-colors cursor-pointer",
+															children: [
+																"+ ",
+																snippet.slice(0, 55),
+																"..."
+															]
+														}, i))
+													})]
 												})
-											}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-												className: "flex-1 min-w-0",
-												children: [
-													/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-														className: "flex items-center justify-between gap-2",
-														children: [/* @__PURE__ */ import_jsx_runtime.jsx("h4", {
-															className: "text-xs font-extrabold text-rose-950",
-															children: attachedAtlas.titleEn
+											]
+										}),
+										/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+											className: "bg-slate-50 rounded-xl p-4 border border-slate-200 space-y-3",
+											children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+												className: "flex items-center justify-between",
+												children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+													className: "flex items-center gap-2 text-slate-800 font-bold text-xs",
+													children: [/* @__PURE__ */ import_jsx_runtime.jsx(BookOpen, { className: "w-4 h-4 text-blue-700" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "ملاحظات فنية ومخبرية حول العينة (Technical Notes):" })]
+												}), /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+													type: "button",
+													onClick: () => handleAddComment(currentProfile.id),
+													className: "flex items-center gap-1 text-xs font-bold bg-blue-900 hover:bg-blue-800 text-white px-2.5 py-1 rounded-lg transition-colors cursor-pointer",
+													children: [/* @__PURE__ */ import_jsx_runtime.jsx(Plus, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "+ إضافة ملاحظة فنية" })]
+												})]
+											}), currentComms.length > 0 ? /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+												className: "space-y-2",
+												children: currentComms.map((text, idx) => /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+													className: "bg-white p-2.5 rounded-lg border border-slate-200 space-y-1 shadow-xs",
+													children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+														className: "flex items-center justify-between",
+														children: [/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+															className: "text-[11px] font-bold text-blue-900",
+															children: [
+																"ملاحظة فنية #",
+																idx + 1,
+																":"
+															]
 														}), /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 															type: "button",
-															onClick: () => handleUpdateProfile(currentProfile.id, {
-																selectedIllustrationId: void 0,
-																attachedIllustration: void 0
-															}),
-															className: "text-red-600 hover:text-red-800 text-xs font-bold flex items-center gap-1 cursor-pointer",
-															children: [/* @__PURE__ */ import_jsx_runtime.jsx(X, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "إلغاء الرسم من هذا التقرير" })]
+															onClick: () => handleDeleteCommentIndex(currentProfile.id, idx),
+															className: "text-red-500 hover:text-red-700 text-xs flex items-center gap-1 cursor-pointer",
+															children: [/* @__PURE__ */ import_jsx_runtime.jsx(Trash2, { className: "w-3 h-3" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "حذف" })]
 														})]
-													}),
-													/* @__PURE__ */ import_jsx_runtime.jsx("p", {
-														className: "text-[11px] text-slate-700 mt-1 leading-relaxed",
-														children: attachedAtlas.pathologySummaryEn
-													}),
-													/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-														className: "text-[10px] text-slate-500 mt-1 font-mono",
+													}), /* @__PURE__ */ import_jsx_runtime.jsx("textarea", {
+														rows: 1,
+														value: text,
+														onChange: (e) => handleUpdateCommentIndex(currentProfile.id, idx, e.target.value),
+														placeholder: "ملاحظات فنية (مثل: تم تأكيد النتيجة بإعادة الفحص، عينة غير مصلوبة، إلخ)...",
+														className: "w-full text-xs p-2 rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-1 focus:ring-blue-500"
+													})]
+												}, idx))
+											}) : /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+												className: "text-[11px] text-slate-400",
+												children: "لا توجد ملاحظات فنية حالياً. اضغط على الزر أعلاه لإضافة أي ملاحظة مخبرية."
+											})]
+										}),
+										/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+											className: "bg-slate-50 rounded-xl p-4 border border-slate-200 space-y-3",
+											children: [
+												/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+													className: "flex items-center justify-between flex-wrap gap-2",
+													children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+														className: "flex items-center gap-2 text-slate-900 font-bold text-xs",
 														children: [
-															"الكود: ",
-															attachedAtlas.code,
-															" | الفئة: ",
-															attachedAtlas.category
+															/* @__PURE__ */ import_jsx_runtime.jsx(CircleCheck, { className: "w-4 h-4 text-emerald-700" }),
+															/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "فحوصات مقترحة للمتابعة (Recommended Follow-up Investigations):" }),
+															/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+																className: "text-[10px] bg-slate-200 text-slate-800 px-2 py-0.5 rounded-full font-bold",
+																children: [currentRecs.length, " فحص مختار"]
+															})
 														]
 													})
-												]
-											})]
-										}) : /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-											className: "text-[11px] text-slate-500 bg-white/70 p-3 rounded-lg border border-dashed border-rose-300 flex items-center justify-between",
-											children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "لم يتم إرفاق إنفوجرافيك بعد. يمكنك اختيار رسم مجهري أو إنفوجرام يشرح نتيجة المريض بوضوح." }), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
-												type: "button",
-												onClick: () => {
-													setProfileForIllustration(currentProfile.id);
-													setIsIllustrationsModalOpen(true);
-												},
-												className: "text-xs font-bold text-rose-800 hover:text-rose-950 underline cursor-pointer",
-												children: "تصفح الأطلس الطبي الآن"
-											})]
-										})]
-									}),
-									/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-										className: "bg-slate-50 rounded-xl p-4 border border-slate-200 space-y-3",
-										children: [
-											/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-												className: "flex items-center justify-between flex-wrap gap-2",
-												children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-													className: "flex items-center gap-2 text-slate-900 font-bold text-xs",
-													children: [
-														/* @__PURE__ */ import_jsx_runtime.jsx(CircleCheck, { className: "w-4 h-4 text-emerald-700" }),
-														/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "فحوصات مقترحة للمتابعة (Recommended Follow-up Investigations):" }),
-														/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-															className: "text-[10px] bg-slate-200 text-slate-800 px-2 py-0.5 rounded-full font-bold",
-															children: [currentRecs.length, " فحص مختار"]
-														})
-													]
-												})
-											}),
-											currentRecs.length > 0 && /* @__PURE__ */ import_jsx_runtime.jsx("div", {
-												className: "flex flex-wrap gap-1.5 p-2 bg-white rounded-lg border border-emerald-200",
-												children: currentRecs.map((testName, i) => /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-													className: "inline-flex items-center gap-1.5 text-[11px] font-bold bg-emerald-50 text-emerald-900 border border-emerald-300 px-2.5 py-1 rounded-md",
-													children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: testName }), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+												}),
+												currentRecs.length > 0 && /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+													className: "flex flex-wrap gap-1.5 p-2 bg-white rounded-lg border border-emerald-200",
+													children: currentRecs.map((testName, i) => /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+														className: "inline-flex items-center gap-1.5 text-[11px] font-bold bg-emerald-50 text-emerald-900 border border-emerald-300 px-2.5 py-1 rounded-md",
+														children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: testName }), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+															type: "button",
+															onClick: () => handleRemoveRecommendedTest(currentProfile.id, testName),
+															className: "text-emerald-700 hover:text-red-700 cursor-pointer",
+															children: /* @__PURE__ */ import_jsx_runtime.jsx(X, { className: "w-3 h-3" })
+														})]
+													}, i))
+												}),
+												/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+													className: "flex items-center gap-2",
+													children: [/* @__PURE__ */ import_jsx_runtime.jsx("input", {
+														type: "text",
+														placeholder: "إضافة أي تحليل مقترح يدوي (Manual Investigation)...",
+														value: manualRecommendInput,
+														onChange: (e) => setManualRecommendInput(e.target.value),
+														onKeyDown: (e) => {
+															if (e.key === "Enter") {
+																e.preventDefault();
+																handleAddManualRecommendedTest(currentProfile.id);
+															}
+														},
+														className: "flex-1 text-xs px-3 py-1.5 rounded-lg border border-slate-300 bg-white focus:outline-none focus:border-emerald-600"
+													}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
 														type: "button",
-														onClick: () => handleRemoveRecommendedTest(currentProfile.id, testName),
-														className: "text-emerald-700 hover:text-red-700 cursor-pointer",
-														children: /* @__PURE__ */ import_jsx_runtime.jsx(X, { className: "w-3 h-3" })
+														onClick: () => handleAddManualRecommendedTest(currentProfile.id),
+														className: "px-3 py-1.5 bg-emerald-700 hover:bg-emerald-600 text-white rounded-lg text-xs font-bold cursor-pointer transition-colors",
+														children: "+ إضافة للتقرير"
 													})]
-												}, i))
-											}),
-											/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-												className: "flex items-center gap-2",
-												children: [/* @__PURE__ */ import_jsx_runtime.jsx("input", {
-													type: "text",
-													placeholder: "إضافة أي تحليل مقترح يدوي (Manual Investigation)...",
-													value: manualRecommendInput,
-													onChange: (e) => setManualRecommendInput(e.target.value),
-													onKeyDown: (e) => {
-														if (e.key === "Enter") {
-															e.preventDefault();
-															handleAddManualRecommendedTest(currentProfile.id);
-														}
-													},
-													className: "flex-1 text-xs px-3 py-1.5 rounded-lg border border-slate-300 bg-white focus:outline-none focus:border-emerald-600"
-												}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
-													type: "button",
-													onClick: () => handleAddManualRecommendedTest(currentProfile.id),
-													className: "px-3 py-1.5 bg-emerald-700 hover:bg-emerald-600 text-white rounded-lg text-xs font-bold cursor-pointer transition-colors",
-													children: "+ إضافة للتقرير"
-												})]
-											}),
-											/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-												className: "bg-white rounded-xl p-3 border border-emerald-200/80 shadow-xs space-y-2.5",
-												children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-													className: "grid grid-cols-1 sm:grid-cols-12 gap-2 items-center",
+												}),
+												/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+													className: "bg-white rounded-xl p-3 border border-emerald-200/80 shadow-xs space-y-2.5",
+													children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+														className: "grid grid-cols-1 sm:grid-cols-12 gap-2 items-center",
+														children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+															className: "sm:col-span-7",
+															children: [/* @__PURE__ */ import_jsx_runtime.jsx("label", {
+																className: "text-[10px] font-extrabold text-emerald-950 mb-1 flex items-center gap-1",
+																children: /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "📋 قائمة سرد واختيار الفحوصات المقترحة (150+ فحص تشخيصي مصنف):" })
+															}), /* @__PURE__ */ import_jsx_runtime.jsxs("select", {
+																onChange: (e) => {
+																	if (e.target.value) {
+																		handleToggleRecommendedTest(currentProfile.id, e.target.value);
+																		e.target.value = "";
+																	}
+																},
+																className: "w-full text-xs font-semibold bg-emerald-50/50 border border-emerald-300 rounded-lg p-2 text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500 cursor-pointer",
+																defaultValue: "",
+																children: [/* @__PURE__ */ import_jsx_runtime.jsx("option", {
+																	value: "",
+																	disabled: true,
+																	children: "-- اضغط لاختيار فحص مقترح من القائمة الشاملة --"
+																}), RECOMMENDED_INVESTIGATIONS_CATALOG.map((group, gIdx) => /* @__PURE__ */ import_jsx_runtime.jsx("optgroup", {
+																	label: group.category,
+																	children: group.tests.map((testName, tIdx) => /* @__PURE__ */ import_jsx_runtime.jsx("option", {
+																		value: testName,
+																		children: currentRecs.includes(testName) ? `✓ [مضاف حالياً] ${testName}` : `+ ${testName}`
+																	}, tIdx))
+																}, gIdx))]
+															})]
+														}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+															className: "sm:col-span-5",
+															children: [/* @__PURE__ */ import_jsx_runtime.jsx("label", {
+																className: "text-[10px] font-extrabold text-slate-700 mb-1 block",
+																children: "🔍 بحث سريع داخل الفحوصات المقترحة:"
+															}), /* @__PURE__ */ import_jsx_runtime.jsx("input", {
+																type: "text",
+																placeholder: "اكتب اسم الفحص (مثال: Troponin, TSH, Ferritin)...",
+																value: investigationFilter,
+																onChange: (e) => setInvestigationFilter(e.target.value),
+																className: "w-full text-xs px-2.5 py-2 rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500"
+															})]
+														})]
+													})
+												}),
+												/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+													className: "space-y-2 pt-1 border-t border-slate-200",
 													children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-														className: "sm:col-span-7",
-														children: [/* @__PURE__ */ import_jsx_runtime.jsx("label", {
-															className: "text-[10px] font-extrabold text-emerald-950 mb-1 flex items-center gap-1",
-															children: /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "📋 قائمة سرد واختيار الفحوصات المقترحة (150+ فحص تشخيصي مصنف):" })
-														}), /* @__PURE__ */ import_jsx_runtime.jsxs("select", {
-															onChange: (e) => {
-																if (e.target.value) {
-																	handleToggleRecommendedTest(currentProfile.id, e.target.value);
-																	e.target.value = "";
-																}
-															},
-															className: "w-full text-xs font-semibold bg-emerald-50/50 border border-emerald-300 rounded-lg p-2 text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500 cursor-pointer",
-															defaultValue: "",
-															children: [/* @__PURE__ */ import_jsx_runtime.jsx("option", {
-																value: "",
-																disabled: true,
-																children: "-- اضغط لاختيار فحص مقترح من القائمة الشاملة --"
-															}), RECOMMENDED_INVESTIGATIONS_CATALOG.map((group, gIdx) => /* @__PURE__ */ import_jsx_runtime.jsx("optgroup", {
-																label: group.category,
-																children: group.tests.map((testName, tIdx) => /* @__PURE__ */ import_jsx_runtime.jsx("option", {
-																	value: testName,
-																	children: currentRecs.includes(testName) ? `✓ [مضاف حالياً] ${testName}` : `+ ${testName}`
-																}, tIdx))
-															}, gIdx))]
+														className: "flex items-center justify-between",
+														children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+															className: "text-[10px] font-bold text-slate-500 block",
+															children: "تصفح واختيار الفحوصات المقترحة بالبطاقات السريعة:"
+														}), investigationFilter && /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+															type: "button",
+															onClick: () => setInvestigationFilter(""),
+															className: "text-[10px] font-bold text-rose-600 hover:underline cursor-pointer",
+															children: "إلغاء التصفية"
 														})]
-													}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-														className: "sm:col-span-5",
-														children: [/* @__PURE__ */ import_jsx_runtime.jsx("label", {
-															className: "text-[10px] font-extrabold text-slate-700 mb-1 block",
-															children: "🔍 بحث سريع داخل الفحوصات المقترحة:"
-														}), /* @__PURE__ */ import_jsx_runtime.jsx("input", {
-															type: "text",
-															placeholder: "اكتب اسم الفحص (مثال: Troponin, TSH, Ferritin)...",
-															value: investigationFilter,
-															onChange: (e) => setInvestigationFilter(e.target.value),
-															className: "w-full text-xs px-2.5 py-2 rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500"
-														})]
+													}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+														className: "space-y-2 max-h-56 overflow-y-auto pr-1",
+														children: RECOMMENDED_INVESTIGATIONS_CATALOG.map((group) => ({
+															...group,
+															tests: investigationFilter.trim() ? group.tests.filter((t) => t.toLowerCase().includes(investigationFilter.trim().toLowerCase()) || group.category.toLowerCase().includes(investigationFilter.trim().toLowerCase())) : group.tests
+														})).filter((group) => group.tests.length > 0).map((group, gIdx) => /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+															className: "space-y-1",
+															children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+																className: "text-[10px] font-extrabold text-slate-700 block",
+																children: group.category
+															}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+																className: "flex flex-wrap gap-1",
+																children: group.tests.map((testName, tIdx) => {
+																	const isSelected = currentRecs.includes(testName);
+																	return /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+																		type: "button",
+																		onClick: () => handleToggleRecommendedTest(currentProfile.id, testName),
+																		className: `text-[10px] px-2 py-0.5 rounded-md font-bold transition-colors cursor-pointer border ${isSelected ? "bg-emerald-700 text-white border-emerald-800" : "bg-white text-slate-700 border-slate-200 hover:bg-slate-100 hover:text-slate-900"}`,
+																		children: [isSelected ? "✓ " : "+ ", testName]
+																	}, tIdx);
+																})
+															})]
+														}, gIdx))
 													})]
 												})
-											}),
-											/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-												className: "space-y-2 pt-1 border-t border-slate-200",
-												children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-													className: "flex items-center justify-between",
-													children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-														className: "text-[10px] font-bold text-slate-500 block",
-														children: "تصفح واختيار الفحوصات المقترحة بالبطاقات السريعة:"
-													}), investigationFilter && /* @__PURE__ */ import_jsx_runtime.jsx("button", {
-														type: "button",
-														onClick: () => setInvestigationFilter(""),
-														className: "text-[10px] font-bold text-rose-600 hover:underline cursor-pointer",
-														children: "إلغاء التصفية"
-													})]
-												}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
-													className: "space-y-2 max-h-56 overflow-y-auto pr-1",
-													children: RECOMMENDED_INVESTIGATIONS_CATALOG.map((group) => ({
-														...group,
-														tests: investigationFilter.trim() ? group.tests.filter((t) => t.toLowerCase().includes(investigationFilter.trim().toLowerCase()) || group.category.toLowerCase().includes(investigationFilter.trim().toLowerCase())) : group.tests
-													})).filter((group) => group.tests.length > 0).map((group, gIdx) => /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-														className: "space-y-1",
-														children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-															className: "text-[10px] font-extrabold text-slate-700 block",
-															children: group.category
-														}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
-															className: "flex flex-wrap gap-1",
-															children: group.tests.map((testName, tIdx) => {
-																const isSelected = currentRecs.includes(testName);
-																return /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
-																	type: "button",
-																	onClick: () => handleToggleRecommendedTest(currentProfile.id, testName),
-																	className: `text-[10px] px-2 py-0.5 rounded-md font-bold transition-colors cursor-pointer border ${isSelected ? "bg-emerald-700 text-white border-emerald-800" : "bg-white text-slate-700 border-slate-200 hover:bg-slate-100 hover:text-slate-900"}`,
-																	children: [isSelected ? "✓ " : "+ ", testName]
-																}, tIdx);
-															})
-														})]
-													}, gIdx))
-												})]
-											})
-										]
-									})
-								]
-							});
-						})()
-					]
-				}, currentProfile.id))]
+											]
+										})
+									]
+								});
+							})()
+						]
+					}, currentProfile.id);
+				})]
 			}),
 			/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 				className: "bg-white rounded-xl border border-slate-200 p-4 shadow-xs space-y-2",
@@ -61266,7 +61835,8 @@ var ReportEditor = ({ report, onUpdateReport, onSaveToArchive, onPrintPreview, o
 						/* @__PURE__ */ import_jsx_runtime.jsx("div", {
 							className: "max-h-96 overflow-y-auto divide-y divide-slate-100 space-y-2 pr-1",
 							children: packages.filter((p) => (p.titleAr || "").includes(packageSearchTerm) || (p.titleEn || "").toLowerCase().includes(packageSearchTerm.toLowerCase()) || (p.code || "").toLowerCase().includes(packageSearchTerm.toLowerCase())).map((pkg) => {
-								const isCurrent = report.packageApplied?.code.toUpperCase() === pkg.code.toUpperCase();
+								var _report$packageApplie;
+								const isCurrent = ((_report$packageApplie = report.packageApplied) === null || _report$packageApplie === void 0 ? void 0 : _report$packageApplie.code.toUpperCase()) === pkg.code.toUpperCase();
 								return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 									className: `p-3.5 rounded-2xl border transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${isCurrent ? "bg-amber-50/70 border-amber-300 ring-2 ring-amber-400/50" : "bg-white hover:bg-slate-50 border-slate-200"}`,
 									children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
@@ -61348,22 +61918,6 @@ var ReportEditor = ({ report, onUpdateReport, onSaveToArchive, onPrintPreview, o
 						})
 					]
 				})
-			}),
-			/* @__PURE__ */ import_jsx_runtime.jsx(DiseaseIllustrationsModal, {
-				isOpen: isIllustrationsModalOpen,
-				onClose: () => {
-					setIsIllustrationsModalOpen(false);
-					setProfileForIllustration("");
-				},
-				selectedIllustrationId: report.profiles.find((p) => p.id === profileForIllustration)?.selectedIllustrationId,
-				onSelectIllustration: (illustration) => {
-					if (profileForIllustration) handleUpdateProfile(profileForIllustration, {
-						selectedIllustrationId: illustration.id,
-						attachedIllustration: illustration
-					});
-					setIsIllustrationsModalOpen(false);
-					setProfileForIllustration("");
-				}
 			})
 		]
 	});
@@ -68298,8 +68852,8 @@ function encodeSlideMediaRels(layout) {
 	let fs;
 	let https;
 	const loadNodeDeps = isNode ? () => __awaiter(this, void 0, void 0, function* () {
-		({default: fs} = yield __vitePreload(() => import("./__vite-browser-external-s8IBYG_M.js").then((m) => /* @__PURE__ */ __toESM(m.default)), [], import.meta.url));
-		({default: https} = yield __vitePreload(() => import("./__vite-browser-external-s8IBYG_M.js").then((m) => /* @__PURE__ */ __toESM(m.default)), [], import.meta.url));
+		({default: fs} = yield __vitePreload(() => import("./__vite-browser-external-f5HkAu5u.js").then((m) => /* @__PURE__ */ __toESM(m.default)), [], import.meta.url));
+		({default: https} = yield __vitePreload(() => import("./__vite-browser-external-f5HkAu5u.js").then((m) => /* @__PURE__ */ __toESM(m.default)), [], import.meta.url));
 	}) : () => __awaiter(this, void 0, void 0, function* () {});
 	if (isNode) loadNodeDeps();
 	const imageProms = [];
@@ -70042,7 +70596,7 @@ var PptxGenJS = class {
 				outputType
 			});
 			if (isNode) {
-				const { promises: fs } = yield __vitePreload(() => import("./__vite-browser-external-s8IBYG_M.js").then((m) => /* @__PURE__ */ __toESM(m.default)), [], import.meta.url);
+				const { promises: fs } = yield __vitePreload(() => import("./__vite-browser-external-f5HkAu5u.js").then((m) => /* @__PURE__ */ __toESM(m.default)), [], import.meta.url);
 				const { writeFile } = fs;
 				yield writeFile(fileName, data);
 				return fileName;
@@ -70173,27 +70727,28 @@ function reportFileName(report, ext) {
 }
 /** Renders the report off-screen from the shared template and returns a PDF Blob. */
 async function buildReportPDFBlob(report, labInfo, showVisualChart = true, renderOptions) {
+	var _report$patient, _report$patient2;
 	const nowIso = (/* @__PURE__ */ new Date()).toISOString();
 	const safeReport = {
 		...report,
 		patient: {
 			...report.patient,
-			sampleDate: report.patient?.sampleDate || report.createdAt || nowIso,
-			reportingDate: report.patient?.reportingDate || nowIso
+			sampleDate: ((_report$patient = report.patient) === null || _report$patient === void 0 ? void 0 : _report$patient.sampleDate) || report.createdAt || nowIso,
+			reportingDate: ((_report$patient2 = report.patient) === null || _report$patient2 === void 0 ? void 0 : _report$patient2.reportingDate) || nowIso
 		},
 		staff: {
 			...DEFAULT_STAFF,
 			...getPersistedGlobalStaffSignatures(),
-			...labInfo?.staffSignatures,
+			...labInfo === null || labInfo === void 0 ? void 0 : labInfo.staffSignatures,
 			...report.staff
 		}
 	};
 	const { default: html2canvas } = await __vitePreload(async () => {
-		const { default: html2canvas } = await import("./html2canvas-Dh1WQk4Q.js").then((m) => /* @__PURE__ */ __toESM(m.default, 1));
+		const { default: html2canvas } = await import("./html2canvas-wCLmuRp7.js").then((m) => /* @__PURE__ */ __toESM(m.default, 1));
 		return { default: html2canvas };
 	}, [], import.meta.url);
 	const { default: jsPDF } = await __vitePreload(async () => {
-		const { default: jsPDF } = await import("./jspdf.es.min-2g2_D3Nm.js");
+		const { default: jsPDF } = await import("./jspdf.es.min-GtOPaD_u.js");
 		return { default: jsPDF };
 	}, [], import.meta.url);
 	const host = document.createElement("div");
@@ -70201,7 +70756,8 @@ async function buildReportPDFBlob(report, labInfo, showVisualChart = true, rende
 	host.innerHTML = `<link href="${REPORT_FONT_LINK}" rel="stylesheet"><style>${REPORT_CSS}</style><div class="rt-root">${buildReportPages(safeReport, labInfo, showVisualChart, renderOptions)}</div>`;
 	document.body.appendChild(host);
 	try {
-		if (document.fonts?.ready) await document.fonts.ready;
+		var _document$fonts;
+		if ((_document$fonts = document.fonts) === null || _document$fonts === void 0 ? void 0 : _document$fonts.ready) await document.fonts.ready;
 		fitReportPagesToSingleA4(host);
 		const pages = Array.from(host.querySelectorAll(".rt-page"));
 		const pdf = new jsPDF({
@@ -70404,7 +70960,8 @@ function buildShieldLogoSvg() {
 	return buildNewRtLogoSvg(160, "color");
 }
 function buildVisualGaugeRuns(param, fontSize) {
-	const num = parseFloat(String(param.result ?? "").replace(/[^\d.-]/g, ""));
+	var _param$result;
+	const num = parseFloat(String((_param$result = param.result) !== null && _param$result !== void 0 ? _param$result : "").replace(/[^\d.-]/g, ""));
 	if (isNaN(num) || param.minNormal === void 0 || param.maxNormal === void 0) return [{
 		text: "—",
 		options: {
@@ -70656,19 +71213,20 @@ function getProfileSummaryHighlights(profile) {
 * blood film, clinical notes/atlas/recommendations, RTL handwritten signatures & stamp, and footer.
 */
 async function exportReportToPPTX(report, labInfo, showVisualChart = true) {
+	var _report$patient, _report$patient2;
 	const nowIso = (/* @__PURE__ */ new Date()).toISOString();
 	const persistedS = getPersistedGlobalStaffSignatures();
 	const safeReport = {
 		...report,
 		patient: {
 			...report.patient,
-			sampleDate: report.patient?.sampleDate || report.createdAt || nowIso,
-			reportingDate: report.patient?.reportingDate || nowIso
+			sampleDate: ((_report$patient = report.patient) === null || _report$patient === void 0 ? void 0 : _report$patient.sampleDate) || report.createdAt || nowIso,
+			reportingDate: ((_report$patient2 = report.patient) === null || _report$patient2 === void 0 ? void 0 : _report$patient2.reportingDate) || nowIso
 		},
 		staff: {
 			...DEFAULT_STAFF,
 			...persistedS,
-			...labInfo?.staffSignatures,
+			...labInfo === null || labInfo === void 0 ? void 0 : labInfo.staffSignatures,
 			...report.staff
 		}
 	};
@@ -70679,14 +71237,14 @@ async function exportReportToPPTX(report, labInfo, showVisualChart = true) {
 		height: PAGE_H
 	});
 	pptx.layout = "A4_PORTRAIT";
-	const labName = latin(labInfo?.labNameEn, "RT Diagnostic Laboratories");
-	const supervision = latin(labInfo?.supervisionEn, "Kasr Al Ainy Faculty of Medicine Consultants");
-	const address = resolveLockedMainAddress(labInfo?.mainAddress);
-	const phone = [labInfo?.phone, labInfo?.hotline].filter(Boolean).join("  |  ");
+	const labName = latin(labInfo === null || labInfo === void 0 ? void 0 : labInfo.labNameEn, "RT Diagnostic Laboratories");
+	const supervision = latin(labInfo === null || labInfo === void 0 ? void 0 : labInfo.supervisionEn, "Kasr Al Ainy Faculty of Medicine Consultants");
+	const address = resolveLockedMainAddress(labInfo === null || labInfo === void 0 ? void 0 : labInfo.mainAddress);
+	const phone = [labInfo === null || labInfo === void 0 ? void 0 : labInfo.phone, labInfo === null || labInfo === void 0 ? void 0 : labInfo.hotline].filter(Boolean).join("  |  ");
 	pptx.author = labName;
 	pptx.company = labName;
 	pptx.title = `Lab Report - ${safeReport.patient.fullName}`;
-	const resolvedLogoSrc = getRtLogoDataUrl(labInfo?.logoDataUrl, "color");
+	const resolvedLogoSrc = getRtLogoDataUrl(labInfo === null || labInfo === void 0 ? void 0 : labInfo.logoDataUrl, "color");
 	const logoPng = (resolvedLogoSrc ? await ensureRasterDataUrl(resolvedLogoSrc) : null) || await svgMarkupToPngDataUrl(buildShieldLogoSvg(), 160, 160);
 	const sigBlocks = resolveActiveSignatureBlocks(safeReport, labInfo);
 	const sigPngMap = /* @__PURE__ */ new Map();
@@ -70699,7 +71257,7 @@ async function exportReportToPPTX(report, labInfo, showVisualChart = true) {
 	}));
 	const p = safeReport.patient;
 	const repStaff = safeReport.staff || {};
-	const labStaff = labInfo?.staffSignatures || {};
+	const labStaff = (labInfo === null || labInfo === void 0 ? void 0 : labInfo.staffSignatures) || {};
 	const doctor = p.referringDoctorTitle === "Herself" || p.referringDoctorTitle === "Himself" ? "Self request" : latin(`${p.referringDoctorTitle || ""} ${p.referringDoctorName || ""}`, "Self request");
 	const diagnosis = latin(p.clinicalDiagnosis || p.clinicalHistory || "");
 	const phlebVal = repStaff.phlebotomist !== void 0 ? repStaff.phlebotomist : p.phlebotomist || labStaff.phlebotomist || persistedS.phlebotomist || DEFAULT_STAFF.phlebotomist || "";
@@ -70717,6 +71275,7 @@ async function exportReportToPPTX(report, labInfo, showVisualChart = true) {
 		parameters: []
 	}];
 	for (let idx = 0; idx < profilesToRender.length; idx++) {
+		var _profile$interpretati, _profile$comment;
 		const profile = profilesToRender[idx];
 		const slide = pptx.addSlide();
 		slide.background = { color: "FFFFFF" };
@@ -70977,18 +71536,17 @@ async function exportReportToPPTX(report, labInfo, showVisualChart = true) {
 		const sigTopY = footerTopY - sigReserveH - .06;
 		const availableMiddleH = Math.max(3, sigTopY - cursorY);
 		const allInterpretations = [];
-		if (profile.interpretation?.trim()) allInterpretations.push(profile.interpretation.trim());
+		if ((_profile$interpretati = profile.interpretation) === null || _profile$interpretati === void 0 ? void 0 : _profile$interpretati.trim()) allInterpretations.push(profile.interpretation.trim());
 		if (Array.isArray(profile.interpretations)) profile.interpretations.forEach((t) => {
-			if (t?.trim() && !allInterpretations.includes(t.trim())) allInterpretations.push(t.trim());
+			if ((t === null || t === void 0 ? void 0 : t.trim()) && !allInterpretations.includes(t.trim())) allInterpretations.push(t.trim());
 		});
 		const allComments = [];
-		if (profile.comment?.trim()) allComments.push(profile.comment.trim());
+		if ((_profile$comment = profile.comment) === null || _profile$comment === void 0 ? void 0 : _profile$comment.trim()) allComments.push(profile.comment.trim());
 		if (Array.isArray(profile.comments)) profile.comments.forEach((t) => {
-			if (t?.trim() && !allComments.includes(t.trim())) allComments.push(t.trim());
+			if ((t === null || t === void 0 ? void 0 : t.trim()) && !allComments.includes(t.trim())) allComments.push(t.trim());
 		});
 		const general = idx === profilesToRender.length - 1 ? latin(safeReport.generalComment) : "";
 		const bf = profile.bloodFilmFindings;
-		const illustration = profile.attachedIllustration || (profile.selectedIllustrationId ? DISEASE_ILLUSTRATIONS.find((d) => d.id === profile.selectedIllustrationId) : void 0);
 		const recommendedTests = (profile.recommendedTests || []).filter((t) => Boolean(t && t.trim()));
 		const isOgtt = isOgttProfile(profile);
 		const isDfi = isDfiProfile(profile);
@@ -70996,10 +71554,10 @@ async function exportReportToPPTX(report, labInfo, showVisualChart = true) {
 		const profileHighlights = !isCbc && !isOgtt && !isDfi && showVisualChart ? getProfileSummaryHighlights(profile) : [];
 		const paramList = profile.parameters || [];
 		const totalRefLines = paramList.reduce((acc, pm) => acc + Math.max(1, formatReferenceDisplay(pm).split("\n").length), 0);
-		const extraBlocksCount = (isOgtt ? 1 : 0) + (isDfi ? 1 : 0) + (isCbc ? 1 : 0) + (profileHighlights.length > 0 ? 1 : 0) + (bf ? 1 : 0) + allInterpretations.length + allComments.length + (illustration ? 1 : 0) + (recommendedTests.length > 0 ? 1 : 0) + (general ? 1 : 0);
+		const extraBlocksCount = (isOgtt ? 1 : 0) + (isDfi ? 1 : 0) + (isCbc ? 1 : 0) + (profileHighlights.length > 0 ? 1 : 0) + (bf ? 1 : 0) + allInterpretations.length + allComments.length + 0 + (recommendedTests.length > 0 ? 1 : 0) + (general ? 1 : 0);
 		const heavyReport = totalRefLines > 16 || extraBlocksCount >= 3 || paramList.length > 14;
 		const ultraDense = totalRefLines > 24 || paramList.length > 22;
-		const estExtrasH = (isOgtt ? 1.85 : 0) + (isDfi ? 1.75 : 0) + (isCbc ? 1.55 : 0) + (profileHighlights.length > 0 ? .65 : 0) + (bf ? .68 : 0) + allInterpretations.length * (ultraDense ? .45 : .56) + allComments.length * (ultraDense ? .42 : .52) + (illustration ? ultraDense ? .72 : .88 : 0) + (recommendedTests.length > 0 ? .46 : 0) + (general ? .46 : 0);
+		const estExtrasH = (isOgtt ? 1.85 : 0) + (isDfi ? 1.75 : 0) + (isCbc ? 1.55 : 0) + (profileHighlights.length > 0 ? .65 : 0) + (bf ? .68 : 0) + allInterpretations.length * (ultraDense ? .45 : .56) + allComments.length * (ultraDense ? .42 : .52) + 0 + (recommendedTests.length > 0 ? .46 : 0) + (general ? .46 : 0);
 		const maxTableH = Math.max(1.6, availableMiddleH - Math.min(estExtrasH, availableMiddleH * .52));
 		const totalEffectiveRows = Math.max(1, totalRefLines) + 1;
 		const rowH = Math.min(ultraDense ? .175 : heavyReport ? .215 : .27, Math.max(.145, (maxTableH - .1) / totalEffectiveRows));
@@ -71160,12 +71718,13 @@ async function exportReportToPPTX(report, labInfo, showVisualChart = true) {
 		}
 		const remainingH = () => Math.max(0, sigTopY - cursorY - .04);
 		if (isCbc && remainingH() > .75) {
+			var _cbcData$neutrophils, _cbcData$lymphocytes, _cbcData$monocytes, _cbcData$eosinophils, _cbcData$basophils;
 			const cbcData = extractCBCData(paramList);
-			const neu = cbcData.neutrophils ?? 60;
-			const lym = cbcData.lymphocytes ?? 30;
-			const mono = cbcData.monocytes ?? 5;
-			const eos = cbcData.eosinophils ?? 3;
-			const baso = cbcData.basophils ?? 1;
+			const neu = (_cbcData$neutrophils = cbcData.neutrophils) !== null && _cbcData$neutrophils !== void 0 ? _cbcData$neutrophils : 60;
+			const lym = (_cbcData$lymphocytes = cbcData.lymphocytes) !== null && _cbcData$lymphocytes !== void 0 ? _cbcData$lymphocytes : 30;
+			const mono = (_cbcData$monocytes = cbcData.monocytes) !== null && _cbcData$monocytes !== void 0 ? _cbcData$monocytes : 5;
+			const eos = (_cbcData$eosinophils = cbcData.eosinophils) !== null && _cbcData$eosinophils !== void 0 ? _cbcData$eosinophils : 3;
+			const baso = (_cbcData$basophils = cbcData.basophils) !== null && _cbcData$basophils !== void 0 ? _cbcData$basophils : 1;
 			const diffTotal = neu + lym + mono + eos + baso || 100;
 			const cbcPanelH = Math.min(remainingH() * .52, 1.48);
 			slide.addShape(pptx.ShapeType.roundRect, {
@@ -71283,6 +71842,7 @@ async function exportReportToPPTX(report, labInfo, showVisualChart = true) {
 			cursorY += cbcPanelH + .06;
 		}
 		if (isOgtt && remainingH() > .9) {
+			var _ogttEval$fastingVal, _ogttEval$twoHourVal, _ogttEval$peakVal;
 			const ogttEval = extractOgttData(paramList);
 			const chartH = Math.min(remainingH() * .62, 1.85) - .48;
 			const ogttPng = await svgMarkupToPngDataUrl(generateOgttSvgChart(ogttEval, 680, 195), 680, 195);
@@ -71330,7 +71890,7 @@ async function exportReportToPPTX(report, labInfo, showVisualChart = true) {
 				margin: 0,
 				valign: "middle"
 			});
-			slide.addText(`Fasting: ${ogttEval.fastingVal ?? "—"} mg/dL\n2-Hour: ${ogttEval.twoHourVal ?? "—"} mg/dL\nPeak: ${ogttEval.peakVal ?? "—"} mg/dL`, {
+			slide.addText(`Fasting: ${(_ogttEval$fastingVal = ogttEval.fastingVal) !== null && _ogttEval$fastingVal !== void 0 ? _ogttEval$fastingVal : "—"} mg/dL\n2-Hour: ${(_ogttEval$twoHourVal = ogttEval.twoHourVal) !== null && _ogttEval$twoHourVal !== void 0 ? _ogttEval$twoHourVal : "—"} mg/dL\nPeak: ${(_ogttEval$peakVal = ogttEval.peakVal) !== null && _ogttEval$peakVal !== void 0 ? _ogttEval$peakVal : "—"} mg/dL`, {
 				x: 5.94,
 				y: cursorY + .03,
 				w: 1.8,
@@ -71588,66 +72148,6 @@ async function exportReportToPPTX(report, labInfo, showVisualChart = true) {
 				fit: "shrink"
 			});
 			cursorY += boxH + .05;
-		}
-		if (illustration && remainingH() > .58) {
-			const atlasH = Math.min(.78, remainingH() * .65);
-			slide.addShape(pptx.ShapeType.roundRect, {
-				x: MARGIN_X,
-				y: cursorY,
-				w: USABLE_W,
-				h: atlasH,
-				fill: { color: RED_SOFT },
-				line: {
-					color: "FECDD3",
-					width: .6
-				},
-				rectRadius: .05
-			});
-			slide.addShape(pptx.ShapeType.rect, {
-				x: MARGIN_X,
-				y: cursorY,
-				w: .05,
-				h: atlasH,
-				fill: { color: RED },
-				line: {
-					color: RED,
-					width: 0
-				}
-			});
-			const atlasPng = await ensureRasterDataUrl(illustration.imageUrl);
-			const textStartX = atlasPng ? 1.5899999999999999 : .56;
-			if (atlasPng) slide.addImage({
-				data: atlasPng,
-				x: .54,
-				y: cursorY + .06,
-				w: .96,
-				h: atlasH - .12
-			});
-			const keyPts = illustration.keyDiagnosticPoints?.length ? `\n• ${illustration.keyDiagnosticPoints.slice(0, 2).join(" • ")}` : "";
-			slide.addText([{
-				text: `${illustration.titleEn}\n`,
-				options: {
-					bold: true,
-					fontSize: 7.6,
-					color: RED
-				}
-			}, {
-				text: `${illustration.pathologySummaryEn}${keyPts}`,
-				options: {
-					fontSize: 6.7,
-					color: INK
-				}
-			}], {
-				x: textStartX,
-				y: cursorY + .05,
-				w: 7.83 - textStartX - .08,
-				h: atlasH - .1,
-				fontFace: FONT_EN,
-				valign: "middle",
-				margin: 0,
-				fit: "shrink"
-			});
-			cursorY += atlasH + .05;
 		}
 		if (recommendedTests.length > 0 && remainingH() > .34) {
 			const recH = Math.min(.42, remainingH());
@@ -72249,7 +72749,7 @@ var LabInfoEditModal = ({ isOpen, onClose, labInfo, onUpdateLabInfo, staffSignat
 			hotline: "01100874444",
 			phone: "01013242777",
 			whatsapp: "01100046841",
-			mainAddress: "ميدان المساحة شارع الملك فيصل",
+			mainAddress: "ميدان المساحة شارع الملك فيصل - الجيزة",
 			instapay: "01100874444 @instapay",
 			vodafoneCash: "01124485444",
 			logoDataUrl: ""
@@ -72257,7 +72757,8 @@ var LabInfoEditModal = ({ isOpen, onClose, labInfo, onUpdateLabInfo, staffSignat
 		setStaffData({ ...DEFAULT_STAFF });
 	};
 	const handleLogoUpload = (e) => {
-		const file = e.target.files?.[0];
+		var _e$target$files;
+		const file = (_e$target$files = e.target.files) === null || _e$target$files === void 0 ? void 0 : _e$target$files[0];
 		if (!file) return;
 		const reader = new FileReader();
 		reader.onload = () => {
@@ -72269,9 +72770,10 @@ var LabInfoEditModal = ({ isOpen, onClose, labInfo, onUpdateLabInfo, staffSignat
 		reader.readAsDataURL(file);
 	};
 	const renderStaffSignatureCard = (heading, accentClass, nameKey, titleKey, licenseKey, sigKeyField, showField) => {
-		const nameVal = String(staffData[nameKey] ?? "");
-		const titleVal = String(staffData[titleKey] ?? "");
-		const licenseVal = String(staffData[licenseKey] ?? "");
+		var _staffData$nameKey, _staffData$titleKey, _staffData$licenseKey;
+		const nameVal = String((_staffData$nameKey = staffData[nameKey]) !== null && _staffData$nameKey !== void 0 ? _staffData$nameKey : "");
+		const titleVal = String((_staffData$titleKey = staffData[titleKey]) !== null && _staffData$titleKey !== void 0 ? _staffData$titleKey : "");
+		const licenseVal = String((_staffData$licenseKey = staffData[licenseKey]) !== null && _staffData$licenseKey !== void 0 ? _staffData$licenseKey : "");
 		const sigKeyVal = staffData[sigKeyField] || "auto";
 		const isVisible = staffData[showField] !== false;
 		const sigPreview = resolveHandwrittenSignatureSrc(nameVal, sigKeyVal);
@@ -72680,9 +73182,10 @@ var LabInfoEditModal = ({ isOpen, onClose, labInfo, onUpdateLabInfo, staffSignat
 	});
 };
 // src/components/ReportViewerPrint.tsx
-var ReportViewerPrint = ({ report, onBackToEdit, onOpenInvoice, onOpenLabInfoModal, onOpenIllustrationsModal, onOpenSmartReport, onExportFinished }) => {
+var ReportViewerPrint = ({ report, onBackToEdit, onOpenInvoice, onOpenLabInfoModal, onExportFinished }) => {
+	var _safeReport$staff2, _safeReport$staff3;
 	const { currentUser, labInfo, updateLabInfo, staffSignatures, updateStaffSignatures, updateReport, incomeRecords, updateIncomeRecord, loyaltyProfiles, loyaltyConfig, openPatientSheet } = useApp();
-	const isAdmin = currentUser?.role === "admin_ceo";
+	const isAdmin = (currentUser === null || currentUser === void 0 ? void 0 : currentUser.role) === "admin_ceo";
 	const [isClientModalOpen, setIsClientModalOpen] = import_react$1.useState(false);
 	const [isLabModalOpen, setIsLabModalOpen] = import_react$1.useState(false);
 	const [showVisualChart, setShowVisualChart] = import_react$1.useState(true);
@@ -72704,14 +73207,15 @@ var ReportViewerPrint = ({ report, onBackToEdit, onOpenInvoice, onOpenLabInfoMod
 		loyaltyConfig
 	]);
 	const safeReport = import_react$1.useMemo(() => {
+		var _report$patient, _report$patient2;
 		const nowIso = (/* @__PURE__ */ new Date()).toISOString();
 		return {
 			...report,
 			attachInvoiceToReport: includeInvoice,
 			patient: {
 				...report.patient,
-				sampleDate: report.patient?.sampleDate || report.createdAt || nowIso,
-				reportingDate: report.patient?.reportingDate || nowIso
+				sampleDate: ((_report$patient = report.patient) === null || _report$patient === void 0 ? void 0 : _report$patient.sampleDate) || report.createdAt || nowIso,
+				reportingDate: ((_report$patient2 = report.patient) === null || _report$patient2 === void 0 ? void 0 : _report$patient2.reportingDate) || nowIso
 			},
 			staff: {
 				...DEFAULT_STAFF,
@@ -72735,11 +73239,12 @@ var ReportViewerPrint = ({ report, onBackToEdit, onOpenInvoice, onOpenLabInfoMod
 		};
 	}, [safeReport]);
 	import_react$1.useEffect(() => {
+		var _document$fonts;
 		const runFit = () => {
 			if (previewRef.current) fitReportPagesToSingleA4(previewRef.current);
 		};
 		const raf = requestAnimationFrame(runFit);
-		const fontsReady = document.fonts?.ready;
+		const fontsReady = (_document$fonts = document.fonts) === null || _document$fonts === void 0 ? void 0 : _document$fonts.ready;
 		if (fontsReady && typeof fontsReady.then === "function") fontsReady.then(() => requestAnimationFrame(runFit)).catch(() => {});
 		return () => cancelAnimationFrame(raf);
 	}, [
@@ -72754,6 +73259,7 @@ var ReportViewerPrint = ({ report, onBackToEdit, onOpenInvoice, onOpenLabInfoMod
 	const handleDownloadPDF = async () => {
 		const nowIso = (/* @__PURE__ */ new Date()).toISOString();
 		try {
+			var _report$patient3;
 			setIsGeneratingPDF(true);
 			await downloadReportPDF(safeReport, labInfo, showVisualChart, renderOptions);
 			updateReport(report.id, {
@@ -72761,11 +73267,11 @@ var ReportViewerPrint = ({ report, onBackToEdit, onOpenInvoice, onOpenLabInfoMod
 				patient: {
 					...report.patient,
 					reportingDate: nowIso,
-					sampleDate: report.patient?.sampleDate || report.createdAt || nowIso
+					sampleDate: ((_report$patient3 = report.patient) === null || _report$patient3 === void 0 ? void 0 : _report$patient3.sampleDate) || report.createdAt || nowIso
 				},
 				updatedAt: nowIso
 			});
-			onExportFinished?.();
+			onExportFinished === null || onExportFinished === void 0 || onExportFinished();
 		} catch (err) {
 			console.error("Failed to generate PDF:", err);
 			openPrintReportWindow(safeReport, labInfo, showVisualChart, renderOptions);
@@ -72776,11 +73282,12 @@ var ReportViewerPrint = ({ report, onBackToEdit, onOpenInvoice, onOpenLabInfoMod
 	const handlePrint = () => {
 		const nowIso = (/* @__PURE__ */ new Date()).toISOString();
 		try {
+			var _report$patient4;
 			updateReport(report.id, {
 				patient: {
 					...report.patient,
 					reportingDate: nowIso,
-					sampleDate: report.patient?.sampleDate || report.createdAt || nowIso
+					sampleDate: ((_report$patient4 = report.patient) === null || _report$patient4 === void 0 ? void 0 : _report$patient4.sampleDate) || report.createdAt || nowIso
 				},
 				updatedAt: nowIso
 			});
@@ -72807,17 +73314,18 @@ var ReportViewerPrint = ({ report, onBackToEdit, onOpenInvoice, onOpenLabInfoMod
 		const nowIso = (/* @__PURE__ */ new Date()).toISOString();
 		await exportReportToPPTX(safeReport, labInfo, showVisualChart);
 		try {
+			var _report$patient5;
 			updateReport(report.id, {
 				status: "released",
 				patient: {
 					...report.patient,
 					reportingDate: nowIso,
-					sampleDate: report.patient?.sampleDate || report.createdAt || nowIso
+					sampleDate: ((_report$patient5 = report.patient) === null || _report$patient5 === void 0 ? void 0 : _report$patient5.sampleDate) || report.createdAt || nowIso
 				},
 				updatedAt: nowIso
 			});
 		} catch {}
-		onExportFinished?.();
+		onExportFinished === null || onExportFinished === void 0 || onExportFinished();
 	};
 	return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 		className: "space-y-6",
@@ -72871,7 +73379,8 @@ var ReportViewerPrint = ({ report, onBackToEdit, onOpenInvoice, onOpenLabInfoMod
 						isAdmin && /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 							type: "button",
 							onClick: () => {
-								const currentlyShown = safeReport.staff?.showPathologist !== false;
+								var _safeReport$staff;
+								const currentlyShown = ((_safeReport$staff = safeReport.staff) === null || _safeReport$staff === void 0 ? void 0 : _safeReport$staff.showPathologist) !== false;
 								updateReport(report.id, {
 									staff: {
 										...safeReport.staff,
@@ -72880,9 +73389,9 @@ var ReportViewerPrint = ({ report, onBackToEdit, onOpenInvoice, onOpenLabInfoMod
 									updatedAt: (/* @__PURE__ */ new Date()).toISOString()
 								});
 							},
-							className: `flex items-center gap-1.5 px-3 py-2 text-xs font-bold rounded-lg border transition-all cursor-pointer ${safeReport.staff?.showPathologist !== false ? "bg-rose-700/40 text-rose-100 border-rose-400/70 shadow-sm" : "bg-slate-800 text-slate-300 border-slate-700 hover:bg-slate-700"}`,
+							className: `flex items-center gap-1.5 px-3 py-2 text-xs font-bold rounded-lg border transition-all cursor-pointer ${((_safeReport$staff2 = safeReport.staff) === null || _safeReport$staff2 === void 0 ? void 0 : _safeReport$staff2.showPathologist) !== false ? "bg-rose-700/40 text-rose-100 border-rose-400/70 shadow-sm" : "bg-slate-800 text-slate-300 border-slate-700 hover:bg-slate-700"}`,
 							title: "إضافة أو حجب خانة استشاري الباثولوجيا الإكلينيكية (أ.د. رامي مختار) في هذا التقرير — صلاحية الإدارة فقط",
-							children: [/* @__PURE__ */ import_jsx_runtime.jsx(Award, { className: "w-3.5 h-3.5 text-amber-300" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: safeReport.staff?.showPathologist !== false ? "توقيع أ.د. رامي مختار: ظاهر ✓" : "توقيع أ.د. رامي مختار: محجوب" })]
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx(Award, { className: "w-3.5 h-3.5 text-amber-300" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: ((_safeReport$staff3 = safeReport.staff) === null || _safeReport$staff3 === void 0 ? void 0 : _safeReport$staff3.showPathologist) !== false ? "توقيع أ.د. رامي مختار: ظاهر ✓" : "توقيع أ.د. رامي مختار: محجوب" })]
 						}),
 						/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 							type: "button",
@@ -72899,7 +73408,7 @@ var ReportViewerPrint = ({ report, onBackToEdit, onOpenInvoice, onOpenLabInfoMod
 						}),
 						includeInvoice && (() => {
 							const linkedInv = incomeRecords.find((i) => report.invoiceId && (i.id === report.invoiceId || i.invoiceNumber === report.invoiceId) || i.labNumber === p.labNumber || p.barcode && i.barcode === p.barcode);
-							const currentMode = report.invoiceDisplayMode || linkedInv?.invoiceDisplayMode || "detailed";
+							const currentMode = report.invoiceDisplayMode || (linkedInv === null || linkedInv === void 0 ? void 0 : linkedInv.invoiceDisplayMode) || "detailed";
 							const nextMode = currentMode === "grouped" ? "detailed" : "grouped";
 							return /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 								type: "button",
@@ -73004,7 +73513,7 @@ var ReportViewerPrint = ({ report, onBackToEdit, onOpenInvoice, onOpenLabInfoMod
 	});
 };
 // src/components/ArchiveTable.tsx
-var ArchiveTable = ({ reports, searchTerm, setSearchTerm, onSelectReport, onPrintReport, onDeleteReport, onDuplicateReport, onBackupDatabase, onRestoreDatabase, onSyncClick, isSyncing, onNewPatientClick, onOpenInvoice, onClearPatients, onOpenSmartReport, onBulkDeleteReports, onBulkUpdateStatus }) => {
+var ArchiveTable = ({ reports, searchTerm, setSearchTerm, onSelectReport, onPrintReport, onDeleteReport, onDuplicateReport, onBackupDatabase, onRestoreDatabase, onSyncClick, isSyncing, onNewPatientClick, onOpenInvoice, onClearPatients, onBulkDeleteReports, onBulkUpdateStatus }) => {
 	const { labInfo, openPatientSheet, updateReport } = useApp();
 	const [statusFilter, setStatusFilter] = import_react$1.useState("all");
 	const [selectedReportIds, setSelectedReportIds] = import_react$1.useState([]);
@@ -73055,15 +73564,19 @@ var ArchiveTable = ({ reports, searchTerm, setSearchTerm, onSelectReport, onPrin
 		const barcode = p.barcode || "";
 		const doctor = (p.referringDoctorName || p.referringDoctor || "").toLowerCase();
 		const profiles = Array.isArray(r.profiles) ? r.profiles : [];
-		const matchesSearch = !term || fullName.includes(term) || labNum.includes(term) || phone.includes(term) || barcode.includes(term) || doctor.includes(term) || profiles.some((pr) => pr?.titleEn && pr.titleEn.toLowerCase().includes(term) || pr?.titleAr && pr.titleAr.includes(term));
+		const matchesSearch = !term || fullName.includes(term) || labNum.includes(term) || phone.includes(term) || barcode.includes(term) || doctor.includes(term) || profiles.some((pr) => (pr === null || pr === void 0 ? void 0 : pr.titleEn) && pr.titleEn.toLowerCase().includes(term) || (pr === null || pr === void 0 ? void 0 : pr.titleAr) && pr.titleAr.includes(term));
 		const matchesStatus = statusFilter === "all" || r.status === statusFilter;
 		return matchesSearch && matchesStatus;
-	}).sort((a, b) => (a.patient?.fullName || "").localeCompare(b.patient?.fullName || "", "ar", { sensitivity: "base" }));
+	}).sort((a, b) => {
+		var _a$patient, _b$patient;
+		return (((_a$patient = a.patient) === null || _a$patient === void 0 ? void 0 : _a$patient.fullName) || "").localeCompare(((_b$patient = b.patient) === null || _b$patient === void 0 ? void 0 : _b$patient.fullName) || "", "ar", { sensitivity: "base" });
+	});
 	const handleWhatsAppClick = (report) => {
 		const msg = formatWhatsAppMessage(report, labInfo);
 		openWhatsApp(report.patient.phone, msg);
 	};
 	const handlePPTXClick = async (report) => {
+		var _report$patient;
 		await exportReportToPPTX(report, labInfo);
 		const nowIso = (/* @__PURE__ */ new Date()).toISOString();
 		updateReport(report.id, {
@@ -73071,12 +73584,13 @@ var ArchiveTable = ({ reports, searchTerm, setSearchTerm, onSelectReport, onPrin
 			patient: {
 				...report.patient,
 				reportingDate: nowIso,
-				sampleDate: report.patient?.sampleDate || report.createdAt || nowIso
+				sampleDate: ((_report$patient = report.patient) === null || _report$patient === void 0 ? void 0 : _report$patient.sampleDate) || report.createdAt || nowIso
 			},
 			updatedAt: nowIso
 		});
 	};
 	const handlePDFClick = async (report) => {
+		var _report$patient2;
 		await downloadReportPDF(report, labInfo, true);
 		const nowIso = (/* @__PURE__ */ new Date()).toISOString();
 		updateReport(report.id, {
@@ -73084,7 +73598,7 @@ var ArchiveTable = ({ reports, searchTerm, setSearchTerm, onSelectReport, onPrin
 			patient: {
 				...report.patient,
 				reportingDate: nowIso,
-				sampleDate: report.patient?.sampleDate || report.createdAt || nowIso
+				sampleDate: ((_report$patient2 = report.patient) === null || _report$patient2 === void 0 ? void 0 : _report$patient2.sampleDate) || report.createdAt || nowIso
 			},
 			updatedAt: nowIso
 		});
@@ -73273,7 +73787,8 @@ var ArchiveTable = ({ reports, searchTerm, setSearchTerm, onSelectReport, onPrin
 								]
 							})
 						}) }) : filteredReports.map((report) => {
-							const p = report?.patient || {};
+							var _p$clinicalHistory, _report$generalCommen, _p$sampleDate, _p$sampleDate2;
+							const p = (report === null || report === void 0 ? void 0 : report.patient) || {};
 							const statusStyles = {
 								released: "bg-emerald-50 text-emerald-800 border-emerald-300",
 								verified: "bg-blue-50 text-blue-800 border-blue-300",
@@ -73288,7 +73803,7 @@ var ArchiveTable = ({ reports, searchTerm, setSearchTerm, onSelectReport, onPrin
 								in_progress: "قيد الفحص",
 								draft: "مسودة / انتظار"
 							};
-							const isFinancialSync = p.clinicalHistory?.includes("فاتورة") || report.generalComment?.includes("فاتورة");
+							const isFinancialSync = ((_p$clinicalHistory = p.clinicalHistory) === null || _p$clinicalHistory === void 0 ? void 0 : _p$clinicalHistory.includes("فاتورة")) || ((_report$generalCommen = report.generalComment) === null || _report$generalCommen === void 0 ? void 0 : _report$generalCommen.includes("فاتورة"));
 							return /* @__PURE__ */ import_jsx_runtime.jsxs("tr", {
 								className: `hover:bg-rose-50/20 transition-colors ${selectedReportIds.includes(report.id) ? "bg-rose-50/40" : ""}`,
 								children: [
@@ -73360,9 +73875,9 @@ var ArchiveTable = ({ reports, searchTerm, setSearchTerm, onSelectReport, onPrin
 									}),
 									/* @__PURE__ */ import_jsx_runtime.jsxs("td", {
 										className: "py-3 px-4 text-center text-slate-600 font-mono-numbers text-[11px]",
-										children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", { children: p.sampleDate?.substring(0, 10) }), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+										children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", { children: (_p$sampleDate = p.sampleDate) === null || _p$sampleDate === void 0 ? void 0 : _p$sampleDate.substring(0, 10) }), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 											className: "text-[10px] text-slate-400",
-											children: p.sampleDate?.substring(11, 16)
+											children: (_p$sampleDate2 = p.sampleDate) === null || _p$sampleDate2 === void 0 ? void 0 : _p$sampleDate2.substring(11, 16)
 										})]
 									}),
 									/* @__PURE__ */ import_jsx_runtime.jsx("td", {
@@ -73519,6 +74034,7 @@ var PAYMENT_METHOD_AR$1 = {
 	deferred: "آجل"
 };
 var InvoicePrintModal = ({ invoice: propInvoice, onClose }) => {
+	var _branchObj$phones, _branchObj$phones2, _loyaltyProfile$trans, _ref, _confirmedTx$points;
 	const { language, labInfo: contextLabInfo, updateLabInfo, staffSignatures, updateStaffSignatures, facilities, incomeRecords, updateIncomeRecord, reports, updateReport, loyaltyProfiles, loyaltyConfig } = useApp();
 	const invoice = propInvoice ? incomeRecords.find((i) => i.id === propInvoice.id) || propInvoice : null;
 	const [isClientModalOpen, setIsClientModalOpen] = import_react$1.useState(false);
@@ -73529,33 +74045,33 @@ var InvoicePrintModal = ({ invoice: propInvoice, onClose }) => {
 	const [isEditingItems, setIsEditingItems] = import_react$1.useState(false);
 	const [newItemName, setNewItemName] = import_react$1.useState("");
 	const [newItemPrice, setNewItemPrice] = import_react$1.useState("");
-	const [displayMode, setDisplayMode] = import_react$1.useState(invoice?.invoiceDisplayMode || "detailed");
-	const [groupedTitleAr, setGroupedTitleAr] = import_react$1.useState(invoice?.invoiceGroupedTitleAr || "");
+	const [displayMode, setDisplayMode] = import_react$1.useState((invoice === null || invoice === void 0 ? void 0 : invoice.invoiceDisplayMode) || "detailed");
+	const [groupedTitleAr, setGroupedTitleAr] = import_react$1.useState((invoice === null || invoice === void 0 ? void 0 : invoice.invoiceGroupedTitleAr) || "");
 	import_react$1.useEffect(() => {
 		if (!invoice) return;
 		setDisplayMode(invoice.invoiceDisplayMode || "detailed");
 		setGroupedTitleAr(invoice.invoiceGroupedTitleAr || "");
 	}, [
-		invoice?.id,
-		invoice?.invoiceDisplayMode,
-		invoice?.invoiceGroupedTitleAr
+		invoice === null || invoice === void 0 ? void 0 : invoice.id,
+		invoice === null || invoice === void 0 ? void 0 : invoice.invoiceDisplayMode,
+		invoice === null || invoice === void 0 ? void 0 : invoice.invoiceGroupedTitleAr
 	]);
 	if (!invoice) return null;
 	const branchObj = facilities.find((f) => f.nameAr === invoice.branch || f.id === invoice.branchId) || facilities[0];
 	const resolvedLabInfo = {
-		labNameAr: contextLabInfo?.labNameAr || "معامل RT للتحاليل الطبية والتشخيصية",
-		labNameEn: contextLabInfo?.labNameEn || "RT Diagnostic Laboratories",
-		sloganAr: contextLabInfo?.sloganAr || "التشخيص الصحيح يبدأ معنا",
-		sloganEn: contextLabInfo?.sloganEn || "Accurate Diagnosis Starts With Us",
-		supervisionAr: contextLabInfo?.supervisionAr || "أطباء واستشاريو كلية طب قصر العيني",
-		supervisionEn: contextLabInfo?.supervisionEn || "Kasr Al Ainy Clinical Pathology Consultants",
-		accreditation: contextLabInfo?.accreditation || "ISO 15189 Certified",
-		hotline: contextLabInfo?.hotline || branchObj?.phones?.[0] || "01100874444",
-		phone: contextLabInfo?.phone || branchObj?.phones?.[1] || "01013242777",
-		whatsapp: contextLabInfo?.whatsapp || branchObj?.whatsapp || "01100046841",
-		mainAddress: contextLabInfo?.mainAddress || branchObj?.address || "ميدان المساحة شارع الملك فيصل",
-		instapay: contextLabInfo?.instapay || "01100874444 @instapay",
-		vodafoneCash: contextLabInfo?.vodafoneCash || "01124485444"
+		labNameAr: (contextLabInfo === null || contextLabInfo === void 0 ? void 0 : contextLabInfo.labNameAr) || "معامل RT للتحاليل الطبية والتشخيصية",
+		labNameEn: (contextLabInfo === null || contextLabInfo === void 0 ? void 0 : contextLabInfo.labNameEn) || "RT Diagnostic Laboratories",
+		sloganAr: (contextLabInfo === null || contextLabInfo === void 0 ? void 0 : contextLabInfo.sloganAr) || "التشخيص الصحيح يبدأ معنا",
+		sloganEn: (contextLabInfo === null || contextLabInfo === void 0 ? void 0 : contextLabInfo.sloganEn) || "Accurate Diagnosis Starts With Us",
+		supervisionAr: (contextLabInfo === null || contextLabInfo === void 0 ? void 0 : contextLabInfo.supervisionAr) || "أطباء واستشاريو كلية طب قصر العيني",
+		supervisionEn: (contextLabInfo === null || contextLabInfo === void 0 ? void 0 : contextLabInfo.supervisionEn) || "Kasr Al Ainy Clinical Pathology Consultants",
+		accreditation: (contextLabInfo === null || contextLabInfo === void 0 ? void 0 : contextLabInfo.accreditation) || "ISO 15189 Certified",
+		hotline: (contextLabInfo === null || contextLabInfo === void 0 ? void 0 : contextLabInfo.hotline) || (branchObj === null || branchObj === void 0 || (_branchObj$phones = branchObj.phones) === null || _branchObj$phones === void 0 ? void 0 : _branchObj$phones[0]) || "01100874444",
+		phone: (contextLabInfo === null || contextLabInfo === void 0 ? void 0 : contextLabInfo.phone) || (branchObj === null || branchObj === void 0 || (_branchObj$phones2 = branchObj.phones) === null || _branchObj$phones2 === void 0 ? void 0 : _branchObj$phones2[1]) || "01013242777",
+		whatsapp: (contextLabInfo === null || contextLabInfo === void 0 ? void 0 : contextLabInfo.whatsapp) || (branchObj === null || branchObj === void 0 ? void 0 : branchObj.whatsapp) || "01100046841",
+		mainAddress: (contextLabInfo === null || contextLabInfo === void 0 ? void 0 : contextLabInfo.mainAddress) || (branchObj === null || branchObj === void 0 ? void 0 : branchObj.address) || "ميدان المساحة شارع الملك فيصل - الجيزة",
+		instapay: (contextLabInfo === null || contextLabInfo === void 0 ? void 0 : contextLabInfo.instapay) || "01100874444 @instapay",
+		vodafoneCash: (contextLabInfo === null || contextLabInfo === void 0 ? void 0 : contextLabInfo.vodafoneCash) || "01124485444"
 	};
 	const phonesDisplay = [resolvedLabInfo.hotline, resolvedLabInfo.phone].filter(Boolean).join(" — ");
 	const normPhone = normalizePhoneKey(invoice.patientPhone);
@@ -73567,21 +74083,25 @@ var InvoicePrintModal = ({ invoice: propInvoice, onClose }) => {
 	const loyaltyCardCode = loyaltyProfile ? loyaltyProfile.cardNumber || loyaltyProfile.barcode : void 0;
 	const invNorm = normalizeInvoiceRef(invoice.invoiceNumber);
 	const labNorm = normalizeInvoiceRef(invoice.labNumber);
-	const confirmedTx = loyaltyProfile?.transactions?.find((t) => t.type === "earn" && t.points > 0 && (t.invoiceNumber && (normalizeInvoiceRef(t.invoiceNumber) === invNorm || normalizeInvoiceRef(t.invoiceNumber) === labNorm) || t.reportNumber && normalizeInvoiceRef(t.reportNumber) === labNorm));
+	const confirmedTx = loyaltyProfile === null || loyaltyProfile === void 0 || (_loyaltyProfile$trans = loyaltyProfile.transactions) === null || _loyaltyProfile$trans === void 0 ? void 0 : _loyaltyProfile$trans.find((t) => t.type === "earn" && t.points > 0 && (t.invoiceNumber && (normalizeInvoiceRef(t.invoiceNumber) === invNorm || normalizeInvoiceRef(t.invoiceNumber) === labNorm) || t.reportNumber && normalizeInvoiceRef(t.reportNumber) === labNorm));
 	const visitFee = Number(invoice.visitFee) || 0;
 	const testsSubtotal = invoice.testsSubtotal !== void 0 ? Number(invoice.testsSubtotal) || 0 : Math.max(0, (Number(invoice.subtotal) || 0) - visitFee);
 	const paidTestsOnly = calculateTestsOnlyPaidAmount(invoice, loyaltyConfig);
-	const invoiceEarnedPoints = confirmedTx?.points ?? invoice.loyaltyPointsEarned ?? pointsForAmount(paidTestsOnly, loyaltyConfig);
+	const invoiceEarnedPoints = (_ref = (_confirmedTx$points = confirmedTx === null || confirmedTx === void 0 ? void 0 : confirmedTx.points) !== null && _confirmedTx$points !== void 0 ? _confirmedTx$points : invoice.loyaltyPointsEarned) !== null && _ref !== void 0 ? _ref : pointsForAmount(paidTestsOnly, loyaltyConfig);
 	const paymentMethodLabel = PAYMENT_METHOD_AR$1[invoice.paymentMethod] || "نقدي";
 	const dateObj = new Date(invoice.createdAt);
 	const sampleDateFormatted = Number.isNaN(dateObj.getTime()) ? (/* @__PURE__ */ new Date()).toLocaleDateString("en-GB") : `${dateObj.toLocaleDateString("en-GB")} - ${dateObj.toLocaleTimeString("en-US", {
 		hour: "2-digit",
 		minute: "2-digit"
 	})}`;
-	const matchingReport = reports.find((r) => r.invoiceId && (r.invoiceId === invoice.id || r.invoiceId === invoice.invoiceNumber) || invoice.labNumber && (r.reportNumber === invoice.labNumber || r.patient?.labNumber === invoice.labNumber) || invoice.barcode && r.patient?.barcode === invoice.barcode);
+	const matchingReport = reports.find((r) => {
+		var _r$patient, _r$patient2;
+		return r.invoiceId && (r.invoiceId === invoice.id || r.invoiceId === invoice.invoiceNumber) || invoice.labNumber && (r.reportNumber === invoice.labNumber || ((_r$patient = r.patient) === null || _r$patient === void 0 ? void 0 : _r$patient.labNumber) === invoice.labNumber) || invoice.barcode && ((_r$patient2 = r.patient) === null || _r$patient2 === void 0 ? void 0 : _r$patient2.barcode) === invoice.barcode;
+	});
 	const repName = invoice.isHomeVisit || invoice.bookingType === "home_visit" ? invoice.visitSpecialist : invoice.branchRepresentative;
 	const persistInvoiceEdits = (params) => {
-		const nextTests = params.nextItems ?? (invoice.tests || []);
+		var _params$nextItems, _params$nextDisplayMo;
+		const nextTests = (_params$nextItems = params.nextItems) !== null && _params$nextItems !== void 0 ? _params$nextItems : invoice.tests || [];
 		const nextTestsSub = params.nextTestsSubtotal !== void 0 ? Math.max(0, params.nextTestsSubtotal) : testsSubtotal;
 		const nextFee = params.nextVisitFee !== void 0 ? Math.max(0, params.nextVisitFee) : visitFee;
 		const nextDisc = params.nextDiscount !== void 0 ? Math.max(0, params.nextDiscount) : Number(invoice.discount) || 0;
@@ -73590,7 +74110,7 @@ var InvoicePrintModal = ({ invoice: propInvoice, onClose }) => {
 		const basePaid = params.nextPaidAmount !== void 0 ? params.nextPaidAmount : Number(invoice.paidAmount) || 0;
 		const adjustedPaid = Math.max(0, Math.min(basePaid, nextNet));
 		const nextRem = Math.max(0, nextNet - adjustedPaid);
-		const nextMode = params.nextDisplayMode ?? displayMode;
+		const nextMode = (_params$nextDisplayMo = params.nextDisplayMode) !== null && _params$nextDisplayMo !== void 0 ? _params$nextDisplayMo : displayMode;
 		const nextGTitle = params.nextGroupedTitleAr !== void 0 ? params.nextGroupedTitleAr : groupedTitleAr;
 		updateIncomeRecord(invoice.id, {
 			tests: nextTests,
@@ -73666,44 +74186,47 @@ var InvoicePrintModal = ({ invoice: propInvoice, onClose }) => {
 			nextTestsSubtotal: displayMode === "detailed" ? summed : testsSubtotal + priceNum
 		});
 	};
-	const buildExportPayload = () => ({
-		invoiceNumber: invoice.invoiceNumber,
-		labNumber: invoice.labNumber,
-		barcode: invoice.barcode,
-		patientName: invoice.patientName,
-		patientPhone: invoice.patientPhone,
-		ageText: `${invoice.patientAge || 30} سنة`,
-		genderText: invoice.patientGender === "female" ? "أنثى" : "ذكر",
-		referringDoctor: invoice.referringDoctor || "طلب فحص ذاتي (Self-Request)",
-		sampleDateFormatted,
-		reportingDateFormatted: matchingReport?.patient?.reportingDate ? new Date(matchingReport.patient.reportingDate).toLocaleDateString("en-GB") : "خلال 24 ساعة",
-		branchName: branchObj?.nameAr || invoice.branch || "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل",
-		representativeLabel: invoice.isHomeVisit || invoice.bookingType === "home_visit" ? "مندوب الزيارة المنزلية" : "مندوب استقبال الفرع",
-		representativeName: repName,
-		items: (invoice.tests || []).map((t) => ({
-			titleAr: t.nameAr || t.nameEn,
-			titleEn: t.nameEn,
-			code: t.code,
-			category: t.category,
-			sampleType: t.sampleType || "Serum",
-			price: Number(t.price) || 0
-		})),
-		testsSubtotal,
-		visitFee,
-		discount: Number(invoice.discount) || 0,
-		netTotal: Number(invoice.netAmount) || 0,
-		paidAmount: Number(invoice.paidAmount) || 0,
-		remainingAmount: Number(invoice.remainingAmount) || 0,
-		paymentMethodLabel,
-		cashierName: invoice.cashierName || "الاستقبال والخزينة",
-		labInfo: resolvedLabInfo,
-		loyaltyProfile,
-		loyaltyConfig,
-		invoiceEarnedPoints,
-		isEarnedConfirmed: Boolean(confirmedTx),
-		displayMode,
-		groupedTitleAr
-	});
+	const buildExportPayload = () => {
+		var _matchingReport$patie;
+		return {
+			invoiceNumber: invoice.invoiceNumber,
+			labNumber: invoice.labNumber,
+			barcode: invoice.barcode,
+			patientName: invoice.patientName,
+			patientPhone: invoice.patientPhone,
+			ageText: `${invoice.patientAge || 30} سنة`,
+			genderText: invoice.patientGender === "female" ? "أنثى" : "ذكر",
+			referringDoctor: invoice.referringDoctor || "طلب فحص ذاتي (Self-Request)",
+			sampleDateFormatted,
+			reportingDateFormatted: (matchingReport === null || matchingReport === void 0 || (_matchingReport$patie = matchingReport.patient) === null || _matchingReport$patie === void 0 ? void 0 : _matchingReport$patie.reportingDate) ? new Date(matchingReport.patient.reportingDate).toLocaleDateString("en-GB") : "خلال 24 ساعة",
+			branchName: (branchObj === null || branchObj === void 0 ? void 0 : branchObj.nameAr) || invoice.branch || "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل - الجيزة",
+			representativeLabel: invoice.isHomeVisit || invoice.bookingType === "home_visit" ? "مندوب الزيارة المنزلية" : "مندوب استقبال الفرع",
+			representativeName: repName,
+			items: (invoice.tests || []).map((t) => ({
+				titleAr: t.nameAr || t.nameEn,
+				titleEn: t.nameEn,
+				code: t.code,
+				category: t.category,
+				sampleType: t.sampleType || "Serum",
+				price: Number(t.price) || 0
+			})),
+			testsSubtotal,
+			visitFee,
+			discount: Number(invoice.discount) || 0,
+			netTotal: Number(invoice.netAmount) || 0,
+			paidAmount: Number(invoice.paidAmount) || 0,
+			remainingAmount: Number(invoice.remainingAmount) || 0,
+			paymentMethodLabel,
+			cashierName: invoice.cashierName || "الاستقبال والخزينة",
+			labInfo: resolvedLabInfo,
+			loyaltyProfile,
+			loyaltyConfig,
+			invoiceEarnedPoints,
+			isEarnedConfirmed: Boolean(confirmedTx),
+			displayMode,
+			groupedTitleAr
+		};
+	};
 	const handlePrint = () => {
 		if (printLayout === "standard") {
 			const printWindow = window.open("", "_blank");
@@ -73997,7 +74520,7 @@ var InvoicePrintModal = ({ invoice: propInvoice, onClose }) => {
 													className: "text-[10.5px] text-slate-600 font-semibold",
 													children: [
 														"📍 ",
-														branchObj?.nameAr || invoice.branch,
+														(branchObj === null || branchObj === void 0 ? void 0 : branchObj.nameAr) || invoice.branch,
 														" — ",
 														resolvedLabInfo.mainAddress
 													]
@@ -74055,7 +74578,7 @@ var InvoicePrintModal = ({ invoice: propInvoice, onClose }) => {
 												children: "الفرع / الخزينة:"
 											}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
 												className: "font-semibold text-slate-800",
-												children: branchObj?.nameAr || invoice.branch
+												children: (branchObj === null || branchObj === void 0 ? void 0 : branchObj.nameAr) || invoice.branch
 											})] })
 										]
 									}),
@@ -74359,7 +74882,7 @@ var InvoicePrintModal = ({ invoice: propInvoice, onClose }) => {
 															className: "font-black font-mono text-sm text-emerald-300",
 															children: [
 																"= ",
-																loyaltyCashInfo?.exactEGP || 0,
+																(loyaltyCashInfo === null || loyaltyCashInfo === void 0 ? void 0 : loyaltyCashInfo.exactEGP) || 0,
 																" ج.م"
 															]
 														})]
@@ -74664,7 +75187,7 @@ var InvoicePrintModal = ({ invoice: propInvoice, onClose }) => {
 											}),
 											/* @__PURE__ */ import_jsx_runtime.jsx("div", {
 												className: "text-[10px] font-semibold mt-0.5",
-												children: branchObj?.nameAr || invoice.branch
+												children: (branchObj === null || branchObj === void 0 ? void 0 : branchObj.nameAr) || invoice.branch
 											}),
 											/* @__PURE__ */ import_jsx_runtime.jsx("div", {
 												className: "text-[9.5px]",
@@ -74802,7 +75325,7 @@ var InvoicePrintModal = ({ invoice: propInvoice, onClose }) => {
 												children: [
 													(loyaltyProfile.totalPoints || 0).toLocaleString(),
 													" نقطة (= ",
-													loyaltyCashInfo?.exactEGP || 0,
+													(loyaltyCashInfo === null || loyaltyCashInfo === void 0 ? void 0 : loyaltyCashInfo.exactEGP) || 0,
 													" ج.م)"
 												]
 											})] }),
@@ -76021,7 +76544,7 @@ var ExpenseAndProfitModule = () => {
 	const [editDept, setEditDept] = import_react$1.useState("");
 	const [editPaidTo, setEditPaidTo] = import_react$1.useState("");
 	const [editPaymentMethod, setEditPaymentMethod] = import_react$1.useState("cash");
-	const [editBranchId, setEditBranchId] = import_react$1.useState(primaryBranch?.id || "");
+	const [editBranchId, setEditBranchId] = import_react$1.useState((primaryBranch === null || primaryBranch === void 0 ? void 0 : primaryBranch.id) || "");
 	const [editNotes, setEditNotes] = import_react$1.useState("");
 	const [categoryFilter, setCategoryFilter] = import_react$1.useState("all");
 	const [searchTerm, setSearchTerm] = import_react$1.useState("");
@@ -76035,7 +76558,7 @@ var ExpenseAndProfitModule = () => {
 	const [paymentMethod, setPaymentMethod] = import_react$1.useState("cash");
 	const [date, setDate] = import_react$1.useState((/* @__PURE__ */ new Date()).toISOString().split("T")[0]);
 	const [department, setDepartment] = import_react$1.useState("قسم الكيمياء الطبية");
-	const [selectedBranchId, setSelectedBranchId] = import_react$1.useState(primaryBranch?.id || "");
+	const [selectedBranchId, setSelectedBranchId] = import_react$1.useState((primaryBranch === null || primaryBranch === void 0 ? void 0 : primaryBranch.id) || "");
 	const [notes, setNotes] = import_react$1.useState("");
 	const [ceoPercent, setCeoPercent] = import_react$1.useState(profitConfig.ceoPercentage);
 	const [labPercent, setLabPercent] = import_react$1.useState(profitConfig.labPercentage);
@@ -76140,7 +76663,7 @@ var ExpenseAndProfitModule = () => {
 		setEditDept(exp.department);
 		setEditPaidTo(exp.paidTo);
 		setEditPaymentMethod(exp.paymentMethod);
-		setEditBranchId(exp.branchId || primaryBranch?.id || "");
+		setEditBranchId(exp.branchId || (primaryBranch === null || primaryBranch === void 0 ? void 0 : primaryBranch.id) || "");
 		setEditNotes(exp.notes || "");
 	};
 	const handleSaveEditExpense = (e) => {
@@ -76153,8 +76676,8 @@ var ExpenseAndProfitModule = () => {
 			department: editDept,
 			paidTo: editPaidTo,
 			paymentMethod: editPaymentMethod,
-			branchId: chosenBranch?.id || editBranchId || primaryBranch?.id,
-			branchName: chosenBranch?.nameAr || editExpense.branchName || primaryBranch?.nameAr,
+			branchId: (chosenBranch === null || chosenBranch === void 0 ? void 0 : chosenBranch.id) || editBranchId || (primaryBranch === null || primaryBranch === void 0 ? void 0 : primaryBranch.id),
+			branchName: (chosenBranch === null || chosenBranch === void 0 ? void 0 : chosenBranch.nameAr) || editExpense.branchName || (primaryBranch === null || primaryBranch === void 0 ? void 0 : primaryBranch.nameAr),
 			notes: editNotes
 		});
 		setEditExpense(null);
@@ -76177,8 +76700,8 @@ var ExpenseAndProfitModule = () => {
 			date,
 			approvedBy: currentUser.nameAr,
 			department,
-			branchId: chosenBranch?.id,
-			branchName: chosenBranch?.nameAr,
+			branchId: chosenBranch === null || chosenBranch === void 0 ? void 0 : chosenBranch.id,
+			branchName: chosenBranch === null || chosenBranch === void 0 ? void 0 : chosenBranch.nameAr,
 			notes
 		});
 		setIsAddModalOpen(false);
@@ -76493,7 +77016,7 @@ var ExpenseAndProfitModule = () => {
 												className: "py-3 px-4 font-mono font-bold text-slate-800",
 												children: [exp.expenseNumber, /* @__PURE__ */ import_jsx_runtime.jsx("span", {
 													className: "block text-[10px] font-sans font-bold text-blue-800",
-													children: exp.branchName || primaryBranch?.nameAr || "الفرع الرئيسي"
+													children: exp.branchName || (primaryBranch === null || primaryBranch === void 0 ? void 0 : primaryBranch.nameAr) || "الفرع الرئيسي"
 												})]
 											}),
 											/* @__PURE__ */ import_jsx_runtime.jsx("td", {
@@ -77544,9 +78067,10 @@ var TIER_BENEFITS = {
 	}
 };
 var LoyaltyModule = () => {
+	var _loyaltyProfiles$, _activeProfile$chroni2, _loyaltyConfig$welcom2, _tempConfig$welcomeBo;
 	const { loyaltyProfiles, loyaltyConfig, updateLoyaltyConfig, recalculateAllLoyaltyPoints, addLoyaltyProfile, updateLoyaltyProfile, deleteLoyaltyProfile, deleteLoyaltyTransaction, addLoyaltyPoints, redeemLoyaltyPoints, calculateCashForPoints, calculatePointsForAmount, labInfo } = useApp();
 	const [searchTerm, setSearchTerm] = import_react$1.useState("");
-	const [selectedProfileId, setSelectedProfileId] = import_react$1.useState(loyaltyProfiles[0]?.patientId || "");
+	const [selectedProfileId, setSelectedProfileId] = import_react$1.useState(((_loyaltyProfiles$ = loyaltyProfiles[0]) === null || _loyaltyProfiles$ === void 0 ? void 0 : _loyaltyProfiles$.patientId) || "");
 	const [copiedCode, setCopiedCode] = import_react$1.useState(false);
 	const [noticeBanner, setNoticeBanner] = import_react$1.useState(null);
 	const [isSendingWA, setIsSendingWA] = import_react$1.useState(false);
@@ -77556,30 +78080,31 @@ var LoyaltyModule = () => {
 			message
 		});
 		setTimeout(() => {
-			setNoticeBanner((prev) => prev?.message === message ? null : prev);
+			setNoticeBanner((prev) => (prev === null || prev === void 0 ? void 0 : prev.message) === message ? null : prev);
 		}, 6500);
 	};
 	const [cardFields, setCardFields] = import_react$1.useState(() => {
 		try {
 			const saved = localStorage.getItem("rt_lab_2027_card_fields_config");
 			if (saved) {
+				var _parsed$showHeader, _parsed$showTierBadge, _parsed$showChip, _parsed$showPoints, _parsed$showCashValue, _parsed$showCardCode, _parsed$showPatientNa, _parsed$showPatientPh, _parsed$showBloodGrou, _parsed$showDates, _parsed$showUsageNote, _parsed$showFooter, _parsed$showHotline, _parsed$showAddress;
 				const parsed = JSON.parse(saved);
 				const migrated = localStorage.getItem("rt_lab_2027_card_fields_v2_migrated") === "1";
 				const resolved = {
-					showHeader: parsed.showHeader ?? true,
-					showTierBadge: parsed.showTierBadge ?? true,
-					showChip: parsed.showChip ?? true,
-					showPoints: parsed.showPoints ?? true,
-					showCashValue: parsed.showCashValue ?? true,
-					showCardCode: parsed.showCardCode ?? true,
-					showPatientName: parsed.showPatientName ?? true,
-					showPatientPhone: parsed.showPatientPhone ?? true,
-					showBloodGroup: migrated ? parsed.showBloodGroup ?? true : true,
-					showDates: parsed.showDates ?? true,
-					showUsageNote: parsed.showUsageNote ?? true,
-					showFooter: parsed.showFooter ?? true,
-					showHotline: parsed.showHotline ?? true,
-					showAddress: parsed.showAddress ?? true,
+					showHeader: (_parsed$showHeader = parsed.showHeader) !== null && _parsed$showHeader !== void 0 ? _parsed$showHeader : true,
+					showTierBadge: (_parsed$showTierBadge = parsed.showTierBadge) !== null && _parsed$showTierBadge !== void 0 ? _parsed$showTierBadge : true,
+					showChip: (_parsed$showChip = parsed.showChip) !== null && _parsed$showChip !== void 0 ? _parsed$showChip : true,
+					showPoints: (_parsed$showPoints = parsed.showPoints) !== null && _parsed$showPoints !== void 0 ? _parsed$showPoints : true,
+					showCashValue: (_parsed$showCashValue = parsed.showCashValue) !== null && _parsed$showCashValue !== void 0 ? _parsed$showCashValue : true,
+					showCardCode: (_parsed$showCardCode = parsed.showCardCode) !== null && _parsed$showCardCode !== void 0 ? _parsed$showCardCode : true,
+					showPatientName: (_parsed$showPatientNa = parsed.showPatientName) !== null && _parsed$showPatientNa !== void 0 ? _parsed$showPatientNa : true,
+					showPatientPhone: (_parsed$showPatientPh = parsed.showPatientPhone) !== null && _parsed$showPatientPh !== void 0 ? _parsed$showPatientPh : true,
+					showBloodGroup: migrated ? (_parsed$showBloodGrou = parsed.showBloodGroup) !== null && _parsed$showBloodGrou !== void 0 ? _parsed$showBloodGrou : true : true,
+					showDates: (_parsed$showDates = parsed.showDates) !== null && _parsed$showDates !== void 0 ? _parsed$showDates : true,
+					showUsageNote: (_parsed$showUsageNote = parsed.showUsageNote) !== null && _parsed$showUsageNote !== void 0 ? _parsed$showUsageNote : true,
+					showFooter: (_parsed$showFooter = parsed.showFooter) !== null && _parsed$showFooter !== void 0 ? _parsed$showFooter : true,
+					showHotline: (_parsed$showHotline = parsed.showHotline) !== null && _parsed$showHotline !== void 0 ? _parsed$showHotline : true,
+					showAddress: (_parsed$showAddress = parsed.showAddress) !== null && _parsed$showAddress !== void 0 ? _parsed$showAddress : true,
 					theme: migrated ? parsed.theme || "auto-tier" : "auto-tier"
 				};
 				if (!migrated) {
@@ -77689,23 +78214,24 @@ var LoyaltyModule = () => {
 		issueDate: ""
 	});
 	const activeProfile = loyaltyProfiles.find((p) => p.patientId === selectedProfileId) || loyaltyProfiles[0];
-	const resolvedLabName = labInfo?.labNameAr || "معامل RT للتحاليل الطبية والتشخيصية";
-	const resolvedSupervision = labInfo?.supervisionAr || "أطباء واستشاريو كلية طب قصر العيني";
-	const resolvedHotline = labInfo?.hotline || "01100874444";
-	const resolvedPhone = labInfo?.phone || "01013242777";
-	const resolvedWhatsapp = labInfo?.whatsapp || "01100046841";
-	const resolvedAddress = labInfo?.mainAddress || "ميدان المساحة شارع الملك فيصل";
+	const resolvedLabName = (labInfo === null || labInfo === void 0 ? void 0 : labInfo.labNameAr) || "معامل RT للتحاليل الطبية والتشخيصية";
+	const resolvedSupervision = (labInfo === null || labInfo === void 0 ? void 0 : labInfo.supervisionAr) || "أطباء واستشاريو كلية طب قصر العيني";
+	const resolvedHotline = (labInfo === null || labInfo === void 0 ? void 0 : labInfo.hotline) || "01100874444";
+	const resolvedPhone = (labInfo === null || labInfo === void 0 ? void 0 : labInfo.phone) || "01013242777";
+	const resolvedWhatsapp = (labInfo === null || labInfo === void 0 ? void 0 : labInfo.whatsapp) || "01100046841";
+	const resolvedAddress = (labInfo === null || labInfo === void 0 ? void 0 : labInfo.mainAddress) || "ميدان المساحة شارع الملك فيصل - الجيزة";
 	const resolvedPhonesDisplay = [resolvedHotline, resolvedPhone].filter(Boolean).join(" / ");
 	const currentTier = activeProfile ? resolveProfileTier(activeProfile, loyaltyConfig) : "Silver";
 	const tierPalette = getTierPalette(currentTier);
 	const tierInfo = TIER_BENEFITS[currentTier] || TIER_BENEFITS.Silver;
 	const currentDiscount = tierDiscountRate(currentTier, loyaltyConfig);
-	const cashInfo = pointsCashValue(activeProfile?.totalPoints || 0, loyaltyConfig);
+	const cashInfo = pointsCashValue((activeProfile === null || activeProfile === void 0 ? void 0 : activeProfile.totalPoints) || 0, loyaltyConfig);
 	const tierProgress = activeProfile ? nextTierProgress(activeProfile, loyaltyConfig) : null;
 	const earnRuleShort = loyaltyConfig.pointsPerEGP >= 1 ? `كل 1 ج.م تحاليل = ${loyaltyConfig.pointsPerEGP} نقطة` : `كل ${Math.round(1 / (loyaltyConfig.pointsPerEGP || .1))} ج.م تحاليل = 1 نقطة`;
 	const cardThemeClass = cardFields.theme === "auto-tier" ? `${tierPalette.gradientCss} ${tierPalette.borderClass}` : cardFields.theme === "sapphire" ? "bg-gradient-to-br from-slate-950 via-blue-950 to-cyan-950 border-cyan-400" : cardFields.theme === "emerald" ? "bg-gradient-to-br from-slate-950 via-emerald-950 to-teal-950 border-emerald-400" : cardFields.theme === "ruby" ? "bg-gradient-to-br from-rose-950 via-red-950 to-purple-950 border-rose-400" : "bg-gradient-to-br from-slate-950 via-slate-900 to-amber-950 border-amber-400";
 	const filteredProfiles = loyaltyProfiles.filter((p) => p.patientName.toLowerCase().includes(searchTerm.toLowerCase()) || p.phone.includes(searchTerm) || p.cardNumber && p.cardNumber.toLowerCase().includes(searchTerm.toLowerCase()) || p.barcode.toLowerCase().includes(searchTerm.toLowerCase())).sort((a, b) => (a.patientName || "").localeCompare(b.patientName || "", "ar", { sensitivity: "base" }));
 	const handleOpenEditModal = () => {
+		var _activeProfile$chroni;
 		if (!activeProfile) return;
 		setEditForm({
 			patientName: activeProfile.patientName,
@@ -77716,7 +78242,7 @@ var LoyaltyModule = () => {
 			lifetimeSpent: activeProfile.lifetimeSpent,
 			bloodGroup: activeProfile.bloodGroup || "O+",
 			emergencyContact: activeProfile.emergencyContact || "",
-			chronicConditions: activeProfile.chronicConditions?.join(", ") || "",
+			chronicConditions: ((_activeProfile$chroni = activeProfile.chronicConditions) === null || _activeProfile$chroni === void 0 ? void 0 : _activeProfile$chroni.join(", ")) || "",
 			issueDate: activeProfile.issueDate || (/* @__PURE__ */ new Date()).toISOString().substring(0, 10)
 		});
 		setIsEditModalOpen(true);
@@ -77756,9 +78282,10 @@ var LoyaltyModule = () => {
 	const handleDeleteCard = () => {
 		if (!activeProfile) return;
 		if (confirm(`هل أنت متأكد من حذف كارت الولاء وملف المريض (${activeProfile.patientName}) نهائياً من المنظومة المالية؟`)) {
+			var _remaining$;
 			deleteLoyaltyProfile(activeProfile.patientId);
 			const remaining = loyaltyProfiles.filter((p) => p.patientId !== activeProfile.patientId);
-			setSelectedProfileId(remaining[0]?.patientId || "");
+			setSelectedProfileId(((_remaining$ = remaining[0]) === null || _remaining$ === void 0 ? void 0 : _remaining$.patientId) || "");
 		}
 	};
 	const handleDeleteTransaction = (txId) => {
@@ -77974,9 +78501,10 @@ var LoyaltyModule = () => {
 		} else showNotice("error", "النقاط المطلوبة أكبر من الرصيد المتاح للمريض.");
 	};
 	const handleCreateNewProfile = (e) => {
+		var _loyaltyConfig$welcom;
 		e.preventDefault();
 		if (!newPatientName.trim()) return;
-		const welcomePts = Number(loyaltyConfig.welcomeBonusPoints ?? 50);
+		const welcomePts = Number((_loyaltyConfig$welcom = loyaltyConfig.welcomeBonusPoints) !== null && _loyaltyConfig$welcom !== void 0 ? _loyaltyConfig$welcom : 50);
 		const initialTier = computeLoyaltyTier(welcomePts, loyaltyConfig);
 		const cardCode = generateSmartCardNumber(initialTier, `${(/* @__PURE__ */ new Date()).getFullYear()}${Math.floor(1e3 + Math.random() * 9e3)}`);
 		const newProfile = {
@@ -78180,7 +78708,7 @@ var LoyaltyModule = () => {
 								const pal = getTierPalette(dynTier);
 								const disc = tierDiscountRate(dynTier, loyaltyConfig);
 								const egpVal = pointsCashValue(p.totalPoints || 0, loyaltyConfig).exactEGP;
-								const isSelected = p.patientId === activeProfile?.patientId;
+								const isSelected = p.patientId === (activeProfile === null || activeProfile === void 0 ? void 0 : activeProfile.patientId);
 								const cardNum = p.cardNumber || p.barcode;
 								return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 									onClick: () => setSelectedProfileId(p.patientId),
@@ -78355,7 +78883,8 @@ var LoyaltyModule = () => {
 											label: "عنوان المقر الرئيسي"
 										}
 									].map((f) => {
-										const isVisible = cardFields[f.key] ?? true;
+										var _cardFields$f$key;
+										const isVisible = (_cardFields$f$key = cardFields[f.key]) !== null && _cardFields$f$key !== void 0 ? _cardFields$f$key : true;
 										return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 											className: `p-2 rounded-xl border flex items-center justify-between gap-1 transition-all ${isVisible ? "bg-slate-800/80 border-slate-700 text-white" : "bg-rose-950/20 border-rose-900/40 text-slate-400 opacity-60"}`,
 											children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
@@ -78690,7 +79219,7 @@ var LoyaltyModule = () => {
 											children: "تاريخ الإصدار / الملاحظات"
 										}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 											className: "font-bold text-slate-800 mt-0.5 truncate",
-											title: activeProfile.chronicConditions?.join("، ") || activeProfile.issueDate,
+											title: ((_activeProfile$chroni2 = activeProfile.chronicConditions) === null || _activeProfile$chroni2 === void 0 ? void 0 : _activeProfile$chroni2.join("، ")) || activeProfile.issueDate,
 											children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
 												className: "font-mono",
 												children: activeProfile.issueDate
@@ -78954,7 +79483,7 @@ var LoyaltyModule = () => {
 										setEditForm((prev) => ({
 											...prev,
 											tier: newTier,
-											cardNumber: syncCardNumberTier(prev.cardNumber, newTier, activeProfile?.barcode)
+											cardNumber: syncCardNumberTier(prev.cardNumber, newTier, activeProfile === null || activeProfile === void 0 ? void 0 : activeProfile.barcode)
 										}));
 									},
 									className: "w-full px-3 py-2 rounded-lg border border-slate-300 bg-white font-bold",
@@ -79053,7 +79582,7 @@ var LoyaltyModule = () => {
 												...prev,
 												totalPoints: newPts,
 												tier: nextTier,
-												cardNumber: wasAutoTier ? syncCardNumberTier(prev.cardNumber, nextTier, activeProfile?.barcode) : prev.cardNumber
+												cardNumber: wasAutoTier ? syncCardNumberTier(prev.cardNumber, nextTier, activeProfile === null || activeProfile === void 0 ? void 0 : activeProfile.barcode) : prev.cardNumber
 											};
 										});
 									},
@@ -79248,11 +79777,11 @@ var LoyaltyModule = () => {
 								}),
 								/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 									className: "text-xl font-black text-amber-800 font-mono mt-0.5",
-									children: [activeProfile?.totalPoints || 0, " نقطة"]
+									children: [(activeProfile === null || activeProfile === void 0 ? void 0 : activeProfile.totalPoints) || 0, " نقطة"]
 								}),
 								/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 									className: "text-[11px] text-slate-500 mt-1",
-									children: ["الحد الأقصى للخصم المتاح: ", /* @__PURE__ */ import_jsx_runtime.jsxs("strong", { children: [calculateCashForPoints(activeProfile?.totalPoints || 0), " ج.م"] })]
+									children: ["الحد الأقصى للخصم المتاح: ", /* @__PURE__ */ import_jsx_runtime.jsxs("strong", { children: [calculateCashForPoints((activeProfile === null || activeProfile === void 0 ? void 0 : activeProfile.totalPoints) || 0), " ج.م"] })]
 								})
 							]
 						}),
@@ -79263,7 +79792,7 @@ var LoyaltyModule = () => {
 							}),
 							/* @__PURE__ */ import_jsx_runtime.jsx("input", {
 								type: "number",
-								max: activeProfile?.totalPoints || 0,
+								max: (activeProfile === null || activeProfile === void 0 ? void 0 : activeProfile.totalPoints) || 0,
 								value: pointsToRedeem,
 								onChange: (e) => setPointsToRedeem(Number(e.target.value)),
 								className: "w-full px-3 py-2 border rounded-lg font-mono text-sm"
@@ -79285,7 +79814,7 @@ var LoyaltyModule = () => {
 								children: "إلغاء"
 							}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
 								onClick: handleRedeemSubmit,
-								disabled: pointsToRedeem <= 0 || pointsToRedeem > (activeProfile?.totalPoints || 0),
+								disabled: pointsToRedeem <= 0 || pointsToRedeem > ((activeProfile === null || activeProfile === void 0 ? void 0 : activeProfile.totalPoints) || 0),
 								className: "px-4 py-2 bg-rose-800 hover:bg-rose-900 disabled:opacity-50 text-white rounded-lg font-bold",
 								children: "تأكيد الاستبدال وتطبيق الخصم"
 							})]
@@ -79397,7 +79926,7 @@ var LoyaltyModule = () => {
 									className: "px-4 py-2 bg-emerald-700 hover:bg-emerald-800 text-white rounded-lg font-bold",
 									children: [
 										"إصدار الكارت الذكي (هدية ",
-										loyaltyConfig.welcomeBonusPoints ?? 50,
+										(_loyaltyConfig$welcom2 = loyaltyConfig.welcomeBonusPoints) !== null && _loyaltyConfig$welcom2 !== void 0 ? _loyaltyConfig$welcom2 : 50,
 										" نقطة)"
 									]
 								})]
@@ -79615,7 +80144,7 @@ var LoyaltyModule = () => {
 												/* @__PURE__ */ import_jsx_runtime.jsx("input", {
 													type: "number",
 													min: "0",
-													value: tempConfig.welcomeBonusPoints ?? 50,
+													value: (_tempConfig$welcomeBo = tempConfig.welcomeBonusPoints) !== null && _tempConfig$welcomeBo !== void 0 ? _tempConfig$welcomeBo : 50,
 													onChange: (e) => setTempConfig((prev) => ({
 														...prev,
 														welcomeBonusPoints: Number(e.target.value)
@@ -80580,7 +81109,8 @@ var InventoryModule = () => {
 		let expiringCount = 0;
 		let totalStockValue = 0;
 		inventory.forEach((item) => {
-			const cost = item.unitCost ?? item.costPerUnit ?? 0;
+			var _ref, _item$unitCost;
+			const cost = (_ref = (_item$unitCost = item.unitCost) !== null && _item$unitCost !== void 0 ? _item$unitCost : item.costPerUnit) !== null && _ref !== void 0 ? _ref : 0;
 			totalStockValue += item.currentQuantity * cost;
 			if (item.currentQuantity <= item.minThreshold) lowCount++;
 			const exp = new Date(item.expiryDate);
@@ -80621,11 +81151,12 @@ var InventoryModule = () => {
 		now
 	]);
 	const handleOpenEditItem = (item) => {
+		var _ref2, _item$unitCost2;
 		setEditingItem(item);
 		setEditItemName(item.nameAr);
 		setEditItemQty(item.currentQuantity);
 		setEditItemThreshold(item.minThreshold);
-		setEditItemCost(item.unitCost ?? item.costPerUnit ?? 0);
+		setEditItemCost((_ref2 = (_item$unitCost2 = item.unitCost) !== null && _item$unitCost2 !== void 0 ? _item$unitCost2 : item.costPerUnit) !== null && _ref2 !== void 0 ? _ref2 : 0);
 		setEditItemSupplier(item.supplierName || item.supplier || "");
 		setEditItemExpiry(item.expiryDate);
 	};
@@ -81020,9 +81551,10 @@ var InventoryModule = () => {
 												children: [
 													/* @__PURE__ */ import_jsx_runtime.jsx("button", {
 														onClick: () => {
+															var _ref3, _item$unitCost3;
 															setRestockModalItem(item);
 															setRestockQty(5);
-															setRestockCost(item.unitCost ?? item.costPerUnit ?? 0);
+															setRestockCost((_ref3 = (_item$unitCost3 = item.unitCost) !== null && _item$unitCost3 !== void 0 ? _item$unitCost3 : item.costPerUnit) !== null && _ref3 !== void 0 ? _ref3 : 0);
 														},
 														className: "p-1.5 text-emerald-700 hover:bg-emerald-50 rounded border border-emerald-200 transition-colors",
 														title: "توريد وإضافة كمية",
@@ -82556,7 +83088,7 @@ var AttendanceModule = () => {
 										}),
 										/* @__PURE__ */ import_jsx_runtime.jsx("td", {
 											className: "py-3 px-4 font-mono font-bold tabular-nums whitespace-nowrap",
-											children: rec?.checkInTime ? /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+											children: (rec === null || rec === void 0 ? void 0 : rec.checkInTime) ? /* @__PURE__ */ import_jsx_runtime.jsx("span", {
 												className: "text-emerald-700",
 												children: rec.checkInTime
 											}) : /* @__PURE__ */ import_jsx_runtime.jsx("span", {
@@ -82566,7 +83098,7 @@ var AttendanceModule = () => {
 										}),
 										/* @__PURE__ */ import_jsx_runtime.jsx("td", {
 											className: "py-3 px-4 font-mono font-bold tabular-nums whitespace-nowrap",
-											children: rec?.checkOutTime ? /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+											children: (rec === null || rec === void 0 ? void 0 : rec.checkOutTime) ? /* @__PURE__ */ import_jsx_runtime.jsx("span", {
 												className: "text-blue-700",
 												children: rec.checkOutTime
 											}) : /* @__PURE__ */ import_jsx_runtime.jsx("span", {
@@ -82580,13 +83112,13 @@ var AttendanceModule = () => {
 										}),
 										/* @__PURE__ */ import_jsx_runtime.jsx("td", {
 											className: "py-3 px-4 whitespace-nowrap",
-											children: rec?.status === "present" ? /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+											children: (rec === null || rec === void 0 ? void 0 : rec.status) === "present" ? /* @__PURE__ */ import_jsx_runtime.jsx("span", {
 												className: "font-bold text-emerald-700",
 												children: "حاضر"
-											}) : rec?.status === "late" ? /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+											}) : (rec === null || rec === void 0 ? void 0 : rec.status) === "late" ? /* @__PURE__ */ import_jsx_runtime.jsx("span", {
 												className: "font-bold text-amber-700",
 												children: "متأخر"
-											}) : rec?.status === "absent" ? /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+											}) : (rec === null || rec === void 0 ? void 0 : rec.status) === "absent" ? /* @__PURE__ */ import_jsx_runtime.jsx("span", {
 												className: "font-bold text-rose-600",
 												children: "غائب"
 											}) : /* @__PURE__ */ import_jsx_runtime.jsx("span", {
@@ -82673,9 +83205,10 @@ function formatTimeArabic(time24) {
 	return `${h % 12 === 0 ? 12 : h % 12}:${m} ${period}`;
 }
 var AppointmentsModule = () => {
+	var _facilities$;
 	const { appointments, addAppointment, updateAppointment, deleteAppointment, confirmAndActivateAppointment, currentUser, labInfo, facilities, setActiveTab, setSelectedReportId } = useApp();
-	const canSchedule = currentUser?.role === "admin_ceo" || currentUser?.role === "receptionist";
-	const defaultBranch = facilities?.[0]?.nameAr || "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل";
+	const canSchedule = (currentUser === null || currentUser === void 0 ? void 0 : currentUser.role) === "admin_ceo" || (currentUser === null || currentUser === void 0 ? void 0 : currentUser.role) === "receptionist";
+	const defaultBranch = (facilities === null || facilities === void 0 || (_facilities$ = facilities[0]) === null || _facilities$ === void 0 ? void 0 : _facilities$.nameAr) || "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل - الجيزة";
 	const [search, setSearch] = import_react$1.useState("");
 	const [filterType, setFilterType] = import_react$1.useState("all");
 	const [filterStatus, setFilterStatus] = import_react$1.useState("all");
@@ -82724,7 +83257,7 @@ var AppointmentsModule = () => {
 			branchName: defaultBranch,
 			address: "",
 			requestedTests: "",
-			medicalSecretary: currentUser?.nameAr || "",
+			medicalSecretary: (currentUser === null || currentUser === void 0 ? void 0 : currentUser.nameAr) || "",
 			phlebotomist: "",
 			scheduledDate: "",
 			scheduledDay: "",
@@ -82835,8 +83368,8 @@ var AppointmentsModule = () => {
 			branchName: apt.branchName || defaultBranch,
 			address: apt.address,
 			requestedTests: apt.requestedTests,
-			labNameAr: labInfo?.labNameAr,
-			branchPhone: labInfo?.hotline || labInfo?.whatsapp
+			labNameAr: labInfo === null || labInfo === void 0 ? void 0 : labInfo.labNameAr,
+			branchPhone: (labInfo === null || labInfo === void 0 ? void 0 : labInfo.hotline) || (labInfo === null || labInfo === void 0 ? void 0 : labInfo.whatsapp)
 		});
 	};
 	const handleCopyMessage = async (apt) => {
@@ -83666,7 +84199,10 @@ var MedicalReviewModule = ({ onSelectReport, onPreviewReport }) => {
 			if (!term) return true;
 			const p = item.report.patient;
 			return (p.fullName || "").toLowerCase().includes(term) || (p.labNumber || "").toLowerCase().includes(term) || (p.phone || "").includes(term) || (p.barcode || "").toLowerCase().includes(term) || (p.responsibleDoctor || "").toLowerCase().includes(term) || item.report.profiles.some((pr) => (pr.titleAr || "").toLowerCase().includes(term) || (pr.titleEn || "").toLowerCase().includes(term));
-		}).sort((a, b) => (a.report.patient?.fullName || "").localeCompare(b.report.patient?.fullName || "", "ar", { sensitivity: "base" }));
+		}).sort((a, b) => {
+			var _a$report$patient, _b$report$patient;
+			return (((_a$report$patient = a.report.patient) === null || _a$report$patient === void 0 ? void 0 : _a$report$patient.fullName) || "").localeCompare(((_b$report$patient = b.report.patient) === null || _b$report$patient === void 0 ? void 0 : _b$report$patient.fullName) || "", "ar", { sensitivity: "base" });
+		});
 	}, [reports, searchTerm]);
 	const handleOpenEditor = (report) => {
 		if (onSelectReport) onSelectReport(report);
@@ -83683,7 +84219,8 @@ var MedicalReviewModule = ({ onSelectReport, onPreviewReport }) => {
 		}
 	};
 	const handleDoctorVerify = (report) => {
-		const doctorName = report.patient?.responsibleDoctor || report.staff?.pathologist || labInfo?.directorAr || "أ.د. رامي مختار";
+		var _report$patient, _report$staff;
+		const doctorName = ((_report$patient = report.patient) === null || _report$patient === void 0 ? void 0 : _report$patient.responsibleDoctor) || ((_report$staff = report.staff) === null || _report$staff === void 0 ? void 0 : _report$staff.pathologist) || (labInfo === null || labInfo === void 0 ? void 0 : labInfo.directorAr) || "أ.د. رامي مختار";
 		updateReport(report.id, {
 			patient: {
 				...report.patient,
@@ -83763,9 +84300,10 @@ var MedicalReviewModule = ({ onSelectReport, onPreviewReport }) => {
 			}) : /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 				className: "grid grid-cols-1 gap-4",
 				children: medicalReviewCases.map(({ report, totalCount, filledCount, missingParams }) => {
+					var _report$staff2;
 					const p = report.patient;
 					const pct = totalCount > 0 ? Math.round(filledCount / totalCount * 100) : 0;
-					const doctorLabel = p.responsibleDoctor || report.staff?.pathologist || "أ.د. رامي مختار";
+					const doctorLabel = p.responsibleDoctor || ((_report$staff2 = report.staff) === null || _report$staff2 === void 0 ? void 0 : _report$staff2.pathologist) || "أ.د. رامي مختار";
 					return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 						className: "bg-white rounded-2xl border border-slate-200 hover:border-amber-300 shadow-xs hover:shadow-md transition-all p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-5",
 						children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
@@ -83969,8 +84507,9 @@ var PackagesManager = ({ packages, onUpdatePackages, onApplyPackageToReport, cat
 		}
 	};
 	const handleSavePackage = (e) => {
+		var _formData$titleAr, _formData$code;
 		e.preventDefault();
-		if (!formData.titleAr?.trim() || !formData.code?.trim()) {
+		if (!((_formData$titleAr = formData.titleAr) === null || _formData$titleAr === void 0 ? void 0 : _formData$titleAr.trim()) || !((_formData$code = formData.code) === null || _formData$code === void 0 ? void 0 : _formData$code.trim())) {
 			alert("يرجى ملء اسم الباقة بالعربية وكود الباقة.");
 			return;
 		}
@@ -83995,19 +84534,20 @@ var PackagesManager = ({ packages, onUpdatePackages, onApplyPackageToReport, cat
 			} : p));
 			setSaveSuccessMsg(`✅ تم تعديل باقة "${formData.titleAr}" وحفظها دائماً على كافة الأجهزة!`);
 		} else {
+			var _formData$titleEn, _formData$description, _formData$targetAudie, _formData$fastingRequ;
 			onUpdatePackages([{
 				id: `pkg-${Date.now()}`,
 				code: cleanCode || `PKG-${Date.now()}`,
 				titleAr: formData.titleAr.trim(),
-				titleEn: formData.titleEn?.trim() || formData.titleAr.trim(),
-				descriptionAr: formData.descriptionAr?.trim() || "",
-				targetAudience: formData.targetAudience?.trim() || "عام",
+				titleEn: ((_formData$titleEn = formData.titleEn) === null || _formData$titleEn === void 0 ? void 0 : _formData$titleEn.trim()) || formData.titleAr.trim(),
+				descriptionAr: ((_formData$description = formData.descriptionAr) === null || _formData$description === void 0 ? void 0 : _formData$description.trim()) || "",
+				targetAudience: ((_formData$targetAudie = formData.targetAudience) === null || _formData$targetAudie === void 0 ? void 0 : _formData$targetAudie.trim()) || "عام",
 				includedProfiles: formData.includedProfiles || [],
 				includedIndividualTestCodes: formData.includedIndividualTestCodes || [],
 				originalPrice: orig,
 				packagePrice: pkgP,
 				discountPercentage: discount,
-				fastingRequired: formData.fastingRequired?.trim() || "صيام 8-10 ساعات",
+				fastingRequired: ((_formData$fastingRequ = formData.fastingRequired) === null || _formData$fastingRequ === void 0 ? void 0 : _formData$fastingRequ.trim()) || "صيام 8-10 ساعات",
 				sampleTypes: formData.sampleTypes || ["Serum"],
 				isPopular: !!formData.isPopular,
 				updatedAt: nowIso
@@ -84472,10 +85012,11 @@ var PackagesManager = ({ packages, onUpdatePackages, onApplyPackageToReport, cat
 };
 // src/components/CatalogBrowser.tsx
 var CatalogBrowser = ({ catalog, onUpdateCatalog, onResetCatalog, onSelectProfileForNewCase, individualTests, onUpdateIndividualTests, onSelectIndividualTestForNewCase }) => {
+	var _catalog$, _testFormData$minNorm, _testFormData$maxNorm;
 	const { testCatalog, packages, updatePackages, diagnosticProfiles, updateDiagnosticProfiles, resetDiagnosticProfiles, resetCatalog, resetPackages, addCatalogTest, updateCatalogTest, deleteCatalogTest, forceSyncCatalog, saveParameterNormalPermanently, catalogViewMode, setCatalogViewMode, canEditCatalog, currentUser, setLoginModalOpen } = useApp();
 	const [searchTerm, setSearchTerm] = import_react$1.useState("");
 	const [selectedCategory, setSelectedCategory] = import_react$1.useState("All");
-	const [expandedCode, setExpandedCode] = import_react$1.useState(catalog[0]?.code || null);
+	const [expandedCode, setExpandedCode] = import_react$1.useState(((_catalog$ = catalog[0]) === null || _catalog$ === void 0 ? void 0 : _catalog$.code) || null);
 	const [isSyncing, setIsSyncing] = import_react$1.useState(false);
 	const [catalogFeedback, setCatalogFeedback] = import_react$1.useState(null);
 	const showFeedback = (msg) => {
@@ -84524,7 +85065,7 @@ var CatalogBrowser = ({ catalog, onUpdateCatalog, onResetCatalog, onSelectProfil
 		return matchesSearch && matchesCat;
 	});
 	const filteredProfiles = catalog.filter((item) => {
-		const matchesSearch = (item.titleEn || "").toLowerCase().includes(searchTerm.toLowerCase()) || (item.titleAr || "").includes(searchTerm) || (item.code || "").toLowerCase().includes(searchTerm.toLowerCase()) || (item.parameters || []).some((p) => (p?.name || "").toLowerCase().includes(searchTerm.toLowerCase()));
+		const matchesSearch = (item.titleEn || "").toLowerCase().includes(searchTerm.toLowerCase()) || (item.titleAr || "").includes(searchTerm) || (item.code || "").toLowerCase().includes(searchTerm.toLowerCase()) || (item.parameters || []).some((p) => ((p === null || p === void 0 ? void 0 : p.name) || "").toLowerCase().includes(searchTerm.toLowerCase()));
 		const matchesCategory = selectedCategory === "All" || item.category === selectedCategory;
 		return matchesSearch && matchesCategory;
 	});
@@ -84567,7 +85108,7 @@ var CatalogBrowser = ({ catalog, onUpdateCatalog, onResetCatalog, onSelectProfil
 	const handleDeleteTest = (id, name) => {
 		const target = activeTests.find((t) => t.id === id);
 		if (confirm(`هل أنت متأكد من حذف التحليل المنفرد "${name}" من الكتالوج؟`)) {
-			if (target?.code) deleteCatalogTest(target.code);
+			if (target === null || target === void 0 ? void 0 : target.code) deleteCatalogTest(target.code);
 			onUpdateIndividualTests(activeTests.filter((t) => t.id !== id));
 		}
 	};
@@ -84583,14 +85124,15 @@ var CatalogBrowser = ({ catalog, onUpdateCatalog, onResetCatalog, onSelectProfil
 		setEditingPriceCode(null);
 	};
 	const handleSaveTest = (e) => {
+		var _testFormData$code, _testFormData$nameEn, _testFormData$nameAr;
 		e.preventDefault();
-		if (!testFormData.code?.trim() || !testFormData.nameEn?.trim()) {
+		if (!((_testFormData$code = testFormData.code) === null || _testFormData$code === void 0 ? void 0 : _testFormData$code.trim()) || !((_testFormData$nameEn = testFormData.nameEn) === null || _testFormData$nameEn === void 0 ? void 0 : _testFormData$nameEn.trim())) {
 			setFormError("يرجى كتابة رمز التحليل واسمه الطبي بالإنجليزي.");
 			return;
 		}
 		setFormError(null);
 		const cleanNameEn = testFormData.nameEn.trim();
-		const cleanNameAr = testFormData.nameAr?.trim() || cleanNameEn;
+		const cleanNameAr = ((_testFormData$nameAr = testFormData.nameAr) === null || _testFormData$nameAr === void 0 ? void 0 : _testFormData$nameAr.trim()) || cleanNameEn;
 		if (editingTest) {
 			updateCatalogTest(editingTest.code, {
 				...testFormData,
@@ -84604,6 +85146,7 @@ var CatalogBrowser = ({ catalog, onUpdateCatalog, onResetCatalog, onSelectProfil
 				nameAr: cleanNameAr
 			} : t));
 		} else {
+			var _testFormData$textRef, _testFormData$method, _testFormData$fasting;
 			const newTest = {
 				id: `test-${Date.now()}`,
 				code: testFormData.code.trim().toUpperCase(),
@@ -84616,9 +85159,9 @@ var CatalogBrowser = ({ catalog, onUpdateCatalog, onResetCatalog, onSelectProfil
 				maxNormal: testFormData.maxNormal !== void 0 ? Number(testFormData.maxNormal) : void 0,
 				panicLow: testFormData.panicLow !== void 0 ? Number(testFormData.panicLow) : void 0,
 				panicHigh: testFormData.panicHigh !== void 0 ? Number(testFormData.panicHigh) : void 0,
-				textReference: testFormData.textReference?.trim() || void 0,
-				method: testFormData.method?.trim() || void 0,
-				fastingInstructions: testFormData.fastingInstructions?.trim() || "No fasting required",
+				textReference: ((_testFormData$textRef = testFormData.textReference) === null || _testFormData$textRef === void 0 ? void 0 : _testFormData$textRef.trim()) || void 0,
+				method: ((_testFormData$method = testFormData.method) === null || _testFormData$method === void 0 ? void 0 : _testFormData$method.trim()) || void 0,
+				fastingInstructions: ((_testFormData$fasting = testFormData.fastingInstructions) === null || _testFormData$fasting === void 0 ? void 0 : _testFormData$fasting.trim()) || "No fasting required",
 				turnaroundHours: Number(testFormData.turnaroundHours) || 2,
 				price: Number(testFormData.price) || 80
 			};
@@ -84640,6 +85183,7 @@ var CatalogBrowser = ({ catalog, onUpdateCatalog, onResetCatalog, onSelectProfil
 		setIsNewProfileModalOpen(true);
 	};
 	const handleOpenEditProfile = (template) => {
+		var _template$profilePric;
 		setFormError(null);
 		setEditingProfileCode(template.code);
 		setNewProfCode(template.code || "");
@@ -84647,7 +85191,7 @@ var CatalogBrowser = ({ catalog, onUpdateCatalog, onResetCatalog, onSelectProfil
 		setNewProfTitleAr(template.titleAr || "");
 		setNewProfCategory(template.category || "Clinical Chemistry");
 		setNewProfSample(template.sampleType || "Serum");
-		setNewProfPrice(String(template.profilePrice ?? 250));
+		setNewProfPrice(String((_template$profilePric = template.profilePrice) !== null && _template$profilePric !== void 0 ? _template$profilePric : 250));
 		setNewProfInterp(template.defaultInterpretation || "");
 		setIsNewProfileModalOpen(true);
 	};
@@ -85366,7 +85910,7 @@ var CatalogBrowser = ({ catalog, onUpdateCatalog, onResetCatalog, onSelectProfil
 									}), /* @__PURE__ */ import_jsx_runtime.jsx("input", {
 										type: "number",
 										step: "any",
-										value: testFormData.minNormal ?? "",
+										value: (_testFormData$minNorm = testFormData.minNormal) !== null && _testFormData$minNorm !== void 0 ? _testFormData$minNorm : "",
 										onChange: (e) => setTestFormData({
 											...testFormData,
 											minNormal: e.target.value ? Number(e.target.value) : void 0
@@ -85379,7 +85923,7 @@ var CatalogBrowser = ({ catalog, onUpdateCatalog, onResetCatalog, onSelectProfil
 									}), /* @__PURE__ */ import_jsx_runtime.jsx("input", {
 										type: "number",
 										step: "any",
-										value: testFormData.maxNormal ?? "",
+										value: (_testFormData$maxNorm = testFormData.maxNormal) !== null && _testFormData$maxNorm !== void 0 ? _testFormData$maxNorm : "",
 										onChange: (e) => setTestFormData({
 											...testFormData,
 											maxNormal: e.target.value ? Number(e.target.value) : void 0
@@ -86024,6 +86568,7 @@ var WhatsAppAlertSettings = () => {
 };
 // src/components/StaffAndFacilitiesManager.tsx
 var StaffAndFacilitiesManager = ({ staffMembers, onUpdateStaffMembers, facilities, onUpdateFacilities, defaultSignatures, onUpdateDefaultSignatures, labInfo = INITIAL_LAB_INFO, onUpdateLabInfo }) => {
+	var _facilities$, _facilityFormData$pho2;
 	const [activeTab, setActiveTab] = import_react$1.useState("staff");
 	const [labInfoForm, setLabInfoForm] = import_react$1.useState(labInfo);
 	const [infoSavedAlert, setInfoSavedAlert] = import_react$1.useState(false);
@@ -86046,7 +86591,7 @@ var StaffAndFacilitiesManager = ({ staffMembers, onUpdateStaffMembers, facilitie
 		specialty: "",
 		licenseNumber: "",
 		phone: "",
-		branchId: facilities[0]?.id || "branch-kasr",
+		branchId: ((_facilities$ = facilities[0]) === null || _facilities$ === void 0 ? void 0 : _facilities$.id) || "branch-kasr",
 		signatureLabel: "",
 		isActive: true
 	});
@@ -86077,6 +86622,7 @@ var StaffAndFacilitiesManager = ({ staffMembers, onUpdateStaffMembers, facilitie
 	const [activeVisitCoordSig, setActiveVisitCoordSig] = import_react$1.useState(defaultSignatures.visitCoordinator || "");
 	const [saveSigToast, setSaveSigToast] = import_react$1.useState(false);
 	const handleOpenAddStaff = () => {
+		var _facilities$2;
 		setEditingStaff(null);
 		setStaffFormData({
 			name: "",
@@ -86085,7 +86631,7 @@ var StaffAndFacilitiesManager = ({ staffMembers, onUpdateStaffMembers, facilitie
 			specialty: "Clinical Chemistry",
 			licenseNumber: `EGY-MED-${Math.floor(1e4 + Math.random() * 9e4)}`,
 			phone: "01",
-			branchId: facilities[0]?.id || "branch-kasr",
+			branchId: ((_facilities$2 = facilities[0]) === null || _facilities$2 === void 0 ? void 0 : _facilities$2.id) || "branch-kasr",
 			signatureLabel: "",
 			isActive: true
 		});
@@ -86100,29 +86646,31 @@ var StaffAndFacilitiesManager = ({ staffMembers, onUpdateStaffMembers, facilitie
 		if (confirm(`هل أنت متأكد من حذف عضو الطاقم "${name}" نهائياً من النظام؟`)) onUpdateStaffMembers(staffMembers.filter((s) => s.id !== id));
 	};
 	const handleSaveStaff = (e) => {
+		var _staffFormData$name, _staffFormData$signat;
 		e.preventDefault();
-		if (!staffFormData.name?.trim()) {
+		if (!((_staffFormData$name = staffFormData.name) === null || _staffFormData$name === void 0 ? void 0 : _staffFormData$name.trim())) {
 			alert("يرجى إدخال اسم الموظف");
 			return;
 		}
-		const sigText = staffFormData.signatureLabel?.trim() || `${staffFormData.name} - ${staffFormData.title || ""}`;
+		const sigText = ((_staffFormData$signat = staffFormData.signatureLabel) === null || _staffFormData$signat === void 0 ? void 0 : _staffFormData$signat.trim()) || `${staffFormData.name} - ${staffFormData.title || ""}`;
 		if (editingStaff) onUpdateStaffMembers(staffMembers.map((s) => s.id === editingStaff.id ? {
 			...s,
 			...staffFormData,
 			signatureLabel: sigText
 		} : s));
 		else {
+			var _staffFormData$title, _staffFormData$specia, _staffFormData$licens, _staffFormData$phone, _staffFormData$isActi;
 			const newStaff = {
 				id: `staff-${Date.now()}`,
 				name: staffFormData.name.trim(),
 				role: staffFormData.role || "chemist",
-				title: staffFormData.title?.trim() || "أخصائي معمل",
-				specialty: staffFormData.specialty?.trim() || "General Pathology",
-				licenseNumber: staffFormData.licenseNumber?.trim() || "EGY-REG",
-				phone: staffFormData.phone?.trim() || "",
+				title: ((_staffFormData$title = staffFormData.title) === null || _staffFormData$title === void 0 ? void 0 : _staffFormData$title.trim()) || "أخصائي معمل",
+				specialty: ((_staffFormData$specia = staffFormData.specialty) === null || _staffFormData$specia === void 0 ? void 0 : _staffFormData$specia.trim()) || "General Pathology",
+				licenseNumber: ((_staffFormData$licens = staffFormData.licenseNumber) === null || _staffFormData$licens === void 0 ? void 0 : _staffFormData$licens.trim()) || "EGY-REG",
+				phone: ((_staffFormData$phone = staffFormData.phone) === null || _staffFormData$phone === void 0 ? void 0 : _staffFormData$phone.trim()) || "",
 				branchId: staffFormData.branchId || "branch-kasr",
 				signatureLabel: sigText,
-				isActive: staffFormData.isActive ?? true
+				isActive: (_staffFormData$isActi = staffFormData.isActive) !== null && _staffFormData$isActi !== void 0 ? _staffFormData$isActi : true
 			};
 			onUpdateStaffMembers([...staffMembers, newStaff]);
 		}
@@ -86160,8 +86708,9 @@ var StaffAndFacilitiesManager = ({ staffMembers, onUpdateStaffMembers, facilitie
 		if (confirm(`هل أنت متأكد من حذف فرع/منشأة "${name}"؟`)) onUpdateFacilities(facilities.filter((f) => f.id !== id));
 	};
 	const handleSaveFacility = (e) => {
+		var _facilityFormData$nam, _facilityFormData$add;
 		e.preventDefault();
-		if (!facilityFormData.nameAr?.trim() || !facilityFormData.address?.trim()) {
+		if (!((_facilityFormData$nam = facilityFormData.nameAr) === null || _facilityFormData$nam === void 0 ? void 0 : _facilityFormData$nam.trim()) || !((_facilityFormData$add = facilityFormData.address) === null || _facilityFormData$add === void 0 ? void 0 : _facilityFormData$add.trim())) {
 			alert("يرجى إدخال اسم الفرع وعنوانه");
 			return;
 		}
@@ -86170,20 +86719,21 @@ var StaffAndFacilitiesManager = ({ staffMembers, onUpdateStaffMembers, facilitie
 			...facilityFormData
 		} : f));
 		else {
+			var _facilityFormData$nam2, _facilityFormData$bra, _facilityFormData$pho, _facilityFormData$wha, _facilityFormData$man, _facilityFormData$ope, _facilityFormData$isA;
 			const newFacility = {
 				id: `branch-${Date.now()}`,
 				nameAr: facilityFormData.nameAr.trim(),
-				nameEn: facilityFormData.nameEn?.trim() || facilityFormData.nameAr.trim(),
-				branchCode: facilityFormData.branchCode?.trim() || `RT-BR-${Date.now().toString().slice(-3)}`,
+				nameEn: ((_facilityFormData$nam2 = facilityFormData.nameEn) === null || _facilityFormData$nam2 === void 0 ? void 0 : _facilityFormData$nam2.trim()) || facilityFormData.nameAr.trim(),
+				branchCode: ((_facilityFormData$bra = facilityFormData.branchCode) === null || _facilityFormData$bra === void 0 ? void 0 : _facilityFormData$bra.trim()) || `RT-BR-${Date.now().toString().slice(-3)}`,
 				address: facilityFormData.address.trim(),
 				city: facilityFormData.city || "القاهرة",
-				phones: facilityFormData.phones?.filter((p) => p.trim()) || ["02-23658900"],
-				whatsapp: facilityFormData.whatsapp?.trim() || "01001234567",
-				managerName: facilityFormData.managerName?.trim() || "إدارة المعامل",
-				operatingHours: facilityFormData.operatingHours?.trim() || "يومياً 24 ساعة",
+				phones: ((_facilityFormData$pho = facilityFormData.phones) === null || _facilityFormData$pho === void 0 ? void 0 : _facilityFormData$pho.filter((p) => p.trim())) || ["02-23658900"],
+				whatsapp: ((_facilityFormData$wha = facilityFormData.whatsapp) === null || _facilityFormData$wha === void 0 ? void 0 : _facilityFormData$wha.trim()) || "01001234567",
+				managerName: ((_facilityFormData$man = facilityFormData.managerName) === null || _facilityFormData$man === void 0 ? void 0 : _facilityFormData$man.trim()) || "إدارة المعامل",
+				operatingHours: ((_facilityFormData$ope = facilityFormData.operatingHours) === null || _facilityFormData$ope === void 0 ? void 0 : _facilityFormData$ope.trim()) || "يومياً 24 ساعة",
 				availableServices: facilityFormData.availableServices || [],
 				isMainBranch: !!facilityFormData.isMainBranch,
-				isActive: facilityFormData.isActive ?? true
+				isActive: (_facilityFormData$isA = facilityFormData.isActive) !== null && _facilityFormData$isA !== void 0 ? _facilityFormData$isA : true
 			};
 			onUpdateFacilities([...facilities, newFacility]);
 		}
@@ -86770,7 +87320,7 @@ var StaffAndFacilitiesManager = ({ staffMembers, onUpdateStaffMembers, facilitie
 												})] }),
 												/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: ["الفرع: ", /* @__PURE__ */ import_jsx_runtime.jsx("strong", {
 													className: "text-slate-700",
-													children: assignedBranch?.nameAr || "الفرع الرئيسي"
+													children: (assignedBranch === null || assignedBranch === void 0 ? void 0 : assignedBranch.nameAr) || "الفرع الرئيسي"
 												})] }),
 												/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 													className: "font-mono",
@@ -87180,7 +87730,7 @@ var StaffAndFacilitiesManager = ({ staffMembers, onUpdateStaffMembers, facilitie
 									children: "رقم الهاتف الأرضي أو المحمول"
 								}), /* @__PURE__ */ import_jsx_runtime.jsx("input", {
 									type: "text",
-									value: facilityFormData.phones?.[0] || "",
+									value: ((_facilityFormData$pho2 = facilityFormData.phones) === null || _facilityFormData$pho2 === void 0 ? void 0 : _facilityFormData$pho2[0]) || "",
 									onChange: (e) => setFacilityFormData({
 										...facilityFormData,
 										phones: [e.target.value]
@@ -87484,6 +88034,451 @@ var AuditLogModule = () => {
 		})]
 	});
 };
+// src/components/UserAccountsManager.tsx
+var ROLE_OPTIONS = [
+	{
+		value: "admin_ceo",
+		labelAr: "الإدارة العليا (صلاحيات كاملة)",
+		labelEn: "Admin / CEO",
+		defaultTitleAr: "الإدارة العليا والمدير الطبي (صلاحيات كاملة)",
+		defaultTitleEn: "CEO & Medical Laboratory Director"
+	},
+	{
+		value: "receptionist",
+		labelAr: "الاستقبال والسكرتارية الطبية",
+		labelEn: "Receptionist",
+		defaultTitleAr: "حجوزات، نتائج، حضور وانصراف، لاب تو لاب، مصروفات",
+		defaultTitleEn: "Reception, Bookings, Results, Attendance & Expenses"
+	},
+	{
+		value: "chemist",
+		labelAr: "كيميائي المعمل",
+		labelEn: "Lab Chemist",
+		defaultTitleAr: "حجوزات، نتائج، حضور وانصراف، لاب تو لاب، مصروفات",
+		defaultTitleEn: "Chemist, Results, Bookings, Attendance & Expenses"
+	},
+	{
+		value: "accountant",
+		labelAr: "المحاسب المالي والخزينة",
+		labelEn: "Accountant",
+		defaultTitleAr: "المحاسب المالي ومدير الخزينة",
+		defaultTitleEn: "Chief Accountant & Treasury"
+	},
+	{
+		value: "lab_tech",
+		labelAr: "فني مختبر وتحاليل",
+		labelEn: "Lab Technician",
+		defaultTitleAr: "فني مختبر وتشغيل عينات",
+		defaultTitleEn: "Laboratory Technician"
+	},
+	{
+		value: "hr_officer",
+		labelAr: "مسؤول شؤون العاملين (HR)",
+		labelEn: "HR Officer",
+		defaultTitleAr: "إدارة الموارد البشرية والحضور",
+		defaultTitleEn: "HR & Attendance Officer"
+	}
+];
+var AVATAR_COLORS = [
+	"bg-rose-900",
+	"bg-teal-800",
+	"bg-indigo-800",
+	"bg-blue-900",
+	"bg-emerald-800",
+	"bg-amber-700",
+	"bg-purple-800",
+	"bg-slate-800"
+];
+var UserAccountsManager = () => {
+	const { users, currentUser, addUser, updateUser, deleteUser } = useApp();
+	const isAdmin = (currentUser === null || currentUser === void 0 ? void 0 : currentUser.role) === "admin_ceo";
+	const [revealedPins, setRevealedPins] = import_react$1.useState({});
+	const [feedback, setFeedback] = import_react$1.useState(null);
+	const [editingUserId, setEditingUserId] = import_react$1.useState(null);
+	const [isCreating, setIsCreating] = import_react$1.useState(false);
+	const [confirmDeleteId, setConfirmDeleteId] = import_react$1.useState(null);
+	const [formState, setFormState] = import_react$1.useState({
+		nameAr: "",
+		nameEn: "",
+		username: "",
+		role: "receptionist",
+		pin: "",
+		titleAr: ROLE_OPTIONS[1].defaultTitleAr,
+		titleEn: ROLE_OPTIONS[1].defaultTitleEn,
+		avatarColor: "bg-teal-800"
+	});
+	const showToast = (type, message) => {
+		setFeedback({
+			type,
+			message
+		});
+		setTimeout(() => {
+			setFeedback((prev) => (prev === null || prev === void 0 ? void 0 : prev.message) === message ? null : prev);
+		}, 4e3);
+	};
+	if (!isAdmin) return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+		className: "bg-amber-50 border border-amber-200 rounded-2xl p-5 flex items-center gap-3 text-xs text-amber-900",
+		children: [/* @__PURE__ */ import_jsx_runtime.jsx(ShieldCheck, { className: "w-5 h-5 text-amber-700 shrink-0" }), /* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("strong", {
+			className: "block font-black",
+			children: "إدارة الحسابات والأرقام السرية — صلاحية الإدارة العليا فقط"
+		}), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "يرجى تسجيل الدخول بحساب الإدارة العليا (CEO / Admin) لإضافة أو حذف الحسابات أو تعديل الأرقام السرية (PIN)." })] })]
+	});
+	const openCreateForm = () => {
+		setEditingUserId(null);
+		setFormState({
+			nameAr: "",
+			nameEn: "",
+			username: "",
+			role: "receptionist",
+			pin: "",
+			titleAr: ROLE_OPTIONS[1].defaultTitleAr,
+			titleEn: ROLE_OPTIONS[1].defaultTitleEn,
+			avatarColor: "bg-teal-800"
+		});
+		setIsCreating(true);
+	};
+	const openEditForm = (u) => {
+		setIsCreating(false);
+		setEditingUserId(u.id);
+		setFormState({
+			nameAr: u.nameAr,
+			nameEn: u.nameEn,
+			username: u.username,
+			role: u.role,
+			pin: u.pin,
+			titleAr: u.titleAr,
+			titleEn: u.titleEn,
+			avatarColor: u.avatarColor || "bg-slate-800"
+		});
+	};
+	const closeForm = () => {
+		setIsCreating(false);
+		setEditingUserId(null);
+	};
+	const handleSave = (e) => {
+		e.preventDefault();
+		const cleanNameAr = formState.nameAr.trim();
+		const cleanUsername = formState.username.trim().toLowerCase().replace(/\s+/g, "_");
+		const cleanPin = formState.pin.trim();
+		if (!cleanNameAr) {
+			showToast("error", "يرجى كتابة الاسم الظاهر للحساب.");
+			return;
+		}
+		if (!cleanUsername || cleanUsername.length < 2) {
+			showToast("error", "يرجى كتابة اسم مستخدم صالح (حرفان على الأقل بدون مسافات).");
+			return;
+		}
+		if (!cleanPin || cleanPin.length < 4 || cleanPin.length > 8) {
+			showToast("error", "الرقم السري (PIN) يجب أن يتكون من 4 إلى 8 أرقام أو حروف.");
+			return;
+		}
+		if (isCreating) {
+			var _ROLE_OPTIONS$find, _ROLE_OPTIONS$find2;
+			const res = addUser({
+				nameAr: cleanNameAr,
+				nameEn: formState.nameEn.trim() || cleanNameAr,
+				username: cleanUsername,
+				role: formState.role,
+				pin: cleanPin,
+				titleAr: formState.titleAr.trim() || ((_ROLE_OPTIONS$find = ROLE_OPTIONS.find((r) => r.value === formState.role)) === null || _ROLE_OPTIONS$find === void 0 ? void 0 : _ROLE_OPTIONS$find.defaultTitleAr) || "",
+				titleEn: formState.titleEn.trim() || ((_ROLE_OPTIONS$find2 = ROLE_OPTIONS.find((r) => r.value === formState.role)) === null || _ROLE_OPTIONS$find2 === void 0 ? void 0 : _ROLE_OPTIONS$find2.defaultTitleEn) || "",
+				avatarColor: formState.avatarColor
+			});
+			if (!res.success) {
+				showToast("error", res.error || "تعذر إنشاء الحساب.");
+				return;
+			}
+			showToast("success", `تم إنشاء حساب "${cleanNameAr}" بنجاح وتفعيل الرقم السري الجديد.`);
+			closeForm();
+		} else if (editingUserId) {
+			const res = updateUser(editingUserId, {
+				nameAr: cleanNameAr,
+				nameEn: formState.nameEn.trim() || cleanNameAr,
+				username: cleanUsername,
+				role: formState.role,
+				pin: cleanPin,
+				titleAr: formState.titleAr.trim(),
+				titleEn: formState.titleEn.trim(),
+				avatarColor: formState.avatarColor
+			});
+			if (!res.success) {
+				showToast("error", res.error || "تعذر تحديث بيانات الحساب.");
+				return;
+			}
+			showToast("success", `تم تحديث بيانات والرقم السري لحساب "${cleanNameAr}" بنجاح.`);
+			closeForm();
+		}
+	};
+	const handleDelete = (id) => {
+		const target = users.find((u) => u.id === id);
+		const res = deleteUser(id);
+		setConfirmDeleteId(null);
+		if (!res.success) {
+			showToast("error", res.error || "لا يمكن حذف هذا الحساب.");
+			return;
+		}
+		showToast("success", `تم حذف حساب "${(target === null || target === void 0 ? void 0 : target.nameAr) || ""}" نهائياً.`);
+	};
+	const adminCount = users.filter((u) => u.role === "admin_ceo").length;
+	return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+		className: "bg-white rounded-2xl border border-rose-200 shadow-sm p-5 sm:p-6 space-y-5",
+		dir: "rtl",
+		children: [
+			/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+				className: "flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4",
+				children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+					className: "flex items-center gap-3",
+					children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+						className: "w-10 h-10 rounded-xl bg-gradient-to-br from-rose-900 to-slate-900 text-white flex items-center justify-center shadow-sm",
+						children: /* @__PURE__ */ import_jsx_runtime.jsx(Users, { className: "w-5 h-5 text-amber-300" })
+					}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsxs("h2", {
+						className: "text-base sm:text-lg font-black text-slate-900 flex items-center gap-2",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "إدارة حسابات المستخدمين والأرقام السرية (PIN)" }), /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+							className: "text-[11px] bg-rose-100 text-rose-900 px-2 py-0.5 rounded-full font-bold",
+							children: [users.length, " حساب"]
+						})]
+					}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
+						className: "text-xs text-slate-500",
+						children: "تعديل وتغيير الرقم السري لأي حساب، إنشاء حسابات جديدة وتحديد الصلاحية، أو حذف الحسابات (صلاحية الإدارة فقط)"
+					})] })]
+				}), /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+					type: "button",
+					onClick: openCreateForm,
+					className: "inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-rose-900 hover:bg-rose-800 text-white text-xs font-black rounded-xl shadow-sm transition-colors cursor-pointer shrink-0",
+					children: [/* @__PURE__ */ import_jsx_runtime.jsx(UserPlus, { className: "w-4 h-4" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "إضافة حساب جديد" })]
+				})]
+			}),
+			feedback && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+				className: `p-3 rounded-xl border text-xs font-bold flex items-center gap-2 ${feedback.type === "success" ? "bg-emerald-50 border-emerald-200 text-emerald-900" : "bg-rose-50 border-rose-200 text-rose-800"}`,
+				children: [feedback.type === "success" ? /* @__PURE__ */ import_jsx_runtime.jsx(CircleCheck, { className: "w-4 h-4 text-emerald-600 shrink-0" }) : /* @__PURE__ */ import_jsx_runtime.jsx(CircleAlert, { className: "w-4 h-4 text-rose-600 shrink-0" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: feedback.message })]
+			}),
+			(isCreating || editingUserId) && /* @__PURE__ */ import_jsx_runtime.jsxs("form", {
+				onSubmit: handleSave,
+				className: "bg-slate-50 border-2 border-rose-200 rounded-2xl p-4 sm:p-5 space-y-4",
+				children: [
+					/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						className: "flex items-center justify-between border-b border-slate-200 pb-2.5",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsxs("h3", {
+							className: "text-sm font-black text-rose-950 flex items-center gap-2",
+							children: [isCreating ? /* @__PURE__ */ import_jsx_runtime.jsx(UserPlus, { className: "w-4 h-4 text-rose-700" }) : /* @__PURE__ */ import_jsx_runtime.jsx(KeyRound, { className: "w-4 h-4 text-rose-700" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: isCreating ? "إنشاء حساب مستخدم جديد" : "تعديل بيانات الحساب وتغيير الرقم السري (PIN)" })]
+						}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+							type: "button",
+							onClick: closeForm,
+							className: "p-1 text-slate-500 hover:text-slate-900 rounded-lg hover:bg-slate-200 cursor-pointer",
+							children: /* @__PURE__ */ import_jsx_runtime.jsx(X, { className: "w-4 h-4" })
+						})]
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						className: "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs",
+						children: [
+							/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("label", {
+								className: "block font-bold text-slate-700 mb-1",
+								children: "الاسم الظاهر (عربي) *:"
+							}), /* @__PURE__ */ import_jsx_runtime.jsx("input", {
+								type: "text",
+								required: true,
+								value: formState.nameAr,
+								onChange: (e) => setFormState({
+									...formState,
+									nameAr: e.target.value
+								}),
+								placeholder: "مثال: أ. أحمد زيتون",
+								className: "w-full px-3 py-2 rounded-lg border border-slate-300 bg-white font-bold focus:outline-none focus:border-rose-700"
+							})] }),
+							/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("label", {
+								className: "block font-bold text-slate-700 mb-1",
+								children: "اسم المستخدم للدخول (إنجليزي) *:"
+							}), /* @__PURE__ */ import_jsx_runtime.jsx("input", {
+								type: "text",
+								required: true,
+								value: formState.username,
+								onChange: (e) => setFormState({
+									...formState,
+									username: e.target.value.replace(/\s+/g, "")
+								}),
+								placeholder: "مثال: ahmed_z",
+								className: "w-full px-3 py-2 rounded-lg border border-slate-300 bg-white font-mono focus:outline-none focus:border-rose-700"
+							})] }),
+							/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("label", {
+								className: "block font-bold text-slate-700 mb-1",
+								children: "الرقم السري (PIN) من 4 إلى 8 خانات *:"
+							}), /* @__PURE__ */ import_jsx_runtime.jsx("input", {
+								type: "text",
+								required: true,
+								maxLength: 8,
+								value: formState.pin,
+								onChange: (e) => setFormState({
+									...formState,
+									pin: e.target.value.trim()
+								}),
+								placeholder: "مثال: 4455",
+								className: "w-full px-3 py-2 rounded-lg border-2 border-rose-300 bg-white font-mono font-bold tracking-widest focus:outline-none focus:border-rose-700"
+							})] }),
+							/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("label", {
+								className: "block font-bold text-slate-700 mb-1",
+								children: "الصلاحية / الدور الوظيفي *:"
+							}), /* @__PURE__ */ import_jsx_runtime.jsx("select", {
+								value: formState.role,
+								onChange: (e) => {
+									const role = e.target.value;
+									const meta = ROLE_OPTIONS.find((r) => r.value === role);
+									setFormState({
+										...formState,
+										role,
+										titleAr: (meta === null || meta === void 0 ? void 0 : meta.defaultTitleAr) || formState.titleAr,
+										titleEn: (meta === null || meta === void 0 ? void 0 : meta.defaultTitleEn) || formState.titleEn
+									});
+								},
+								className: "w-full px-3 py-2 rounded-lg border border-slate-300 bg-white font-bold focus:outline-none focus:border-rose-700",
+								children: ROLE_OPTIONS.map((opt) => /* @__PURE__ */ import_jsx_runtime.jsx("option", {
+									value: opt.value,
+									children: opt.labelAr
+								}, opt.value))
+							})] }),
+							/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("label", {
+								className: "block font-bold text-slate-700 mb-1",
+								children: "وصف المهام / الصلاحيات:"
+							}), /* @__PURE__ */ import_jsx_runtime.jsx("input", {
+								type: "text",
+								value: formState.titleAr,
+								onChange: (e) => setFormState({
+									...formState,
+									titleAr: e.target.value
+								}),
+								placeholder: "وصف مختصر يظهر أسفل الاسم...",
+								className: "w-full px-3 py-2 rounded-lg border border-slate-300 bg-white focus:outline-none focus:border-rose-700"
+							})] }),
+							/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("label", {
+								className: "block font-bold text-slate-700 mb-1",
+								children: "لون الحساب:"
+							}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+								className: "flex items-center gap-1.5 pt-1 flex-wrap",
+								children: AVATAR_COLORS.map((color) => /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+									type: "button",
+									onClick: () => setFormState({
+										...formState,
+										avatarColor: color
+									}),
+									className: `w-7 h-7 rounded-lg ${color} cursor-pointer transition-transform ${formState.avatarColor === color ? "ring-2 ring-offset-2 ring-rose-700 scale-110" : "opacity-80 hover:opacity-100"}`,
+									title: color
+								}, color))
+							})] })
+						]
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						className: "flex items-center justify-end gap-2 pt-2 border-t border-slate-200",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsx("button", {
+							type: "button",
+							onClick: closeForm,
+							className: "px-4 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-bold cursor-pointer",
+							children: "إلغاء"
+						}), /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+							type: "submit",
+							className: "inline-flex items-center gap-1.5 px-5 py-2 rounded-xl bg-rose-900 hover:bg-rose-800 text-white text-xs font-black shadow-sm cursor-pointer",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx(Save, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: isCreating ? "حفظ وإنشاء الحساب" : "حفظ التعديلات والرقم السري" })]
+						})]
+					})
+				]
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+				className: "grid grid-cols-1 md:grid-cols-2 gap-3",
+				children: users.map((u) => {
+					const isCurrent = u.id === currentUser.id;
+					const isLastAdmin = u.role === "admin_ceo" && adminCount <= 1;
+					const canDelete = !isCurrent && !isLastAdmin;
+					const showPin = Boolean(revealedPins[u.id]);
+					const roleMeta = ROLE_OPTIONS.find((r) => r.value === u.role);
+					return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						className: `rounded-2xl border p-4 flex flex-col gap-3 transition-all ${isCurrent ? "bg-rose-50/40 border-rose-300" : "bg-slate-50/60 border-slate-200"}`,
+						children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "flex items-start justify-between gap-3",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+								className: "flex items-center gap-3 min-w-0",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+									className: `w-10 h-10 rounded-xl ${u.avatarColor || "bg-slate-800"} text-white font-black text-sm flex items-center justify-center shrink-0 shadow-xs`,
+									children: u.nameAr.charAt(0)
+								}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+									className: "min-w-0",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+										className: "flex items-center gap-2 flex-wrap",
+										children: [/* @__PURE__ */ import_jsx_runtime.jsx("h4", {
+											className: "font-black text-sm text-slate-900 truncate",
+											children: u.nameAr
+										}), isCurrent && /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+											className: "text-[10px] bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full font-bold",
+											children: "حسابك الحالي"
+										})]
+									}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+										className: "text-[11px] text-slate-600 mt-0.5 flex items-center gap-2 flex-wrap",
+										children: [/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+											className: "font-mono font-bold text-slate-700 bg-white border border-slate-200 px-1.5 py-0.5 rounded",
+											children: ["@", u.username]
+										}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+											className: "font-semibold text-rose-900",
+											children: (roleMeta === null || roleMeta === void 0 ? void 0 : roleMeta.labelAr) || u.role
+										})]
+									})]
+								})]
+							}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+								className: "flex items-center gap-1 shrink-0",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsx("button", {
+									type: "button",
+									onClick: () => openEditForm(u),
+									className: "p-2 rounded-lg bg-white hover:bg-blue-50 text-blue-700 border border-slate-200 hover:border-blue-300 cursor-pointer",
+									title: "تعديل الحساب أو تغيير الرقم السري",
+									children: /* @__PURE__ */ import_jsx_runtime.jsx(Pen, { className: "w-3.5 h-3.5" })
+								}), canDelete ? confirmDeleteId === u.id ? /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+									className: "flex items-center gap-1",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsx("button", {
+										type: "button",
+										onClick: () => handleDelete(u.id),
+										className: "px-2 py-1.5 rounded-lg bg-red-600 hover:bg-red-700 text-white text-[10px] font-black cursor-pointer",
+										children: "تأكيد الحذف"
+									}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+										type: "button",
+										onClick: () => setConfirmDeleteId(null),
+										className: "px-2 py-1.5 rounded-lg bg-slate-200 text-slate-700 text-[10px] font-bold cursor-pointer",
+										children: "تراجع"
+									})]
+								}) : /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+									type: "button",
+									onClick: () => setConfirmDeleteId(u.id),
+									className: "p-2 rounded-lg bg-white hover:bg-red-50 text-red-600 border border-slate-200 hover:border-red-300 cursor-pointer",
+									title: "حذف الحساب",
+									children: /* @__PURE__ */ import_jsx_runtime.jsx(Trash2, { className: "w-3.5 h-3.5" })
+								}) : null]
+							})]
+						}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "flex items-center justify-between gap-2 bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+								className: "flex items-center gap-2",
+								children: [
+									/* @__PURE__ */ import_jsx_runtime.jsx(KeyRound, { className: "w-3.5 h-3.5 text-slate-400" }),
+									/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+										className: "text-slate-500 font-semibold",
+										children: "الرقم السري (PIN):"
+									}),
+									/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+										className: "font-mono font-black tracking-widest text-slate-900",
+										children: showPin ? u.pin : "••••"
+									})
+								]
+							}), /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+								type: "button",
+								onClick: () => setRevealedPins((prev) => ({
+									...prev,
+									[u.id]: !prev[u.id]
+								})),
+								className: "text-slate-500 hover:text-slate-900 flex items-center gap-1 text-[11px] font-bold cursor-pointer",
+								children: [showPin ? /* @__PURE__ */ import_jsx_runtime.jsx(EyeOff, { className: "w-3.5 h-3.5" }) : /* @__PURE__ */ import_jsx_runtime.jsx(Eye, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: showPin ? "إخفاء" : "إظهار" })]
+							})]
+						})]
+					}, u.id);
+				})
+			})
+		]
+	});
+};
 // src/components/SettingsBackupModule.tsx
 var SettingsBackupModule = () => {
 	const { exportBackup, importBackup, resetToDefaultData, clearPatientRecordsOnly, staffMembers, updateStaffMembers, facilities, updateFacilities, staffSignatures, updateStaffSignatures, labInfo, updateLabInfo, loadDemoCase, currentUser, language } = useApp();
@@ -87520,11 +88515,13 @@ var SettingsBackupModule = () => {
 		}
 	};
 	const handleFileChange = (e) => {
-		const file = e.target.files?.[0];
+		var _e$target$files;
+		const file = (_e$target$files = e.target.files) === null || _e$target$files === void 0 ? void 0 : _e$target$files[0];
 		if (!file) return;
 		const reader = new FileReader();
 		reader.onload = (evt) => {
-			const content = evt.target?.result;
+			var _evt$target;
+			const content = (_evt$target = evt.target) === null || _evt$target === void 0 ? void 0 : _evt$target.result;
 			setImportFileContent(content);
 			setImportStatus(null);
 		};
@@ -87560,6 +88557,7 @@ var SettingsBackupModule = () => {
 					children: language === "ar" ? "تصدير واستعادة كامل قاعدة بيانات معامل RT (المرضى، الفواتير، المصروفات، الكواشف، والمرتبات) مشفرة بخوارزمية AES-GCM 256-bit." : "Export and restore complete lab databases protected with military-grade AES-GCM encryption."
 				})]
 			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(UserAccountsManager, {}),
 			/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 				className: "grid grid-cols-1 md:grid-cols-2 gap-6",
 				children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
@@ -87809,6 +88807,7 @@ var SettingsBackupModule = () => {
 };
 // src/components/LabAndBranchesModule.tsx
 var LabAndBranchesModule = () => {
+	var _branchForm$isActive3;
 	const { labInfo, updateLabInfo, facilities, addFacility, updateFacility, deleteFacility, reports, incomeRecords, expenses, staffSignatures, setIsLabInfoModalOpen, currentUser } = useApp();
 	const [subTab, setSubTab] = import_react$1.useState("branches");
 	const [formData, setFormData] = import_react$1.useState({ ...labInfo });
@@ -87869,12 +88868,13 @@ var LabAndBranchesModule = () => {
 		setBranchModalOpen(true);
 	};
 	const handleOpenEditBranch = (branch) => {
+		var _branch$phones;
 		setEditingBranch(branch);
 		setFormError(null);
 		setCustomSpecialtyInput("");
 		setBranchForm({
 			...branch,
-			phones: branch.phones?.length ? [...branch.phones] : [""],
+			phones: ((_branch$phones = branch.phones) === null || _branch$phones === void 0 ? void 0 : _branch$phones.length) ? [...branch.phones] : [""],
 			specialties: getBranchDisplaySpecialties(branch)
 		});
 		setBranchModalOpen(true);
@@ -87903,50 +88903,53 @@ var LabAndBranchesModule = () => {
 		setCustomSpecialtyInput("");
 	};
 	const handleSaveBranch = (e) => {
+		var _branchForm$nameAr, _branchForm$address;
 		e.preventDefault();
-		if (!branchForm.nameAr?.trim()) {
+		if (!((_branchForm$nameAr = branchForm.nameAr) === null || _branchForm$nameAr === void 0 ? void 0 : _branchForm$nameAr.trim())) {
 			setFormError("يرجى إدخال اسم الفرع باللغة العربية.");
 			return;
 		}
-		if (!branchForm.address?.trim()) {
+		if (!((_branchForm$address = branchForm.address) === null || _branchForm$address === void 0 ? void 0 : _branchForm$address.trim())) {
 			setFormError("يرجى إدخال عنوان الفرع.");
 			return;
 		}
 		const cleanPhones = (branchForm.phones || []).map((p) => p.trim()).filter(Boolean);
 		const specs = (branchForm.specialties || []).map((s) => s.trim()).filter(Boolean);
 		if (editingBranch) {
+			var _branchForm$nameEn, _branchForm$branchCod, _branchForm$city, _branchForm$whatsapp, _branchForm$managerNa, _branchForm$operating, _branchForm$isActive;
 			updateFacility(editingBranch.id, {
 				nameAr: branchForm.nameAr.trim(),
-				nameEn: branchForm.nameEn?.trim() || branchForm.nameAr.trim(),
-				branchCode: branchForm.branchCode?.trim() || editingBranch.branchCode,
+				nameEn: ((_branchForm$nameEn = branchForm.nameEn) === null || _branchForm$nameEn === void 0 ? void 0 : _branchForm$nameEn.trim()) || branchForm.nameAr.trim(),
+				branchCode: ((_branchForm$branchCod = branchForm.branchCode) === null || _branchForm$branchCod === void 0 ? void 0 : _branchForm$branchCod.trim()) || editingBranch.branchCode,
 				address: branchForm.address.trim(),
-				city: branchForm.city?.trim() || "القاهرة الكبرى",
+				city: ((_branchForm$city = branchForm.city) === null || _branchForm$city === void 0 ? void 0 : _branchForm$city.trim()) || "القاهرة الكبرى",
 				phones: cleanPhones,
-				whatsapp: branchForm.whatsapp?.trim() || "",
-				managerName: branchForm.managerName?.trim() || "",
-				operatingHours: branchForm.operatingHours?.trim() || "9 ص - 11 م",
+				whatsapp: ((_branchForm$whatsapp = branchForm.whatsapp) === null || _branchForm$whatsapp === void 0 ? void 0 : _branchForm$whatsapp.trim()) || "",
+				managerName: ((_branchForm$managerNa = branchForm.managerName) === null || _branchForm$managerNa === void 0 ? void 0 : _branchForm$managerNa.trim()) || "",
+				operatingHours: ((_branchForm$operating = branchForm.operatingHours) === null || _branchForm$operating === void 0 ? void 0 : _branchForm$operating.trim()) || "9 ص - 11 م",
 				specialties: specs,
 				availableServices: specs,
 				isMainBranch: Boolean(branchForm.isMainBranch),
-				isActive: branchForm.isActive ?? true
+				isActive: (_branchForm$isActive = branchForm.isActive) !== null && _branchForm$isActive !== void 0 ? _branchForm$isActive : true
 			});
 			notify(`تم تحديث بيانات فرع "${branchForm.nameAr.trim()}" بنجاح.`);
 		} else {
+			var _branchForm$nameEn2, _branchForm$branchCod2, _branchForm$city2, _branchForm$whatsapp2, _branchForm$managerNa2, _branchForm$operating2, _branchForm$isActive2;
 			const newFacility = {
 				id: `branch-${Date.now()}`,
 				nameAr: branchForm.nameAr.trim(),
-				nameEn: branchForm.nameEn?.trim() || `Branch ${facilities.length + 1}`,
-				branchCode: branchForm.branchCode?.trim() || `BR-${String(facilities.length + 1).padStart(2, "0")}`,
+				nameEn: ((_branchForm$nameEn2 = branchForm.nameEn) === null || _branchForm$nameEn2 === void 0 ? void 0 : _branchForm$nameEn2.trim()) || `Branch ${facilities.length + 1}`,
+				branchCode: ((_branchForm$branchCod2 = branchForm.branchCode) === null || _branchForm$branchCod2 === void 0 ? void 0 : _branchForm$branchCod2.trim()) || `BR-${String(facilities.length + 1).padStart(2, "0")}`,
 				address: branchForm.address.trim(),
-				city: branchForm.city?.trim() || "القاهرة الكبرى",
+				city: ((_branchForm$city2 = branchForm.city) === null || _branchForm$city2 === void 0 ? void 0 : _branchForm$city2.trim()) || "القاهرة الكبرى",
 				phones: cleanPhones,
-				whatsapp: branchForm.whatsapp?.trim() || labInfo.whatsapp || "",
-				managerName: branchForm.managerName?.trim() || "إدارة الفرع",
-				operatingHours: branchForm.operatingHours?.trim() || "يومياً 8 ص - 11 م",
+				whatsapp: ((_branchForm$whatsapp2 = branchForm.whatsapp) === null || _branchForm$whatsapp2 === void 0 ? void 0 : _branchForm$whatsapp2.trim()) || labInfo.whatsapp || "",
+				managerName: ((_branchForm$managerNa2 = branchForm.managerName) === null || _branchForm$managerNa2 === void 0 ? void 0 : _branchForm$managerNa2.trim()) || "إدارة الفرع",
+				operatingHours: ((_branchForm$operating2 = branchForm.operatingHours) === null || _branchForm$operating2 === void 0 ? void 0 : _branchForm$operating2.trim()) || "يومياً 8 ص - 11 م",
 				specialties: specs,
 				availableServices: specs,
 				isMainBranch: Boolean(branchForm.isMainBranch),
-				isActive: branchForm.isActive ?? true,
+				isActive: (_branchForm$isActive2 = branchForm.isActive) !== null && _branchForm$isActive2 !== void 0 ? _branchForm$isActive2 : true,
 				updatedAt: (/* @__PURE__ */ new Date()).toISOString()
 			};
 			addFacility(newFacility);
@@ -87955,7 +88958,8 @@ var LabAndBranchesModule = () => {
 		setBranchModalOpen(false);
 	};
 	const handleLogoUpload = (e) => {
-		const file = e.target.files?.[0];
+		var _e$target$files;
+		const file = (_e$target$files = e.target.files) === null || _e$target$files === void 0 ? void 0 : _e$target$files[0];
 		if (!file) return;
 		const reader = new FileReader();
 		reader.onload = () => {
@@ -88790,7 +89794,7 @@ var LabAndBranchesModule = () => {
 									className: "flex items-center gap-2 font-bold text-slate-800 cursor-pointer",
 									children: [/* @__PURE__ */ import_jsx_runtime.jsx("input", {
 										type: "checkbox",
-										checked: branchForm.isActive ?? true,
+										checked: (_branchForm$isActive3 = branchForm.isActive) !== null && _branchForm$isActive3 !== void 0 ? _branchForm$isActive3 : true,
 										onChange: (e) => setBranchForm((prev) => ({
 											...prev,
 											isActive: e.target.checked
@@ -88916,7 +89920,10 @@ var BarcodeScannerModal = () => {
 	const processCode = (rawCode) => {
 		const code = rawCode.trim();
 		if (!code) return;
-		const matchingReport = reports.find((r) => r.patient.barcode?.toLowerCase() === code.toLowerCase() || r.reportNumber.toLowerCase() === code.toLowerCase());
+		const matchingReport = reports.find((r) => {
+			var _r$patient$barcode;
+			return ((_r$patient$barcode = r.patient.barcode) === null || _r$patient$barcode === void 0 ? void 0 : _r$patient$barcode.toLowerCase()) === code.toLowerCase() || r.reportNumber.toLowerCase() === code.toLowerCase();
+		});
 		if (matchingReport) {
 			playScanSuccessSound();
 			setLastScannedResult({
@@ -88927,7 +89934,10 @@ var BarcodeScannerModal = () => {
 			});
 			return;
 		}
-		const matchingInvoice = incomeRecords.find((i) => i.barcode?.toLowerCase() === code.toLowerCase() || i.invoiceNumber.toLowerCase() === code.toLowerCase() || i.labNumber.toLowerCase() === code.toLowerCase());
+		const matchingInvoice = incomeRecords.find((i) => {
+			var _i$barcode;
+			return ((_i$barcode = i.barcode) === null || _i$barcode === void 0 ? void 0 : _i$barcode.toLowerCase()) === code.toLowerCase() || i.invoiceNumber.toLowerCase() === code.toLowerCase() || i.labNumber.toLowerCase() === code.toLowerCase();
+		});
 		if (matchingInvoice) {
 			playScanSuccessSound();
 			setLastScannedResult({
@@ -88938,7 +89948,10 @@ var BarcodeScannerModal = () => {
 			});
 			return;
 		}
-		const matchingItem = inventory.find((item) => item.barcode?.toLowerCase() === code.toLowerCase() || item.lotNumber?.toLowerCase() === code.toLowerCase() || item.code?.toLowerCase() === code.toLowerCase());
+		const matchingItem = inventory.find((item) => {
+			var _item$barcode, _item$lotNumber, _item$code;
+			return ((_item$barcode = item.barcode) === null || _item$barcode === void 0 ? void 0 : _item$barcode.toLowerCase()) === code.toLowerCase() || ((_item$lotNumber = item.lotNumber) === null || _item$lotNumber === void 0 ? void 0 : _item$lotNumber.toLowerCase()) === code.toLowerCase() || ((_item$code = item.code) === null || _item$code === void 0 ? void 0 : _item$code.toLowerCase()) === code.toLowerCase();
+		});
 		if (matchingItem) {
 			playScanSuccessSound();
 			setLastScannedResult({
@@ -89077,10 +90090,14 @@ var BarcodeScannerModal = () => {
 };
 // src/components/RoleLoginModal.tsx
 var RoleLoginModal = () => {
+	var _users$;
 	const { isAuthenticated, loginModalOpen, setLoginModalOpen, users, loginUser, setActiveTab, language } = useApp();
-	const [selectedUsername, setSelectedUsername] = import_react$1.useState(users[0]?.username || "ceo");
+	const [selectedUsername, setSelectedUsername] = import_react$1.useState(((_users$ = users[0]) === null || _users$ === void 0 ? void 0 : _users$.username) || "ceo");
 	const [pin, setPin] = import_react$1.useState("");
 	const [errorMsg, setErrorMsg] = import_react$1.useState(null);
+	import_react$1.useEffect(() => {
+		if (users.length > 0 && !users.some((u) => u.username === selectedUsername)) setSelectedUsername(users[0].username);
+	}, [users, selectedUsername]);
 	if (!(!isAuthenticated || loginModalOpen)) return null;
 	const canDismiss = isAuthenticated;
 	const handleSubmit = (e) => {
@@ -89266,7 +90283,7 @@ var CloudSyncModal = ({ isOpen, onClose }) => {
 			setSyncSuccessMsg(res.message);
 			setTimeout(() => setSyncSuccessMsg(null), 6e3);
 		} catch (err) {
-			setSyncSuccessMsg(`فشلت المزامنة: ${err?.message || "تعذر الاتصال بالسحابة"}`);
+			setSyncSuccessMsg(`فشلت المزامنة: ${(err === null || err === void 0 ? void 0 : err.message) || "تعذر الاتصال بالسحابة"}`);
 		} finally {
 			setIsSyncing(false);
 		}
@@ -89290,7 +90307,7 @@ var CloudSyncModal = ({ isOpen, onClose }) => {
 		} catch (err) {
 			setConnCheckResult({
 				success: false,
-				message: `تعذر التحقق: ${err?.message || "خطأ في الاتصال"}`
+				message: `تعذر التحقق: ${(err === null || err === void 0 ? void 0 : err.message) || "خطأ في الاتصال"}`
 			});
 		} finally {
 			setIsTestingConn(false);
@@ -89304,12 +90321,14 @@ var CloudSyncModal = ({ isOpen, onClose }) => {
 		}
 	};
 	const handleImportJson = (e) => {
-		const file = e.target.files?.[0];
+		var _e$target$files;
+		const file = (_e$target$files = e.target.files) === null || _e$target$files === void 0 ? void 0 : _e$target$files[0];
 		if (!file) return;
 		const reader = new FileReader();
 		reader.onload = async (event) => {
 			try {
-				const content = event.target?.result;
+				var _event$target;
+				const content = (_event$target = event.target) === null || _event$target === void 0 ? void 0 : _event$target.result;
 				const res = await importBackup(content);
 				if (res.success) {
 					setSyncSuccessMsg("✅ تمت استعادة البيانات والمزامنة بنجاح!");
@@ -89709,623 +90728,6 @@ var CloudSyncModal = ({ isOpen, onClose }) => {
 		})
 	});
 };
-// src/utils/smartReportEngine.ts
-function getParamVal(params, names) {
-	for (const p of params) {
-		const pName = (p.name || "").toLowerCase();
-		for (const n of names) if (pName.includes(n.toLowerCase())) {
-			const num = parseFloat(String(p.result).replace(/[^0-9.-]/g, ""));
-			if (!isNaN(num)) return num;
-		}
-	}
-	return null;
-}
-function generateSmartClinicalAnalysis(report) {
-	const p = report.patient;
-	const allParams = [];
-	report.profiles.forEach((pr) => {
-		if (Array.isArray(pr.parameters)) allParams.push(...pr.parameters);
-	});
-	const age = p.age || 35;
-	const isFemale = p.gender === "female";
-	const hb = getParamVal(allParams, [
-		"hemoglobin",
-		"hgb",
-		"هيموجلوبين",
-		"hb"
-	]);
-	const rbc = getParamVal(allParams, [
-		"rbc",
-		"red blood",
-		"كريات الدم الحمراء"
-	]);
-	const mcv = getParamVal(allParams, ["mcv"]);
-	getParamVal(allParams, ["mch"]);
-	getParamVal(allParams, ["rdw"]);
-	getParamVal(allParams, [
-		"wbc",
-		"white blood",
-		"كرات الدم البيضاء"
-	]);
-	const bandCells = getParamVal(allParams, [
-		"band cells",
-		"band forms",
-		"band",
-		"stab",
-		"العصوية"
-	]);
-	const platelets = getParamVal(allParams, [
-		"platelet",
-		"plt",
-		"صفائح"
-	]);
-	const fbs = getParamVal(allParams, [
-		"fasting blood sugar",
-		"fbs",
-		"سكر صائم",
-		"fasting glucose"
-	]);
-	const ppbs = getParamVal(allParams, [
-		"post prandial",
-		"ppbs",
-		"سكر بعد الاكل",
-		"2h pp"
-	]);
-	const hba1c = getParamVal(allParams, [
-		"hba1c",
-		"تراكمي",
-		"glycated hemoglobin"
-	]);
-	const creat = getParamVal(allParams, ["creatinine", "كرياتينين"]);
-	getParamVal(allParams, [
-		"urea",
-		"بولينا",
-		"bun"
-	]);
-	getParamVal(allParams, [
-		"uric acid",
-		"يوريك اسيد",
-		"حمض البوليك"
-	]);
-	const alt = getParamVal(allParams, [
-		"alt",
-		"sgpt",
-		"أنزيم الكبد"
-	]);
-	const ast = getParamVal(allParams, ["ast", "sgot"]);
-	getParamVal(allParams, [
-		"bilirubin",
-		"صفراء",
-		"total bilirubin"
-	]);
-	getParamVal(allParams, ["alkaline phosphatase", "alp"]);
-	const chol = getParamVal(allParams, [
-		"cholesterol",
-		"كولسترول",
-		"total cholesterol"
-	]);
-	getParamVal(allParams, ["triglyceride", "دهون ثلاثية"]);
-	const hdl = getParamVal(allParams, ["hdl"]);
-	getParamVal(allParams, ["ldl"]);
-	getParamVal(allParams, ["tsh", "هرمون الغدة الدرقية"]);
-	const criticalAlerts = [];
-	const calculatedIndices = [];
-	const differentialDiagnoses = [];
-	const consultantRecommendations = [];
-	let renalScore = 95;
-	let hepaticScore = 95;
-	let metabolicScore = 95;
-	let hematologicScore = 95;
-	let cardiacScore = 95;
-	if (hb !== null) {
-		const isAnemic = isFemale ? hb < 12 : hb < 13;
-		if (hb < 8) {
-			criticalAlerts.push({
-				titleAr: "أنيميا حادة (Severe Anemia)",
-				titleEn: "Severe Anemia (Hb < 8.0 g/dL)",
-				severity: "critical",
-				detail: `مستوى الهيموجلوبين منخفض جداً (${hb} g/dL)، يستدعي فحصاً سريرياً فورياً واستشارة طبية عاجلة.`
-			});
-			hematologicScore = 40;
-		} else if (isAnemic) hematologicScore = 70;
-		if (mcv !== null && rbc !== null && rbc > 0) {
-			const mentzer = Number((mcv / rbc).toFixed(1));
-			let mentzerInterp = "";
-			if (mentzer < 13) {
-				mentzerInterp = "مؤشر منتزر أقل من 13: يُشير بقوة إلى سمة أنيميا البحر المتوسط (Beta Thalassemia Trait / Minor).";
-				differentialDiagnoses.push({
-					diseaseAr: "سمة ثلاسيميا بيتا (Beta Thalassemia Minor)",
-					diseaseEn: "Beta Thalassemia Minor",
-					likelihood: "high",
-					rationaleAr: `صغر في حجم الكريات (MCV=${mcv}) مع ارتفاع نسبي لكرات الدم (RBC=${rbc}) ومؤشر منتزر = ${mentzer} (< 13).`
-				});
-				consultantRecommendations.push("يوصى بعمل فصل كهربائي للهيموجلوبين (Hb Electrophoresis) لتأكيد سمة الثلاسيميا وقياس HbA2.");
-			} else {
-				mentzerInterp = "مؤشر منتزر أكبر من 13: يُرجح وجود أنيميا نقص الحديد الكلاسيكية (Iron Deficiency Anemia).";
-				differentialDiagnoses.push({
-					diseaseAr: "أنيميا نقص الحديد (Iron Deficiency Anemia)",
-					diseaseEn: "Iron Deficiency Anemia",
-					likelihood: "high",
-					rationaleAr: `صغر حجم الكريات ونقص الصبغ مع مؤشر منتزر = ${mentzer} (> 13).`
-				});
-				consultantRecommendations.push("يوصى بفحص مخزون الحديد في الدم (Serum Ferritin & Iron / TIBC) وبدء كورس تعويضي مناسب.");
-			}
-			calculatedIndices.push({
-				nameAr: "مؤشر منتزر للأنيميا (Mentzer Index)",
-				nameEn: "Mentzer Index (MCV / RBC)",
-				value: mentzer,
-				reference: "< 13 Thalassemia | > 13 Iron Def",
-				interpretationAr: mentzerInterp
-			});
-		}
-	}
-	if (platelets !== null) {
-		if (platelets < 50) {
-			criticalAlerts.push({
-				titleAr: "نقص حرج في الصفائح الدموية (Thrombocytopenia)",
-				titleEn: "Critical Thrombocytopenia",
-				severity: "critical",
-				detail: `عدد الصفائح الدموية (${platelets} ألف) منخفض جداً؛ خطر حدوث نزيف أو كدمات عفوية.`
-			});
-			hematologicScore = Math.min(hematologicScore, 45);
-			consultantRecommendations.push("إعادة فحص شريحة دم محيطية طازجة في أنبوبة سيترات الصوديوم لاستبعاد التراكم الكاذب (Pseudothrombocytopenia).");
-		}
-	}
-	if (bandCells !== null && bandCells > 5) {
-		differentialDiagnoses.push({
-			diseaseAr: "انحراف لليسار / زيادة خلايا الباند غير الناضجة (Left Shift / Bandemia)",
-			diseaseEn: "Neutrophilic Left Shift (Bandemia)",
-			likelihood: bandCells >= 10 ? "high" : "moderate",
-			rationaleAr: `نسبة خلايا الباند (${bandCells}% > 5%) تشير إلى استجابة التهابية أو عدوى بكتيرية نشطة.`
-		});
-		consultantRecommendations.push("تقييم سريري للعدوى البكتيرية أو البؤرة الالتهابية مع عمل مزرعة مناسبة ومؤشرات الالتهاب (CRP / Procalcitonin) ومراجعة الشريحة.");
-		if (bandCells >= 15) criticalAlerts.push({
-			titleAr: "انحراف حاد لليسار (Severe Left Shift / Bandemia)",
-			titleEn: "Severe Left Shift (Band Cells >= 15%)",
-			severity: "high",
-			detail: `ارتفاع ملحوظ في خلايا الباند (${bandCells}%) يتطلب استبعاد العدوى البكتيرية الشديدة أو التفاعل النخاعي.`
-		});
-	}
-	if (creat !== null) {
-		if (creat > 1.4) {
-			renalScore = Math.max(30, 90 - Math.round((creat - 1.2) * 35));
-			if (creat >= 3) criticalAlerts.push({
-				titleAr: "قصور كلوي حاد / متقدم (Severe Renal Impairment)",
-				titleEn: "Elevated Serum Creatinine",
-				severity: "critical",
-				detail: `مستوى الكرياتينين (${creat} mg/dL) يشير إلى انخفاض حاد في معدل الفلترة الكبيبية.`
-			});
-		}
-		let egfr = Math.round(141 * Math.pow(Math.min(creat / (isFemale ? .7 : .9), 1), isFemale ? -.329 : -.411) * Math.pow(Math.max(creat / (isFemale ? .7 : .9), 1), -1.209) * Math.pow(.993, age) * (isFemale ? 1.018 : 1));
-		egfr = Math.max(10, Math.min(130, egfr));
-		let stage = "G1 (كفاءة كلوية مثالية)";
-		if (egfr < 15) stage = "G5 (قصور كلوي متقدم - Kidney Failure)";
-		else if (egfr < 30) stage = "G4 (قصور كلوي شديد)";
-		else if (egfr < 60) stage = "G3 (قصور كلوي متوسط)";
-		else if (egfr < 90) stage = "G2 (انخفاض وظيفي كلوي طفيف)";
-		calculatedIndices.push({
-			nameAr: "معدل الترشيح الكبيبي التقريبي (Estimated GFR)",
-			nameEn: "eGFR (CKD-EPI)",
-			value: `${egfr} mL/min/1.73m²`,
-			reference: "> 90 mL/min",
-			interpretationAr: `المرحلة الكلوية: ${stage}`
-		});
-		if (egfr < 60) {
-			differentialDiagnoses.push({
-				diseaseAr: "قصور وظائف الكلى المزمن (Chronic Renal Insufficiency)",
-				diseaseEn: "Chronic Kidney Disease Stage " + (egfr < 30 ? "4" : "3"),
-				likelihood: "high",
-				rationaleAr: `انخفاض معدل الترشيح الكبيبي إلى ${egfr} mL/min مع ارتفاع الكرياتينين إلى ${creat} mg/dL.`
-			});
-			consultantRecommendations.push("استشارة طبيب أمراض الكلى، مع مراجعة جرعات الأدوية المصروفة لتجنب السمية الكلوية وتجنب مضادات الالتهاب NSAIDs.");
-		}
-	}
-	if (alt !== null || ast !== null) {
-		const maxEnz = Math.max(alt || 0, ast || 0);
-		if (maxEnz > 100) {
-			hepaticScore = Math.max(35, 95 - Math.round(maxEnz / 3));
-			if (maxEnz > 300) criticalAlerts.push({
-				titleAr: "التهاب كبدي حاد / نخر خلايا الكبد (Acute Cytolysis)",
-				titleEn: "Marked Transaminase Elevation",
-				severity: "high",
-				detail: `ارتفاع حاد في إنزيمات الكبد (ALT=${alt || "-"}, AST=${ast || "-"}), يستدعي فحص الفيروسات الكبدية والموجات الصوتية.`
-			});
-		}
-		if (alt !== null && ast !== null && alt > 0) {
-			const deRitis = Number((ast / alt).toFixed(2));
-			let deRitisInterp = "";
-			if (deRitis < 1) {
-				deRitisInterp = "نسبة دي ريتيس < 1.0: شائعة في الكبد الدهني (NAFLD/NASH) أو التهاب الكبد الفيروسي الأولي.";
-				differentialDiagnoses.push({
-					diseaseAr: "ارتشاح دهني كبدي (Hepatic Steatosis / NAFLD)",
-					diseaseEn: "Non-Alcoholic Fatty Liver Disease",
-					likelihood: "moderate",
-					rationaleAr: `ارتفاع إنزيم ALT أكثر من AST مع نسبة دي ريتيس = ${deRitis}.`
-				});
-			} else if (deRitis > 2) deRitisInterp = "نسبة دي ريتيس > 2.0: تدل على أذية كبدية ميتوكوندرية عميقة أو تليف كبدي متقدم.";
-			else deRitisInterp = "نسبة دي ريتيس متوازنة.";
-			calculatedIndices.push({
-				nameAr: "نسبة دي ريتيس لأنزيمات الكبد (De Ritis Ratio)",
-				nameEn: "AST / ALT Ratio",
-				value: deRitis,
-				reference: "0.8 - 1.2",
-				interpretationAr: deRitisInterp
-			});
-		}
-	}
-	if (fbs !== null || ppbs !== null || hba1c !== null) {
-		if (fbs && fbs >= 126 || ppbs && ppbs >= 200 || hba1c && hba1c >= 6.5) {
-			metabolicScore = 60;
-			differentialDiagnoses.push({
-				diseaseAr: "داء السكري من النوع الثاني (Type 2 Diabetes Mellitus)",
-				diseaseEn: "Type 2 Diabetes Mellitus",
-				likelihood: "high",
-				rationaleAr: `ارتفاع في قراءات السكر (الصائم=${fbs || "-"} | بعد الأكل=${ppbs || "-"} | التراكمي=${hba1c || "-"}%).`
-			});
-			consultantRecommendations.push("متابعة سكر الدم الصائم وبعد الأكل دورياً، والمتابعة مع استشاري الغدد الصماء وضبط النظام الغذائي.");
-			if (fbs && fbs > 350 || ppbs && ppbs > 400) criticalAlerts.push({
-				titleAr: "ارتفاع حرج في سكر الدم (Severe Hyperglycemia)",
-				titleEn: "Critical Hyperglycemia",
-				severity: "critical",
-				detail: `مستوى الجلوكوز مرتفع جداً؛ خطر حدوث الحماض الكيتوني السكري (DKA) أو فرط الأسمولية.`
-			});
-		} else if (fbs && fbs >= 100 || hba1c && hba1c >= 5.7) {
-			metabolicScore = 80;
-			differentialDiagnoses.push({
-				diseaseAr: "مرحلة ما قبل السكري ومقاومة الإنسولين (Prediabetes / Insulin Resistance)",
-				diseaseEn: "Impaired Fasting Glucose / Prediabetes",
-				likelihood: "moderate",
-				rationaleAr: `سكر الدم الصائم بين 100 - 125 mg/dL أو السكر التراكمي بين 5.7 - 6.4%.`
-			});
-			consultantRecommendations.push("يوصى بعمل فحص مقاومة الإنسولين (HOMA-IR) وبدء ممارسة الرياضة والحمية منخفضة النشويات.");
-		}
-	}
-	if (chol !== null && hdl !== null && hdl > 0) {
-		const athero = Number((chol / hdl).toFixed(2));
-		let atheroInterp = athero < 4.5 ? "مخاطر تصلب الشرايين منخفضة إلى مقبولة." : "مخاطر مرتفعة لتصلب الشرايين التاجية وأمراض القلب.";
-		calculatedIndices.push({
-			nameAr: "مؤشر تصلب الشرايين (Atherogenic Risk Index)",
-			nameEn: "Total Cholesterol / HDL Ratio",
-			value: athero,
-			reference: "< 4.5 Optimal",
-			interpretationAr: atheroInterp
-		});
-		if (athero >= 5) {
-			cardiacScore = 65;
-			consultantRecommendations.push("يوصى بحمية خافضة للدهون المشبعة واستشارة الطبيب لتقييم الحاجة لعلاجات الستاتين (Statins).");
-		}
-	}
-	if (consultantRecommendations.length === 0) {
-		consultantRecommendations.push("المؤشرات المخبرية تقع ضمن النطاقات الفسيولوجية المرجعية المقبولة.");
-		consultantRecommendations.push("يوصى بالفحص الدوري الشامل كل 6 إلى 12 شهراً للحفاظ على صحة وسلامة المؤشرات الحيوية.");
-	}
-	const getStatus = (score) => {
-		if (score >= 90) return "optimal";
-		if (score >= 75) return "mild";
-		if (score >= 50) return "moderate";
-		return "critical";
-	};
-	const getLabel = (score) => {
-		if (score >= 90) return "ممتاز ومستقر";
-		if (score >= 75) return "تأثر طفيف";
-		if (score >= 50) return "انخفاض متوسط";
-		return "قصور حاد";
-	};
-	const execAr = criticalAlerts.length > 0 ? `تم رصد ${criticalAlerts.length} مؤشر يستدعي الانتباه الطبي الفوري: ${criticalAlerts.map((c) => c.titleAr).join("، ")}. ينصح بمراجعة الاستشاري المختص والتقيد بالتوصيات السريرية الواردة أدناه.` : `كافة الفحوصات المخبرية للمريض (${p.fullName}) تقع في النطاقات الآمنة بشكل عام مع انتظام مؤشرات الأعضاء الحيوية ونشاط فسيولوجي متوازن.`;
-	const execEn = criticalAlerts.length > 0 ? `${criticalAlerts.length} clinical alert(s) identified requiring immediate physician attention: ${criticalAlerts.map((c) => c.titleEn).join(", ")}.` : `Overall lab findings are within acceptable physiological limits with stable organ biomarkers.`;
-	return {
-		reportId: report.id,
-		patientName: p.fullName,
-		age,
-		gender: p.gender,
-		executiveSummaryAr: execAr,
-		executiveSummaryEn: execEn,
-		criticalAlerts,
-		organScores: {
-			renal: {
-				score: renalScore,
-				labelAr: getLabel(renalScore),
-				status: getStatus(renalScore)
-			},
-			hepatic: {
-				score: hepaticScore,
-				labelAr: getLabel(hepaticScore),
-				status: getStatus(hepaticScore)
-			},
-			metabolic: {
-				score: metabolicScore,
-				labelAr: getLabel(metabolicScore),
-				status: getStatus(metabolicScore)
-			},
-			hematologic: {
-				score: hematologicScore,
-				labelAr: getLabel(hematologicScore),
-				status: getStatus(hematologicScore)
-			},
-			cardiac: {
-				score: cardiacScore,
-				labelAr: getLabel(cardiacScore),
-				status: getStatus(cardiacScore)
-			}
-		},
-		calculatedIndices,
-		differentialDiagnoses,
-		consultantRecommendations
-	};
-}
-// src/components/SmartReportModal.tsx
-var SmartReportModal = ({ isOpen, onClose, report, onAttachToReport }) => {
-	if (!isOpen || !report) return null;
-	const analysis = import_react$1.useMemo(() => generateSmartClinicalAnalysis(report), [report]);
-	const handlePrintSmart = () => {
-		window.print();
-	};
-	return /* @__PURE__ */ import_jsx_runtime.jsx("div", {
-		className: "fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-slate-950/80 backdrop-blur-sm animate-in fade-in duration-200",
-		children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-			className: "bg-white border border-slate-200 w-full max-w-4xl rounded-2xl shadow-2xl flex flex-col max-h-[92vh] overflow-hidden text-slate-800",
-			dir: "rtl",
-			children: [
-				/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-					className: "p-4 bg-gradient-to-r from-red-950 via-rose-900 to-slate-900 text-white flex items-center justify-between border-b border-rose-950/50",
-					children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-						className: "flex items-center gap-3",
-						children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-							className: "w-10 h-10 rounded-xl bg-white/10 border border-white/20 flex items-center justify-center text-amber-300",
-							children: /* @__PURE__ */ import_jsx_runtime.jsx(Sparkles, { className: "w-6 h-6 animate-pulse" })
-						}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-							className: "flex items-center gap-2",
-							children: [/* @__PURE__ */ import_jsx_runtime.jsx("h2", {
-								className: "text-base sm:text-lg font-black tracking-wide",
-								children: "التقرير الإكلينيكي الذكي والتحليل الاستشاري"
-							}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-								className: "bg-rose-600/80 text-white text-[10px] font-bold px-2 py-0.5 rounded-full font-mono",
-								children: "RT AI Studio v3.0"
-							})]
-						}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
-							className: "text-xs text-rose-200",
-							children: "تقييم فوري لمؤشرات الأعضاء الحيوية، وحساب المؤشرات السريرية (منتزر، الفلترة الكبيبية، وتصلب الشرايين)"
-						})] })]
-					}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-						className: "flex items-center gap-2",
-						children: [/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
-							onClick: handlePrintSmart,
-							className: "px-3 py-1.5 bg-rose-800 hover:bg-rose-700 text-white rounded-lg text-xs font-bold flex items-center gap-1.5 transition-colors",
-							children: [/* @__PURE__ */ import_jsx_runtime.jsx(Printer, { className: "w-4 h-4" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "طباعة" })]
-						}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
-							onClick: onClose,
-							className: "w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors",
-							children: /* @__PURE__ */ import_jsx_runtime.jsx(X, { className: "w-5 h-5" })
-						})]
-					})]
-				}),
-				/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-					className: "flex-1 overflow-y-auto p-4 sm:p-6 space-y-5 bg-slate-50/50",
-					children: [
-						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-							className: "bg-white rounded-xl p-3.5 border border-slate-200 shadow-xs flex flex-wrap items-center justify-between gap-3 text-xs",
-							children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [
-								/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-									className: "text-slate-400",
-									children: "المريض: "
-								}),
-								/* @__PURE__ */ import_jsx_runtime.jsx("strong", {
-									className: "text-slate-900 text-sm font-bold",
-									children: analysis.patientName
-								}),
-								/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-									className: "text-slate-400 mx-2",
-									children: "|"
-								}),
-								/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-									className: "text-slate-600",
-									children: [
-										analysis.age,
-										" سنة - ",
-										analysis.gender === "male" ? "ذكر" : "أنثى"
-									]
-								})
-							] }), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-								className: "flex items-center gap-2 font-mono text-[11px] text-slate-500",
-								children: [/* @__PURE__ */ import_jsx_runtime.jsxs("span", { children: ["كود التحليل: ", report.patient.labNumber] }), /* @__PURE__ */ import_jsx_runtime.jsxs("span", { children: ["• باركود: ", report.patient.barcode] })]
-							})]
-						}),
-						analysis.criticalAlerts.length > 0 && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-							className: "space-y-2",
-							children: [/* @__PURE__ */ import_jsx_runtime.jsxs("h3", {
-								className: "text-xs font-black text-rose-900 flex items-center gap-1.5",
-								children: [/* @__PURE__ */ import_jsx_runtime.jsx(ShieldAlert, { className: "w-4 h-4 text-rose-600" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "تنبيهات القيم الحرجة والاستدعاء السريري السريع:" })]
-							}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
-								className: "grid grid-cols-1 sm:grid-cols-2 gap-2",
-								children: analysis.criticalAlerts.map((alert, i) => /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-									className: "p-3 rounded-xl bg-rose-50 border border-rose-200 text-xs space-y-1",
-									children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-										className: "flex items-center justify-between",
-										children: [/* @__PURE__ */ import_jsx_runtime.jsx("strong", {
-											className: "text-rose-900 font-bold",
-											children: alert.titleAr
-										}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-											className: "px-1.5 py-0.2 rounded bg-rose-200 text-rose-900 text-[10px] font-bold",
-											children: alert.severity.toUpperCase()
-										})]
-									}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
-										className: "text-rose-800 text-[11px] leading-relaxed",
-										children: alert.detail
-									})]
-								}, i))
-							})]
-						}),
-						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-							className: "bg-white rounded-xl p-4 border border-slate-200 shadow-xs space-y-3",
-							children: [/* @__PURE__ */ import_jsx_runtime.jsxs("h3", {
-								className: "text-xs font-bold text-slate-800 flex items-center gap-1.5",
-								children: [/* @__PURE__ */ import_jsx_runtime.jsx(Activity, { className: "w-4 h-4 text-rose-600" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "مؤشرات كفاءة وسلامة الأعضاء الحيوية (Vital Organ Health Scores):" })]
-							}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
-								className: "grid grid-cols-2 sm:grid-cols-5 gap-2.5",
-								children: [
-									{
-										label: "وظائف الكلى",
-										data: analysis.organScores.renal
-									},
-									{
-										label: "وظائف الكبد",
-										data: analysis.organScores.hepatic
-									},
-									{
-										label: "الأيض والسكر",
-										data: analysis.organScores.metabolic
-									},
-									{
-										label: "مؤشرات الدم",
-										data: analysis.organScores.hematologic
-									},
-									{
-										label: "صحة القلب والدهون",
-										data: analysis.organScores.cardiac
-									}
-								].map((org, idx) => {
-									return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-										className: `p-2.5 rounded-xl border text-center space-y-1.5 ${{
-											optimal: "bg-emerald-50 border-emerald-200 text-emerald-800 progress-emerald",
-											mild: "bg-amber-50 border-amber-200 text-amber-800",
-											moderate: "bg-orange-50 border-orange-200 text-orange-800",
-											critical: "bg-rose-50 border-rose-200 text-rose-800"
-										}[org.data.status]}`,
-										children: [
-											/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-												className: "text-[11px] font-bold text-slate-700",
-												children: org.label
-											}),
-											/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-												className: "text-xl font-black font-mono",
-												children: [org.data.score, "%"]
-											}),
-											/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-												className: "text-[10px] font-semibold",
-												children: org.data.labelAr
-											}),
-											/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-												className: "w-full bg-slate-200 rounded-full h-1.5 overflow-hidden",
-												children: /* @__PURE__ */ import_jsx_runtime.jsx("div", {
-													className: `h-full ${org.data.status === "optimal" ? "bg-emerald-500" : org.data.status === "critical" ? "bg-rose-600" : "bg-amber-500"}`,
-													style: { width: `${org.data.score}%` }
-												})
-											})
-										]
-									}, idx);
-								})
-							})]
-						}),
-						analysis.calculatedIndices.length > 0 && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-							className: "bg-white rounded-xl p-4 border border-slate-200 shadow-xs space-y-2.5",
-							children: [/* @__PURE__ */ import_jsx_runtime.jsxs("h3", {
-								className: "text-xs font-bold text-slate-800 flex items-center gap-1.5",
-								children: [/* @__PURE__ */ import_jsx_runtime.jsx(Brain, { className: "w-4 h-4 text-indigo-600" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "المعادلات والمؤشرات الإكلينيكية المحسوبة تلقائياً:" })]
-							}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
-								className: "grid grid-cols-1 sm:grid-cols-3 gap-2.5",
-								children: analysis.calculatedIndices.map((idx, i) => /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-									className: "p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs space-y-1",
-									children: [
-										/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-											className: "font-bold text-slate-900",
-											children: idx.nameAr
-										}),
-										/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-											className: "text-lg font-mono font-black text-rose-900",
-											children: idx.value
-										}),
-										/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-											className: "text-[10px] text-slate-500",
-											children: ["المرجع: ", idx.reference]
-										}),
-										/* @__PURE__ */ import_jsx_runtime.jsx("p", {
-											className: "text-[11px] text-slate-700 font-medium pt-1 border-t border-slate-200/60 leading-snug",
-											children: idx.interpretationAr
-										})
-									]
-								}, i))
-							})]
-						}),
-						analysis.differentialDiagnoses.length > 0 && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-							className: "bg-white rounded-xl p-4 border border-slate-200 shadow-xs space-y-2.5",
-							children: [/* @__PURE__ */ import_jsx_runtime.jsxs("h3", {
-								className: "text-xs font-bold text-slate-800 flex items-center gap-1.5",
-								children: [/* @__PURE__ */ import_jsx_runtime.jsx(Stethoscope, { className: "w-4 h-4 text-emerald-600" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "التشخيص التفريقي التلقائي المقترح (Clinical Differential Diagnosis):" })]
-							}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
-								className: "space-y-2",
-								children: analysis.differentialDiagnoses.map((diag, i) => /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-									className: "p-3 rounded-xl bg-emerald-50/50 border border-emerald-200/80 text-xs flex flex-col sm:flex-row sm:items-center justify-between gap-2",
-									children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [
-										/* @__PURE__ */ import_jsx_runtime.jsx("strong", {
-											className: "text-emerald-950 font-bold text-sm",
-											children: diag.diseaseAr
-										}),
-										/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-											className: "text-[11px] text-emerald-700 mr-1.5",
-											dir: "ltr",
-											children: [
-												"(",
-												diag.diseaseEn,
-												")"
-											]
-										}),
-										/* @__PURE__ */ import_jsx_runtime.jsx("p", {
-											className: "text-slate-600 text-[11px] mt-0.5",
-											children: diag.rationaleAr
-										})
-									] }), /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-										className: "px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-900 text-[10px] font-bold shrink-0 self-start sm:self-auto",
-										children: ["احتمالية ", diag.likelihood === "high" ? "عالية" : "متوسطة"]
-									})]
-								}, i))
-							})]
-						}),
-						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-							className: "bg-white rounded-xl p-4 border border-slate-200 shadow-xs space-y-2.5",
-							children: [/* @__PURE__ */ import_jsx_runtime.jsxs("h3", {
-								className: "text-xs font-bold text-slate-800 flex items-center gap-1.5",
-								children: [/* @__PURE__ */ import_jsx_runtime.jsx(CircleCheck, { className: "w-4 h-4 text-rose-600" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "توصيات الاستشاري والخطوات الإكلينيكية التالية:" })]
-							}), /* @__PURE__ */ import_jsx_runtime.jsx("ul", {
-								className: "space-y-1.5 text-xs text-slate-700",
-								children: analysis.consultantRecommendations.map((rec, i) => /* @__PURE__ */ import_jsx_runtime.jsxs("li", {
-									className: "flex items-start gap-2 bg-slate-50 p-2 rounded-lg border border-slate-200/70",
-									children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-										className: "w-4 h-4 rounded-full bg-rose-100 text-rose-900 font-bold flex items-center justify-center text-[10px] shrink-0 mt-0.5",
-										children: i + 1
-									}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-										className: "leading-relaxed",
-										children: rec
-									})]
-								}, i))
-							})]
-						})
-					]
-				}),
-				/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-					className: "p-3.5 bg-slate-100 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3 text-xs",
-					children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-						className: "text-[11px] text-slate-500",
-						children: "أ.د. رامي مختار - استشاري الباثولوجيا الإكلينيكية والكيميائية - كلية طب قصر العيني"
-					}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-						className: "flex items-center gap-2",
-						children: [onAttachToReport && /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
-							onClick: () => {
-								onAttachToReport(analysis.executiveSummaryAr);
-								onClose();
-							},
-							className: "px-4 py-2 bg-emerald-700 hover:bg-emerald-800 text-white rounded-xl font-bold flex items-center gap-1.5 transition-colors shadow-xs",
-							children: [/* @__PURE__ */ import_jsx_runtime.jsx(FileText, { className: "w-4 h-4" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "إدراج التقرير الذكي كتعليق رسمي بالتقرير" })]
-						}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
-							onClick: onClose,
-							className: "px-4 py-2 bg-slate-200 hover:bg-slate-300 text-slate-700 rounded-xl font-semibold transition-colors",
-							children: "إغلاق"
-						})]
-					})]
-				})
-			]
-		})
-	});
-};
 // src/components/PatientInvoiceModal.tsx
 var PAYMENT_METHOD_AR = {
 	cash: "نقدي",
@@ -90338,6 +90740,7 @@ var PAYMENT_METHOD_AR = {
 	deferred: "آجل"
 };
 var PatientInvoiceModal = ({ isOpen, onClose, report: propReport, onUpdateReport }) => {
+	var _report$patient2, _p$clinicalHistory, _p$labNumber, _ref2, _p$visitFee, _report$packageApplie, _loyaltyProfile$trans, _confirmedTx$points;
 	const [isExporting, setIsExporting] = import_react$1.useState(null);
 	const [isClientEditOpen, setIsClientEditOpen] = import_react$1.useState(false);
 	const [isLabEditOpen, setIsLabEditOpen] = import_react$1.useState(false);
@@ -90352,45 +90755,46 @@ var PatientInvoiceModal = ({ isOpen, onClose, report: propReport, onUpdateReport
 	const [customPercent, setCustomPercent] = import_react$1.useState(15);
 	const [customFlatDiscount, setCustomFlatDiscount] = import_react$1.useState(0);
 	const [discountAmount, setDiscountAmount] = import_react$1.useState(0);
-	const pSafe = report?.patient;
+	const pSafe = report === null || report === void 0 ? void 0 : report.patient;
 	const linkedInvoiceSafe = report && pSafe ? incomeRecords.find((i) => report.invoiceId && (i.id === report.invoiceId || i.invoiceNumber === report.invoiceId) || pSafe.labNumber && i.labNumber === pSafe.labNumber || report.reportNumber && i.labNumber === report.reportNumber || pSafe.barcode && i.barcode === pSafe.barcode) : void 0;
-	const initialDisplayMode = report?.invoiceDisplayMode || linkedInvoiceSafe?.invoiceDisplayMode || "detailed";
+	const initialDisplayMode = (report === null || report === void 0 ? void 0 : report.invoiceDisplayMode) || (linkedInvoiceSafe === null || linkedInvoiceSafe === void 0 ? void 0 : linkedInvoiceSafe.invoiceDisplayMode) || "detailed";
 	const [displayMode, setDisplayMode] = import_react$1.useState(initialDisplayMode);
-	const [groupedTitleAr, setGroupedTitleAr] = import_react$1.useState(report?.invoiceGroupedTitleAr || linkedInvoiceSafe?.invoiceGroupedTitleAr || "");
+	const [groupedTitleAr, setGroupedTitleAr] = import_react$1.useState((report === null || report === void 0 ? void 0 : report.invoiceGroupedTitleAr) || (linkedInvoiceSafe === null || linkedInvoiceSafe === void 0 ? void 0 : linkedInvoiceSafe.invoiceGroupedTitleAr) || "");
 	import_react$1.useEffect(() => {
+		var _ref, _report$patient$disco, _report$patient;
 		if (!report) return;
-		setDisplayMode(report.invoiceDisplayMode || linkedInvoiceSafe?.invoiceDisplayMode || "detailed");
-		setGroupedTitleAr(report.invoiceGroupedTitleAr || linkedInvoiceSafe?.invoiceGroupedTitleAr || "");
-		setDiscountAmount(report.patient?.discountApplied ?? linkedInvoiceSafe?.discount ?? 0);
+		setDisplayMode(report.invoiceDisplayMode || (linkedInvoiceSafe === null || linkedInvoiceSafe === void 0 ? void 0 : linkedInvoiceSafe.invoiceDisplayMode) || "detailed");
+		setGroupedTitleAr(report.invoiceGroupedTitleAr || (linkedInvoiceSafe === null || linkedInvoiceSafe === void 0 ? void 0 : linkedInvoiceSafe.invoiceGroupedTitleAr) || "");
+		setDiscountAmount((_ref = (_report$patient$disco = (_report$patient = report.patient) === null || _report$patient === void 0 ? void 0 : _report$patient.discountApplied) !== null && _report$patient$disco !== void 0 ? _report$patient$disco : linkedInvoiceSafe === null || linkedInvoiceSafe === void 0 ? void 0 : linkedInvoiceSafe.discount) !== null && _ref !== void 0 ? _ref : 0);
 	}, [
-		report?.id,
-		report?.invoiceDisplayMode,
-		report?.invoiceGroupedTitleAr,
-		report?.patient?.discountApplied,
-		linkedInvoiceSafe?.invoiceDisplayMode,
-		linkedInvoiceSafe?.invoiceGroupedTitleAr,
-		linkedInvoiceSafe?.discount
+		report === null || report === void 0 ? void 0 : report.id,
+		report === null || report === void 0 ? void 0 : report.invoiceDisplayMode,
+		report === null || report === void 0 ? void 0 : report.invoiceGroupedTitleAr,
+		report === null || report === void 0 || (_report$patient2 = report.patient) === null || _report$patient2 === void 0 ? void 0 : _report$patient2.discountApplied,
+		linkedInvoiceSafe === null || linkedInvoiceSafe === void 0 ? void 0 : linkedInvoiceSafe.invoiceDisplayMode,
+		linkedInvoiceSafe === null || linkedInvoiceSafe === void 0 ? void 0 : linkedInvoiceSafe.invoiceGroupedTitleAr,
+		linkedInvoiceSafe === null || linkedInvoiceSafe === void 0 ? void 0 : linkedInvoiceSafe.discount
 	]);
 	if (!isOpen || !report) return null;
 	const labInfo = {
-		labNameAr: contextLabInfo?.labNameAr || "معامل RT للتحاليل الطبية والتشخيصية",
-		labNameEn: contextLabInfo?.labNameEn || "RT Diagnostic Laboratories",
-		sloganAr: contextLabInfo?.sloganAr || "التشخيص الصحيح يبدأ معنا",
-		sloganEn: contextLabInfo?.sloganEn || "Accurate Diagnosis Starts With Us",
-		supervisionAr: contextLabInfo?.supervisionAr || "أطباء واستشاريو كلية طب قصر العيني",
-		supervisionEn: contextLabInfo?.supervisionEn || "Kasr Al Ainy Clinical Pathology Consultants",
-		accreditation: contextLabInfo?.accreditation || "ISO 15189 Certified",
-		hotline: contextLabInfo?.hotline || "01100874444",
-		phone: contextLabInfo?.phone || "01013242777",
-		whatsapp: contextLabInfo?.whatsapp || "01100046841",
-		mainAddress: contextLabInfo?.mainAddress || "ميدان المساحة شارع الملك فيصل",
-		instapay: contextLabInfo?.instapay || "01100874444 @instapay",
-		vodafoneCash: contextLabInfo?.vodafoneCash || "01124485444"
+		labNameAr: (contextLabInfo === null || contextLabInfo === void 0 ? void 0 : contextLabInfo.labNameAr) || "معامل RT للتحاليل الطبية والتشخيصية",
+		labNameEn: (contextLabInfo === null || contextLabInfo === void 0 ? void 0 : contextLabInfo.labNameEn) || "RT Diagnostic Laboratories",
+		sloganAr: (contextLabInfo === null || contextLabInfo === void 0 ? void 0 : contextLabInfo.sloganAr) || "التشخيص الصحيح يبدأ معنا",
+		sloganEn: (contextLabInfo === null || contextLabInfo === void 0 ? void 0 : contextLabInfo.sloganEn) || "Accurate Diagnosis Starts With Us",
+		supervisionAr: (contextLabInfo === null || contextLabInfo === void 0 ? void 0 : contextLabInfo.supervisionAr) || "أطباء واستشاريو كلية طب قصر العيني",
+		supervisionEn: (contextLabInfo === null || contextLabInfo === void 0 ? void 0 : contextLabInfo.supervisionEn) || "Kasr Al Ainy Clinical Pathology Consultants",
+		accreditation: (contextLabInfo === null || contextLabInfo === void 0 ? void 0 : contextLabInfo.accreditation) || "ISO 15189 Certified",
+		hotline: (contextLabInfo === null || contextLabInfo === void 0 ? void 0 : contextLabInfo.hotline) || "01100874444",
+		phone: (contextLabInfo === null || contextLabInfo === void 0 ? void 0 : contextLabInfo.phone) || "01013242777",
+		whatsapp: (contextLabInfo === null || contextLabInfo === void 0 ? void 0 : contextLabInfo.whatsapp) || "01100046841",
+		mainAddress: (contextLabInfo === null || contextLabInfo === void 0 ? void 0 : contextLabInfo.mainAddress) || "ميدان المساحة شارع الملك فيصل - الجيزة",
+		instapay: (contextLabInfo === null || contextLabInfo === void 0 ? void 0 : contextLabInfo.instapay) || "01100874444 @instapay",
+		vodafoneCash: (contextLabInfo === null || contextLabInfo === void 0 ? void 0 : contextLabInfo.vodafoneCash) || "01124485444"
 	};
 	const contactPhonesDisplay = [labInfo.hotline, labInfo.phone].filter(Boolean).join(" — ");
 	const p = report.patient;
 	const linkedInvoice = linkedInvoiceSafe;
-	const invoiceNumber = linkedInvoice?.invoiceNumber || p.clinicalHistory?.match(/فاتورة\s*(?:مالية)?\s*رقم\s*([\w\d-]+)/i)?.[1] || `INV-${p.labNumber?.replace(/^RT-/i, "") || "2026"}`;
+	const invoiceNumber = (linkedInvoice === null || linkedInvoice === void 0 ? void 0 : linkedInvoice.invoiceNumber) || ((_p$clinicalHistory = p.clinicalHistory) === null || _p$clinicalHistory === void 0 || (_p$clinicalHistory = _p$clinicalHistory.match(/فاتورة\s*(?:مالية)?\s*رقم\s*([\w\d-]+)/i)) === null || _p$clinicalHistory === void 0 ? void 0 : _p$clinicalHistory[1]) || `INV-${((_p$labNumber = p.labNumber) === null || _p$labNumber === void 0 ? void 0 : _p$labNumber.replace(/^RT-/i, "")) || "2026"}`;
 	const normPhone = normalizePhoneKey(p.phone);
 	const loyaltyProfile = loyaltyProfiles.find((prof) => normPhone && normalizePhoneKey(prof.phone) === normPhone || p.loyaltyCardNumber && (prof.cardNumber === p.loyaltyCardNumber || prof.barcode === p.loyaltyCardNumber) || p.barcode && prof.barcode === p.barcode);
 	const currentTier = loyaltyProfile ? resolveProfileTier(loyaltyProfile, loyaltyConfig) : "Silver";
@@ -90398,10 +90802,10 @@ var PatientInvoiceModal = ({ isOpen, onClose, report: propReport, onUpdateReport
 	const tierDiscountPct = loyaltyProfile ? tierDiscountRate(currentTier, loyaltyConfig) : 0;
 	const loyaltyCashInfo = loyaltyProfile ? pointsCashValue(loyaltyProfile.totalPoints || 0, loyaltyConfig) : null;
 	const loyaltyCardCode = loyaltyProfile ? loyaltyProfile.cardNumber || loyaltyProfile.barcode : void 0;
-	const resolvedSourceItems = Array.isArray(report.customInvoiceItems) ? report.customInvoiceItems : linkedInvoice?.tests && linkedInvoice.tests.length > 0 ? linkedInvoice.tests : report.profiles.map((prof, idx) => {
+	const resolvedSourceItems = Array.isArray(report.customInvoiceItems) ? report.customInvoiceItems : (linkedInvoice === null || linkedInvoice === void 0 ? void 0 : linkedInvoice.tests) && linkedInvoice.tests.length > 0 ? linkedInvoice.tests : report.profiles.map((prof, idx) => {
 		const catMatch = LAB_CATALOG.find((c) => c.code.toUpperCase() === (prof.profileCode || "").toUpperCase());
-		let price = catMatch?.profilePrice || 200;
-		if (!catMatch?.profilePrice) {
+		let price = (catMatch === null || catMatch === void 0 ? void 0 : catMatch.profilePrice) || 200;
+		if (!(catMatch === null || catMatch === void 0 ? void 0 : catMatch.profilePrice)) {
 			if (prof.parameters.length > 5) price = 220;
 			else price = Math.max(100, prof.parameters.length * 40);
 		}
@@ -90416,6 +90820,7 @@ var PatientInvoiceModal = ({ isOpen, onClose, report: propReport, onUpdateReport
 		};
 	});
 	const items = resolvedSourceItems.map((t, idx) => {
+		var _profMatch$parameters;
 		const profMatch = report.profiles.find((pr) => (pr.profileCode || "").toUpperCase() === (t.code || "").toUpperCase() || pr.id === t.id);
 		return {
 			id: t.id || `item-${idx}`,
@@ -90424,33 +90829,34 @@ var PatientInvoiceModal = ({ isOpen, onClose, report: propReport, onUpdateReport
 			code: t.code,
 			category: t.category || "تحاليل تشخيصية",
 			sampleType: t.sampleType || "Serum",
-			parametersCount: profMatch?.parameters?.length || 1,
+			parametersCount: (profMatch === null || profMatch === void 0 || (_profMatch$parameters = profMatch.parameters) === null || _profMatch$parameters === void 0 ? void 0 : _profMatch$parameters.length) || 1,
 			price: Number(t.price) || 0
 		};
 	});
-	const visitFee = Number(p.visitFee ?? linkedInvoice?.visitFee ?? 0) || 0;
-	const testsSubtotal = Number(linkedInvoice?.testsSubtotal !== void 0 ? linkedInvoice.testsSubtotal : p.testsSubtotal !== void 0 ? p.testsSubtotal : report.packageApplied?.packagePrice !== void 0 ? report.packageApplied.packagePrice : p.totalCost !== void 0 ? Math.max(0, p.totalCost + (p.discountApplied || 0) - visitFee) : items.reduce((sum, item) => sum + item.price, 0)) || 0;
+	const visitFee = Number((_ref2 = (_p$visitFee = p.visitFee) !== null && _p$visitFee !== void 0 ? _p$visitFee : linkedInvoice === null || linkedInvoice === void 0 ? void 0 : linkedInvoice.visitFee) !== null && _ref2 !== void 0 ? _ref2 : 0) || 0;
+	const testsSubtotal = Number((linkedInvoice === null || linkedInvoice === void 0 ? void 0 : linkedInvoice.testsSubtotal) !== void 0 ? linkedInvoice.testsSubtotal : p.testsSubtotal !== void 0 ? p.testsSubtotal : ((_report$packageApplie = report.packageApplied) === null || _report$packageApplie === void 0 ? void 0 : _report$packageApplie.packagePrice) !== void 0 ? report.packageApplied.packagePrice : p.totalCost !== void 0 ? Math.max(0, p.totalCost + (p.discountApplied || 0) - visitFee) : items.reduce((sum, item) => sum + item.price, 0)) || 0;
 	const subtotal = testsSubtotal + visitFee;
 	const discount = discountAmount;
 	const netTotal = Math.max(0, subtotal - discount);
 	const persistInvoiceChanges = (params) => {
-		const nextTests = params.nextItems ?? resolvedSourceItems;
+		var _params$nextItems, _ref3, _p$paidAmount, _params$nextDisplayMo, _params$nextDiscountT;
+		const nextTests = (_params$nextItems = params.nextItems) !== null && _params$nextItems !== void 0 ? _params$nextItems : resolvedSourceItems;
 		const nextTestsSub = params.nextTestsSubtotal !== void 0 ? Math.max(0, params.nextTestsSubtotal) : testsSubtotal;
 		const nextFee = params.nextVisitFee !== void 0 ? Math.max(0, params.nextVisitFee) : visitFee;
 		const nextDisc = params.nextDiscount !== void 0 ? Math.max(0, params.nextDiscount) : discount;
 		const nextSub = nextTestsSub + nextFee;
 		const nextNet = Math.max(0, nextSub - nextDisc);
-		const basePaid = params.nextPaidAmount !== void 0 ? params.nextPaidAmount : p.paidAmount ?? linkedInvoice?.paidAmount ?? nextNet;
+		const basePaid = params.nextPaidAmount !== void 0 ? params.nextPaidAmount : (_ref3 = (_p$paidAmount = p.paidAmount) !== null && _p$paidAmount !== void 0 ? _p$paidAmount : linkedInvoice === null || linkedInvoice === void 0 ? void 0 : linkedInvoice.paidAmount) !== null && _ref3 !== void 0 ? _ref3 : nextNet;
 		const adjustedPaid = Math.max(0, Math.min(basePaid, nextNet));
 		const nextRem = Math.max(0, nextNet - adjustedPaid);
-		const nextMode = params.nextDisplayMode ?? displayMode;
+		const nextMode = (_params$nextDisplayMo = params.nextDisplayMode) !== null && _params$nextDisplayMo !== void 0 ? _params$nextDisplayMo : displayMode;
 		const nextGTitle = params.nextGroupedTitleAr !== void 0 ? params.nextGroupedTitleAr : groupedTitleAr;
 		const reportUpdates = {
 			patient: {
 				...p,
 				testsSubtotal: nextTestsSub,
 				visitFee: nextFee,
-				discountType: params.nextDiscountType ?? p.discountType,
+				discountType: (_params$nextDiscountT = params.nextDiscountType) !== null && _params$nextDiscountT !== void 0 ? _params$nextDiscountT : p.discountType,
 				discountApplied: nextDisc,
 				totalCost: nextNet,
 				paidAmount: adjustedPaid,
@@ -90582,7 +90988,7 @@ var PatientInvoiceModal = ({ isOpen, onClose, report: propReport, onUpdateReport
 			setTimeout(() => setPrintNotice(null), 5500);
 		}
 	};
-	const paidAmount = p.paidAmount !== void 0 ? Math.min(netTotal, Number(p.paidAmount) || 0) : linkedInvoice?.paidAmount !== void 0 ? Math.min(netTotal, linkedInvoice.paidAmount) : netTotal;
+	const paidAmount = p.paidAmount !== void 0 ? Math.min(netTotal, Number(p.paidAmount) || 0) : (linkedInvoice === null || linkedInvoice === void 0 ? void 0 : linkedInvoice.paidAmount) !== void 0 ? Math.min(netTotal, linkedInvoice.paidAmount) : netTotal;
 	const remainingAmount = Math.max(0, netTotal - paidAmount);
 	const sampleDateFormatted = p.sampleDate ? new Date(p.sampleDate).toLocaleDateString("en-GB", {
 		year: "numeric",
@@ -90598,7 +91004,7 @@ var PatientInvoiceModal = ({ isOpen, onClose, report: propReport, onUpdateReport
 	}) : "خلال 24 ساعة";
 	const invNorm = normalizeInvoiceRef(invoiceNumber);
 	const labNorm = normalizeInvoiceRef(p.labNumber);
-	const confirmedTx = loyaltyProfile?.transactions?.find((t) => t.type === "earn" && t.points > 0 && (t.invoiceNumber && (normalizeInvoiceRef(t.invoiceNumber) === invNorm || normalizeInvoiceRef(t.invoiceNumber) === labNorm) || t.reportNumber && normalizeInvoiceRef(t.reportNumber) === labNorm));
+	const confirmedTx = loyaltyProfile === null || loyaltyProfile === void 0 || (_loyaltyProfile$trans = loyaltyProfile.transactions) === null || _loyaltyProfile$trans === void 0 ? void 0 : _loyaltyProfile$trans.find((t) => t.type === "earn" && t.points > 0 && (t.invoiceNumber && (normalizeInvoiceRef(t.invoiceNumber) === invNorm || normalizeInvoiceRef(t.invoiceNumber) === labNorm) || t.reportNumber && normalizeInvoiceRef(t.reportNumber) === labNorm));
 	const paidTestsOnly = calculateTestsOnlyPaidAmount({
 		testsSubtotal,
 		visitFee,
@@ -90606,10 +91012,10 @@ var PatientInvoiceModal = ({ isOpen, onClose, report: propReport, onUpdateReport
 		netAmount: netTotal,
 		paidAmount
 	}, loyaltyConfig);
-	const invoiceEarnedPoints = confirmedTx?.points ?? pointsForAmount(paidTestsOnly, loyaltyConfig);
-	const paymentMethodLabel = PAYMENT_METHOD_AR[linkedInvoice?.paymentMethod || p.paymentMethod || "cash"] || "نقدي";
+	const invoiceEarnedPoints = (_confirmedTx$points = confirmedTx === null || confirmedTx === void 0 ? void 0 : confirmedTx.points) !== null && _confirmedTx$points !== void 0 ? _confirmedTx$points : pointsForAmount(paidTestsOnly, loyaltyConfig);
+	const paymentMethodLabel = PAYMENT_METHOD_AR[(linkedInvoice === null || linkedInvoice === void 0 ? void 0 : linkedInvoice.paymentMethod) || p.paymentMethod || "cash"] || "نقدي";
 	const isHomeVisitFlag = p.bookingType === "home_visit" || p.isHomeVisit;
-	const repName = isHomeVisitFlag ? p.visitSpecialist || linkedInvoice?.visitSpecialist : p.branchRepresentative || linkedInvoice?.branchRepresentative;
+	const repName = isHomeVisitFlag ? p.visitSpecialist || (linkedInvoice === null || linkedInvoice === void 0 ? void 0 : linkedInvoice.visitSpecialist) : p.branchRepresentative || (linkedInvoice === null || linkedInvoice === void 0 ? void 0 : linkedInvoice.branchRepresentative);
 	const buildExportPayload = () => ({
 		invoiceNumber,
 		labNumber: p.labNumber,
@@ -90621,7 +91027,7 @@ var PatientInvoiceModal = ({ isOpen, onClose, report: propReport, onUpdateReport
 		referringDoctor: p.referringDoctorName || "طلب فحص ذاتي (Self-Request)",
 		sampleDateFormatted,
 		reportingDateFormatted,
-		branchName: p.branchName || linkedInvoice?.branchName || linkedInvoice?.branch || "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل",
+		branchName: p.branchName || (linkedInvoice === null || linkedInvoice === void 0 ? void 0 : linkedInvoice.branchName) || (linkedInvoice === null || linkedInvoice === void 0 ? void 0 : linkedInvoice.branch) || "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل - الجيزة",
 		representativeLabel: isHomeVisitFlag ? "مندوب الزيارة المنزلية" : "مندوب استقبال الفرع",
 		representativeName: repName,
 		items,
@@ -90632,7 +91038,7 @@ var PatientInvoiceModal = ({ isOpen, onClose, report: propReport, onUpdateReport
 		paidAmount,
 		remainingAmount,
 		paymentMethodLabel,
-		cashierName: linkedInvoice?.cashierName || "الاستقبال والخزينة",
+		cashierName: (linkedInvoice === null || linkedInvoice === void 0 ? void 0 : linkedInvoice.cashierName) || "الاستقبال والخزينة",
 		labInfo,
 		loyaltyProfile,
 		loyaltyConfig,
@@ -90871,7 +91277,7 @@ var PatientInvoiceModal = ({ isOpen, onClose, report: propReport, onUpdateReport
 									title: "استبدال النقاط بخصم نقدي مباشر على هذه الفاتورة",
 									children: [/* @__PURE__ */ import_jsx_runtime.jsx(Gift, { className: "w-3 h-3" }), /* @__PURE__ */ import_jsx_runtime.jsxs("span", { children: [
 										"استبدال نقاط (",
-										loyaltyCashInfo?.redeemableEGP || 0,
+										(loyaltyCashInfo === null || loyaltyCashInfo === void 0 ? void 0 : loyaltyCashInfo.redeemableEGP) || 0,
 										" ج.م)"
 									] })]
 								}),
@@ -91105,7 +91511,7 @@ var PatientInvoiceModal = ({ isOpen, onClose, report: propReport, onUpdateReport
 											/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
 												className: "text-slate-500",
 												children: "الفرع: "
-											}), /* @__PURE__ */ import_jsx_runtime.jsx("strong", { children: p.branchName || linkedInvoice?.branchName || "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل" })] }),
+											}), /* @__PURE__ */ import_jsx_runtime.jsx("strong", { children: p.branchName || (linkedInvoice === null || linkedInvoice === void 0 ? void 0 : linkedInvoice.branchName) || "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل - الجيزة" })] }),
 											repName && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 												className: "sm:col-span-2 pt-1 border-t border-slate-200/70",
 												children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
@@ -91377,7 +91783,7 @@ var PatientInvoiceModal = ({ isOpen, onClose, report: propReport, onUpdateReport
 														className: "font-black font-mono text-sm text-emerald-300",
 														children: [
 															"= ",
-															loyaltyCashInfo?.exactEGP || 0,
+															(loyaltyCashInfo === null || loyaltyCashInfo === void 0 ? void 0 : loyaltyCashInfo.exactEGP) || 0,
 															" ج.م"
 														]
 													})]
@@ -91581,11 +91987,11 @@ var PatientInvoiceModal = ({ isOpen, onClose, report: propReport, onUpdateReport
 											}),
 											/* @__PURE__ */ import_jsx_runtime.jsx("div", {
 												className: "text-xs text-slate-900 py-1 font-bold",
-												children: linkedInvoice?.cashierName || "الاستقبال والخزينة"
+												children: (linkedInvoice === null || linkedInvoice === void 0 ? void 0 : linkedInvoice.cashierName) || "الاستقبال والخزينة"
 											}),
 											/* @__PURE__ */ import_jsx_runtime.jsx("div", {
 												className: "text-[10px] text-slate-400",
-												children: p.branchName || "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل"
+												children: p.branchName || "الفرع الرئيسي - ميدان المساحة شارع الملك فيصل - الجيزة"
 											})
 										] }),
 										/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
@@ -91686,7 +92092,7 @@ var TestCatalogModal = ({ isOpen, onClose, onAddProfile, onAddMultipleProfiles, 
 		return matchesSearch && matchesCat;
 	});
 	const filteredProfiles = activeCatalog.filter((item) => {
-		const matchesSearch = (item.titleEn || "").toLowerCase().includes(searchTerm.toLowerCase()) || (item.titleAr || "").includes(searchTerm) || (item.code || "").toLowerCase().includes(searchTerm.toLowerCase()) || (item.parameters || []).some((p) => (p?.name || "").toLowerCase().includes(searchTerm.toLowerCase()));
+		const matchesSearch = (item.titleEn || "").toLowerCase().includes(searchTerm.toLowerCase()) || (item.titleAr || "").includes(searchTerm) || (item.code || "").toLowerCase().includes(searchTerm.toLowerCase()) || (item.parameters || []).some((p) => ((p === null || p === void 0 ? void 0 : p.name) || "").toLowerCase().includes(searchTerm.toLowerCase()));
 		const matchesCategory = selectedCategory === "All" || item.category === selectedCategory;
 		return matchesSearch && matchesCategory;
 	});
@@ -92031,8 +92437,9 @@ var TestCatalogModal = ({ isOpen, onClose, onAddProfile, onAddMultipleProfiles, 
 };
 // src/components/ManualTestModal.tsx
 var ManualTestModal = ({ isOpen, onClose, profiles, onAddManualTest }) => {
+	var _profiles$;
 	const [targetMode, setTargetMode] = import_react$1.useState("new");
-	const [selectedProfileId, setSelectedProfileId] = import_react$1.useState(profiles[0]?.id || "new");
+	const [selectedProfileId, setSelectedProfileId] = import_react$1.useState(((_profiles$ = profiles[0]) === null || _profiles$ === void 0 ? void 0 : _profiles$.id) || "new");
 	const [newProfileTitleEn, setNewProfileTitleEn] = import_react$1.useState("Special Investigations");
 	const [newProfileTitleAr, setNewProfileTitleAr] = import_react$1.useState("فحوصات وتحاليل خاصة");
 	const [newProfileCategory, setNewProfileCategory] = import_react$1.useState("Special Chemistry");
@@ -92346,7 +92753,7 @@ var OfflineIndicator = () => {
 };
 // src/utils/patientSheetTemplate.ts
 function esc(value) {
-	return String(value ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+	return String(value !== null && value !== void 0 ? value : "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 }
 function formatSheetDateTime(isoOrStr) {
 	if (!isoOrStr) return "—";
@@ -92412,8 +92819,9 @@ function renderDetailedRows(profiles, includeExistingResults, parameterNotes, ex
 			return;
 		}
 		params.forEach((param) => {
+			var _ref, _parameterNotes$noteK;
 			rowIndex += 1;
-			const customNote = parameterNotes[`${profile.id}__${param.id}`] ?? param.notes ?? "";
+			const customNote = (_ref = (_parameterNotes$noteK = parameterNotes[`${profile.id}__${param.id}`]) !== null && _parameterNotes$noteK !== void 0 ? _parameterNotes$noteK : param.notes) !== null && _ref !== void 0 ? _ref : "";
 			const existingVal = includeExistingResults && param.result ? String(param.result).trim() : "";
 			const shortAbbr = getShortParameterAbbreviation(param.name, void 0);
 			chunks.push(`
@@ -92446,11 +92854,12 @@ function renderSummaryRows(profiles, includeExistingResults, parameterNotes, ext
 	let rowIndex = 0;
 	const chunks = [];
 	profiles.forEach((profile) => {
+		var _profile$parameters$;
 		rowIndex += 1;
 		const customNote = parameterNotes[`${profile.id}__summary`] || "";
 		const filledCount = (profile.parameters || []).filter((p) => p.result && p.result.trim() !== "").length;
 		const totalCount = (profile.parameters || []).length;
-		const resultPreview = includeExistingResults && filledCount > 0 ? totalCount === 1 ? profile.parameters[0]?.result || "" : `${filledCount}/${totalCount}` : "";
+		const resultPreview = includeExistingResults && filledCount > 0 ? totalCount === 1 ? ((_profile$parameters$ = profile.parameters[0]) === null || _profile$parameters$ === void 0 ? void 0 : _profile$parameters$.result) || "" : `${filledCount}/${totalCount}` : "";
 		const shortAbbr = formatTestAbbreviation({
 			code: profile.profileCode,
 			nameEn: profile.titleEn,
@@ -92482,12 +92891,13 @@ function renderSummaryRows(profiles, includeExistingResults, parameterNotes, ext
 	return chunks.join("");
 }
 function buildPatientSheetInnerHtml(opts) {
+	var _report$staff;
 	const { report, labInfo, assignedChemist, handoverBy, complaintsText, sampleDateText, expectedDeliveryText, benchNotes, viewMode, includeExistingResults, parameterNotes = {}, extraBlankRows = 2 } = opts;
 	const p = report.patient;
-	const labNameAr = labInfo?.labNameAr || "معامل RT للتحاليل الطبية والتشخيصية";
+	const labNameAr = (labInfo === null || labInfo === void 0 ? void 0 : labInfo.labNameAr) || "معامل RT للتحاليل الطبية والتشخيصية";
 	const ageUnitAr = p.ageUnit === "years" ? "سنة" : p.ageUnit === "months" ? "شهر" : "يوم";
 	const resolvedComplaints = (complaintsText !== void 0 ? complaintsText : p.clinicalDiagnosis || p.clinicalHistory || "").trim() || "—";
-	const logoHtml = getRtLogoHtml(48, labInfo?.logoDataUrl, "color");
+	const logoHtml = getRtLogoHtml(48, labInfo === null || labInfo === void 0 ? void 0 : labInfo.logoDataUrl, "color");
 	const tableRowsHtml = viewMode === "summary" ? renderSummaryRows(report.profiles || [], includeExistingResults, parameterNotes, extraBlankRows) : renderDetailedRows(report.profiles || [], includeExistingResults, parameterNotes, extraBlankRows);
 	return `
     <div class="ps-sheet" dir="rtl">
@@ -92588,7 +92998,7 @@ function buildPatientSheetInnerHtml(opts) {
 
         <div class="ps-sig-box">
           <div class="ps-sig-title">٢. المدير الطبي للفرع (المراجعة والاعتماد)</div>
-          <div class="ps-sig-field"><span>الاسم:</span> <strong>${esc(report.staff?.verifiedBy || ".................................")}</strong></div>
+          <div class="ps-sig-field"><span>الاسم:</span> <strong>${esc(((_report$staff = report.staff) === null || _report$staff === void 0 ? void 0 : _report$staff.verifiedBy) || ".................................")}</strong></div>
           <div class="ps-sig-field"><span>الإمضاء:</span> <span class="ps-line"></span></div>
         </div>
       </section>
@@ -92851,13 +93261,14 @@ function buildPatientSheetDocument(opts) {
 }
 /** Prints A4 document via a clean offscreen iframe (no popup blocker or window.open dependency) */
 function printPatientSheetA4(htmlDoc) {
+	var _iframe$contentWindow;
 	const existing = document.getElementById("rt-patient-sheet-print-frame");
 	if (existing) existing.remove();
 	const iframe = document.createElement("iframe");
 	iframe.id = "rt-patient-sheet-print-frame";
 	iframe.style.cssText = "position:fixed;right:0;bottom:0;width:0;height:0;border:0;visibility:hidden;";
 	document.body.appendChild(iframe);
-	const doc = iframe.contentWindow?.document || iframe.contentDocument;
+	const doc = ((_iframe$contentWindow = iframe.contentWindow) === null || _iframe$contentWindow === void 0 ? void 0 : _iframe$contentWindow.document) || iframe.contentDocument;
 	if (!doc) {
 		iframe.remove();
 		return;
@@ -92870,8 +93281,9 @@ function printPatientSheetA4(htmlDoc) {
 		if (printed) return;
 		printed = true;
 		try {
-			iframe.contentWindow?.focus();
-			iframe.contentWindow?.print();
+			var _iframe$contentWindow2, _iframe$contentWindow3;
+			(_iframe$contentWindow2 = iframe.contentWindow) === null || _iframe$contentWindow2 === void 0 || _iframe$contentWindow2.focus();
+			(_iframe$contentWindow3 = iframe.contentWindow) === null || _iframe$contentWindow3 === void 0 || _iframe$contentWindow3.print();
 		} finally {
 			setTimeout(() => {
 				iframe.remove();
@@ -92909,12 +93321,13 @@ var PatientSheetModal = () => {
 	const [statusNotice, setStatusNotice] = import_react$1.useState(null);
 	const previewRef = import_react$1.useRef(null);
 	import_react$1.useEffect(() => {
+		var _patientSheetReport$p, _ref, _ref2, _ref3, _meta$assignedChemist, _patientSheetReport$s, _chemistsTeam$;
 		if (!patientSheetReport) return;
 		const p = patientSheetReport.patient;
 		const meta = patientSheetReport.patientSheetMeta || {};
-		const defaultUnit = meta.unitName || (patientSheetReport.profiles.length === 1 && patientSheetReport.profiles[0]?.category ? `وحدة ${patientSheetReport.profiles[0].category}` : LAB_UNITS[0]);
-		const defaultChemist = meta.assignedChemist ?? patientSheetReport.staff?.labChemist ?? staffSignatures?.labChemist ?? chemistsTeam[0]?.name ?? "";
-		const defaultHandover = meta.handoverBy || p.visitSpecialist || p.branchRepresentative || currentUser?.nameAr || currentUser?.nameEn || "";
+		const defaultUnit = meta.unitName || (patientSheetReport.profiles.length === 1 && ((_patientSheetReport$p = patientSheetReport.profiles[0]) === null || _patientSheetReport$p === void 0 ? void 0 : _patientSheetReport$p.category) ? `وحدة ${patientSheetReport.profiles[0].category}` : LAB_UNITS[0]);
+		const defaultChemist = (_ref = (_ref2 = (_ref3 = (_meta$assignedChemist = meta.assignedChemist) !== null && _meta$assignedChemist !== void 0 ? _meta$assignedChemist : (_patientSheetReport$s = patientSheetReport.staff) === null || _patientSheetReport$s === void 0 ? void 0 : _patientSheetReport$s.labChemist) !== null && _ref3 !== void 0 ? _ref3 : staffSignatures === null || staffSignatures === void 0 ? void 0 : staffSignatures.labChemist) !== null && _ref2 !== void 0 ? _ref2 : (_chemistsTeam$ = chemistsTeam[0]) === null || _chemistsTeam$ === void 0 ? void 0 : _chemistsTeam$.name) !== null && _ref !== void 0 ? _ref : "";
+		const defaultHandover = meta.handoverBy || p.visitSpecialist || p.branchRepresentative || (currentUser === null || currentUser === void 0 ? void 0 : currentUser.nameAr) || (currentUser === null || currentUser === void 0 ? void 0 : currentUser.nameEn) || "";
 		const defaultSample = formatSheetDateTime(p.sampleDate || patientSheetReport.createdAt || (/* @__PURE__ */ new Date()).toISOString());
 		const defaultDelivery = meta.expectedDeliveryDate || (p.reportingDate ? formatSheetDateTime(p.reportingDate) : formatSheetDateTime(new Date(Date.now() + 144e5).toISOString()));
 		const defaultHandoverDate = meta.handoverDate || formatSheetDateTime((/* @__PURE__ */ new Date()).toISOString());
@@ -92930,8 +93343,9 @@ var PatientSheetModal = () => {
 		setIncludeExistingResults(false);
 		setExtraBlankRows(2);
 		setStatusNotice(null);
-	}, [patientSheetReport?.id]);
+	}, [patientSheetReport === null || patientSheetReport === void 0 ? void 0 : patientSheetReport.id]);
 	const sheetOptions = import_react$1.useMemo(() => {
+		var _patientSheetReport$p2;
 		if (!patientSheetReport) return null;
 		return {
 			report: patientSheetReport,
@@ -92946,7 +93360,7 @@ var PatientSheetModal = () => {
 			benchNotes,
 			viewMode,
 			includeExistingResults,
-			parameterNotes: patientSheetReport.patientSheetMeta?.parameterNotes,
+			parameterNotes: (_patientSheetReport$p2 = patientSheetReport.patientSheetMeta) === null || _patientSheetReport$p2 === void 0 ? void 0 : _patientSheetReport$p2.parameterNotes,
 			extraBlankRows
 		};
 	}, [
@@ -92970,6 +93384,7 @@ var PatientSheetModal = () => {
 	}, [sheetOptions]);
 	if (!patientSheetReport || !sheetOptions) return null;
 	const persistSheetMeta = (silent = false) => {
+		var _patientSheetReport$s2;
 		updateReport(patientSheetReport.id, {
 			patient: {
 				...patientSheetReport.patient,
@@ -92987,7 +93402,7 @@ var PatientSheetModal = () => {
 			},
 			staff: {
 				...patientSheetReport.staff,
-				labChemist: assignedChemist || patientSheetReport.staff?.labChemist || "د/ عمر فؤاد القاضي"
+				labChemist: assignedChemist || ((_patientSheetReport$s2 = patientSheetReport.staff) === null || _patientSheetReport$s2 === void 0 ? void 0 : _patientSheetReport$s2.labChemist) || "د/ عمر فؤاد القاضي"
 			},
 			updatedAt: (/* @__PURE__ */ new Date()).toISOString()
 		});
@@ -93008,11 +93423,11 @@ var PatientSheetModal = () => {
 		try {
 			setIsExportingPdf(true);
 			const { default: html2canvas } = await __vitePreload(async () => {
-				const { default: html2canvas } = await import("./html2canvas-Dh1WQk4Q.js").then((m) => /* @__PURE__ */ __toESM(m.default, 1));
+				const { default: html2canvas } = await import("./html2canvas-wCLmuRp7.js").then((m) => /* @__PURE__ */ __toESM(m.default, 1));
 				return { default: html2canvas };
 			}, [], import.meta.url);
 			const { default: jsPDF } = await __vitePreload(async () => {
-				const { default: jsPDF } = await import("./jspdf.es.min-2g2_D3Nm.js");
+				const { default: jsPDF } = await import("./jspdf.es.min-GtOPaD_u.js");
 				return { default: jsPDF };
 			}, [], import.meta.url);
 			const targetEl = previewRef.current.querySelector(".ps-sheet");
@@ -93308,10 +93723,6 @@ var PatientSheetModal = () => {
 var AppContent = () => {
 	const { activeTab, setActiveTab, reports, selectedReport, selectedReportId, setSelectedReportId, updateReport, deleteReport, addReport, exportBackup, importBackup, isPatientFormOpen, setIsPatientFormOpen, isLabInfoModalOpen, setIsLabInfoModalOpen, isCloudSyncOpen, setIsCloudSyncOpen, labInfo, updateLabInfo, staffSignatures, updateStaffSignatures, testCatalog, packages, diagnosticProfiles, updateDiagnosticProfiles, resetDiagnosticProfiles, updateCatalogTest, updateIndividualTests, addCatalogTest, deleteCatalogTest, forceSyncCatalog, applyPackageToReport } = useApp();
 	const [archiveSearch, setArchiveSearch] = import_react$1.useState("");
-	const [smartReportModalOpen, setSmartReportModalOpen] = import_react$1.useState(false);
-	const [activeSmartReport, setActiveSmartReport] = import_react$1.useState(null);
-	const [illustrationsModalOpen, setIllustrationsModalOpen] = import_react$1.useState(false);
-	const [activeProfileIdForIllustration, setActiveProfileIdForIllustration] = import_react$1.useState(null);
 	const [patientInvoiceModalReport, setPatientInvoiceModalReport] = import_react$1.useState(null);
 	const [catalogModalOpen, setCatalogModalOpen] = import_react$1.useState(false);
 	const [manualTestModalOpen, setManualTestModalOpen] = import_react$1.useState(false);
@@ -93326,12 +93737,13 @@ var AppContent = () => {
 		setIsPrintPreviewActive(true);
 	};
 	const markReportFinished = (report) => {
+		var _report$patient;
 		const nowIso = (/* @__PURE__ */ new Date()).toISOString();
 		updateReport(report.id, {
 			status: "released",
 			patient: {
 				...report.patient,
-				sampleDate: report.patient?.sampleDate || report.createdAt || nowIso,
+				sampleDate: ((_report$patient = report.patient) === null || _report$patient === void 0 ? void 0 : _report$patient.sampleDate) || report.createdAt || nowIso,
 				reportingDate: nowIso
 			},
 			updatedAt: nowIso
@@ -93361,11 +93773,13 @@ var AppContent = () => {
 		await exportBackup();
 	};
 	const handleRestoreDatabase = (e) => {
-		const file = e.target.files?.[0];
+		var _e$target$files;
+		const file = (_e$target$files = e.target.files) === null || _e$target$files === void 0 ? void 0 : _e$target$files[0];
 		if (!file) return;
 		const reader = new FileReader();
 		reader.onload = async (event) => {
-			const content = event.target?.result;
+			var _event$target;
+			const content = (_event$target = event.target) === null || _event$target === void 0 ? void 0 : _event$target.result;
 			if (content) await importBackup(content);
 		};
 		reader.readAsText(file);
@@ -93375,22 +93789,6 @@ var AppContent = () => {
 	};
 	const handleBulkUpdateStatus = (reportIds, status) => {
 		reportIds.forEach((id) => updateReport(id, { status }));
-	};
-	const handleOpenIllustrations = (profileId) => {
-		setActiveProfileIdForIllustration(profileId);
-		setIllustrationsModalOpen(true);
-	};
-	const handleAttachIllustration = (illustration) => {
-		if (!selectedReport || !activeProfileIdForIllustration) return;
-		const updatedProfiles = selectedReport.profiles.map((prof) => {
-			if (prof.id === activeProfileIdForIllustration) return {
-				...prof,
-				attachedIllustration: illustration
-			};
-			return prof;
-		});
-		updateReport(selectedReport.id, { profiles: updatedProfiles });
-		setIllustrationsModalOpen(false);
 	};
 	const currentReport = selectedReport || reports[0];
 	return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
@@ -93407,11 +93805,6 @@ var AppContent = () => {
 						onBackToEdit: () => setIsPrintPreviewActive(false),
 						onOpenInvoice: () => setPatientInvoiceModalReport(currentReport),
 						onOpenLabInfoModal: () => setIsLabInfoModalOpen(true),
-						onOpenIllustrationsModal: (pId) => handleOpenIllustrations(pId),
-						onOpenSmartReport: () => {
-							setActiveSmartReport(currentReport);
-							setSmartReportModalOpen(true);
-						},
 						onExportFinished: () => markReportFinished(currentReport)
 					})
 				}) : /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [
@@ -93444,12 +93837,7 @@ var AppContent = () => {
 							},
 							onOpenCatalog: () => setCatalogModalOpen(true),
 							onOpenManualTest: () => setManualTestModalOpen(true),
-							onOpenInvoice: () => setPatientInvoiceModalReport(currentReport),
-							onOpenIllustrationsModal: (pId) => handleOpenIllustrations(pId),
-							onOpenSmartReport: () => {
-								setActiveSmartReport(currentReport);
-								setSmartReportModalOpen(true);
-							}
+							onOpenInvoice: () => setPatientInvoiceModalReport(currentReport)
 						})
 					}) : /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 						className: "bg-white rounded-3xl p-12 text-center border border-slate-200 space-y-4 max-w-md mx-auto my-12",
@@ -93482,10 +93870,6 @@ var AppContent = () => {
 						onRestoreDatabase: handleRestoreDatabase,
 						onNewPatientClick: () => setIsPatientFormOpen(true),
 						onOpenInvoice: (rep) => setPatientInvoiceModalReport(rep),
-						onOpenSmartReport: (rep) => {
-							setActiveSmartReport(rep);
-							setSmartReportModalOpen(true);
-						},
 						onBulkDeleteReports: handleBulkDelete,
 						onBulkUpdateStatus: handleBulkUpdateStatus
 					}),
@@ -93545,20 +93929,6 @@ var AppContent = () => {
 			}),
 			/* @__PURE__ */ import_jsx_runtime.jsx(BarcodeScannerModal, {}),
 			/* @__PURE__ */ import_jsx_runtime.jsx(RoleLoginModal, {}),
-			smartReportModalOpen && activeSmartReport && /* @__PURE__ */ import_jsx_runtime.jsx(SmartReportModal, {
-				isOpen: smartReportModalOpen,
-				onClose: () => setSmartReportModalOpen(false),
-				report: activeSmartReport,
-				onAttachToReport: (insights) => {
-					if (activeSmartReport) updateReport(activeSmartReport.id, { generalComment: `${activeSmartReport.generalComment || ""}\n${insights}`.trim() });
-					setSmartReportModalOpen(false);
-				}
-			}),
-			illustrationsModalOpen && /* @__PURE__ */ import_jsx_runtime.jsx(DiseaseIllustrationsModal, {
-				isOpen: illustrationsModalOpen,
-				onClose: () => setIllustrationsModalOpen(false),
-				onSelectIllustration: handleAttachIllustration
-			}),
 			isLabInfoModalOpen && /* @__PURE__ */ import_jsx_runtime.jsx(LabInfoEditModal, {
 				isOpen: isLabInfoModalOpen,
 				onClose: () => setIsLabInfoModalOpen(false),
@@ -93722,65 +94092,97 @@ var ErrorBoundary = class extends import_react$1.Component {
 		this.setState({ errorInfo });
 	}
 	render() {
-		if (this.state.hasError) return /* @__PURE__ */ import_jsx_runtime.jsx("div", {
-			className: "min-h-screen bg-slate-900 text-slate-100 flex items-center justify-center p-4 font-sans",
-			dir: "rtl",
-			children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-				className: "max-w-xl w-full bg-slate-800 border border-rose-900/50 rounded-2xl p-6 sm:p-8 shadow-2xl space-y-6",
-				children: [
-					/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-						className: "flex items-center gap-3",
-						children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-							className: "w-12 h-12 rounded-xl bg-rose-600/20 text-rose-500 flex items-center justify-center border border-rose-500/30",
-							children: /* @__PURE__ */ import_jsx_runtime.jsx(TriangleAlert, { className: "w-6 h-6" })
-						}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("h1", {
-							className: "text-lg font-black text-white",
-							children: "منظومة RT LAB - تنبيه تشغيل"
-						}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
-							className: "text-xs text-rose-300",
-							children: "حدث استثناء أثناء تحميل أو عرض بيانات البرنامج"
-						})] })]
-					}),
-					/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-						className: "bg-slate-950/80 rounded-xl p-4 border border-slate-700/60 font-mono text-xs text-rose-400 overflow-x-auto space-y-2",
-						children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-							className: "font-bold text-slate-300",
-							children: "رسالة الخطأ:"
-						}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
-							className: "whitespace-pre-wrap",
-							children: this.state.error?.message || "خطأ غير معروف أثناء التشغيل"
-						})]
-					}),
-					/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-						className: "text-xs text-slate-400 leading-relaxed",
-						children: "إذا ظهرت هذه الرسالة، يمكنك ببساطة تحديث الصفحة أو تصفير الذاكرة المؤقتة لإعادة فتح النظام فوراً دون أي مشاكل."
-					}),
-					/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-						className: "flex flex-wrap items-center gap-3 pt-2",
-						children: [/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
-							type: "button",
-							onClick: this.handleReload,
-							className: "flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-red-800 to-rose-700 hover:from-red-900 hover:to-rose-800 text-white rounded-xl text-xs font-bold shadow-md transition-all",
-							children: [/* @__PURE__ */ import_jsx_runtime.jsx(RefreshCw, { className: "w-4 h-4" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "إعادة تحميل البرنامج" })]
-						}), /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
-							type: "button",
-							onClick: this.handleResetAndReload,
-							className: "flex items-center gap-2 px-5 py-2.5 bg-slate-700 hover:bg-slate-600 text-slate-200 rounded-xl text-xs font-bold transition-all border border-slate-600",
-							children: [/* @__PURE__ */ import_jsx_runtime.jsx(Trash2, { className: "w-4 h-4 text-rose-400" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "مسح الذاكرة المؤقتة والتشغيل من جديد" })]
-						})]
-					})
-				]
-			})
-		});
+		if (this.state.hasError) {
+			var _this$state$error;
+			return /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+				className: "min-h-screen bg-slate-900 text-slate-100 flex items-center justify-center p-4 font-sans",
+				dir: "rtl",
+				children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+					className: "max-w-xl w-full bg-slate-800 border border-rose-900/50 rounded-2xl p-6 sm:p-8 shadow-2xl space-y-6",
+					children: [
+						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "flex items-center gap-3",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+								className: "w-12 h-12 rounded-xl bg-rose-600/20 text-rose-500 flex items-center justify-center border border-rose-500/30",
+								children: /* @__PURE__ */ import_jsx_runtime.jsx(TriangleAlert, { className: "w-6 h-6" })
+							}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("h1", {
+								className: "text-lg font-black text-white",
+								children: "منظومة RT LAB - تنبيه تشغيل"
+							}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
+								className: "text-xs text-rose-300",
+								children: "حدث استثناء أثناء تحميل أو عرض بيانات البرنامج"
+							})] })]
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "bg-slate-950/80 rounded-xl p-4 border border-slate-700/60 font-mono text-xs text-rose-400 overflow-x-auto space-y-2",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+								className: "font-bold text-slate-300",
+								children: "رسالة الخطأ:"
+							}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+								className: "whitespace-pre-wrap",
+								children: ((_this$state$error = this.state.error) === null || _this$state$error === void 0 ? void 0 : _this$state$error.message) || "خطأ غير معروف أثناء التشغيل"
+							})]
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+							className: "text-xs text-slate-400 leading-relaxed",
+							children: "إذا ظهرت هذه الرسالة، يمكنك ببساطة تحديث الصفحة أو تصفير الذاكرة المؤقتة لإعادة فتح النظام فوراً دون أي مشاكل."
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "flex flex-wrap items-center gap-3 pt-2",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+								type: "button",
+								onClick: this.handleReload,
+								className: "flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-red-800 to-rose-700 hover:from-red-900 hover:to-rose-800 text-white rounded-xl text-xs font-bold shadow-md transition-all",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsx(RefreshCw, { className: "w-4 h-4" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "إعادة تحميل البرنامج" })]
+							}), /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+								type: "button",
+								onClick: this.handleResetAndReload,
+								className: "flex items-center gap-2 px-5 py-2.5 bg-slate-700 hover:bg-slate-600 text-slate-200 rounded-xl text-xs font-bold transition-all border border-slate-600",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsx(Trash2, { className: "w-4 h-4 text-rose-400" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "مسح الذاكرة المؤقتة والتشغيل من جديد" })]
+							})]
+						})
+					]
+				})
+			});
+		}
 		return this.props.children;
 	}
 };
 // src/main.tsx
-registerSW({
-	immediate: true,
-	onRegisterError(error) {
-		console.warn("PWA service worker registration note:", error);
+if (typeof Object !== "undefined" && typeof Object.hasOwn !== "function") Object.hasOwn = function(obj, prop) {
+	return Object.prototype.hasOwnProperty.call(obj, prop);
+};
+if (typeof Array !== "undefined" && typeof Array.prototype.at !== "function") Array.prototype.at = function(index) {
+	const n = Math.trunc(index) || 0;
+	const k = n >= 0 ? n : this.length + n;
+	if (k < 0 || k >= this.length) return void 0;
+	return this[k];
+};
+if (typeof String !== "undefined" && typeof String.prototype.replaceAll !== "function") String.prototype.replaceAll = function(search, replacement) {
+	if (search instanceof RegExp) {
+		if (!search.global) throw new TypeError("replaceAll must be called with a global RegExp");
+		return this.replace(search, replacement);
 	}
-});
+	return this.split(search).join(typeof replacement === "function" ? replacement(search) : replacement);
+};
+if (typeof globalThis !== "undefined" && typeof globalThis.structuredClone !== "function") globalThis.structuredClone = function(value) {
+	return value === void 0 ? void 0 : JSON.parse(JSON.stringify(value));
+};
+if (typeof crypto !== "undefined" && typeof crypto.randomUUID !== "function") crypto.randomUUID = function() {
+	return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, function(c) {
+		const r = Math.random() * 16 | 0;
+		return (c === "x" ? r : r & 3 | 8).toString(16);
+	});
+};
+try {
+	registerSW({
+		immediate: true,
+		onRegisterError(error) {
+			console.warn("PWA service worker registration note:", error);
+		}
+	});
+} catch (err) {
+	console.warn("PWA SW skipped on legacy browser:", err);
+}
 import_client.createRoot(document.getElementById("root")).render(/* @__PURE__ */ import_jsx_runtime.jsx(ErrorBoundary, { children: /* @__PURE__ */ import_jsx_runtime.jsx(App, {}) }));
 export { __commonJSMin as n, __toESM as r, __vitePreload as t };

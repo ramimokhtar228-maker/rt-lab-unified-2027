@@ -1,13 +1,13 @@
-const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./html2canvas-Dh1WQk4Q.js","./index-ft0PSqm3.js","./index-BV_9S5yy.css","./index.es-DYLlql8U.js"])))=>i.map(i=>d[i]);
-import { r as __toESM, t as __vitePreload } from "./index-ft0PSqm3.js";
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./html2canvas-wCLmuRp7.js","./index-BqiUqC3M.js","./index-Bejf1g5j.css","./index.es-Ch0J3eh2.js"])))=>i.map(i=>d[i]);
+import { r as __toESM, t as __vitePreload } from "./index-BqiUqC3M.js";
 // node_modules/@babel/runtime/helpers/esm/typeof.js
-function _typeof(o) {
+function _typeof$1(o) {
 	"@babel/helpers - typeof";
-	return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function(o) {
+	return _typeof$1 = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function(o) {
 		return typeof o;
 	} : function(o) {
 		return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o;
-	}, _typeof(o);
+	}, _typeof$1(o);
 }
 // node_modules/fflate/esm/browser.js
 var u8 = Uint8Array, u16 = Uint16Array, i32 = Int32Array;
@@ -576,6 +576,40 @@ var encoder = new TextEncoder();
 function encode(str) {
 	return encoder.encode(str);
 }
+// \0@oxc-project+runtime@0.164.0/helpers/esm/typeof.js
+function _typeof(o) {
+	"@babel/helpers - typeof";
+	return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function(o) {
+		return typeof o;
+	} : function(o) {
+		return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o;
+	}, _typeof(o);
+}
+// \0@oxc-project+runtime@0.164.0/helpers/esm/toPrimitive.js
+function toPrimitive(t, e) {
+	if ("object" != _typeof(t) || !t) return t;
+	var r;
+	if ("undefined" != typeof Symbol && void 0 !== (r = t[Symbol.toPrimitive])) {
+		var i = r.call(t, e || "default");
+		if ("object" != _typeof(i)) return i;
+		throw new TypeError("@@toPrimitive must return a primitive value.");
+	}
+	return ("string" === e ? String : Number)(t);
+}
+// \0@oxc-project+runtime@0.164.0/helpers/esm/toPropertyKey.js
+function toPropertyKey(t) {
+	var i = toPrimitive(t, "string");
+	return "symbol" == _typeof(i) ? i : i + "";
+}
+// \0@oxc-project+runtime@0.164.0/helpers/esm/defineProperty.js
+function _defineProperty(e, r, t) {
+	return (r = toPropertyKey(r)) in e ? Object.defineProperty(e, r, {
+		value: t,
+		enumerable: !0,
+		configurable: !0,
+		writable: !0
+	}) : e[r] = t, e;
+}
 // node_modules/iobuffer/lib-esm/IOBuffer.js
 var defaultByteLength = 8192;
 var hostBigEndian = (() => {
@@ -597,31 +631,6 @@ var typedArrays = {
 };
 var IOBuffer = class IOBuffer {
 	/**
-	* Reference to the internal ArrayBuffer object.
-	*/
-	buffer;
-	/**
-	* Byte length of the internal ArrayBuffer.
-	*/
-	byteLength;
-	/**
-	* Byte offset of the internal ArrayBuffer.
-	*/
-	byteOffset;
-	/**
-	* Byte length of the internal ArrayBuffer.
-	*/
-	length;
-	/**
-	* The current offset of the buffer's pointer.
-	*/
-	offset;
-	lastWrittenByte;
-	littleEndian;
-	_data;
-	_mark;
-	_marks;
-	/**
 	* Create a new IOBuffer.
 	* @param data - The data to construct the IOBuffer with.
 	* If data is a number, it will be the new buffer's length<br>
@@ -632,6 +641,16 @@ var IOBuffer = class IOBuffer {
 	* @returns A new IOBuffer instance.
 	*/
 	constructor(data = defaultByteLength, options = {}) {
+		_defineProperty(this, "buffer", void 0);
+		_defineProperty(this, "byteLength", void 0);
+		_defineProperty(this, "byteOffset", void 0);
+		_defineProperty(this, "length", void 0);
+		_defineProperty(this, "offset", void 0);
+		_defineProperty(this, "lastWrittenByte", void 0);
+		_defineProperty(this, "littleEndian", void 0);
+		_defineProperty(this, "_data", void 0);
+		_defineProperty(this, "_mark", void 0);
+		_defineProperty(this, "_marks", void 0);
 		let dataIsGiven = false;
 		if (typeof data === "number") data = new ArrayBuffer(data);
 		else {
@@ -5303,26 +5322,26 @@ var BlendOpType = {
 };
 // node_modules/fast-png/lib-esm/PngDecoder.js
 var PngDecoder = class extends IOBuffer {
-	_checkCrc;
-	_inflator;
-	_png;
-	_apng;
-	_end;
-	_hasPalette;
-	_palette;
-	_hasTransparency;
-	_transparency;
-	_compressionMethod;
-	_filterMethod;
-	_interlaceMethod;
-	_colorType;
-	_isAnimated;
-	_numberOfFrames;
-	_numberOfPlays;
-	_frames;
-	_writingDataChunks;
 	constructor(data, options = {}) {
 		super(data);
+		_defineProperty(this, "_checkCrc", void 0);
+		_defineProperty(this, "_inflator", void 0);
+		_defineProperty(this, "_png", void 0);
+		_defineProperty(this, "_apng", void 0);
+		_defineProperty(this, "_end", void 0);
+		_defineProperty(this, "_hasPalette", void 0);
+		_defineProperty(this, "_palette", void 0);
+		_defineProperty(this, "_hasTransparency", void 0);
+		_defineProperty(this, "_transparency", void 0);
+		_defineProperty(this, "_compressionMethod", void 0);
+		_defineProperty(this, "_filterMethod", void 0);
+		_defineProperty(this, "_interlaceMethod", void 0);
+		_defineProperty(this, "_colorType", void 0);
+		_defineProperty(this, "_isAnimated", void 0);
+		_defineProperty(this, "_numberOfFrames", void 0);
+		_defineProperty(this, "_numberOfPlays", void 0);
+		_defineProperty(this, "_frames", void 0);
+		_defineProperty(this, "_writingDataChunks", void 0);
 		const { checkCrc = false } = options;
 		this._checkCrc = checkCrc;
 		this._inflator = new Inflate_1();
@@ -5646,8 +5665,9 @@ var PngDecoder = class extends IOBuffer {
 		}
 	}
 	decodeImage() {
+		var _this$_frames;
 		if (this._inflator.err) throw new Error(`Error while decompressing the data: ${this._inflator.err}`);
-		const data = this._isAnimated ? (this._frames?.at(0)).data : this._inflator.result;
+		const data = this._isAnimated ? ((_this$_frames = this._frames) === null || _this$_frames === void 0 ? void 0 : _this$_frames.at(0)).data : this._inflator.result;
 		if (this._filterMethod !== FilterMethod.ADAPTIVE) throw new Error(`Filter method ${this._filterMethod} not supported`);
 		if (this._interlaceMethod === InterlaceMethod.NO_INTERLACE) this._png.data = decodeInterlaceNull({
 			data,
@@ -5796,7 +5816,7 @@ function c(t) {
 		e.initMouseEvent("click", !0, !0, window, 0, 0, 0, 80, 20, !1, !1, !1, !1, 0, null), t.dispatchEvent(e);
 	}
 }
-var l = i.saveAs || ("object" !== ("undefined" == typeof window ? "undefined" : _typeof(window)) || window !== i ? function() {} : "undefined" != typeof HTMLAnchorElement && "download" in HTMLAnchorElement.prototype ? function(t, e, r) {
+var l = i.saveAs || ("object" !== ("undefined" == typeof window ? "undefined" : _typeof$1(window)) || window !== i ? function() {} : "undefined" != typeof HTMLAnchorElement && "download" in HTMLAnchorElement.prototype ? function(t, e, r) {
 	var n = i.URL || i.webkitURL, a = document.createElement("a");
 	e = e || t.name || "download", a.download = e, a.rel = "noopener", "string" == typeof t ? (a.href = t, a.origin !== location.origin ? u(a.href) ? s(t, e, r) : c(a, a.target = "_blank") : c(a)) : (a.href = n.createObjectURL(t), setTimeout(function() {
 		n.revokeObjectURL(a.href);
@@ -5812,12 +5832,12 @@ var l = i.saveAs || ("object" !== ("undefined" == typeof window ? "undefined" : 
 		});
 	}
 	else navigator.msSaveOrOpenBlob(function(e, r) {
-		return void 0 === r ? r = { autoBom: !1 } : "object" !== _typeof(r) && (o.warn("Deprecated: Expected third argument to be a object"), r = { autoBom: !r }), r.autoBom && /^\s*(?:text\/\S*|application\/xml|\S*\/\S*\+xml)\s*;.*charset\s*=\s*utf-8/i.test(e.type) ? new Blob([String.fromCharCode(65279), e], { type: e.type }) : e;
+		return void 0 === r ? r = { autoBom: !1 } : "object" !== _typeof$1(r) && (o.warn("Deprecated: Expected third argument to be a object"), r = { autoBom: !r }), r.autoBom && /^\s*(?:text\/\S*|application\/xml|\S*\/\S*\+xml)\s*;.*charset\s*=\s*utf-8/i.test(e.type) ? new Blob([String.fromCharCode(65279), e], { type: e.type }) : e;
 	}(e, n), r);
 } : function(e, r, n, a) {
 	if ((a = a || open("", "_blank")) && (a.document.title = a.document.body.innerText = "downloading..."), "string" == typeof e) return s(e, r, n);
 	var o = "application/octet-stream" === e.type, u = /constructor/i.test(i.HTMLElement) || i.safari, c = /CriOS\/[\d]+/.test(navigator.userAgent);
-	if ((c || o && u) && "object" === ("undefined" == typeof FileReader ? "undefined" : _typeof(FileReader))) {
+	if ((c || o && u) && "object" === ("undefined" == typeof FileReader ? "undefined" : _typeof$1(FileReader))) {
 		var l = new FileReader();
 		l.onloadend = function() {
 			var t = l.result;
@@ -6171,7 +6191,7 @@ function C(t) {
 	return e;
 }
 function j(e) {
-	if ("object" !== _typeof(e)) throw new Error("Invalid Context passed to initialize PubSub (jsPDF-module)");
+	if ("object" !== _typeof$1(e)) throw new Error("Invalid Context passed to initialize PubSub (jsPDF-module)");
 	var r = {};
 	this.subscribe = function(t, e, n) {
 		if (n = n || !1, "string" != typeof t || "function" != typeof e || "boolean" != typeof n) throw new Error("Invalid arguments passed to PubSub.subscribe (jsPDF-module)");
@@ -6218,7 +6238,7 @@ function q(t, e, r, n, i) {
 }
 function E(e) {
 	var r, n = "string" == typeof arguments[0] ? arguments[0] : "p", a = arguments[1], s = arguments[2], u = arguments[3], c = [], f = 1, p = 16, g = "S", m = null;
-	"object" === _typeof(e = e || {}) && (n = e.orientation, a = e.unit || a, s = e.format || s, u = e.compress || e.compressPdf || u, null !== (m = e.encryption || null) && (m.userPassword = m.userPassword || "", m.ownerPassword = m.ownerPassword || "", m.userPermissions = m.userPermissions || []), f = "number" == typeof e.userUnit ? Math.abs(e.userUnit) : 1, void 0 !== e.precision && (r = e.precision), void 0 !== e.floatPrecision && (p = e.floatPrecision), g = e.defaultPathOperation || "S"), c = e.filters || (!0 === u ? ["FlateEncode"] : c), a = a || "mm", n = ("" + (n || "P")).toLowerCase();
+	"object" === _typeof$1(e = e || {}) && (n = e.orientation, a = e.unit || a, s = e.format || s, u = e.compress || e.compressPdf || u, null !== (m = e.encryption || null) && (m.userPassword = m.userPassword || "", m.ownerPassword = m.ownerPassword || "", m.userPermissions = m.userPermissions || []), f = "number" == typeof e.userUnit ? Math.abs(e.userUnit) : 1, void 0 !== e.precision && (r = e.precision), void 0 !== e.floatPrecision && (p = e.floatPrecision), g = e.defaultPathOperation || "S"), c = e.filters || (!0 === u ? ["FlateEncode"] : c), a = a || "mm", n = ("" + (n || "P")).toLowerCase();
 	var v = e.putOnlyUsedFonts || !1, b = {}, y = {
 		internal: {},
 		__private__: {}
@@ -6783,7 +6803,7 @@ function E(e) {
 			n = c >> 16 & 255, i = c >> 8 & 255, a = 255 & c;
 		}
 		if (void 0 === i || void 0 === o && n === i && i === a) r = "string" == typeof n ? n + " " + s[0] : 2 === e.precision ? T(n / 255) + " " + s[0] : z(n / 255) + " " + s[0];
-		else if (void 0 === o || "object" === _typeof(o)) {
+		else if (void 0 === o || "object" === _typeof$1(o)) {
 			if (o && !isNaN(o.a) && 0 === o.a) return [
 				"1.",
 				"1.",
@@ -7118,7 +7138,7 @@ function E(e) {
 		return ot.length - 1;
 	}, Ne = function(t, e, r) {
 		var n, i = void 0;
-		return r = r || {}, t = void 0 !== t ? t : Ft[At].fontName, e = void 0 !== e ? e : Ft[At].fontStyle, n = t.toLowerCase(), void 0 !== It[n] && void 0 !== It[n][e] ? i = It[n][e] : void 0 !== It[t] && void 0 !== It[t][e] ? i = It[t][e] : !1 === r.disableWarning && o.warn("Unable to look up font label for font '" + t + "', '" + e + "'. Refer to getFontList() for available fonts."), i || r.noFallback || ((i = It.times[e]) ?? (i = It.times.normal)), i;
+		return r = r || {}, t = void 0 !== t ? t : Ft[At].fontName, e = void 0 !== e ? e : Ft[At].fontStyle, n = t.toLowerCase(), void 0 !== It[n] && void 0 !== It[n][e] ? i = It[n][e] : void 0 !== It[t] && void 0 !== It[t][e] ? i = It[t][e] : !1 === r.disableWarning && o.warn("Unable to look up font label for font '" + t + "', '" + e + "'. Refer to getFontList() for available fonts."), i || r.noFallback || null == (i = It.times[e]) && (i = It.times.normal), i;
 	}, Le = y.__private__.putInfo = function() {
 		var t = Xt(), e = function(t) {
 			return t;
@@ -7348,7 +7368,7 @@ function E(e) {
 			var m = n;
 			n = r, r = e, e = m;
 		}
-		if (arguments[3] instanceof Wt == 0 ? (u = arguments[4], c = arguments[5], "object" === _typeof(f = arguments[3]) && null !== f || ("string" == typeof u && (c = u, u = null), "string" == typeof f && (c = f, f = null), "number" == typeof f && (u = f, f = null), i = {
+		if (arguments[3] instanceof Wt == 0 ? (u = arguments[4], c = arguments[5], "object" === _typeof$1(f = arguments[3]) && null !== f || ("string" == typeof u && (c = u, u = null), "string" == typeof f && (c = f, f = null), "number" == typeof f && (u = f, f = null), i = {
 			flags: f,
 			angle: u,
 			align: c
@@ -7641,7 +7661,7 @@ function E(e) {
 		return ze("B*", t), this;
 	};
 	var ze = function(e, r) {
-		"object" === _typeof(r) ? We(r, e) : lt(e);
+		"object" === _typeof$1(r) ? We(r, e) : lt(e);
 	}, Ue = function(t) {
 		null === t || _ === S && void 0 === t || (t = De(t), lt(t));
 	};
@@ -8162,7 +8182,7 @@ I.prototype.lsbFirstWord = function(t) {
 	};
 }, O.prototype.equals = function(e) {
 	var r, n = "id,objectNumber,equals";
-	if (!e || _typeof(e) !== _typeof(this)) return !1;
+	if (!e || _typeof$1(e) !== _typeof$1(this)) return !1;
 	var i = 0;
 	for (r in this) if (!(n.indexOf(r) >= 0)) {
 		if (this.hasOwnProperty(r) && !e.hasOwnProperty(r)) return !1;
@@ -8363,7 +8383,7 @@ var V = function(t, e) {
 				var n = !e;
 				for (var i in e || (r.internal.newObjectDeferredBegin(r.internal.acroformPlugin.acroFormDictionaryRoot.objId, !0), r.internal.acroformPlugin.acroFormDictionaryRoot.putStream()), e = e || r.internal.acroformPlugin.acroFormDictionaryRoot.Kids) if (e.hasOwnProperty(i)) {
 					var a = e[i], o = [], s = a.Rect;
-					if (a.Rect && (a.Rect = tt(a.Rect, r)), r.internal.newObjectDeferredBegin(a.objId, !0), a.DA = At.createDefaultAppearanceStream(a), "object" === _typeof(a) && "function" == typeof a.getKeyValueListForStream && (o = a.getKeyValueListForStream()), a.Rect = s, a.hasAppearanceStream && !a.appearanceStreamContent) {
+					if (a.Rect && (a.Rect = tt(a.Rect, r)), r.internal.newObjectDeferredBegin(a.objId, !0), a.DA = At.createDefaultAppearanceStream(a), "object" === _typeof$1(a) && "function" == typeof a.getKeyValueListForStream && (o = a.getKeyValueListForStream()), a.Rect = s, a.hasAppearanceStream && !a.appearanceStreamContent) {
 						var u = et(a);
 						o.push({
 							key: "AP",
@@ -8395,7 +8415,7 @@ var V = function(t, e) {
 				n && function(e, r) {
 					for (var n in e) if (e.hasOwnProperty(n)) {
 						var i = n, a = e[n];
-						r.internal.newObjectDeferredBegin(a.objId, !0), "object" === _typeof(a) && "function" == typeof a.putStream && a.putStream(), delete e[i];
+						r.internal.newObjectDeferredBegin(a.objId, !0), "object" === _typeof$1(a) && "function" == typeof a.putStream && a.putStream(), delete e[i];
 					}
 				}(r.internal.acroformPlugin.xForms, r);
 			})(r, e);
@@ -8406,7 +8426,7 @@ var V = function(t, e) {
 		return t;
 	};
 	if (Array.isArray(e)) {
-		for (var a = "[", o = 0; o < e.length; o++) switch (0 !== o && (a += " "), _typeof(e[o])) {
+		for (var a = "[", o = 0; o < e.length; o++) switch (0 !== o && (a += " "), _typeof$1(e[o])) {
 			case "boolean":
 			case "number":
 			case "object":
@@ -9061,7 +9081,7 @@ var vt = function() {
 			}
 		},
 		set: function(e) {
-			"object" === _typeof(e) && (r = e);
+			"object" === _typeof$1(e) && (r = e);
 		}
 	}), Object.defineProperty(this, "caption", {
 		enumerable: !0,
@@ -9148,7 +9168,7 @@ var wt = function() {
 			return r.push(">>"), r.join("\n");
 		},
 		set: function(e) {
-			"object" === _typeof(e) && (i = e);
+			"object" === _typeof$1(e) && (i = e);
 		}
 	}), Object.defineProperty(this, "caption", {
 		enumerable: !0,
@@ -9420,10 +9440,10 @@ At.internal = {
 	}
 }, At.internal.getWidth = function(e) {
 	var r = 0;
-	return "object" === _typeof(e) && (r = G(e.Rect[2])), r;
+	return "object" === _typeof$1(e) && (r = G(e.Rect[2])), r;
 }, At.internal.getHeight = function(e) {
 	var r = 0;
-	return "object" === _typeof(e) && (r = G(e.Rect[3])), r;
+	return "object" === _typeof$1(e) && (r = G(e.Rect[3])), r;
 };
 var St = R.addField = function(t) {
 	if (ot(this, t), !(t instanceof ft)) throw new Error("Invalid argument passed to jsPDF.addField.");
@@ -9676,7 +9696,7 @@ function Pt(t) {
 	}, d = function(t) {
 		return "function" == typeof e["process" + t.toUpperCase()];
 	}, p = function(e) {
-		return "object" === _typeof(e) && 1 === e.nodeType;
+		return "object" === _typeof$1(e) && 1 === e.nodeType;
 	}, g = function(t, r) {
 		if ("IMG" === t.nodeName && t.hasAttribute("src")) {
 			var n = "" + t.getAttribute("src");
@@ -9812,7 +9832,7 @@ function Pt(t) {
 	};
 	e.addImage = function() {
 		var e, r, i, a, o, s, u, l, h;
-		if ("number" == typeof arguments[1] ? (r = n, i = arguments[1], a = arguments[2], o = arguments[3], s = arguments[4], u = arguments[5], l = arguments[6], h = arguments[7]) : (r = arguments[1], i = arguments[2], a = arguments[3], o = arguments[4], s = arguments[5], u = arguments[6], l = arguments[7], h = arguments[8]), "object" === _typeof(e = arguments[0]) && !p(e) && "imageData" in e) {
+		if ("number" == typeof arguments[1] ? (r = n, i = arguments[1], a = arguments[2], o = arguments[3], s = arguments[4], u = arguments[5], l = arguments[6], h = arguments[7]) : (r = arguments[1], i = arguments[2], a = arguments[3], o = arguments[4], s = arguments[5], u = arguments[6], l = arguments[7], h = arguments[8]), "object" === _typeof$1(e = arguments[0]) && !p(e) && "imageData" in e) {
 			var f = e;
 			e = f.imageData, r = f.format || r || n, i = f.x || i || 0, a = f.y || a || 0, o = f.w || f.width || o, s = f.h || f.height || s, u = f.alias || u, l = f.compression || l, h = f.rotation || f.angle || h;
 		}
@@ -10571,7 +10591,7 @@ function(t) {
 		if (a.call(this), this.internal.__cell__.printHeaders = A, this.internal.__cell__.margins = _, this.internal.__cell__.table_font_size = S, this.internal.__cell__.padding = P, this.internal.__cell__.headerBackgroundColor = k, this.internal.__cell__.headerTextColor = F, this.setFontSize(S), null == l) v = m = Object.keys(c[0]), b = m.map(function() {
 			return "left";
 		});
-		else if (Array.isArray(l) && "object" === _typeof(l[0])) for (m = l.map(function(t) {
+		else if (Array.isArray(l) && "object" === _typeof$1(l[0])) for (m = l.map(function(t) {
 			return t.name;
 		}), v = l.map(function(t) {
 			return t.prompt || t.name || "";
@@ -12330,7 +12350,7 @@ function ue(t) {
 				if (t.Pb && l.h && f < a) e(t.m.h), t.a = 5, t.m = t.wd, t.$ = t.xd, 0 < t.s.ua && B(t.s.vb, t.s.Wa);
 				else {
 					if (l.h) break t;
-					s?.(t, u > o ? o : u), t.a = 0, t.$ = f - n;
+					null != s && s(t, u > o ? o : u), t.a = 0, t.$ = f - n;
 				}
 				return 1;
 			}
@@ -18737,7 +18757,7 @@ function le() {
 		}), this.ctx.lastPoint = new u(t, e);
 	}, p.prototype.closePath = function() {
 		var e = new u(0, 0), r = 0;
-		for (r = this.path.length - 1; -1 !== r; r--) if ("begin" === this.path[r].type && "object" === _typeof(this.path[r + 1]) && "number" == typeof this.path[r + 1].x) {
+		for (r = this.path.length - 1; -1 !== r; r--) if ("begin" === this.path[r].type && "object" === _typeof$1(this.path[r + 1]) && "number" == typeof this.path[r + 1].x) {
 			e = new u(this.path[r + 1].x, this.path[r + 1].y);
 			break;
 		}
@@ -19304,7 +19324,7 @@ function(t) {
 	}, t.allowFsRead = void 0, t.loadImageFile = t.loadFile;
 }(E.API), function(e) {
 	function r() {
-		return (i.html2canvas ? Promise.resolve(i.html2canvas) : __vitePreload(() => import("./html2canvas-Dh1WQk4Q.js").then((m) => /* @__PURE__ */ __toESM(m.default)), __vite__mapDeps([0,1,2]), import.meta.url)).catch(function(t) {
+		return (i.html2canvas ? Promise.resolve(i.html2canvas) : __vitePreload(() => import("./html2canvas-wCLmuRp7.js").then((m) => /* @__PURE__ */ __toESM(m.default)), __vite__mapDeps([0,1,2]), import.meta.url)).catch(function(t) {
 			return Promise.reject(/* @__PURE__ */ new Error("Could not load html2canvas: " + t));
 		}).then(function(t) {
 			return t.default ? t.default : t;
@@ -19318,7 +19338,7 @@ function(t) {
 		});
 	}
 	var a = function(e) {
-		var r = _typeof(e);
+		var r = _typeof$1(e);
 		return "undefined" === r ? "undefined" : "string" === r || e instanceof String ? "string" : "number" === r || e instanceof Number ? "number" : "function" === r || e instanceof Function ? "function" : e && e.constructor === Array ? "array" : e && 1 === e.nodeType ? "element" : "object" === r ? "object" : "unknown";
 	}, o = function(t, e) {
 		var r = document.createElement(t);
@@ -19612,7 +19632,7 @@ function(t) {
 			throw new Error(t);
 		});
 	}, u.prototype.using = u.prototype.set, u.prototype.saveAs = u.prototype.save, u.prototype.export = u.prototype.output, u.prototype.run = u.prototype.then, E.getPageSize = function(e, r, n) {
-		if ("object" === _typeof(e)) {
+		if ("object" === _typeof$1(e)) {
 			var i = e;
 			e = i.orientation, r = i.unit || r, n = i.format || n;
 		}
@@ -19771,7 +19791,7 @@ function(t) {
 				options: r,
 				children: []
 			};
-			return t ??= this.root, t.children.push(n), n;
+			return null == t && (t = this.root), t.children.push(n), n;
 		}, t.outline.render = function() {
 			return this.ctx = {}, this.ctx.val = "", this.ctx.pdf = t, this.genIds_r(this.root), this.renderRoot(this.root), this.renderItems(this.root), this.ctx.val;
 		}, t.outline.genIds_r = function(e) {
@@ -20307,7 +20327,7 @@ function(t) {
 	}), this.internal.languageSettings.isSubscribed = !0)), this;
 }, zt = E.API, Ut = zt.getCharWidthsArray = function(e, r) {
 	var n, i, a = (r = r || {}).font || this.internal.getFont(), o = r.fontSize || this.internal.getFontSize(), s = r.charSpace || this.internal.getCharSpace(), u = r.widths ? r.widths : a.metadata.Unicode.widths, c = u.fof ? u.fof : 1, l = r.kerning ? r.kerning : a.metadata.Unicode.kerning, h = l.fof ? l.fof : 1, f = !1 !== r.doKerning, d = 0, p = e.length, g = 0, m = u[0] || c, v = [];
-	for (n = 0; n < p; n++) i = e.charCodeAt(n), "function" == typeof a.metadata.widthOfString ? v.push((a.metadata.widthOfGlyph(a.metadata.characterToGlyph(i)) + s * (1e3 / o) || 0) / 1e3) : (d = f && "object" === _typeof(l[i]) && !isNaN(parseInt(l[i][g], 10)) ? l[i][g] / h : 0, v.push((u[i] || m) / c + d)), g = i;
+	for (n = 0; n < p; n++) i = e.charCodeAt(n), "function" == typeof a.metadata.widthOfString ? v.push((a.metadata.widthOfGlyph(a.metadata.characterToGlyph(i)) + s * (1e3 / o) || 0) / 1e3) : (d = f && "object" === _typeof$1(l[i]) && !isNaN(parseInt(l[i][g], 10)) ? l[i][g] / h : 0, v.push((u[i] || m) / c + d)), g = i;
 	return v;
 }, Ht = zt.getStringUnitWidth = function(t, e) {
 	var r = (e = e || {}).fontSize || this.internal.getFontSize(), n = e.font || this.internal.getFont(), i = e.charSpace || this.internal.getCharSpace();
@@ -20391,7 +20411,7 @@ function(t) {
 		for (var l in e) {
 			if (r = e[l], isNaN(parseInt(l, 10)) ? n = "'" + l + "'" : (l = parseInt(l, 10), n = (n = s(l).slice(2)).slice(0, -1) + a[n.slice(-1)]), "number" == typeof r) r < 0 ? (i = s(r).slice(3), o = "-") : (i = s(r).slice(2), o = ""), i = o + i.slice(0, -1) + a[i.slice(-1)];
 			else {
-				if ("object" !== _typeof(r)) throw new Error("Don't know what to do with value type " + _typeof(r) + ".");
+				if ("object" !== _typeof$1(r)) throw new Error("Don't know what to do with value type " + _typeof$1(r) + ".");
 				i = u(r);
 			}
 			c.push(n + i);
@@ -20476,7 +20496,7 @@ function(t) {
 		ignoreAnimation: !0,
 		ignoreDimensions: !0
 	}, d = this;
-	return (i.canvg ? Promise.resolve(i.canvg) : __vitePreload(() => import("./index.es-DYLlql8U.js"), __vite__mapDeps([3,1,2]), import.meta.url)).catch(function(t) {
+	return (i.canvg ? Promise.resolve(i.canvg) : __vitePreload(() => import("./index.es-Ch0J3eh2.js"), __vite__mapDeps([3,1,2]), import.meta.url)).catch(function(t) {
 		return Promise.reject(/* @__PURE__ */ new Error("Could not load canvg: " + t));
 	}).then(function(t) {
 		return t.default ? t.default : t;
@@ -20678,7 +20698,7 @@ function(t) {
 		var p = u.length;
 		for (f = 0; f < p; f += 1) n[u[f]].value = n[u[f]].defaultValue, n[u[f]].explicitSet = !1;
 	}
-	if ("object" === _typeof(e)) {
+	if ("object" === _typeof$1(e)) {
 		for (a in e) if (o = e[a], d(u, a) && void 0 !== o) {
 			if ("boolean" === n[a].type && "boolean" == typeof o) n[a].value = o;
 			else if ("name" === n[a].type && d(n[a].valueSet, o)) n[a].value = o;
@@ -23226,7 +23246,7 @@ function(t) {
 		return a * (e / 1e3);
 	}, t.prototype.lineHeight = function(t, e) {
 		var r;
-		return e ??= !1, r = e ? this.lineGap : 0, (this.ascender + r - this.decender) / 1e3 * t;
+		return null == e && (e = !1), r = e ? this.lineGap : 0, (this.ascender + r - this.decender) / 1e3 * t;
 	}, t;
 }();
 var he, fe = function() {
@@ -23374,7 +23394,7 @@ var me = function() {
 					var t = [];
 					for (d = 0; d < 256; ++d) t.push(0);
 					return t;
-				}(), v = { 0: 0 }, i = {}, I = 0, B = a.length; I < B; I++) v[W = t[n = a[I]]] ?? (v[W] = ++p), i[n] = {
+				}(), v = { 0: 0 }, i = {}, I = 0, B = a.length; I < B; I++) null == v[W = t[n = a[I]]] && (v[W] = ++p), i[n] = {
 					old: t[n],
 					new: v[t[n]]
 				}, g[n] = v[t[n]];
@@ -23384,7 +23404,7 @@ var me = function() {
 					maxGlyphID: p + 1
 				};
 			case "unicode":
-				for (P = [], l = [], b = 0, v = {}, r = {}, m = u = null, C = 0, M = a.length; C < M; C++) v[w = t[n = a[C]]] ?? (v[w] = ++b), r[n] = {
+				for (P = [], l = [], b = 0, v = {}, r = {}, m = u = null, C = 0, M = a.length; C < M; C++) null == v[w = t[n = a[C]]] && (v[w] = ++b), r[n] = {
 					old: w,
 					new: v[w]
 				}, o = v[w] - n, null != m && o === u || (m && l.push(m), P.push(n), u = o), m = n;
@@ -23418,7 +23438,7 @@ var me = function() {
 		return !0;
 	}, t.encode = function(t, e) {
 		var r, n;
-		return e ??= "macroman", r = ve.encode(t, e), (n = new fe()).writeUInt16(0), n.writeUInt16(1), r.table = n.data.concat(r.subtable), r;
+		return null == e && (e = "macroman"), r = ve.encode(t, e), (n = new fe()).writeUInt16(0), n.writeUInt16(1), r.table = n.data.concat(r.subtable), r;
 	}, t;
 }(), ye = function() {
 	function t() {
@@ -23482,7 +23502,7 @@ var me = function() {
 			length: t.readShort(),
 			offset: this.offset + o + t.readShort()
 		});
-		for (s = {}, i = c = 0, l = r.length; c < l; i = ++c) n = r[i], t.pos = n.offset, u = t.readString(n.length), a = new Le(u, n), s[h = n.nameID] ?? (s[h] = []), s[n.nameID].push(a);
+		for (s = {}, i = c = 0, l = r.length; c < l; i = ++c) n = r[i], t.pos = n.offset, u = t.readString(n.length), a = new Le(u, n), null == s[h = n.nameID] && (s[h] = []), s[n.nameID].push(a);
 		this.strings = s, this.copyright = s[0], this.fontFamily = s[1], this.fontSubfamily = s[2], this.uniqueSubfamily = s[3], this.fontName = s[4], this.version = s[5];
 		try {
 			this.postscriptName = s[6][0].raw.replace(/[\x00-\x19\x80-\xff]/g, "");
@@ -23649,4 +23669,4 @@ E.API.PDFObject = function() {
 		return "" + r;
 	}, e;
 }();
-export { E as default, _typeof as t };
+export { E as default, _typeof$1 as t };
