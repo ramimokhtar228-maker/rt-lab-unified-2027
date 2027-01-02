@@ -90,7 +90,7 @@ define(['./workbox-69331902'], (function (workbox) { 'use strict';
     "revision": "7931a53f004ca9ee1fa04138684e3c20"
   }, {
     "url": "index.html",
-    "revision": "62cd32bce720a429e2e36ed10c3115a1"
+    "revision": "8ae6f44c8c8cda5492fc9dec31e35b3e"
   }, {
     "url": "icon.svg",
     "revision": "1cf3b51dec7aa74d492391033a9c44a4"
@@ -119,22 +119,22 @@ define(['./workbox-69331902'], (function (workbox) { 'use strict';
     "url": "assets/purify.es-DAg-vCIN.js",
     "revision": null
   }, {
-    "url": "assets/jspdf.es.min-kJJJPEJl.js",
+    "url": "assets/jspdf.es.min-D87gxWX-.js",
     "revision": null
   }, {
-    "url": "assets/index.es-DK3soQmu.js",
+    "url": "assets/index.es-WeoT-Tem.js",
     "revision": null
   }, {
-    "url": "assets/index-DfaGjwzL.js",
+    "url": "assets/index-dlY_1lHL.js",
     "revision": null
   }, {
-    "url": "assets/index-6fsEuhjn.css",
+    "url": "assets/index-C79z5Fd8.css",
     "revision": null
   }, {
-    "url": "assets/html2canvas-YMpCiusd.js",
+    "url": "assets/html2canvas-2bVzeW98.js",
     "revision": null
   }, {
-    "url": "assets/__vite-browser-external-C1w6d-4a.js",
+    "url": "assets/__vite-browser-external-BZ35mPiH.js",
     "revision": null
   }, {
     "url": "assets/aistudio/image_7ebc8c58.png",
@@ -143,43 +143,31 @@ define(['./workbox-69331902'], (function (workbox) { 'use strict';
     "url": "assets/aistudio/image_12298761.png",
     "revision": null
   }, {
-    "url": "apple-touch-icon.png",
-    "revision": "3fead7557c9f51288ddbecc28d885afc"
-  }, {
-    "url": "favicon.ico",
-    "revision": "92a0d74862c6b7d1dfcd26bea307c03d"
-  }, {
-    "url": "icon.svg",
-    "revision": "1cf3b51dec7aa74d492391033a9c44a4"
-  }, {
-    "url": "pwa-192x192.png",
-    "revision": "7931a53f004ca9ee1fa04138684e3c20"
-  }, {
-    "url": "pwa-512x512.png",
-    "revision": "36ba27a60b26a77c4fb6c63f10f777d2"
-  }, {
-    "url": "pwa-maskable-512x512.png",
-    "revision": "64cafd380b4f74caf672fbd2796a5891"
-  }, {
-    "url": "rt-lab-2027.ico",
-    "revision": "92a0d74862c6b7d1dfcd26bea307c03d"
-  }, {
     "url": "manifest.webmanifest",
-    "revision": "83c48a18ec486ef50a8de7e8a14bce32"
-  }], {});
+    "revision": "e66f80fed5e0da3467a594078521b23a"
+  }], {
+    "ignoreURLParametersMatching": [/^utm_/, /^fbclid$/, /^t$/, /^_$/]
+  });
   workbox.cleanupOutdatedCaches();
   workbox.registerRoute(new workbox.NavigationRoute(workbox.createHandlerBoundToURL("index.html"), {
-    denylist: [/rt-database-sync\.json/, /rt-cases-sync\.json/, /\.bat$/i, /\.ico$/i]
+    denylist: [/rt-database-sync\.json/, /rt-cases-sync\.json/, /\.(bat|cmd|ps1|zip|ico)$/i]
   }));
   workbox.registerRoute(/rt-(database|cases)-sync\.json/i, new workbox.NetworkFirst({
     "cacheName": "rt-sync-data-cache",
-    "networkTimeoutSeconds": 4,
+    "networkTimeoutSeconds": 3,
+    "matchOptions": {
+      "ignoreSearch": true
+    },
     plugins: [new workbox.ExpirationPlugin({
       maxEntries: 10,
       maxAgeSeconds: 2592000
     }), new workbox.CacheableResponsePlugin({
       statuses: [0, 200]
-    })]
+    }), {
+      cacheKeyWillBeUsed: async ({
+        request
+      }) => request.url.split("?")[0]
+    }]
   }), 'GET');
   workbox.registerRoute(/^https:\/\/(api\.github\.com|raw\.githubusercontent\.com)\/.*/i, new workbox.NetworkOnly(), 'GET');
   workbox.registerRoute(/^https:\/\/fonts\.googleapis\.com\/.*/i, new workbox.CacheFirst({
