@@ -748,8 +748,7 @@ export const PatientCardsAndPoints: React.FC<PatientCardsAndPointsProps> = ({
   </div>
 </body></html>`;
 
-    printWindow.document.write(html);
-    printWindow.document.close();
+    printHtmlDirectly(html, 'RT Lab - Patient Card');
   };
 
   // Download Single-Sided Card PNG

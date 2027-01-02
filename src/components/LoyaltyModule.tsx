@@ -488,8 +488,7 @@ export const LoyaltyModule: React.FC = () => {
   </div>
 </body></html>`;
 
-    printWindow.document.write(html);
-    printWindow.document.close();
+    printHtmlDirectly(html, 'RT Lab - Loyalty Card');
   };
 
   const buildCardCanvasParams = (skipDownload = false) => {
