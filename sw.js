@@ -90,7 +90,7 @@ define(['./workbox-69331902'], (function (workbox) { 'use strict';
     "revision": "7931a53f004ca9ee1fa04138684e3c20"
   }, {
     "url": "index.html",
-    "revision": "c5ca053ea7b5c9f213435d85a12e6c47"
+    "revision": "86e8900ade08a024ff9e7a8053623708"
   }, {
     "url": "icon.svg",
     "revision": "1cf3b51dec7aa74d492391033a9c44a4"
@@ -119,22 +119,22 @@ define(['./workbox-69331902'], (function (workbox) { 'use strict';
     "url": "assets/purify.es-DAg-vCIN.js",
     "revision": null
   }, {
-    "url": "assets/jspdf.es.min-dKZOSszh.js",
+    "url": "assets/jspdf.es.min-E6AZ-oXy.js",
     "revision": null
   }, {
-    "url": "assets/index.es-D9qH_tEd.js",
+    "url": "assets/index.es-BWCrQZTL.js",
     "revision": null
   }, {
     "url": "assets/index-C79z5Fd8.css",
     "revision": null
   }, {
-    "url": "assets/index-BLBN81xT.js",
+    "url": "assets/index-BGqpee-S.js",
     "revision": null
   }, {
-    "url": "assets/html2canvas-CeJa7Vy-.js",
+    "url": "assets/html2canvas-LaRxuQ-u.js",
     "revision": null
   }, {
-    "url": "assets/__vite-browser-external-CE6J5ob1.js",
+    "url": "assets/__vite-browser-external-CC64WUjA.js",
     "revision": null
   }, {
     "url": "assets/aistudio/image_7ebc8c58.png",
