@@ -238,6 +238,7 @@ export default defineConfig(() => {
         registerType: 'autoUpdate',
         includeAssets: [
           'favicon.ico',
+          'rt-lab-2027.ico',
           'apple-touch-icon.png',
           'icon.svg',
           'pwa-192x192.png',
@@ -252,12 +253,18 @@ export default defineConfig(() => {
           theme_color: '#0f172a',
           background_color: '#090b10',
           display: 'standalone',
+          display_override: ['standalone', 'minimal-ui'],
           orientation: 'any',
           dir: 'rtl',
           lang: 'ar',
           start_url: './',
           scope: './',
           icons: [
+            {
+              src: './favicon.ico',
+              sizes: '64x64 48x48 32x32 16x16',
+              type: 'image/x-icon'
+            },
             {
               src: './pwa-192x192.png',
               sizes: '192x192',
@@ -282,18 +289,31 @@ export default defineConfig(() => {
           cleanupOutdatedCaches: true,
           clientsClaim: true,
           skipWaiting: true,
-          maximumFileSizeToCacheInBytes: 8 * 1024 * 1024,
+          maximumFileSizeToCacheInBytes: 12 * 1024 * 1024,
+          navigateFallback: 'index.html',
           globPatterns: ['**/*.{js,css,html,ico,png,svg,woff,woff2}'],
           globIgnores: [
             '**/rt-database-sync.json',
             '**/rt-cases-sync.json',
-            '**/rt_lab_unified_backup.json'
+            '**/rt_lab_unified_backup.json',
+            '**/*.bat'
           ],
-          navigateFallbackDenylist: [/rt-database-sync\.json/, /rt-cases-sync\.json/],
+          navigateFallbackDenylist: [/rt-database-sync\.json/, /rt-cases-sync\.json/, /\.bat$/i, /\.ico$/i],
           runtimeCaching: [
             {
               urlPattern: /rt-(database|cases)-sync\.json/i,
-              handler: 'NetworkOnly'
+              handler: 'NetworkFirst',
+              options: {
+                cacheName: 'rt-sync-data-cache',
+                networkTimeoutSeconds: 4,
+                expiration: {
+                  maxEntries: 10,
+                  maxAgeSeconds: 60 * 60 * 24 * 30
+                },
+                cacheableResponse: {
+                  statuses: [0, 200]
+                }
+              }
             },
             {
               urlPattern: /^https:\/\/(api\.github\.com|raw\.githubusercontent\.com)\/.*/i,

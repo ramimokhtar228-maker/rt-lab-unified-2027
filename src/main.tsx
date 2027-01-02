@@ -112,6 +112,9 @@ import './index.css';
 try {
   registerSW({
     immediate: true,
+    onOfflineReady() {
+      try { localStorage.setItem('rt_lab_offline_ready', '1'); } catch (_e) {}
+    },
     onRegisteredSW(_swUrl, registration) {
       if (registration && typeof registration.update === 'function') {
         try {
