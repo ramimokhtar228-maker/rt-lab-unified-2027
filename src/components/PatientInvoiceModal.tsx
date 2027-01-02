@@ -1,3 +1,4 @@
+import { printHtmlDirectly } from '../utils/directPrint';
 import { tafqeetEGP } from '../utils/tafqeet';
 import { formatGenderAr } from '../utils/calculator';
 import React, { useRef, useState } from 'react';
@@ -492,15 +493,7 @@ export const PatientInvoiceModal: React.FC<PatientInvoiceModalProps> = ({
 
   // 1. Direct Isolated Print Window
   const handlePrintInvoice = () => {
-    const printWindow = window.open('', '_blank');
-    if (!printWindow) {
-      setPrintNotice('يرجى السماح بالنوافذ المنبثقة في المتصفح لطباعة الفاتورة، أو استخدام زر تحميل PNG / PDF.');
-      setTimeout(() => setPrintNotice(null), 5000);
-      return;
-    }
-    printWindow.document.open();
-    printWindow.document.write(buildInvoicePrintDocumentHTML(buildExportPayload()));
-    printWindow.document.close();
+    printHtmlDirectly(buildInvoicePrintDocumentHTML(buildExportPayload()), 'RT Lab - Invoice');
   };
 
   // 2. High-res PNG Image Export

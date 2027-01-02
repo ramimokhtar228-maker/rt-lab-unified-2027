@@ -1,3 +1,4 @@
+import { printHtmlDirectly } from '../utils/directPrint';
 import React, { useState, useEffect } from 'react';
 import { useApp } from '../context/AppContext';
 import { PatientLoyaltyProfile, LoyaltyTier, LoyaltyConfig } from '../types';
@@ -377,11 +378,7 @@ export const LoyaltyModule: React.FC = () => {
   // Single-Sided Isolated Card Print (Dynamic per-tier colors, verified contacts, redemption rules)
   const handlePrintCard = () => {
     if (!activeProfile) return;
-    const printWindow = window.open('', '_blank');
-    if (!printWindow) {
-      showNotice('error', 'يرجى السماح بالنوافذ المنبثقة في المتصفح لطباعة الكارت.');
-      return;
-    }
+    
 
     const cardCode = activeProfile.cardNumber || activeProfile.barcode || generateSmartCardNumber(currentTier, activeProfile.barcode);
 

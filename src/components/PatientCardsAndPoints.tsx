@@ -1,3 +1,4 @@
+import { printHtmlDirectly } from '../utils/directPrint';
 import React, { useState, useEffect } from 'react';
 import { PatientLoyaltyProfile, LoyaltyTier, LoyaltyTransaction, LabReport } from '../types/lab';
 import { TIER_BENEFITS } from '../data/loyaltyData';
@@ -633,10 +634,7 @@ export const PatientCardsAndPoints: React.FC<PatientCardsAndPointsProps> = ({
   // Pure White Background Isolated Single-Sided Card Print
   const handlePrintCard = () => {
     if (!activeProfile) return;
-    const printWindow = window.open('', '_blank');
-    if (!printWindow) {
-      return;
-    }
+    
 
     const pal = getTierPalette(currentTierKey);
     const cardCode = activeProfile.cardNumber || activeProfile.barcode || syncCardNumberTier('', currentTierKey, activeProfile.barcode);

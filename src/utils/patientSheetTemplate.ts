@@ -1,3 +1,4 @@
+import { printHtmlDirectly } from './directPrint';
 import { LabInfo, LabReport, TestProfile } from '../types';
 import { getRtLogoHtml } from './rtLogoAssets';
 import { formatTestAbbreviation } from './whatsapp';
@@ -587,40 +588,5 @@ export function buildPatientSheetDocument(opts: PatientSheetRenderOptions): stri
 
 /** Prints A4 document via a clean offscreen iframe (no popup blocker or window.open dependency) */
 export function printPatientSheetA4(htmlDoc: string): void {
-  const existing = document.getElementById('rt-patient-sheet-print-frame');
-  if (existing) existing.remove();
-
-  const iframe = document.createElement('iframe');
-  iframe.id = 'rt-patient-sheet-print-frame';
-  iframe.style.cssText = 'position:fixed;right:0;bottom:0;width:0;height:0;border:0;visibility:hidden;';
-  document.body.appendChild(iframe);
-
-  const doc = iframe.contentWindow?.document || iframe.contentDocument;
-  if (!doc) {
-    iframe.remove();
-    return;
-  }
-
-  doc.open();
-  doc.write(htmlDoc);
-  doc.close();
-
-  let printed = false;
-  const triggerPrint = () => {
-    if (printed) return;
-    printed = true;
-    try {
-      iframe.contentWindow?.focus();
-      iframe.contentWindow?.print();
-    } finally {
-      setTimeout(() => {
-        iframe.remove();
-      }, 1500);
-    }
-  };
-
-  iframe.onload = () => {
-    setTimeout(triggerPrint, 250);
-  };
-  setTimeout(triggerPrint, 900);
+  printHtmlDirectly(htmlDoc, 'RT Lab - Patient Sheet');
 }

@@ -1,3 +1,4 @@
+import { printHtmlDirectly } from '../utils/directPrint';
 import { tafqeetEGP } from '../utils/tafqeet';
 import { RTLogo } from './RTLogo';
 import React, { useEffect, useState } from 'react';
@@ -316,13 +317,8 @@ export const InvoicePrintModal: React.FC<InvoicePrintModalProps> = ({ invoice: p
 
   const handlePrint = () => {
     if (printLayout === 'standard') {
-      const printWindow = window.open('', '_blank');
-      if (printWindow) {
-        printWindow.document.open();
-        printWindow.document.write(buildInvoicePrintDocumentHTML(buildExportPayload()));
-        printWindow.document.close();
-        return;
-      }
+      printHtmlDirectly(buildInvoicePrintDocumentHTML(buildExportPayload()), 'RT Lab - Invoice');
+      return;
     }
     window.print();
   };

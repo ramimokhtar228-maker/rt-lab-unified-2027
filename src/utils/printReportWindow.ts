@@ -6,8 +6,9 @@ import {
   type ReportRenderOptions
 } from './reportTemplate';
 import { DEFAULT_STAFF } from '../data/labCatalog';
+import { printHtmlDirectly } from './directPrint';
 
-/** Opens the unified English-only report in a print-ready window (A4). */
+/** Prints the unified A4 lab report directly inside the current app window (no popup needed). */
 export function openPrintReportWindow(
   report: LabReport,
   labInfo?: LabInfo,
@@ -30,42 +31,7 @@ export function openPrintReportWindow(
     }
   };
   const caseTitle = reportCaseFileTitle(safeReport);
-  const html = buildReportDocument(safeReport, labInfo, true, showVisualChart, renderOptions);
-  const w = window.open('', '_blank', 'width=950,height=1000');
-  if (!w) {
-    // If pop-ups are blocked, write to hidden iframe and trigger print
-    const iframe = document.createElement('iframe');
-    iframe.style.position = 'fixed';
-    iframe.style.right = '0';
-    iframe.style.bottom = '0';
-    iframe.style.width = '0';
-    iframe.style.height = '0';
-    iframe.style.border = '0';
-    document.body.appendChild(iframe);
-    iframe.contentDocument?.open();
-    iframe.contentDocument?.write(html);
-    iframe.contentDocument?.close();
-    iframe.contentWindow?.focus();
-    setTimeout(() => {
-      const prevTitle = document.title;
-      document.title = caseTitle;
-      const restoreTitle = () => {
-        document.title = prevTitle;
-        window.removeEventListener('afterprint', restoreTitle);
-      };
-      window.addEventListener('afterprint', restoreTitle);
-      iframe.contentWindow?.print();
-      setTimeout(() => {
-        restoreTitle();
-        iframe.remove();
-      }, 10000);
-    }, 500);
-    return;
-  }
-  w.document.open();
-  w.document.write(html);
-  w.document.close();
-  try {
-    w.document.title = caseTitle;
-  } catch { /* noop */ }
+  // autoPrint = false because printHtmlDirectly waits for images/fonts, runs fitRtPagesToA4(), and prints ONCE
+  const html = buildReportDocument(safeReport, labInfo, false, showVisualChart, renderOptions);
+  printHtmlDirectly(html, caseTitle);
 }
