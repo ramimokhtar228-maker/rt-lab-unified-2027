@@ -118,7 +118,7 @@ try {
     onRegisteredSW(_swUrl, registration) {
       if (registration && typeof registration.update === 'function') {
         try {
-          registration.update();
+          Promise.resolve(registration.update()).catch(() => {});
         } catch (_err) {
           // Ignore update errors on offline/legacy browsers
         }

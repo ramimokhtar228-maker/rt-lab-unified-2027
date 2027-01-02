@@ -170,15 +170,15 @@ export const PWAInstallModal: React.FC<PWAInstallModalProps> = ({ isOpen, onClos
               <div className="bg-emerald-50 border border-emerald-200 rounded-xl p-4 text-xs space-y-2.5">
                 <div className="font-bold text-emerald-950">تثبيت أيقونة المعمل الخاصة على ويندوز 7 / 10 / 11 (يعمل Online و Offline):</div>
                 <p className="text-emerald-900/90 leading-relaxed">
-                  إذا ظهرت الأيقونة بشكل <strong>Adobe PDF</strong> أو لا يعمل البرنامج بدون إنترنت، حمّل أداة التثبيت أدناه وشغّلها مرة واحدة لإنشاء أيقونة المعمل الرسمية على سطح المكتب وفتح البرنامج كنافذة مستقلة.
+                  إذا لم تظهر الأيقونة على سطح المكتب أو ظهرت بشكل <strong>Adobe PDF</strong>: حمّل ملف <strong>ZIP</strong> أدناه ← فك الضغط (Extract All) ← شغّل <strong>Install-Desktop-Icon.cmd</strong>. أو من Chrome مباشرة: قائمة الثلاث نقاط (⋮) ← المزيد من الأدوات ← إنشاء اختصار ← فعّل <strong>فتح كنافذة (Open as window)</strong>.
                 </p>
                 <a
-                  href="./Install-RT-Lab-2027.bat"
-                  download="Install-RT-Lab-2027.bat"
+                  href="./RT-Lab-2027-Windows7.zip"
+                  download="RT-Lab-2027-Windows7.zip"
                   className="w-full py-2.5 px-4 bg-emerald-700 hover:bg-emerald-800 text-white font-black text-xs rounded-xl transition-all shadow-sm flex items-center justify-center gap-2"
                 >
                   <Download className="w-4 h-4" />
-                  <span>تحميل أداة تثبيت أيقونة المعمل لويندوز (RT Lab 2027)</span>
+                  <span>تحميل ملف تثبيت أيقونة المعمل لويندوز 7 (ZIP)</span>
                 </a>
               </div>
             </div>
