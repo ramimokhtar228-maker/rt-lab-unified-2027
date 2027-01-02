@@ -2,6 +2,7 @@
 <html lang="ar" dir="rtl">
   <head>
     <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#0f172a" />
     <meta name="mobile-web-app-capable" content="yes" />
@@ -25,15 +26,35 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600;700&family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <script>
+      if (typeof globalThis === 'undefined') { window.globalThis = window; }
       window.__rtDeferredInstallPrompt = null;
-      window.addEventListener('beforeinstallprompt', function(e) {
-        e.preventDefault();
-        window.__rtDeferredInstallPrompt = e;
-      });
+      if (window.addEventListener) {
+        window.addEventListener('beforeinstallprompt', function(e) {
+          e.preventDefault();
+          window.__rtDeferredInstallPrompt = e;
+        });
+      }
     </script>
   </head>
-  <body class="bg-slate-50 text-slate-900 antialiased selection:bg-rose-800 selection:text-white min-h-screen font-['Cairo','Plus_Jakarta_Sans',sans-serif]">
+  <body class="bg-slate-50 text-slate-900 antialiased selection:bg-rose-800 selection:text-white min-h-screen" style="font-family:'Cairo','Segoe UI',Tahoma,Arial,sans-serif;">
     <div id="root"></div>
+    <script nomodule>
+      (function () {
+        var el = document.getElementById('root');
+        if (!el) return;
+        el.innerHTML =
+          '<div style="max-width:560px;margin:60px auto;padding:28px;background:#ffffff;border:1px solid #cbd5e1;border-radius:12px;font-family:Segoe UI,Tahoma,Arial,sans-serif;direction:rtl;text-align:right;color:#0f172a;line-height:1.8">' +
+          '<h2 style="margin:0 0 12px;color:#881337;font-size:20px;">منظومة معامل RT Lab 2027</h2>' +
+          '<p style="margin:0 0 14px;font-size:15px;">المتصفح الحالي قديم جداً (مثل Internet Explorer). لتشغيل المنظومة بكفاءة على ويندوز 7، يُرجى فتح نفس الرابط باستخدام أحد المتصفحات التالية:</p>' +
+          '<ul style="margin:0 0 14px;padding-right:20px;font-size:14px;">' +
+          '<li><strong>Google Chrome 109</strong> (آخر إصدار رسمي لويندوز 7)</li>' +
+          '<li><strong>Mozilla Firefox 115 ESR</strong> (مُحدّث ويدعم ويندوز 7)</li>' +
+          '<li><strong>Microsoft Edge 109</strong> أو <strong>Supermium</strong></li>' +
+          '</ul>' +
+          '<p style="margin:0;font-size:13px;color:#475569;">الرابط الصحيح: <a href="https://ramimokhtar228-maker.github.io/rt-lab-unified-2027/" style="color:#0369a1;">https://ramimokhtar228-maker.github.io/rt-lab-unified-2027/</a></p>' +
+          '</div>';
+      })();
+    </script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
